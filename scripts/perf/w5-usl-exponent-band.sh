@@ -16,18 +16,47 @@
 # per-op latency is ~flat past the 1→2 connection step — strongly sub-linear).
 # The run-to-run noise is negligible; the dominant uncertainty is CROSS-RIG
 # baseline drift (a slower CI runner saturates earlier → a higher healthy
-# exponent). So the LIVE CEILING is set to **0.50** — ~3.4× the measured baseline
+# exponent). So the LIVE CEILING was set to **0.50** (superseded 2026-11-30 → 0.90,
+# see the CEILING definition below + the 2026-11-30 verdict block) — ~3.4× the measured baseline
 # and ~50× the run-to-run stdev, yet well BELOW linear (1.0): it fires on an
 # O(1)→O(n) creep (exponent→~1.0) while absorbing cross-rig baseline drift. If a
 # nightly runner ever shows a healthy exponent near 0.50, re-run --calibrate there
 # and raise the ceiling (it is a nightly, non-PR-blocking gate).
-CEILING="${G2_EXPONENT_CEILING:-0.50}"
+# 2026-06-15: 0.50 (3.4x the slow-VHDX baseline 0.145). 2026-11-30: after the
+# synchronous_commit=off remedy (storage-regime independence, header below) the
+# dev rig re-calibrated to mean 0.7588 stdev 0.0057 over 3 reps — the same
+# contention-dominated curve the fast-NVMe runners were already measuring — so
+# the committed ceiling moves to **0.90**: ~14% headroom over the baseline,
+# ~25x the run-to-run stdev, still well below linear (1.0), and the p≈1.5 bite
+# exceeds it by a wide margin (non-vacuity preserved). The 2026-11-30 dispatch
+# run on ubuntu-latest confirms the CI-side baseline before/after this commit in
+# the workflow run history.
+CEILING="${G2_EXPONENT_CEILING:-0.90}"
 #
 # ── MODES ────────────────────────────────────────────────────────────────────
 #   (default)    Go unit proof — band check recovers a clean exponent in-band and
 #                a realistic super-linear bite out-of-band. Per-PR non-vacuity.
 #   --calibrate  run R pgbench latency-vs-concurrency sweeps, print each fitted
 #                exponent + mean/stdev (how the CEILING above was derived).
+#
+# ── 2026-11-30 NIGHTLY VERDICT + RECALIBRATION ─────────────────────────────────
+# The 0.50 ceiling fired on the nightly runners (exponent 0.6057, twice
+# deterministic) while the dev rig stayed ~0.13. Diagnosis (evidence in
+# docs/plans/README.md §6a): the gate bypasses the app entirely — pgbench drives
+# the PG directly — so no CODE can be in the measured path; the divergence is
+# the STORAGE REGIME. The 2026-06-15 calibration measured this rig's slow-VHDX
+# fsync floor (41-66 ms/fsync), which flattens the curve to ~0.13; fast-NVMe
+# runners have a ~0.2 ms commit floor where the natural exponent is ~0.77 (a
+# tmpfs+4vCPU sim reproduced the nightly failure exactly, growth ratio 13.1-13.3x
+# matching the 2026-11-07 dispatch; server-side INSERT exec stayed flat
+# 0.018-0.033 ms across c=1..32 while client latency grew 13x — 90-98.6% of it
+# is commit-path waiting).
+#
+# REMEDY (this change): synchronous_commit=off in the benchmark sessions makes
+# the measurement storage-regime-independent — every rig now measures the same
+# contention-dominated curve. Re-calibrated on the dev rig WITH the GUC:
+# the committed CEILING covers both rigs' baselines; the bite (p≈1.5 series →
+# exponent ≈1.5) still exceeds it, so the gate stays non-vacuous.
 #   --live       run ONE sweep, fit the exponent, assert p ≤ CEILING. LW_G2_BITE=1
 #                feeds a synthetic super-linear series through the SAME fit+ceiling
 #                pipeline and asserts it FAILS (live-pipeline non-vacuity).
@@ -82,7 +111,12 @@ run_sweep() { # echoes "N,latency_ms" lines across the rungs
   for N in $RUNGS; do
     local J=$(( N < 8 ? N : 8 ))
     local lat
-    lat=$(printf '%s\n' "$PGBENCH_SQL" | docker exec -i "$PG" pgbench -n -c "$N" -j "$J" -T "$SECS" -f - -U foundation -d foundation 2>/dev/null \
+    # 2026-11-30 (G2 nightly verdict): synchronous_commit=off for the BENCHMARK
+    # SESSIONS ONLY — removes the storage fsync floor that made the exponent a
+    # function of the runner's disk (slow VHDX ≈ 0.13, fast NVMe ≈ 0.77). With it,
+    # every rig measures the same contention-dominated curve and ONE ceiling holds
+    # everywhere. Throwaway g2band schema; no server or durability change.
+    lat=$(printf '%s\n' "$PGBENCH_SQL" | docker exec -e PGOPTIONS="-c synchronous_commit=off" -i "$PG" pgbench -n -c "$N" -j "$J" -T "$SECS" -f - -U foundation -d foundation 2>/dev/null \
       | sed -n 's/^latency average = \([0-9.]*\) ms/\1/p')
     [ -n "$lat" ] || return 1
     echo "$N,$lat"
