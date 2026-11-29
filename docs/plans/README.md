@@ -146,10 +146,16 @@ parked in its own tier and is deliberately NOT in this ranking):**
    record `success` with 0 tokens (embedding model), so usage is invisible to the token-first
    scheme — prerequisite for 163's rework. A capture bug, not a design gap. IN PROGRESS
    (wave 1, agent).
-4. **Nightly G2 latency finding** (S7/F3+F4): per-op exponent 0.606 > calibrated ceiling 0.50
-   on the shared foundation PG; the bite check proves the gate non-vacuous. Needs an
-   infrastructure-vs-real-regression investigation BEFORE any ceiling change — if real, it is
-   the only performance bug on the board. IN PROGRESS (wave 1, diagnosis agent).
+4. ~~Nightly G2 latency finding~~ — **VERDICT: infrastructure, FIXED 2026-11-30** (`45a2b40f6`).
+   The diagnosis (wave-1 agent, quantitative): the gate bypasses the app entirely — pgbench
+   drives the PG directly — so no code can be in the measured path; the 0.50 ceiling was
+   calibrated on this rig's slow-VHDX fsync floor (flattens the curve to ~0.13) while fast-NVMe
+   runners measure the natural contention-dominated curve at ~0.77 (tmpfs sim reproduced the
+   nightly failure exactly; server exec flat 0.018-0.033 ms across c=1..32 while client latency
+   grew 13x). FIX: synchronous_commit=off in the benchmark sessions (storage-regime
+   independence), ceiling 0.50 → 0.90 from the recalibrated dev baseline (0.7588 ± 0.0057).
+   --live green on the dev rig; bite 1.5 still exits (non-vacuous); the conformance-ci dispatch
+   run captures the CI-side baseline.
 
 **Tier 2 — real tech debt with user-visible impact:**
 
