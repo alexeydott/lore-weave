@@ -125,26 +125,52 @@ Everything above is per-topic; this is the session-level balance.
 - **i18n sweep + the studio bottom panel rework** (three rounds: real feeds instead of stubs, a
   resizable sash, and the "+" picker that pins ANY catalog panel as a bottom tab).
 
-**What remains open (the honest debt list, owner-tagged):**
+**What remains open — the debt QUEUE (bugs and real tech debt first; test/evidence work is
+parked in its own tier and is deliberately NOT in this ranking):**
 
-1. **September runner evidence — T8/AC-6 + T17/AC-12** (§3): the e2e suites through
-   `scripts/e2e/run-evidence-suite.py` have not run on the fork stack; T8 needs 5 consecutive
-   clean full runs in the LEDGER. Executor: coordinator, on PO go.
-2. **spec-16 editor retirement** (§2) — blocked on `D-STUDIO-MOBILE-SHELL`, a PO decision.
-3. **Studio session leftovers** (§2): `S2-B2e` arc-templates live-browser smoke, `S4` 3b/3c
-   motif/conformance smoke evidence, `S8 §2` translation agent-parity bar — evidence work, not
-   features.
-4. **CI-visual-goldens** (DEFERRED.md, 2026-11-28): rebake the decoration-family PNG goldens
-   against THIS fork's UI via `visual-snapshots-bake.yml`, prove the canvas path in CI's
-   headless chromium, then flip `frontend-game-e2e-with-backend` back to blocking.
-5. **TS 7 ×6** (§5) — blocked on ts-jest/@nestjs/cli support; cms-frontend and poc already pilot.
-6. **Upstream PRs** (#334 consolidated, #331, #332, #315, #318–#327) — all open, upstream `main`
-   frozen at 2026-09-13; rebase waves on owner movement.
-7. **Nightly G2 latency finding** (S7/F3+F4): per-op exponent 0.606 > calibrated ceiling 0.50 on
-   the shared foundation PG; the bite check proves the gate non-vacuous. Needs an
-   infrastructure-vs-real-regression investigation before any ceiling change.
-8. **Ollama/token-spend rework** (DEFERRED 163) — unchanged, owner decision on the guardrail
-   number.
+**Tier 1 — bugs, in fix order (all three re-verified live on 2026-11-28):**
+
+1. **DEFERRED 043 — manual entity edits never reach Neo4j.** `patchAttributeValue`
+   (glossary-service `attribute_handler.go`) never emits `emitEntityUpdatedTx` — the only emit
+   in the file (:285) belongs to another handler — so a manually authored entity reaches the
+   KG only when an unrelated patch fires. Data-integrity bug; the fix is the one emit call the
+   row prescribes, mirroring `patchEntity`.
+2. **DEFERRED 163 (3) — the spend guardrail is disarmed.** The live
+   `usage-billing` container runs `GUARDRAIL_DEFAULT_DAILY/MONTHLY_USD=99000000` (verified via
+   printenv) — the 402 brake can never fire. Arming is now safe (163-1 fixed local pricing);
+   the cap NUMBER is the owner's call, the wiring is the fix.
+3. **DEFERRED 163 (4) — token capture missing for `text-embedding-bge-m3`.** ~660 calls/day
+   record `success` with 0 tokens (embedding model), so usage is invisible to the token-first
+   scheme — prerequisite for 163's rework. A capture bug, not a design gap.
+4. **Nightly G2 latency finding** (S7/F3+F4): per-op exponent 0.606 > calibrated ceiling 0.50
+   on the shared foundation PG; the bite check proves the gate non-vacuous. Needs an
+   infrastructure-vs-real-regression investigation BEFORE any ceiling change — if real, it is
+   the only performance bug on the board.
+
+**Tier 2 — real tech debt with user-visible impact:**
+
+5. **Neo4j L2 bridge timeout degrades grounding.** `context_l2_timeout_s` defaults to 0.3s
+   while the heavy `list_entities_filtered` query runs ~4 timeouts per context assembly on a
+   loaded graph — canon grounding silently degrades EVERY turn (degrade-safe, but the feature
+   is effectively off where it matters). Query tuning or a budget reconsideration.
+6. **mcp 2.x Phase-T1c** — modern-protocol `enable_task_results` setup was deliberately
+   deferred in the migration; legacy clients keep the handle-in-content contract. Slices when
+   task-based tooling is wanted.
+7. **useJobsStream 401 terminal-idle** — a single 401 at mount (stale first token race) puts
+   the jobs SSE into terminal `idle` with no retry until remount; the feed then reads
+   "не в сети" forever. Robustness fix: one retry after token hydration.
+
+**Tier 3 — chores and blocked items (order matters less here):**
+
+8. **x/net + advisory treadmill** — recurring Go sweep (three waves in two weeks is the
+   measured cadence); the otel/url playbook applies each time.
+9. **TS 7 ×6** (§5) — blocked on ts-jest/@nestjs/cli support; cms-frontend and poc pilot it.
+10. **spec-16 editor retirement** (§2) — blocked on `D-STUDIO-MOBILE-SHELL`, a PO decision.
+11. **Studio session smokes** (§2) + **CI-visual-goldens rebake** (DEFERRED.md) +
+    **T8/T17 e2e evidence** (§3) — all TEST/EVIDENCE work: parked by request, taken when the
+    PO wants acceptance evidence.
+12. **Upstream PRs** (#334 consolidated, #331, #332, #315, #318–#327) — not our debt to move;
+    rebase waves on owner movement (upstream `main` frozen at 2026-09-13).
 
 ---
 
