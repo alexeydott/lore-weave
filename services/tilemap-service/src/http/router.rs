@@ -21,12 +21,14 @@ use super::render::{MAX_BODY_BYTES, render};
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// Dev-only CORS origins. Production goes through api-gateway-bff
-/// (single-origin per spec §8 + AC-FG-13). For Session D V0 browser
-/// smoke, the frontend-game dev server at :5174 needs to be allowed.
+/// (single-origin per spec §8 + AC-FG-13). The frontend-game dev server
+/// moved 5174 → 5176 (`strictPort` — 5174 now belongs to `frontend/`),
+/// so BOTH ports stay allowed: 5176 for the current dev server, 5174
+/// for any stale checkout still serving the game there.
 /// Comma-separated env var overrides this default.
 fn cors_layer() -> CorsLayer {
     let raw = std::env::var("LOREWEAVE_CORS_ORIGINS")
-        .unwrap_or_else(|_| "http://localhost:5174".to_string());
+        .unwrap_or_else(|_| "http://localhost:5176,http://localhost:5174".to_string());
     let origins: Vec<HeaderValue> = raw
         .split(',')
         .map(str::trim)

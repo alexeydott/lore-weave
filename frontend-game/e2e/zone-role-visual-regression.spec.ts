@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/dev-session';
 
 // TMP-Q5 chunk C — Playwright visual regression baseline for the
 // zone-role overlay (chunk B's `drawZoneRoles` paint). Two goldens:

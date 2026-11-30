@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/dev-session';
 
 // TMP-Q3 chunk A LOW-2 fix — empirical visual calibration for the
 // Stage-1 Blur defaults. Captures two screenshots of the foundation

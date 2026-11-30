@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/dev-session';
 
 // TMP-Q6 chunk C — Playwright visual regression baseline for the
 // MetadataPanel `DecorationFamilyBreakdown` section.

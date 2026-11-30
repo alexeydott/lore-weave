@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/dev-session';
 
 // TMP-Q4 chunk C — Playwright visual regression baseline for the
 // per-pile badges (chunk B) + zone-tier treasure-band overlay (chunk C).

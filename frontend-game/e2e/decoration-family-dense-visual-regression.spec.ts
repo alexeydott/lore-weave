@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/dev-session';
 
 // DEFERRED #048 from TMP-Q6 chunk-C /review-impl MED-3 follow-up —
 // visual regression baseline for the MetadataPanel `DecorationFamilyBreakdown`

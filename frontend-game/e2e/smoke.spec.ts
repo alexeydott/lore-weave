@@ -1,4 +1,5 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from './helpers/dev-session';
+import type { Page } from '@playwright/test';
 
 // Cross-browser V0 smoke per spec AC-FG-16 (Chrome + Firefox + Safari).
 // Run via Playwright config which spins up dev server automatically.
@@ -76,9 +77,14 @@ test.describe('V0 smoke — static routes (no backend)', () => {
   // Replaces the old "Continue as guest" walk, which asserted a button the guest
   // path removed. This asserts the REPLACEMENT behaviour instead of dropping the
   // case: an unauthenticated visit to a guarded route must land on /login.
-  test('an unauthenticated /play visit is redirected to /login', async ({ page }) => {
+  test('an unauthenticated /play visit is redirected to /login', async ({ browser }) => {
+    // A PRISTINE context: the dev-session fixture seeds `page` with a valid
+    // `lw_auth` session, which would defeat the very gate this test asserts.
+    const context = await browser.newContext();
+    const page = await context.newPage();
     await page.goto('/play');
     await expect(page).toHaveURL(/\/login/);
+    await context.close();
   });
 
   test('world-select → play navigation', async ({ page }) => {

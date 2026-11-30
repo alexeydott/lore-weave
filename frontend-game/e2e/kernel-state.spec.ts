@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './helpers/dev-session';
 
 // `G5` — kernel state, in a browser, asserted.
 //
