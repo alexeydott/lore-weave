@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Persona'lar yükleniyor…",
+    "title": "Rol yapma pratiği",
+    "subtitle": "Bir persona ve model seçip başlayın. Konuşabilir veya yazabilirsiniz.",
+    "personaLabel": "Persona",
+    "noPersonas": "Uygun persona yok.",
+    "defaultBadge": "varsayılan",
+    "stats": "{{phases}} aşama · {{checkpoints}} madde",
+    "minutes": "~{{minutes}} dk",
+    "modelLabel": "Model",
+    "noModel": "Sohbet yetenekli model yok. Ayarlar → Modeller bölümünden ekleyin.",
+    "start": "Pratiği başlat",
+    "questionOf": "Soru {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}} dk",
+    "wrapping": "Kapanıyor…",
+    "endHint": "Bitti mi? Karnenizi almak için oturumu sonlandırın.",
+    "endEvaluate": "Bitir ve değerlendir",
+    "scorecardTitle": "Karnesi",
+    "back": "Geri",
+    "newSession": "Yeni oturum",
+    "partial": "Kısmi — oturum tamamlanmadı",
+    "checklist": "Kontrol listesi ({{covered}}/{{total}})",
+    "strengths": "Güçlü yönler",
+    "improvements": "Geliştirmeler",
+    "dimClarity": "Netlik",
+    "dimFocus": "Odak"
+  }
+}

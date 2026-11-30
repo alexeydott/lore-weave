@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "पर्सोना लोड हो रहे हैं…",
+    "title": "रोलप्ले अभ्यास",
+    "subtitle": "एक पर्सोना और मॉडल चुनकर शुरू करें। आप बोल या टाइप सकते हैं।",
+    "personaLabel": "पर्सोना",
+    "noPersonas": "कोई पर्सोना उपलब्ध नहीं।",
+    "defaultBadge": "डिफ़ॉल्ट",
+    "stats": "{{phases}} चरण · {{checkpoints}} बिंदु",
+    "minutes": "~{{minutes}} मि",
+    "modelLabel": "मॉडल",
+    "noModel": "कोई चैट-सक्षम मॉडल नहीं। Settings → Models में जोड़ें।",
+    "start": "अभ्यास शुरू करें",
+    "questionOf": "प्रश्न {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}} मि",
+    "wrapping": "समेट रहे हैं…",
+    "endHint": "हो गया? स्कोरकार्ड पाने के लिए सेशन समाप्त करें।",
+    "endEvaluate": "समाप्त करें और मूल्यांकन",
+    "scorecardTitle": "स्कोरकार्ड",
+    "back": "वापस",
+    "newSession": "नया सेशन",
+    "partial": "आंशिक — सेशन पूरी तरह पूर्ण नहीं हुआ",
+    "checklist": "चेकलिस्ट ({{covered}}/{{total}})",
+    "strengths": "मजबूती",
+    "improvements": "सुधार",
+    "dimClarity": "स्पष्टता",
+    "dimFocus": "फ़ोकस"
+  }
+}

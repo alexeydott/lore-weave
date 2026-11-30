@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "ペルソナを読み込み中…",
+    "title": "ロールプレイ練習",
+    "subtitle": "ペルソナとモデルを選んで開始。音声でも入力でもOKです。",
+    "personaLabel": "ペルソナ",
+    "noPersonas": "利用できるペルソナがありません。",
+    "defaultBadge": "デフォルト",
+    "stats": "{{phases}} フェーズ · {{checkpoints}} 項目",
+    "minutes": "約{{minutes}}分",
+    "modelLabel": "モデル",
+    "noModel": "チャット対応モデルがありません。設定 → モデルで追加してください。",
+    "start": "練習を開始",
+    "questionOf": "質問 {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}}分",
+    "wrapping": "まとめに入ります…",
+    "endHint": "終わったら？セッションを終了してスコアカードを取得しましょう。",
+    "endEvaluate": "終了して評価",
+    "scorecardTitle": "スコアカード",
+    "back": "戻る",
+    "newSession": "新しいセッション",
+    "partial": "一部のみ — セッションは完全に終了していません",
+    "checklist": "チェックリスト ({{covered}}/{{total}})",
+    "strengths": "強み",
+    "improvements": "改善点",
+    "dimClarity": "明確さ",
+    "dimFocus": "焦点"
+  }
+}

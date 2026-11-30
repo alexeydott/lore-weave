@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Carregando personas…",
+    "title": "Prática de roleplay",
+    "subtitle": "Escolha uma persona e um modelo e comece. Você pode falar ou digitar.",
+    "personaLabel": "Persona",
+    "noPersonas": "Nenhuma persona disponível.",
+    "defaultBadge": "padrão",
+    "stats": "{{phases}} fases · {{checkpoints}} pontos",
+    "minutes": "~{{minutes}} min",
+    "modelLabel": "Modelo",
+    "noModel": "Sem modelo com chat. Adicione um em Configurações → Modelos.",
+    "start": "Começar prática",
+    "questionOf": "Pergunta {{current}} de {{target}}",
+    "timer": "{{elapsed}}/{{budget}} min",
+    "wrapping": "Encerrando…",
+    "endHint": "Terminou? Encerre a sessão para receber seu scorecard.",
+    "endEvaluate": "Encerrar e avaliar",
+    "scorecardTitle": "Avaliação",
+    "back": "Voltar",
+    "newSession": "Nova sessão",
+    "partial": "Parcial — sessão não foi totalmente concluída",
+    "checklist": "Checklist ({{covered}}/{{total}})",
+    "strengths": "Pontos fortes",
+    "improvements": "Melhorias",
+    "dimClarity": "Clareza",
+    "dimFocus": "Foco"
+  }
+}

@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "Select a chapter in the manuscript navigator to edit it here.",
-    "startFirstChapter": "Start your first chapter",
+    "startNewChapter": "Start a new chapter",
     "startingChapter": "Creating…",
     "unsaved": "● unsaved",
     "save": "Save",

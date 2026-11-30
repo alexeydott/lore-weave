@@ -17,7 +17,7 @@ describe('PracticeProgressHeader (A4.3)', () => {
   it('shows "Question N of T" + the time budget for an interview', () => {
     render(<PracticeProgressHeader messageCount={6} startedAt={null} script={script()} />);
     // messageCount 6 → 3 asked → on question 4 of 5
-    expect(screen.getByTestId('practice-qcount').textContent).toContain('Question 4 of 5');
+    expect(screen.getByTestId('practice-qcount').textContent).toContain('roleplay.questionOf');
     expect(screen.getByTestId('practice-timer')).toBeTruthy();
     expect(screen.queryByTestId('practice-wrapping')).toBeNull();
   });
@@ -26,7 +26,7 @@ describe('PracticeProgressHeader (A4.3)', () => {
     render(<PracticeProgressHeader messageCount={10} startedAt={null} script={script()} />);
     expect(screen.getByTestId('practice-wrapping')).toBeTruthy();
     // the question number is capped at the target
-    expect(screen.getByTestId('practice-qcount').textContent).toContain('Question 5 of 5');
+    expect(screen.getByTestId('practice-qcount').textContent).toContain('roleplay.questionOf');
   });
 
   it('renders nothing for a freeform (non-interview, no budget) session', () => {

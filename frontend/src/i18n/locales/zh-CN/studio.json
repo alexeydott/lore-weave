@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "请在手稿导航器中选择一个章节进行编辑。",
-    "startFirstChapter": "开始编写您的第一章",
+    "startNewChapter": "开始新的一章",
     "startingChapter": "正在创建…",
     "unsaved": "● 未保存",
     "save": "保存",

@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "Pilih bab di navigator manuskrip untuk mengeditnya di sini.",
-    "startFirstChapter": "Mulai bab pertama Anda",
+    "startNewChapter": "Mulai bab baru",
     "startingChapter": "Sedang membuat...",
     "unsaved": "● belum disimpan",
     "save": "Simpan",

@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Загружаем персон…",
+    "title": "Ролевая практика",
+    "subtitle": "Выберите персонажа и модель, затем начните. Можно говорить голосом или печатать.",
+    "personaLabel": "Персонаж",
+    "noPersonas": "Доступных персонажей нет.",
+    "defaultBadge": "по умолчанию",
+    "stats": "{{phases}} фаз · {{checkpoints}} пунктов",
+    "minutes": "~{{minutes}} мин",
+    "modelLabel": "Модель",
+    "noModel": "Нет чат-модели. Добавьте её в Настройки → Модели.",
+    "start": "Начать практику",
+    "questionOf": "Вопрос {{current}} из {{target}}",
+    "timer": "{{elapsed}}/{{budget}} мин",
+    "wrapping": "Завершаем…",
+    "endHint": "Закончили? Завершите сессию, чтобы получить оценку.",
+    "endEvaluate": "Завершить и оценить",
+    "scorecardTitle": "Оценка",
+    "back": "Назад",
+    "newSession": "Новая сессия",
+    "partial": "Частично — сессия не была полностью завершена",
+    "checklist": "Чек-лист ({{covered}}/{{total}})",
+    "strengths": "Сильные стороны",
+    "improvements": "Что улучшить",
+    "dimClarity": "Ясность",
+    "dimFocus": "Фокус"
+  }
+}

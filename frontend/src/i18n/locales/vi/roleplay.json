@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Đang tải nhân vật…",
+    "title": "Luyện tập nhập vai",
+    "subtitle": "Chọn một nhân vật và mô hình rồi bắt đầu. Bạn có thể nói hoặc gõ.",
+    "personaLabel": "Nhân vật",
+    "noPersonas": "Không có nhân vật nào.",
+    "defaultBadge": "mặc định",
+    "stats": "{{phases}} giai đoạn · {{checkpoints}} mục",
+    "minutes": "~{{minutes}} phút",
+    "modelLabel": "Mô hình",
+    "noModel": "Không có mô hình chat nào. Thêm trong Cài đặt → Mô hình.",
+    "start": "Bắt đầu luyện tập",
+    "questionOf": "Câu hỏi {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}} phút",
+    "wrapping": "Đang kết thúc…",
+    "endHint": "Xong chưa? Kết thúc phiên để nhận bảng điểm.",
+    "endEvaluate": "Kết thúc và đánh giá",
+    "scorecardTitle": "Bảng điểm",
+    "back": "Quay lại",
+    "newSession": "Phiên mới",
+    "partial": "Một phần — phiên chưa hoàn tất trọn vẹn",
+    "checklist": "Danh sách kiểm ({{covered}}/{{total}})",
+    "strengths": "Điểm mạnh",
+    "improvements": "Điểm cần cải thiện",
+    "dimClarity": "Rõ ràng",
+    "dimFocus": "Trọng tâm"
+  }
+}

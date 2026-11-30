@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "กำลังโหลดตัวละคร…",
+    "title": "ฝึกเล่นบทบาท",
+    "subtitle": "เลือกตัวละครและโมเดลแล้วเริ่ม พูดหรือพิมพ์ก็ได้",
+    "personaLabel": "ตัวละคร",
+    "noPersonas": "ไม่มีตัวละครที่ใช้ได้",
+    "defaultBadge": "ค่าเริ่มต้น",
+    "stats": "{{phases}} ช่วง · {{checkpoints}} หัวข้อ",
+    "minutes": "~{{minutes}} น",
+    "modelLabel": "โมเดล",
+    "noModel": "ไม่มีโมเดลแชต เพิ่มใน การตั้งค่า → โมเดล",
+    "start": "เริ่มฝึก",
+    "questionOf": "คำถาม {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}} น",
+    "wrapping": "กำลังสรุป…",
+    "endHint": "เสร็จแล้ว? จบเซสชันเพื่อรับใบประเมินผล",
+    "endEvaluate": "จบและประเมิน",
+    "scorecardTitle": "ใบประเมินผล",
+    "back": "กลับ",
+    "newSession": "เซสชันใหม่",
+    "partial": "บางส่วน — เซสชันยังไม่จบสมบูรณ์",
+    "checklist": "รายการตรวจ ({{covered}}/{{total}})",
+    "strengths": "จุดแข็ง",
+    "improvements": "สิ่งที่ควรปรับ",
+    "dimClarity": "ความชัดเจน",
+    "dimFocus": "โฟกัส"
+  }
+}

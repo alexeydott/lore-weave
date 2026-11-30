@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "حدد فصلًا في متصفح المخطوطة لتعديله هنا.",
-    "startFirstChapter": "ابدأ فصلك الأول",
+    "startNewChapter": "ابدأ فصلًا جديدًا",
     "startingChapter": "جاري الإنشاء…",
     "unsaved": "● غير محفوظ",
     "save": "حفظ",

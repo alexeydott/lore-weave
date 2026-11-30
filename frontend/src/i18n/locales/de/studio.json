@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "Wähle ein Kapitel im Manuskript-Navigator aus, um es hier zu bearbeiten.",
-    "startFirstChapter": "Beginnen Sie Ihr erstes Kapitel",
+    "startNewChapter": "Beginnen Sie ein neues Kapitel",
     "startingChapter": "Wird erstellt…",
     "unsaved": "● unspeichern",
     "save": "Speichern",

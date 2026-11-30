@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "Chọn một chương trong trình điều hướng bản thảo để chỉnh sửa tại đây.",
-    "startFirstChapter": "Bắt đầu chương đầu tiên của bạn",
+    "startNewChapter": "Bắt đầu chương mới",
     "startingChapter": "Đang tạo…",
     "unsaved": "● chưa lưu",
     "save": "Lưu",

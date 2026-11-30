@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "Düzenlemek için el yazması gezgininden bir bölüm seçin.",
-    "startFirstChapter": "İlk bölümünü oluştur",
+    "startNewChapter": "Yeni bölüm oluştur",
     "startingChapter": "Oluşturuluyor…",
     "unsaved": "● kaydedilmemiş",
     "save": "Kaydet",

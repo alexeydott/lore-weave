@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "Selecciona un capítulo en el navegador del manuscrito para editarlo aquí.",
-    "startFirstChapter": "Empieza tu primer capítulo",
+    "startNewChapter": "Empieza un capítulo nuevo",
     "startingChapter": "Creando…",
     "unsaved": "● sin guardar",
     "save": "Guardar",

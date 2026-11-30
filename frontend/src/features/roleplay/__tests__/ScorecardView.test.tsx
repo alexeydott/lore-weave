@@ -25,23 +25,23 @@ describe('ScorecardView', () => {
     expect(screen.getByText('Solid technical, weak behavioral.')).toBeInTheDocument();
     expect(screen.getByText('system design')).toBeInTheDocument();
     expect(screen.getByText('conflict story')).toBeInTheDocument();
-    expect(screen.getByText('Checklist (1/2)')).toBeInTheDocument();
+    expect(screen.getByText('roleplay.checklist')).toBeInTheDocument();
     expect(screen.getByText('prepare a STAR conflict story')).toBeInTheDocument();
   });
 
   it('shows the partial badge only when partial', () => {
     const { rerender } = render(<ScorecardView card={baseCard} onClose={vi.fn()} onRestart={vi.fn()} />);
-    expect(screen.queryByText(/Partial/)).not.toBeInTheDocument();
+    expect(screen.queryByText('roleplay.partial')).not.toBeInTheDocument();
     rerender(<ScorecardView card={{ ...baseCard, partial: true }} onClose={vi.fn()} onRestart={vi.fn()} />);
-    expect(screen.getByText(/Partial/)).toBeInTheDocument();
+    expect(screen.getByText('roleplay.partial')).toBeInTheDocument();
   });
 
   it('wires the Back and New session actions', () => {
     const onClose = vi.fn();
     const onRestart = vi.fn();
     render(<ScorecardView card={baseCard} onClose={onClose} onRestart={onRestart} />);
-    fireEvent.click(screen.getByText('Back'));
-    fireEvent.click(screen.getByText('New session'));
+    fireEvent.click(screen.getByText('roleplay.back'));
+    fireEvent.click(screen.getByText('roleplay.newSession'));
     expect(onClose).toHaveBeenCalledOnce();
     expect(onRestart).toHaveBeenCalledOnce();
   });

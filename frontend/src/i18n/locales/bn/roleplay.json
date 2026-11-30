@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "পারসোনা লোড হচ্ছে…",
+    "title": "রোলপ্লে অনুশীলন",
+    "subtitle": "একটি পারসোনা ও মডেল বেছে নিয়ে শুরু করুন। বলতে বা লিখতে পারেন।",
+    "personaLabel": "পারসোনা",
+    "noPersonas": "কোনো পারসোনা নেই।",
+    "defaultBadge": "ডিফল্ট",
+    "stats": "{{phases}} ধাপ · {{checkpoints}} পয়েন্ট",
+    "minutes": "~{{minutes}} মি",
+    "modelLabel": "মডেল",
+    "noModel": "চ্যাট-সক্ষম মডেল নেই। Settings → Models-এ যোগ করুন।",
+    "start": "অনুশীলন শুরু করুন",
+    "questionOf": "প্রশ্ন {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}} মি",
+    "wrapping": "মোড়ানো হচ্ছে…",
+    "endHint": "শেষ? স্কোরকার্ড পেতে সেশন শেষ করুন।",
+    "endEvaluate": "শেষ করে মূল্যায়ন",
+    "scorecardTitle": "স্কোরকার্ড",
+    "back": "ফিরে",
+    "newSession": "নতুন সেশন",
+    "partial": "আংশিক — সেশন সম্পূর্ণ হয়নি",
+    "checklist": "চেকলিস্ট ({{covered}}/{{total}})",
+    "strengths": "শক্তি",
+    "improvements": "উন্নতি",
+    "dimClarity": "স্পষ্টতা",
+    "dimFocus": "মনোযোগ"
+  }
+}

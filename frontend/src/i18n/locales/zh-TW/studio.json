@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "在導覽列選擇章節即可在此編輯。",
-    "startFirstChapter": "開始你的第一章",
+    "startNewChapter": "開始新的一章",
     "startingChapter": "建立中…",
     "unsaved": "● 未儲存",
     "save": "儲存",

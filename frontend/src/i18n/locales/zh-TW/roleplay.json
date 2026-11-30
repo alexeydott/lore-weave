@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "正在載入角色…",
+    "title": "角色扮演練習",
+    "subtitle": "選擇一個角色與模型即可開始。可用語音或打字。",
+    "personaLabel": "角色",
+    "noPersonas": "目前沒有可用角色。",
+    "defaultBadge": "預設",
+    "stats": "{{phases}} 個階段 · {{checkpoints}} 個要點",
+    "minutes": "約 {{minutes}} 分鐘",
+    "modelLabel": "模型",
+    "noModel": "沒有支援聊天的模型。請在 設定 → 模型 新增。",
+    "start": "開始練習",
+    "questionOf": "第 {{current}} 題 / 共 {{target}} 題",
+    "timer": "{{elapsed}}/{{budget}} 分鐘",
+    "wrapping": "正在收尾…",
+    "endHint": "結束了嗎？結束工作階段即可取得評分卡。",
+    "endEvaluate": "結束並評估",
+    "scorecardTitle": "評分卡",
+    "back": "返回",
+    "newSession": "新工作階段",
+    "partial": "部分完成 — 工作階段未完整進行",
+    "checklist": "檢查清單 ({{covered}}/{{total}})",
+    "strengths": "優點",
+    "improvements": "改進建議",
+    "dimClarity": "清晰度",
+    "dimFocus": "焦點"
+  }
+}

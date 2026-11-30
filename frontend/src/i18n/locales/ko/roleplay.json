@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "페르소나 불러오는 중…",
+    "title": "롤플레이 연습",
+    "subtitle": "페르소나와 모델을 고르고 시작하세요. 말하기나 타이핑 모두 가능합니다.",
+    "personaLabel": "페르소나",
+    "noPersonas": "사용 가능한 페르소나가 없습니다.",
+    "defaultBadge": "기본",
+    "stats": "{{phases}} 단계 · {{checkpoints}} 항목",
+    "minutes": "~{{minutes}}분",
+    "modelLabel": "모델",
+    "noModel": "채팅 가능 모델이 없습니다. 설정 → 모델에서 추가하세요.",
+    "start": "연습 시작",
+    "questionOf": "질문 {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}}분",
+    "wrapping": "마무리 중…",
+    "endHint": "끝내시겠습니까? 세션을 종료하면 채점표가 만들어집니다.",
+    "endEvaluate": "종료하고 평가",
+    "scorecardTitle": "채점표",
+    "back": "뒤로",
+    "newSession": "새 세션",
+    "partial": "부분적 — 세션이 완전히 끝나지 않았습니다",
+    "checklist": "체크리스트 ({{covered}}/{{total}})",
+    "strengths": "강점",
+    "improvements": "개선점",
+    "dimClarity": "명확성",
+    "dimFocus": "초점"
+  }
+}

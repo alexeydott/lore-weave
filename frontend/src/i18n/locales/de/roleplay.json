@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Personaen werden geladen…",
+    "title": "Rollenspiel-Training",
+    "subtitle": "Wählen Sie eine Persona und ein Modell und legen Sie los. Sprechen oder tippen Sie.",
+    "personaLabel": "Persona",
+    "noPersonas": "Keine Personaen verfügbar.",
+    "defaultBadge": "Standard",
+    "stats": "{{phases}} Phasen · {{checkpoints}} Prüfpunkte",
+    "minutes": "~{{minutes}} Min",
+    "modelLabel": "Modell",
+    "noModel": "Kein chat-fähiges Modell. Fügen Sie eines unter Einstellungen → Modelle hinzu.",
+    "start": "Training starten",
+    "questionOf": "Frage {{current}} von {{target}}",
+    "timer": "{{elapsed}}/{{budget}} Min",
+    "wrapping": "Zusammenfassung…",
+    "endHint": "Fertig? Beenden Sie die Sitzung, um Ihre Bewertung zu erhalten.",
+    "endEvaluate": "Beenden & bewerten",
+    "scorecardTitle": "Bewertung",
+    "back": "Zurück",
+    "newSession": "Neue Sitzung",
+    "partial": "Teilweise — Sitzung nicht vollständig abgeschlossen",
+    "checklist": "Checkliste ({{covered}}/{{total}})",
+    "strengths": "Stärken",
+    "improvements": "Verbesserungen",
+    "dimClarity": "Klarheit",
+    "dimFocus": "Fokus"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Chargement des personas…",
+    "title": "Exercice de jeu de rôle",
+    "subtitle": "Choisissez une persona et un modèle, puis commencez. Vous pouvez parler ou écrire.",
+    "personaLabel": "Persona",
+    "noPersonas": "Aucune persona disponible.",
+    "defaultBadge": "par défaut",
+    "stats": "{{phases}} phases · {{checkpoints}} points",
+    "minutes": "~{{minutes}} min",
+    "modelLabel": "Modèle",
+    "noModel": "Aucun modèle compatible chat. Ajoutez-en un dans Paramètres → Modèles.",
+    "start": "Commencer l'exercice",
+    "questionOf": "Question {{current}} sur {{target}}",
+    "timer": "{{elapsed}}/{{budget}} min",
+    "wrapping": "Conclusion…",
+    "endHint": "Terminé ? Clôturez la session pour obtenir votre évaluation.",
+    "endEvaluate": "Terminer et évaluer",
+    "scorecardTitle": "Évaluation",
+    "back": "Retour",
+    "newSession": "Nouvelle session",
+    "partial": "Partiel — session non terminée intégralement",
+    "checklist": "Liste de contrôle ({{covered}}/{{total}})",
+    "strengths": "Points forts",
+    "improvements": "À améliorer",
+    "dimClarity": "Clarté",
+    "dimFocus": "Focus"
+  }
+}

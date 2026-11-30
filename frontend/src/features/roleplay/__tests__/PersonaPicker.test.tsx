@@ -61,8 +61,9 @@ describe('PersonaPicker', () => {
   it('lists scripts with a default badge for System tier', () => {
     render(<PersonaPicker setup={makeSetup()} onStart={vi.fn()} />);
     expect(screen.getByText('FAANG SWE Interview')).toBeInTheDocument();
-    expect(screen.getByText('default')).toBeInTheDocument();
-    expect(screen.getByText(/3 phases · 2 checkpoints · ~45 min/)).toBeInTheDocument();
+    expect(screen.getByText('roleplay.defaultBadge')).toBeInTheDocument();
+    // keys-not-translations: one text node, key + interpolated-minutes key
+    expect(screen.getByText(/roleplay\.stats.*roleplay\.minutes/)).toBeInTheDocument();
   });
 
   it('selecting a script calls the controller', () => {
@@ -75,20 +76,20 @@ describe('PersonaPicker', () => {
   it('disables Start until canStart and fires onStart', () => {
     const onStart = vi.fn();
     const { rerender } = render(<PersonaPicker setup={makeSetup({ canStart: false })} onStart={onStart} />);
-    const btn = screen.getByText('Start practice').closest('button')!;
+    const btn = screen.getByText('roleplay.start').closest('button')!;
     expect(btn).toBeDisabled();
     rerender(<PersonaPicker setup={makeSetup({ canStart: true })} onStart={onStart} />);
-    fireEvent.click(screen.getByText('Start practice'));
+    fireEvent.click(screen.getByText('roleplay.start'));
     expect(onStart).toHaveBeenCalledOnce();
   });
 
   it('shows the no-model hint when the user has no chat model', () => {
     render(<PersonaPicker setup={makeSetup({ models: [], selectedModelId: null })} onStart={vi.fn()} />);
-    expect(screen.getByText(/No chat-capable model/)).toBeInTheDocument();
+    expect(screen.getByText('roleplay.noModel')).toBeInTheDocument();
   });
 
   it('renders a loading state', () => {
     render(<PersonaPicker setup={makeSetup({ loading: true })} onStart={vi.fn()} />);
-    expect(screen.getByText(/Loading personas/)).toBeInTheDocument();
+    expect(screen.getByText('roleplay.loadingPersonas')).toBeInTheDocument();
   });
 });

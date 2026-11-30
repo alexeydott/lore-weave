@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Memuatkan persona…",
+    "title": "Latihan berlakon",
+    "subtitle": "Pilih persona dan model, kemudian mula. Anda boleh bercakap atau menaip.",
+    "personaLabel": "Persona",
+    "noPersonas": "Tiada persona tersedia.",
+    "defaultBadge": "lalai",
+    "stats": "{{phases}} fasa · {{checkpoints}} titik",
+    "minutes": "~{{minutes}} min",
+    "modelLabel": "Model",
+    "noModel": "Tiada model mesra chat. Tambahkan di Tetapan → Model.",
+    "start": "Mula latihan",
+    "questionOf": "Soalan {{current}} / {{target}}",
+    "timer": "{{elapsed}}/{{budget}} min",
+    "wrapping": "Membalut…",
+    "endHint": "Selesai? Tamatkan sesi untuk dapatkan kad skor anda.",
+    "endEvaluate": "Tamat & nilai",
+    "scorecardTitle": "Kad skor",
+    "back": "Kembali",
+    "newSession": "Sesi baharu",
+    "partial": "Sebahagian — sesi tidak selesai sepenuhnya",
+    "checklist": "Senarai semak ({{covered}}/{{total}})",
+    "strengths": "Kekuatan",
+    "improvements": "Penambahbaikan",
+    "dimClarity": "Kejelasan",
+    "dimFocus": "Fokus"
+  }
+}

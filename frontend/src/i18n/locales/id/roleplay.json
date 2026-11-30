@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "Memuat persona…",
+    "title": "Latihan bermain peran",
+    "subtitle": "Pilih persona dan model, lalu mulai. Anda bisa berbicara atau mengetik.",
+    "personaLabel": "Persona",
+    "noPersonas": "Tidak ada persona tersedia.",
+    "defaultBadge": "bawaan",
+    "stats": "{{phases}} fase · {{checkpoints}} poin",
+    "minutes": "~{{minutes}} mnt",
+    "modelLabel": "Model",
+    "noModel": "Tidak ada model yang mendukung chat. Tambahkan di Pengaturan → Model.",
+    "start": "Mulai latihan",
+    "questionOf": "Pertanyaan {{current}} dari {{target}}",
+    "timer": "{{elapsed}}/{{budget}} mnt",
+    "wrapping": "Menutup…",
+    "endHint": "Selesai? Akhiri sesi untuk mendapat skor Anda.",
+    "endEvaluate": "Akhiri & nilai",
+    "scorecardTitle": "Skor",
+    "back": "Kembali",
+    "newSession": "Sesi baru",
+    "partial": "Sebagian — sesi belum selesai penuh",
+    "checklist": "Daftar periksa ({{covered}}/{{total}})",
+    "strengths": "Kekuatan",
+    "improvements": "Perbaikan",
+    "dimClarity": "Kejelasan",
+    "dimFocus": "Fokus"
+  }
+}

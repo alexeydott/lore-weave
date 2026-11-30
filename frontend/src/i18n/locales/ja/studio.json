@@ -877,7 +877,7 @@
   },
   "editor": {
     "empty": "原稿ナビゲーターから章を選択して、ここで編集してください。",
-    "startFirstChapter": "最初の章を開始する",
+    "startNewChapter": "新しい章を開始する",
     "startingChapter": "作成中…",
     "unsaved": "● 未保存",
     "save": "保存",

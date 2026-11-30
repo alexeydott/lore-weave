@@ -376,7 +376,7 @@ export function EditorPanel(props: IDockviewPanelProps) {
         >
           {chapterDoor.creating
             ? t('editor.startingChapter', { defaultValue: 'Creating…' })
-            : `＋  ${t('editor.startFirstChapter', { defaultValue: 'Start your first chapter' })}`}
+            : `＋  ${t('editor.startNewChapter', { defaultValue: 'Start a new chapter' })}`}
         </button>
         <p className="text-xs text-muted-foreground">
           {t('editor.empty', { defaultValue: 'Select a chapter in the manuscript navigator to edit it here.' })}

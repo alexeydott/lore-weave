@@ -1,0 +1,29 @@
+{
+  "roleplay": {
+    "loadingPersonas": "جارٍ تحميل الشخصيات…",
+    "title": "تدريب لعب الأدوار",
+    "subtitle": "اختر شخصية ونموذجًا ثم ابدأ. يمكنك التحدث أو الكتابة.",
+    "personaLabel": "الشخصية",
+    "noPersonas": "لا توجد شخصيات متاحة.",
+    "defaultBadge": "افتراضي",
+    "stats": "{{phases}} مراحل · {{checkpoints}} نقاط",
+    "minutes": "~{{minutes}} د",
+    "modelLabel": "النموذج",
+    "noModel": "لا يوجد نموذج دردشة. أضف واحدًا من الإعدادات ← النماذج.",
+    "start": "ابدأ التدريب",
+    "questionOf": "السؤال {{current}} من {{target}}",
+    "timer": "{{elapsed}}/{{budget}} د",
+    "wrapping": "نُنهي الجلسة…",
+    "endHint": "انتهيت؟ أنهِ الجلسة للحصول على تقييمك.",
+    "endEvaluate": "إنهاء وتقييم",
+    "scorecardTitle": "بطاقة التقييم",
+    "back": "رجوع",
+    "newSession": "جلسة جديدة",
+    "partial": "جزئي — لم تُكتمل الجلسة بالكامل",
+    "checklist": "قائمة التحقق ({{covered}}/{{total}})",
+    "strengths": "نقاط القوة",
+    "improvements": "تحسينات",
+    "dimClarity": "الوضوح",
+    "dimFocus": "التركيز"
+  }
+}
