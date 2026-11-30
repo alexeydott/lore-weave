@@ -128,6 +128,28 @@ func chunkByTokens(text string, size, overlap int) ([]string, error) {
 	return chunks, nil
 }
 
+// CountTokens returns the total cl100k_base token count of texts — the same
+// encoder chunkByTokens uses, i.e. the platform's canonical request-side
+// tokenizer. It exists for the embed usage ledger (DEFERRED 163-4): when a
+// provider does not report input-token usage for an embeddings call (LM Studio
+// answers `usage.prompt_tokens: 0` — LE-059b, live-verified against
+// :1234/v1/embeddings), the ledger records the count of the EXACT request text
+// under the platform's canonical tokenizer instead of a bare zero. That count
+// is a deterministic MEASUREMENT of the request, not upstream-reported usage
+// and not a char-estimate — callers must label it as request-side (see
+// resolveEmbedInputTokens) so the ledger never presents it as a provider fact.
+func CountTokens(texts []string) (int, error) {
+	enc, err := tiktoken.GetEncoding("cl100k_base")
+	if err != nil {
+		return 0, fmt.Errorf("tiktoken encoding: %w", err)
+	}
+	total := 0
+	for _, text := range texts {
+		total += len(enc.Encode(text, nil, nil))
+	}
+	return total, nil
+}
+
 // paragraphSplitter matches one-or-more blank lines (\n\n+ with
 // optional whitespace inside).
 var paragraphSplitter = regexp.MustCompile(`(?:\r?\n\s*\r?\n)+`)

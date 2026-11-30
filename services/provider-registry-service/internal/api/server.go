@@ -32,6 +32,7 @@ import (
 	"github.com/loreweave/foundation/contracts/platformjwt"
 	"github.com/loreweave/observability"
 	"github.com/loreweave/provider-registry-service/internal/billing"
+	"github.com/loreweave/provider-registry-service/internal/chunker"
 	"github.com/loreweave/provider-registry-service/internal/config"
 	"github.com/loreweave/provider-registry-service/internal/jobs"
 	"github.com/loreweave/provider-registry-service/internal/provider"
@@ -3886,26 +3887,42 @@ WHERE um.user_model_id=$1 AND um.owner_user_id=$2 AND um.is_active=true AND pc.s
 	}
 
 	EmbedRequestsTotal.WithLabelValues(OutcomeOK).Inc()
+	// DEFERRED 163(4) — resolve the ledger's input-token count. The provider's
+	// reported `usage.prompt_tokens` is authoritative, but LM Studio — the canonical
+	// bge-m3 host — answers `prompt_tokens: 0` for embeddings (LE-059b,
+	// live-verified), and a provider that omits the block parses to 0, so the
+	// faithful chain below still wrote 0-token `success` rows and the embed leg was
+	// invisible to token accounting. When the provider reports nothing usable, the
+	// ledger records the tokenization the platform ALREADY has: a cl100k_base count
+	// of the exact request texts (see embed_usage.go for the provenance contract).
+	inputTokens, tokenSource := resolveEmbedInputTokens(result.PromptTokens, in.Texts, chunker.CountTokens)
 	// P2·B2(c) — authoritative embed cost (D-REVIEW-EMBED-AUDIT-COST). Input-only,
 	// via the shared billing.PriceEmbedding so the sync ledger cost matches the async
 	// worker + S5a estimate math exactly. A missing/unpriced `pricing` → nil cost →
 	// usage-billing's flat fallback (unchanged prior behavior), so an unpriced model
-	// still records, just without an exact cost. Only reported prompt_tokens count.
+	// still records, just without an exact cost. Uses the resolved count above, so a
+	// local model still prices $0 (FreePricing) while the token capture is real.
 	var embedCostPtr *float64
-	if result.PromptTokens > 0 {
+	if inputTokens > 0 {
 		// DecodePricing (not Unmarshal) so a LOCAL embedding model bills $0 rather
 		// than its stored cloud rate. endpointBaseURL is already in scope here.
 		if pricing, uerr := billing.DecodePricing(pricingBytes, endpointBaseURL); uerr == nil {
-			if c, cerr := billing.PriceEmbedding(result.PromptTokens, pricing); cerr == nil {
+			if c, cerr := billing.PriceEmbedding(inputTokens, pricing); cerr == nil {
 				embedCostPtr = &c
 			}
 		}
 	}
 	// P0-2 (B4) — audit the embed call: the input texts in, vector count + dimension
-	// out (NOT the vectors themselves — huge + useless in a ledger). input_tokens uses
-	// the provider's reported prompt_tokens when present (0 → provider omitted it).
-	s.recordSyncUsage(r.Context(), userID, modelRef, "embed", "success", result.PromptTokens, 0, embedCostPtr,
+	// out (NOT the vectors themselves — huge + useless in a ledger). input_tokens is
+	// the provider-reported prompt_tokens when present, else the request-side
+	// cl100k count (DEFERRED 163(4)); input_tokens_source in the payload says which.
+	s.recordSyncUsage(r.Context(), userID, modelRef, "embed", "success", inputTokens, 0, embedCostPtr,
 		map[string]any{"texts": in.Texts},
-		map[string]any{"count": len(result.Embeddings), "dimension": result.Dimension, "model": result.Model})
+		map[string]any{
+			"count":               len(result.Embeddings),
+			"dimension":           result.Dimension,
+			"model":               result.Model,
+			"input_tokens_source": tokenSource,
+		})
 	writeJSON(w, http.StatusOK, result)
 }

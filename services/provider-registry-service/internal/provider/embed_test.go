@@ -101,6 +101,28 @@ func TestParseOllamaEmbeddingResponse(t *testing.T) {
 	if result.Model != "nomic-embed-text" {
 		t.Fatalf("expected model from response, got %s", result.Model)
 	}
+	if result.PromptTokens != 0 {
+		t.Fatalf("expected PromptTokens 0 when prompt_eval_count absent, got %d", result.PromptTokens)
+	}
+}
+
+func TestParseOllamaEmbeddingResponse_SurfacesPromptEvalCount(t *testing.T) {
+	// DEFERRED 163(4): Ollama's native /api/embed DOES report input tokens — as
+	// `prompt_eval_count`, not an OpenAI `usage` object — and the parser used to
+	// drop it. A REAL provider-reported count must surface like the OpenAI one.
+	out := map[string]any{
+		"embeddings":        []any{[]any{0.1, 0.2}},
+		"model":             "nomic-embed-text",
+		"prompt_eval_count": 7,
+		"total_duration":    12345,
+	}
+	result, err := parseOllamaEmbeddingResponse(out, "fallback")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if result.PromptTokens != 7 {
+		t.Fatalf("expected PromptTokens 7, got %d", result.PromptTokens)
+	}
 }
 
 func TestParseOllamaEmbeddingResponseEmpty(t *testing.T) {

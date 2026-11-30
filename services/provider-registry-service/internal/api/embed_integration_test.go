@@ -3,12 +3,15 @@ package api
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
 
 	"github.com/google/uuid"
+
+	"github.com/loreweave/provider-registry-service/internal/billing"
 )
 
 func postEmbedForTest(t *testing.T, srv *Server, userID, modelID uuid.UUID) *httptest.ResponseRecorder {
@@ -138,4 +141,115 @@ func TestInternalEmbedAppliesDefaultConcurrencyLimit(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("third request did not finish")
 	}
+}
+
+// captureUsageBilling stands in for usage-billing's /record endpoint and captures
+// every posted payload so a test can assert what the LEDGER was told (not just
+// what the handler returned).
+func captureUsageBilling(t *testing.T) (*httptest.Server, chan map[string]any) {
+	t.Helper()
+	captured := make(chan map[string]any, 8)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/internal/model-billing/record" {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+		if err != nil {
+			http.Error(w, "read", http.StatusInternalServerError)
+			return
+		}
+		var payload map[string]any
+		if err := json.Unmarshal(body, &payload); err != nil {
+			http.Error(w, "decode", http.StatusBadRequest)
+			return
+		}
+		captured <- payload
+		w.WriteHeader(http.StatusCreated)
+	}))
+	t.Cleanup(srv.Close)
+	return srv, captured
+}
+
+// awaitUsageRecord polls the capture channel — recordSyncUsage records
+// fire-and-forget on a detached goroutine, so the assertion must wait.
+func awaitUsageRecord(t *testing.T, captured chan map[string]any) map[string]any {
+	t.Helper()
+	select {
+	case p := <-captured:
+		return p
+	case <-time.After(3 * time.Second):
+		t.Fatal("no usage record arrived at the fake usage-billing within 3s")
+		return nil
+	}
+}
+
+// TestInternalEmbedRecordsRequestSideTokens (DEFERRED 163(4)) locks the ledger
+// contract of the /internal/embed success path: a provider that reports no
+// embeddings usage must NOT leave a 0-token success row — the ledger records the
+// request-side cl100k count of the exact texts, labelled request_cl100k in the
+// traced output payload — while a provider-reported count stays authoritative and
+// labelled provider_reported.
+func TestInternalEmbedRecordsRequestSideTokens(t *testing.T) {
+	srv, pool := integrationServer(t)
+	billingSrv, captured := captureUsageBilling(t)
+	srv.guardrail = billing.NewGuardrailClient(billingSrv.URL, "integration-internal-token", nil)
+
+	t.Run("provider reports no usage — request-side count recorded", func(t *testing.T) {
+		upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"data":[{"embedding":[0.1,0.2,0.3],"index":0}],"model":"embed-test-model"}`))
+		}))
+		defer upstream.Close()
+		userID, modelID := seedUserModel(t, srv, pool, upstream.URL, "embed-test-model", "test-key")
+
+		rr := postEmbedForTest(t, srv, userID, modelID)
+		if rr.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200; body=%s", rr.Code, rr.Body.String())
+		}
+
+		p := awaitUsageRecord(t, captured)
+		if got := p["purpose"]; got != "embed" {
+			t.Fatalf("purpose = %v, want embed", got)
+		}
+		if got := p["request_status"]; got != "success" {
+			t.Fatalf("request_status = %v, want success", got)
+		}
+		// "safe test input" = 3 cl100k_base tokens (pinned in chunker tests).
+		inTok, ok := p["input_tokens"].(float64)
+		if !ok || int(inTok) != 3 {
+			t.Fatalf("input_tokens = %v (%T), want 3", p["input_tokens"], p["input_tokens"])
+		}
+		outPayload, ok := p["output_payload"].(map[string]any)
+		if !ok {
+			t.Fatalf("output_payload = %v (%T), want a map", p["output_payload"], p["output_payload"])
+		}
+		if got := outPayload["input_tokens_source"]; got != "request_cl100k" {
+			t.Fatalf("input_tokens_source = %v, want request_cl100k", got)
+		}
+	})
+
+	t.Run("provider-reported usage stays authoritative", func(t *testing.T) {
+		upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"data":[{"embedding":[0.1,0.2,0.3],"index":0}],"model":"embed-test-model","usage":{"prompt_tokens":42,"total_tokens":42}}`))
+		}))
+		defer upstream.Close()
+		userID, modelID := seedUserModel(t, srv, pool, upstream.URL, "embed-test-model", "test-key")
+
+		rr := postEmbedForTest(t, srv, userID, modelID)
+		if rr.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200; body=%s", rr.Code, rr.Body.String())
+		}
+
+		p := awaitUsageRecord(t, captured)
+		inTok, ok := p["input_tokens"].(float64)
+		if !ok || int(inTok) != 42 {
+			t.Fatalf("input_tokens = %v (%T), want 42", p["input_tokens"], p["input_tokens"])
+		}
+		outPayload := p["output_payload"].(map[string]any)
+		if got := outPayload["input_tokens_source"]; got != "provider_reported" {
+			t.Fatalf("input_tokens_source = %v, want provider_reported", got)
+		}
+	})
 }
