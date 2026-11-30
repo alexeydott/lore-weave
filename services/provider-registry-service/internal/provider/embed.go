@@ -13,10 +13,11 @@ type EmbedResult struct {
 	Dimension  int         `json:"dimension"`
 	Model      string      `json:"model"`
 	// PromptTokens is the upstream provider's reported input-token usage for the
-	// embed call (OpenAI/LM Studio `usage.prompt_tokens`). 0 when the provider
-	// omits it (e.g. Ollama). Surfaced so a caller can meter the embed leg on a
-	// REAL count instead of a char-estimate (LE-059b). omitempty keeps the wire
-	// shape unchanged for providers that report nothing.
+	// embed call (OpenAI/LM Studio `usage.prompt_tokens`, Ollama /api/embed
+	// `prompt_eval_count`). 0 when the provider reports nothing. Surfaced so a
+	// caller can meter the embed leg on a REAL count instead of a char-estimate
+	// (LE-059b). omitempty keeps the wire shape unchanged for providers that
+	// report nothing.
 	PromptTokens int `json:"prompt_tokens,omitempty"`
 }
 
@@ -199,9 +200,19 @@ func parseOllamaEmbeddingResponse(out map[string]any, model string) (*EmbedResul
 	if m, ok := out["model"].(string); ok && m != "" {
 		model = m
 	}
+	// DEFERRED 163-4 — Ollama's native /api/embed DOES report the input-token
+	// count, as `prompt_eval_count` (the field name its chat responses use), it
+	// just isn't shaped like the OpenAI `usage` object this file parses
+	// elsewhere. Surface it under the same contract: a REAL provider-reported
+	// count when present, 0 when absent — never an estimate.
+	promptTokens := int(toFloat(out["prompt_eval_count"]))
+	if promptTokens < 0 {
+		promptTokens = 0
+	}
 	return &EmbedResult{
-		Embeddings: embeddings,
-		Dimension:  dim,
-		Model:      model,
+		Embeddings:   embeddings,
+		Dimension:    dim,
+		Model:        model,
+		PromptTokens: promptTokens,
 	}, nil
 }
