@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Sparkles } from 'lucide-react';
 import { useWorldLore } from '../hooks/useWorldLore';
+import { localizedKindLabel } from '@/features/wiki/wikiLabels';
 
 interface WorldLorePanelProps {
   /** The world's bible book — lore entities are created here. */
@@ -17,7 +18,7 @@ interface WorldLorePanelProps {
 // chapter. Extraction is presented as OPTIONAL — the bible chapter, not
 // extracted prose, is the anchor. All logic in useWorldLore (FE MVC).
 export function WorldLorePanel({ bibleBookId, bibleChapterId }: WorldLorePanelProps) {
-  const { t } = useTranslation('world');
+  const { t, i18n } = useTranslation('world');
   // `lastLink`/`error` from the hook are unused here — error feedback is handled
   // inline via the submit catch + toast, so only the fields this view needs are
   // destructured.
@@ -71,7 +72,7 @@ export function WorldLorePanel({ bibleBookId, bibleChapterId }: WorldLorePanelPr
               <option value="">{t('lore.kindPlaceholder', { defaultValue: 'Choose a kind…' })}</option>
               {kinds.map((k) => (
                 <option key={k.kind_id} value={k.kind_id}>
-                  {k.name}
+                  {localizedKindLabel(i18n?.language, k)}
                 </option>
               ))}
             </select>

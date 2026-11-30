@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { localizedKindLabel } from '@/features/wiki/wikiLabels';
 import type { BookKind } from '../../tieringTypes';
 
 /** Kind dropdown for the attribute matrix — picks which kind's matrix is shown. */
@@ -11,7 +12,7 @@ export function KindSelect({
   value: string | null;
   onChange: (kindId: string) => void;
 }) {
-  const { t } = useTranslation('glossaryTiering');
+  const { t, i18n } = useTranslation('glossaryTiering');
   return (
     <label className="flex items-center gap-2 text-xs">
       <span className="font-medium text-muted-foreground">{t('matrix.kind_label')}</span>
@@ -27,7 +28,7 @@ export function KindSelect({
         {kinds.map((k) => (
           <option key={k.book_kind_id} value={k.book_kind_id}>
             {k.icon ? `${k.icon} ` : ''}
-            {k.name}
+            {localizedKindLabel(i18n?.language, k)}
           </option>
         ))}
       </select>

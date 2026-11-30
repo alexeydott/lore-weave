@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FormDialog } from '@/components/shared';
 import { useBookOntology } from '../../hooks/useBookOntology';
 import { TieredEntityForm } from './TieredEntityForm';
+import { localizedKindLabel } from '@/features/wiki/wikiLabels';
 
 /** G6f create flow. Post-G4 an entity's kind is a `book_kind_id` (the FK targets
  *  book_kinds), so creation must pick a book kind — not a system kind. Step 1 picks a
@@ -17,7 +18,7 @@ export function CreateEntityModal({
   onClose: () => void;
   onCreated: (entityId: string) => void;
 }) {
-  const { t } = useTranslation('glossaryTiering');
+  const { t, i18n } = useTranslation('glossaryTiering');
   const ont = useBookOntology(bookId);
   const [kindId, setKindId] = useState<string | null>(null);
   // Block dismissal (Esc / backdrop / ✕) while a create is in flight, so the entity
@@ -54,7 +55,7 @@ export function CreateEntityModal({
                 className="flex items-center gap-2 rounded-md border px-3 py-2 text-left text-sm hover:bg-secondary"
               >
                 {k.icon && <span>{k.icon}</span>}
-                <span className="truncate">{k.name}</span>
+                <span className="truncate">{localizedKindLabel(i18n?.language, k)}</span>
               </button>
             ))}
           </div>
