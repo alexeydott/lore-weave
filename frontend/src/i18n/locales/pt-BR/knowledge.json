@@ -1174,7 +1174,8 @@
       "global": "Global",
       "project": "Projeto",
       "degraded": "Degradado",
-      "multi": "{{count}} grafos de conhecimento"
+      "multi": "{{count}} grafos de conhecimento",
+      "assistant_default": "Assistente de trabalho"
     },
     "popover": {
       "projectHeading": "Memória do projeto",

@@ -1174,7 +1174,8 @@
       "global": "গ্লোবাল",
       "project": "প্রজেক্ট",
       "degraded": "ডিগ্রেডেড",
-      "multi": "{{count}} নলেজ গ্রাফ"
+      "multi": "{{count}} নলেজ গ্রাফ",
+      "assistant_default": "কাজের সহকারী"
     },
     "popover": {
       "projectHeading": "প্রজেক্ট মেমরি",

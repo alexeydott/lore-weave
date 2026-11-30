@@ -1174,7 +1174,8 @@
       "global": "สากล",
       "project": "โปรเจกต์",
       "degraded": "ประสิทธิภาพลดลง",
-      "multi": "กราฟความรู้ {{count}} ชุด"
+      "multi": "กราฟความรู้ {{count}} ชุด",
+      "assistant_default": "ผู้ช่วยงาน"
     },
     "popover": {
       "projectHeading": "ความจำของโปรเจกต์",

@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { MemoryIndicator } from '@/features/knowledge/components/MemoryIndicator';
 import { ContextMeter } from './ContextMeter';
 import { chatApi } from '../api';
+import { sessionTitleDisplay } from '../lib/sessionTitle';
 import type { CompactControls } from '../hooks/useCompactSession';
 import type { ChatSession, ContextBudget } from '../types';
 
@@ -78,7 +79,7 @@ export function ChatHeader({ session, modelNameMap, messageCount, onRename, onOp
         )}
         <div className="min-w-0">
         {sessionSwitcher ?? (
-          <h2 className="truncate text-sm font-semibold text-foreground">{session.title}</h2>
+          <h2 className="truncate text-sm font-semibold text-foreground">{sessionTitleDisplay(session.title, t)}</h2>
         )}
         <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
           {modelNameMap?.get(session.model_ref) ?? (session.model_source === 'user_model' ? t('header.my_model') : t('header.platform'))} &middot;{' '}

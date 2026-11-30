@@ -1174,7 +1174,8 @@
       "global": "全局",
       "project": "项目",
       "degraded": "降级",
-      "multi": "{{count}} 个知识图谱"
+      "multi": "{{count}} 个知识图谱",
+      "assistant_default": "工作助手"
     },
     "popover": {
       "projectHeading": "项目记忆",

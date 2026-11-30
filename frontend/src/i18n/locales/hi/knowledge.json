@@ -1174,7 +1174,8 @@
       "global": "वैश्विक",
       "project": "प्रोजेक्ट",
       "degraded": "क्षतिग्रस्त",
-      "multi": "{{count}} नॉलेज ग्राफ"
+      "multi": "{{count}} नॉलेज ग्राफ",
+      "assistant_default": "कार्य सहायक"
     },
     "popover": {
       "projectHeading": "प्रोजेक्ट मेमोरी",

@@ -1174,7 +1174,8 @@
       "global": "全域",
       "project": "專案",
       "degraded": "降級",
-      "multi": "{{count}} 個知識圖譜"
+      "multi": "{{count}} 個知識圖譜",
+      "assistant_default": "工作助理"
     },
     "popover": {
       "projectHeading": "專案記憶",

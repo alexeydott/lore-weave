@@ -1174,7 +1174,8 @@
       "global": "Глобальные",
       "project": "Проектные",
       "degraded": "Ограниченные",
-      "multi": "{{count}} графов знаний"
+      "multi": "{{count}} графов знаний",
+      "assistant_default": "Рабочий ассистент"
     },
     "popover": {
       "projectHeading": "Память проекта",

@@ -1174,7 +1174,8 @@
       "global": "글로벌",
       "project": "프로젝트",
       "degraded": "저하됨",
-      "multi": "{{count}}개의 지식 그래프"
+      "multi": "{{count}}개의 지식 그래프",
+      "assistant_default": "업무 어시스턴트"
     },
     "popover": {
       "projectHeading": "프로젝트 메모리",

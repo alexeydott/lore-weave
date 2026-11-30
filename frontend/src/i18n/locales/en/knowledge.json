@@ -1174,7 +1174,8 @@
       "global": "Global",
       "project": "Project",
       "degraded": "Degraded",
-      "multi": "{{count}} knowledge graphs"
+      "multi": "{{count}} knowledge graphs",
+      "assistant_default": "Work Assistant"
     },
     "popover": {
       "projectHeading": "Project memory",

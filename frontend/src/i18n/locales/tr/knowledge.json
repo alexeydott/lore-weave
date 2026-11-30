@@ -1174,7 +1174,8 @@
       "global": "Global",
       "project": "Proje",
       "degraded": "Kısıtlı",
-      "multi": "{{count}} bilgi grafiği"
+      "multi": "{{count}} bilgi grafiği",
+      "assistant_default": "İş Asistanı"
     },
     "popover": {
       "projectHeading": "Proje belleği",

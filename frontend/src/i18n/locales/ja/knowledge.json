@@ -1174,7 +1174,8 @@
       "global": "グローバル",
       "project": "プロジェクト",
       "degraded": "縮退",
-      "multi": "{{count}} 個のナレッジグラフ"
+      "multi": "{{count}} 個のナレッジグラフ",
+      "assistant_default": "ワークアシスタント"
     },
     "popover": {
       "projectHeading": "プロジェクトメモリ",

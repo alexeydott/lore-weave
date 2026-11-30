@@ -17,6 +17,18 @@ import { knowledgeApi } from '../api';
 //     fell back to recent-messages-only.
 //
 // `projectId` is still needed to fetch the project name for the
+// The assistant's diary project is provisioned with the canonical-English
+// default name "Work Assistant" (knowledge-service projects.py) — a DB
+// value rendered inside a localized UI. Map exactly that known default to
+// the UI language; a user-renamed project passes through untouched.
+function displayProjectName(
+  name: string | undefined,
+  t: (key: string) => string,
+): string | undefined {
+  if (name === 'Work Assistant') return t('indicator.modes.assistant_default');
+  return name;
+}
+
 // indicator label. When mode is `degraded` the project name is
 // still shown (the AI just doesn't actually have its memory this
 // turn), but the button gets a warning border + a degraded sub-line
@@ -69,7 +81,7 @@ export function MemoryIndicator({ projectId, memoryMode, projectCount, compact }
         defaultValue: '{{count}} knowledge graphs',
       })
     : isProject
-      ? projectQuery.data?.name ?? t('indicator.modes.project')
+      ? displayProjectName(projectQuery.data?.name, t) ?? t('indicator.modes.project')
       : t('indicator.modes.global');
 
   return (

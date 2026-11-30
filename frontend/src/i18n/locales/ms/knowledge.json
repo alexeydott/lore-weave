@@ -1174,7 +1174,8 @@
       "global": "Global",
       "project": "Projek",
       "degraded": "Terjejas",
-      "multi": "{{count}} graf pengetahuan"
+      "multi": "{{count}} graf pengetahuan",
+      "assistant_default": "Pembantu Kerja"
     },
     "popover": {
       "projectHeading": "Memori projek",

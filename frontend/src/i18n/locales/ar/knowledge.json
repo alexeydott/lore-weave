@@ -1174,7 +1174,8 @@
       "global": "عامة",
       "project": "مشروع",
       "degraded": "متدهورة",
-      "multi": "{{count}} مخططات معرفية"
+      "multi": "{{count}} مخططات معرفية",
+      "assistant_default": "مساعد العمل"
     },
     "popover": {
       "projectHeading": "ذاكرة المشروع",

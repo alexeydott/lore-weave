@@ -1174,7 +1174,8 @@
       "global": "Chung",
       "project": "Dự án",
       "degraded": "Suy giảm",
-      "multi": "{{count}} đồ thị tri thức"
+      "multi": "{{count}} đồ thị tri thức",
+      "assistant_default": "Trợ lý công việc"
     },
     "popover": {
       "projectHeading": "Bộ nhớ dự án",
