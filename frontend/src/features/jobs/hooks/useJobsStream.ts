@@ -39,6 +39,12 @@ export function useJobsStream(
     let controller: AbortController | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
     let backoff = MIN_BACKOFF_MS;
+    // A 401 gets exactly ONE retry before going terminal: the stale-first-token
+    // race at mount (a just-expired or just-rotated secret rejects the first
+    // fetch) must not kill the feed until remount. A genuinely logged-out user
+    // costs exactly one extra request — the read queries still clear auth and
+    // redirect to /login on their own.
+    let sawUnauthorized = false;
 
     const scheduleReconnect = () => {
       if (cancelled) return;
@@ -58,10 +64,14 @@ export function useJobsStream(
         });
         if (cancelled) return;
         if (res.status === 401) {
-          // Token expired/invalid — terminal, NOT a transient blip. The read
-          // queries (apiJson) will clear auth + redirect to /login on their own
-          // 401; reconnecting here would just hammer the endpoint while logged out.
-          setState('idle');
+          if (sawUnauthorized) {
+            // Second consecutive 401 — the token really is expired/invalid,
+            // and retrying would just hammer the endpoint while logged out.
+            setState('idle');
+            return;
+          }
+          sawUnauthorized = true;
+          scheduleReconnect();
           return;
         }
         if (!res.ok || !res.body) {
@@ -69,6 +79,7 @@ export function useJobsStream(
           return;
         }
         backoff = MIN_BACKOFF_MS; // reset after a successful open
+        sawUnauthorized = false; // a later mid-session expiry earns its own retry
         setState('open');
 
         const reader = res.body.getReader();

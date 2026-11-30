@@ -55,15 +55,31 @@ describe('useJobsStream (fetch-stream SSE reader)', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('does NOT reconnect on a 401 (expired token is terminal, not transient)', async () => {
+  it('retries a 401 exactly ONCE (stale-first-token race), then goes terminal', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ status: 401, ok: false, body: null });
     vi.stubGlobal('fetch', fetchMock);
     const { result, unmount } = renderHook(() => useJobsStream('tok', vi.fn()));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    // Wait well past the 1s min backoff — a transient failure would reconnect by now.
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2), { timeout: 3000 });
+    // Wait well past the 1s min backoff — a third attempt would mean the 401
+    // is being treated as a transient blip and the endpoint is being hammered.
     await new Promise((r) => setTimeout(r, 1200));
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(result.current).toBe('idle');
+    unmount();
+  });
+
+  it('recovers from a single transient 401 (the retry lands after the race)', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ status: 401, ok: false, body: null })
+      .mockResolvedValueOnce({
+        ok: true,
+        body: streamFrom(['data: {"service":"k","job_id":"j3","status":"running"}\n\n']),
+      });
+    vi.stubGlobal('fetch', fetchMock);
+    const onEvent = vi.fn();
+    const { unmount } = renderHook(() => useJobsStream('tok', onEvent));
+    await waitFor(() => expect(onEvent).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     unmount();
   });
 
