@@ -1,5 +1,11 @@
 import { test, expect } from './helpers/dev-session';
 
+// 2026-11-30: the canvas screenshot itself is the slow step in software-GL
+// CI (SwiftShader readback of the full tilemap on a 4-vCPU runner — two
+// bake runs failed identically at the default 30s). Give every test in
+// this file a 120s budget; locally the same capture takes ~2s.
+test.setTimeout(120_000);
+
 // TMP-Q3 chunk C — Playwright visual regression baseline for the
 // blend pipeline. Captures canvas screenshots in two states (V0
 // hard edges, Stage-2 ACTIVE with default hints) and compares against

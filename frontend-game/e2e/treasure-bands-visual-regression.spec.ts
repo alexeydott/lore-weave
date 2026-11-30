@@ -1,5 +1,11 @@
 import { test, expect } from './helpers/dev-session';
 
+// 2026-11-30: the canvas screenshot itself is the slow step in software-GL
+// CI (SwiftShader readback of the full tilemap on a 4-vCPU runner — two
+// bake runs failed identically at the default 30s). Give every test in
+// this file a 120s budget; locally the same capture takes ~2s.
+test.setTimeout(120_000);
+
 // TMP-Q4 chunk C — Playwright visual regression baseline for the
 // per-pile badges (chunk B) + zone-tier treasure-band overlay (chunk C).
 // Goldens are captured against the dedicated treasure-demo template
