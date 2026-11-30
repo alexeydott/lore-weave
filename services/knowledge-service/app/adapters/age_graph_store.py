@@ -402,6 +402,36 @@ class AgeGraphStore:
         cy = f"MATCH (e:Entity) WHERE {' AND '.join(where)} RETURN e"
         return [_to_entity(_props(r["v"])) for r in await self._run(cy)]
 
+    async def resolve_entities_by_names(
+        self,
+        *,
+        user_id: str,
+        project_id: str | None,
+        names: list[str],
+        include_archived: bool = False,
+        exclude_project_ids: list[str] | None = None,
+    ) -> dict[str, Entity | None]:
+        """Batch best-match per name — the `[0]` element `find_entities_by_name`
+        ranks first, keyed by the requested name (None = miss).
+
+        ⚠️ LOOP FALLBACK, not a batched read: the one-query batch lives in the
+        Neo4j adapter's repo (G2, 2026-11-30 — the M1a bridge timeout fix).
+        Results here are identical to N singular calls; the I/O is not
+        batched. If T43's comparison ever shows this operation hot on AGE,
+        promote the same UNWIND/list-comprehension shape to a repo function
+        AGE accepts (the T87-safe constructs are already what the Neo4j query
+        uses).
+        """
+        out: dict[str, Entity | None] = {}
+        for name in names:
+            matches = await self.find_entities_by_name(
+                user_id=user_id, project_id=project_id, name=name,
+                include_archived=include_archived,
+                exclude_project_ids=exclude_project_ids,
+            )
+            out[name] = matches[0] if matches else None
+        return out
+
     async def archive_entity(
         self, *, user_id: str, canonical_id: str, reason: str,
     ) -> Entity | None:
@@ -677,6 +707,28 @@ class AgeGraphStore:
                 seen.add(rel.id)
                 rels.append(rel)
         return rels[:limit]
+
+    async def relations_for_entities(
+        self,
+        *,
+        user_id: str,
+        entity_ids: list[str],
+        project_id: str | None = None,
+        min_confidence: float = 0.8,
+        as_of: int | None = None,
+        limit: int = 100,
+    ) -> dict[str, list[Relation]]:
+        """Batch BOTH-direction read, per-entity capped — LOOP FALLBACK, not a
+        batched read (see `resolve_entities_by_names` for why this adapter
+        loops where the Neo4j adapter batches). Results identical to N
+        `relations_for(direction="both")` calls."""
+        out: dict[str, list[Relation]] = {}
+        for eid in entity_ids:
+            out[eid] = await self.relations_for(
+                user_id=user_id, entity_id=eid, project_id=project_id,
+                min_confidence=min_confidence, as_of=as_of, limit=limit,
+            )
+        return out
 
     async def add_evidence(
         self,

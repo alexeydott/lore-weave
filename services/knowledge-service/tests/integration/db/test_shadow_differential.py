@@ -173,12 +173,18 @@ async def _drive_every_operation(store, user_id: str, project_id: str) -> list[s
         return trace
 
     await store.find_entities_by_name(user_id=user_id, project_id=project_id, name="Kai")
+    # G2 (2026-11-30) — the M1a bridge's batched resolve: a HIT, a MISS, and a
+    # name that canonicalizes onto an existing entity, so the per-name
+    # best-match shape is compared on both engines.
+    await store.resolve_entities_by_names(
+        user_id=user_id, project_id=project_id,
+        names=["Kai", "Nobody At All", "KAI"])
     await store.neighborhood(
         user_id=user_id, glossary_entity_id=a.id, project_id=project_id)
     await store.add_evidence(
         user_id=user_id, target_label="Entity", target_id=a.id, source_id="src-prelude",
         extraction_model="m", confidence=0.5, job_id="job-prelude")
-    trace += ["find()", "neighborhood()", "evidence()"]
+    trace += ["find()", "resolvebatch()", "neighborhood()", "evidence()"]
 
     rel = await store.upsert_relation(
         user_id=user_id, subject_id=a.id, object_id=b.id,
@@ -188,11 +194,16 @@ async def _drive_every_operation(store, user_id: str, project_id: str) -> list[s
         await store.get_relation(user_id=user_id, relation_id=rel.id)
         await store.relations_for(user_id=user_id, entity_id=a.id, project_id=project_id,
                                   direction="both")
+        # G2 (2026-11-30) — the M1a bridge's batched 1-hop: both mapped anchors
+        # at once (plus a MISS id) so per-anchor capping is compared too.
+        await store.relations_for_entities(
+            user_id=user_id, entity_ids=[a.id, b.id, "unmapped-id"],
+            project_id=project_id, limit=5)
         await store.invalidate_relation(user_id=user_id, relation_id=rel.id)
         await store.recreate_relation(
             user_id=user_id, subject_id=a.id, object_id=b.id,
             predicate="ally_of", valid_from_ordinal=1_000)
-        trace += ["getrel()", "relations()", "invalidate()", "recreate()"]
+        trace += ["getrel()", "relations()", "relationsbatch()", "invalidate()", "recreate()"]
 
     ev = await store.merge_event(
         user_id=user_id, project_id=project_id, title="Prelude", chapter_id="ch-prelude",

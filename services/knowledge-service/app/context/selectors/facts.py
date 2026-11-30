@@ -139,20 +139,26 @@ async def _resolve_entity_ids(
 
     Names that don't resolve to any entity are dropped silently —
     absence detection (K18.5) picks them up.
+
+    G2 (2026-11-30) — ONE batched resolve instead of a per-name loop: each
+    `find_entities_by_name` carries an unindexable alias arm (`$name IN
+    e.aliases`) that forces a label scan per lookup, and with the M-recall
+    dict-anchor UNION a message can carry 12+ candidates — the same measured
+    40×18ms pattern that timed the M1a bridge out. Results are identical to
+    the loop: per name, the entity `find_entities_by_name` would rank first.
     """
+    if not entity_names:
+        return []
+    resolved_map = await get_graph_store(session).resolve_entities_by_names(
+        user_id=user_id,
+        project_id=project_id,
+        names=list(entity_names),
+    )
     resolved: list[tuple[str, str]] = []
     for name in entity_names:
-        # T17 — through the port. `Neo4jGraphStore.find_entities_by_name` is a passthrough
-        # with the same defaults, so the "anchored > discovered" ordering the next line
-        # depends on is unchanged.
-        matches = await get_graph_store(session).find_entities_by_name(
-            user_id=user_id,
-            project_id=project_id,
-            name=name,
-        )
-        if matches:
-            # Prefer the first match (repo orders anchored > discovered).
-            resolved.append((name, matches[0].id))
+        match = resolved_map.get(name)
+        if match is not None:
+            resolved.append((name, match.id))
     return resolved
 
 
@@ -460,25 +466,42 @@ async def expand_facts_from_passages(
     """M1a — 1-hop expand entities the passages surfaced but the message missed.
 
     Returns NEW fact strings (deduped against `existing_facts` and each other),
-    ready to append to `L2FactResult.background`. Reuses the exact resolver
-    (`find_entities_by_name`) and 1-hop primitive (`find_relations_for_entity`)
-    the message-anchored path uses, with the same confidence + archived-peer
-    filters. Bounded by `max_anchors × max_rels_per_anchor` and `max_new_facts`.
+    ready to append to `L2FactResult.background`. Uses the same best-match
+    resolver and 1-hop primitive the message-anchored path uses, with the same
+    confidence + archived-peer filters. Bounded by `max_anchors ×
+    max_rels_per_anchor` and `max_new_facts`.
 
     `max_anchors` bounds RESOLVED anchors, not candidates examined: the selector
-    yields a bounded POOL (`_MAX_BRIDGE_CANDIDATE_POOL`) and this loop resolves in
-    rank order until `max_anchors` candidates hit a real entity. That resolve-then-cap
-    ordering is the multilingual M4 fix — on Vietnamese prose the raw candidate stream
-    is mostly unresolvable noise, and a plain cap-then-resolve wasted 5 of 6 slots on
-    it (only 1/6 anchors real); this way junk is skipped without spending the budget.
-    I/O stays bounded: ≤ pool resolution lookups + ≤ max_anchors relation lookups.
+    yields a bounded POOL (`_MAX_BRIDGE_CANDIDATE_POOL`) and resolution walks it
+    in rank order until `max_anchors` candidates hit a real entity. That
+    resolve-then-cap ordering is the multilingual M4 fix — on Vietnamese prose
+    the raw candidate stream is mostly unresolvable noise, and a plain
+    cap-then-resolve wasted 5 of 6 slots on it (only 1/6 anchors real); this
+    way junk is skipped without spending the budget.
 
-    Best-effort at the candidate grain: a name that fails to resolve or expand is
-    skipped, never raised — the caller wraps the whole call in a degrade-to-empty
-    guard, but per-candidate resilience means one bad anchor can't starve the rest.
+    G2 (2026-11-30) — the I/O is TWO queries, not up to 46. The old loop issued
+    one `find_entities_by_name` PER CANDIDATE (each a full label scan: the
+    alias arm `$name IN e.aliases` is unindexable) plus one
+    `relations_for` PER ANCHOR, all sequential inside this function's 0.3s
+    `wait_for` budget. Measured on the live dev graph (16,370 nodes, warm):
+    p50 18ms per lookup → 737ms for the 40-candidate pool + 220ms for 6 anchor
+    expansions = 957ms, 3.2× budget — the bridge timed out EVERY turn
+    ("Mode 3 M1a passage→graph bridge timeout") and the grounding it provides
+    was silently off wherever graphs are loaded. `resolve_entities_by_names`
+    resolves the whole pool in one scan and `relations_for_entities` expands
+    all anchors in one UNWIND; the caps, the rank order, and the dedup below
+    are unchanged, so the OUTPUT is the sequence the loop produced — minus the
+    early-exit optimization where `max_new_facts` could stop anchor expansion
+    mid-loop (the batch fetches ≤ max_anchors anchors' relations regardless;
+    the appended facts still stop at `max_new_facts` in the same order).
+
+    Best-effort at the candidate grain: a name that fails to resolve or expand
+    is skipped, never raised — the caller wraps the whole call in a
+    degrade-to-empty guard, but per-anchor resilience means one bad anchor
+    can't starve the rest.
     """
     # Pull a bounded POOL (≥ max_anchors) so unresolvable junk doesn't crowd real
-    # names out of the cap; the resolve loop below enforces the real max_anchors.
+    # names out of the cap; the cap walk below enforces the real max_anchors.
     pool = max(max_anchors, _MAX_BRIDGE_CANDIDATE_POOL)
     anchor_names = select_bridge_anchor_names(
         passage_texts, already_anchored_names, max_anchors=pool
@@ -486,38 +509,51 @@ async def expand_facts_from_passages(
     if not anchor_names:
         return []
 
-    new_facts: list[str] = []
+    store = get_graph_store(session)
+
+    # ONE batched resolve for the whole pool. Same best-match semantics as the
+    # loop's `find_entities_by_name(...)[0]` (anchored > discovered, then
+    # confidence, then name); misses come back as None.
+    resolved_map = await store.resolve_entities_by_names(
+        user_id=user_id, project_id=project_id, names=anchor_names,
+    )
+
+    # Resolve-then-cap, unchanged: walk the rank-ordered pool, keep the first
+    # max_anchors DISTINCT entities that actually resolved. Junk and duplicates
+    # don't consume the budget, exactly as the loop's `continue`s did not.
+    anchor_ids: list[str] = []
     seen_ids: set[str] = set()
-    resolved_anchors = 0
     for name in anchor_names:
-        if len(new_facts) >= max_new_facts or resolved_anchors >= max_anchors:
+        if len(anchor_ids) >= max_anchors:
             break
-        matches = await get_graph_store(session).find_entities_by_name(  # T17
-            user_id=user_id, project_id=project_id, name=name
-        )
-        if not matches:
+        match = resolved_map.get(name)
+        if match is None or match.id in seen_ids:
             continue
-        # Repo orders anchored > discovered; take the best match. Dedup by id so
-        # two surface names for one entity don't double-expand.
-        eid = matches[0].id
-        if eid in seen_ids:
-            continue
-        seen_ids.add(eid)
-        resolved_anchors += 1
-        rels = await get_graph_store(session).relations_for(   # T17 — through the port
-            user_id=user_id,
-            project_id=project_id,
-            entity_id=eid,
-            min_confidence=min_confidence,
-            limit=max_rels_per_anchor,
-        )
-        for r in rels:
+        seen_ids.add(match.id)
+        anchor_ids.append(match.id)
+
+    if not anchor_ids:
+        return []
+
+    # ONE batched 1-hop expansion for every anchor (both directions, per-anchor
+    # top-N, same filters as the loop's `relations_for`).
+    rels_map = await store.relations_for_entities(
+        user_id=user_id,
+        entity_ids=anchor_ids,
+        project_id=project_id,
+        min_confidence=min_confidence,
+        limit=max_rels_per_anchor,
+    )
+
+    new_facts: list[str] = []
+    for eid in anchor_ids:
+        for r in rels_map.get(eid, []):
             f = format_relation(r)
             if f in existing_facts or f in new_facts:
                 continue
             new_facts.append(f)
             if len(new_facts) >= max_new_facts:
-                break
+                return new_facts
 
     if new_facts:
         logger.debug(

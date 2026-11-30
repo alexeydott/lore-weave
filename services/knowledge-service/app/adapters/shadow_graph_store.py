@@ -65,11 +65,18 @@ __all__ = ["ShadowGraphStore", "ShadowStats", "OPERATIONS"]
 OPERATIONS = (
     "resolve_or_merge_entity",
     "find_entities_by_name",
+    # G2 (2026-11-30) — the M1a bridge's batched resolve. The NAMES are natural
+    # identity (both engines key entities on user+project+canonical name), so
+    # unlike the id-keyed batch there is no mapping to learn.
+    "resolve_entities_by_names",
     "neighborhood",
     "archive_entity",
     "restore_entity",
     "upsert_relation",
     "relations_for",
+    # G2 (2026-11-30) — the M1a bridge's batched 1-hop. Id-keyed like
+    # `relations_for`, so the same id-mapping discipline applies (see below).
+    "relations_for_entities",
     "get_relation",
     "invalidate_relation",
     "recreate_relation",
@@ -103,10 +110,12 @@ OPERATIONS = (
 #: anything?" — which is the question the refusal artifact came from not asking.
 _DEPENDS_ON: dict[str, tuple[str, ...]] = {
     "find_entities_by_name": ("resolve_or_merge_entity",),
+    "resolve_entities_by_names": ("resolve_or_merge_entity",),
     "neighborhood": ("resolve_or_merge_entity",),
     "archive_entity": ("resolve_or_merge_entity",),
     "restore_entity": ("resolve_or_merge_entity",),
     "relations_for": ("upsert_relation",),
+    "relations_for_entities": ("upsert_relation",),
     "get_relation": ("upsert_relation",),
     "invalidate_relation": ("upsert_relation",),
     "recreate_relation": ("upsert_relation",),
@@ -374,6 +383,14 @@ class ShadowGraphStore:
         return await self._shadow("find_entities_by_name", out,
                                   lambda s: s.find_entities_by_name(**kw))
 
+    async def resolve_entities_by_names(self, **kw):
+        out = await self._primary.resolve_entities_by_names(**kw)
+        # Names are NATURAL identity — they travel intact between engines
+        # (same reason `find_entities_by_name` needs no mapping), so this is a
+        # plain passthrough comparison keyed on the requested name.
+        return await self._shadow("resolve_entities_by_names", out,
+                                  lambda s: s.resolve_entities_by_names(**kw))
+
     async def neighborhood(self, **kw):
         out = await self._primary.neighborhood(**kw)
         return await self._shadow("neighborhood", out, lambda s: s.neighborhood(**kw))
@@ -419,6 +436,50 @@ class ShadowGraphStore:
         return await self._shadow_by_id(
             "relations_for", out, kw.get("entity_id"),
             lambda s, sid: s.relations_for(**{**kw, "entity_id": sid}))
+
+    async def relations_for_entities(self, **kw):
+        out = await self._primary.relations_for_entities(**kw)
+        # Id-keyed like `relations_for`, but the ids come as a LIST — map every
+        # anchor id onto its twin, and drop the unmapped ones (counted unmapped,
+        # not compared): an unmapped id would be a lookup for a node that cannot
+        # exist on the secondary, and the miss would read as divergence — the
+        # exact false signal `_map_id` exists to prevent.
+        ids = list(kw.get("entity_ids") or [])
+        mapped: list[str] = []
+        mapped_primary: set[str] = set()
+        unmapped = 0
+        for eid in ids:
+            twin_id = self._map_id(eid)
+            if twin_id is None:
+                unmapped += 1
+                continue
+            mapped.append(twin_id)
+            mapped_primary.add(eid)
+        if unmapped:
+            self.stats.unmapped["relations_for_entities"] = (
+                self.stats.unmapped.get("relations_for_entities", 0) + unmapped)
+        if not mapped:
+            return out
+
+        reverse = {v: k for k, v in self._ids.items()}
+
+        async def _call(s):
+            twin = await s.relations_for_entities(**{**kw, "entity_ids": mapped})
+            if isinstance(twin, dict):
+                # Re-key the twin's result onto the PRIMARY's ids before the
+                # comparison: `_comparable` compares dict KEYS, and engine-assigned
+                # ids must not be compared — same rule as the projections above.
+                return {
+                    reverse.get(twin_id, twin_id): rels
+                    for twin_id, rels in twin.items()
+                }
+            return twin
+
+        # The comparison sees only the MAPPED anchors — an unmapped anchor's
+        # (always-empty) twin side is a comparison that did not happen, not a
+        # divergence, so it must not enter the dict either.
+        compared = {k: v for k, v in out.items() if k in mapped_primary}
+        return await self._shadow("relations_for_entities", compared, _call)
 
     async def status_at_order(self, **kw):
         out = await self._primary.status_at_order(**kw)
