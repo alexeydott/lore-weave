@@ -61,6 +61,14 @@ SANCTIONED: dict[str, str] = {
     "services/provider-registry-service/internal/billing/estimate.go":
         "The billing convention itself, in Go, at the place that charges for it. The Python "
         "row above exists to MIRROR this one.",
+    "services/provider-registry-service/internal/chunker/chunker.go":
+        "DEFERRED 163(4) (2026-11-30): the embed ledger's request-side token count - cl100k_base "
+        "over the EXACT request texts (the same encoder the chunking strategy already uses), used "
+        "when the provider reports no usage (LM Studio answers prompt_tokens: 0 for embeddings). "
+        "Provenance is carried in the ledger payload (input_tokens_source: request_cl100k), so a "
+        "provider-reported count is never confused with this estimate. Mirrors the "
+        "provider-registry billing convention: a BILLING-side count must not drift from the "
+        "chunking-side token budget.",
 }
 
 #: Function names that count tokens. Matched at definition, per language.

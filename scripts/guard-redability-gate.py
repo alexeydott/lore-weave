@@ -254,7 +254,7 @@ CASES = [
      TRANS / "app" / "llm_budget.py",
      replace('"translate_chunk": CallProfile(OutputKind.MIRROR, signal_inert=True)',
              '"translate_chunk": CallProfile(OutputKind.VERDICT, 512, 256, '
-             'signal_inert=True, why="probe")'),
+             'signal_inert=True)'),
      [sys.executable, "-m", "pytest", "tests/test_llm_budget_registry.py", "-q",
       "-p", "no:cacheprovider"], TRANS),
 ]
