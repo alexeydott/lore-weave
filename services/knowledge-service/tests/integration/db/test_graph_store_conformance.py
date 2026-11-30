@@ -2063,3 +2063,70 @@ async def test_neighborhood_HONOURS_the_story_window_it_advertises(store):
 
     later = await store.neighborhood(user_id=u, glossary_entity_id=gid, as_of=999)
     assert len(later.relations) == 1, "a position after the edge must still see it"
+
+
+# ── M1a bridge batching (2026-11-30, G2) — the batch reads must agree with the
+#    singular reads they replace, on every adapter. The port-adoption gate derives
+#    the covered set from `store.<method>(` in THIS file, so a batch method without
+#    a rule here is unconformed against every adapter at once.
+
+@pytest.mark.asyncio
+async def test_resolve_entities_by_names_batch_MATCHES_the_singular_read(store):
+    """The batch resolver must return the BEST `find_entities_by_name` match per
+    name — same exclusions (archived by default, excluded projects) — with a
+    missing name mapping to None rather than vanishing from the dict."""
+    u, p, _ = _ids()
+    other = f"{p}-other"
+    keep = await store.resolve_or_merge_entity(
+        user_id=u, project_id=p, name="Rin", kind="character", source_type="chapter")
+    await store.resolve_or_merge_entity(
+        user_id=u, project_id=other, name="Rin", kind="character", source_type="chapter")
+    archived = await store.resolve_or_merge_entity(
+        user_id=u, project_id=p, name="Ghost", kind="character", source_type="chapter")
+    await store.archive_entity(
+        user_id=u, canonical_id=archived.id, reason="conformance fixture")
+
+    got = await store.resolve_entities_by_names(
+        user_id=u, project_id=p,
+        names=["Rin", "Ghost", "Nobody"],
+        exclude_project_ids=[other])
+
+    assert got["Rin"] is not None and got["Rin"].id == keep.id
+    assert got["Ghost"] is None, (
+        "an ARCHIVED entity came back from the default (archived-excluding) batch read")
+    assert got["Nobody"] is None, "a missing name must map to None, not vanish"
+    if got["Rin"] is not None:
+        assert got["Rin"].project_id == p
+
+
+@pytest.mark.asyncio
+async def test_relations_for_entities_batch_SET_EQUALS_the_singular_loop(store):
+    """The batch 1-hop read must be SET-EQUAL to looping the singular read per
+    entity (both directions, confidence floor, pending excluded, per-entity cap),
+    keyed by every requested id — including entities with no live edges."""
+    u, p, _ = _ids()
+    a = await store.resolve_or_merge_entity(
+        user_id=u, project_id=p, name="Anchor A", kind="character", source_type="chapter")
+    b = await store.resolve_or_merge_entity(
+        user_id=u, project_id=p, name="Anchor B", kind="character", source_type="chapter")
+    c = await store.resolve_or_merge_entity(
+        user_id=u, project_id=p, name="Anchor C", kind="character", source_type="chapter")
+
+    await store.upsert_relation(
+        user_id=u, subject_id=a.id, predicate="ally", object_id=b.id, confidence=0.9)
+    await store.upsert_relation(
+        user_id=u, subject_id=c.id, predicate="rival", object_id=b.id, confidence=0.8)
+
+    ids = [a.id, b.id, c.id]
+    batched = await store.relations_for_entities(
+        user_id=u, entity_ids=ids, project_id=p, limit=5)
+
+    for eid in ids:
+        singular = await store.relations_for(
+            user_id=u, entity_id=eid, project_id=p, direction="both", limit=5)
+        assert {r.id for r in batched[eid]} == {r.id for r in singular}, (
+            f"the batch 1-hop read disagrees with the singular loop for {eid[:8]}")
+        assert len(batched[eid]) == len(singular), (
+            f"batch cap semantics differ from the singular loop for {eid[:8]}")
+
+    assert {r.object_id for r in batched[a.id] if r.subject_id == a.id} >= {b.id}
