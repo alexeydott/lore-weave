@@ -142,10 +142,15 @@ parked in its own tier and is deliberately NOT in this ranking):**
    printenv) — the 402 brake can never fire. Arming is now safe (163-1 fixed local pricing);
    the cap NUMBER is the owner's call (asked 2026-11-28, no answer yet — NOT armed without
    one), the wiring is the fix.
-3. **DEFERRED 163 (4) — token capture missing for `text-embedding-bge-m3`.** ~660 calls/day
-   record `success` with 0 tokens (embedding model), so usage is invisible to the token-first
-   scheme — prerequisite for 163's rework. A capture bug, not a design gap. IN PROGRESS
-   (wave 1, agent).
+3. ~~DEFERRED 163 (4) — token capture missing for `text-embedding-bge-m3`.~~ **FIXED
+   2026-11-30** (`767efc80a`): root cause = LM Studio answers `usage.prompt_tokens: 0` for
+   `/v1/embeddings` (live-verified LE-059b) — the capture chain was already faithful (8262/8262
+   embed rows carry nonzero tokens for providers that report). FIX: request-side cl100k count
+   (`chunker.CountTokens`, the same encoder the chunking strategy uses) recorded with a
+   `input_tokens_source` provenance label (`provider_reported` | `request_cl100k` |
+   `unavailable`) — a request-side measurement is never mistaken for a provider fact; bonus:
+   Ollama's real `prompt_eval_count` surfaced (the parser dropped it). Provider build/vet/test
+   green (7 packages); image rebuilt and healthy.
 4. ~~Nightly G2 latency finding~~ — **VERDICT: infrastructure, FIXED 2026-11-30** (`45a2b40f6`).
    The diagnosis (wave-1 agent, quantitative): the gate bypasses the app entirely — pgbench
    drives the PG directly — so no code can be in the measured path; the 0.50 ceiling was
