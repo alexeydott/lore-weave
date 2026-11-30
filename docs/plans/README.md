@@ -164,16 +164,24 @@ parked in its own tier and is deliberately NOT in this ranking):**
 
 **Tier 2 — real tech debt with user-visible impact:**
 
-5. **Neo4j L2 bridge timeout degrades grounding.** `context_l2_timeout_s` defaults to 0.3s
-   while the heavy `list_entities_filtered` query runs ~4 timeouts per context assembly on a
-   loaded graph — canon grounding silently degrades EVERY turn (degrade-safe, but the feature
-   is effectively off where it matters). Query tuning or a budget reconsideration.
+5. ~~Neo4j L2 bridge timeout degrades grounding~~ — **FIXED 2026-11-30** (`f939b17ee`,
+   conformance `6e13b586a`). Root cause: the passage→graph bridge looped ~46 singular reads
+   (2 per candidate) inside the 0.3s L2 budget — the budget was never the problem, the query
+   COUNT was. FIX: two batch operations — `resolve_entities_by_names` (one query for the whole
+   name pool, archive/foreign-project exclusions preserved) and `find_relations_for_entities`
+   (one UNWIND, per-anchor top-N) — cold bridge 18.7s → 55-64ms; canon grounding now completes
+   INSIDE the budget. The batch reads are proven set-equal to the singular reads they replace
+   by two new conformance rules on every adapter (the port-adoption gate derives its covered
+   set from `store.<method>(` in that suite, so unproven batch methods were failing gates until
+   the rules landed).
 6. **mcp 2.x Phase-T1c** — modern-protocol `enable_task_results` setup was deliberately
    deferred in the migration; legacy clients keep the handle-in-content contract. Slices when
    task-based tooling is wanted.
-7. **useJobsStream 401 terminal-idle** — a single 401 at mount (stale first token race) puts
-   the jobs SSE into terminal `idle` with no retry until remount; the feed then reads
-   "не в сети" forever. Robustness fix: one retry after token hydration.
+7. ~~useJobsStream 401 terminal-idle~~ — **FIXED 2026-11-30** (`d4b810623`). A single 401 at
+   mount (stale first token race) put the jobs SSE into terminal `idle` until remount and the
+   feed read "не в сети" forever. FIX: a 401 earns exactly ONE retry (the flag resets on a
+   successful open, so a later mid-session expiry earns its own); a second consecutive 401 is
+   still terminal, keeping the logged-out hammering bounded at one extra request.
 
 **Tier 3 — chores and blocked items (order matters less here):**
 
