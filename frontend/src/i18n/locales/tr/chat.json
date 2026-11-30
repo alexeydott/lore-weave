@@ -575,5 +575,9 @@
     "unnamed": "(isimsiz)",
     "truncated": "{{total}} sonuçtan {{shown}} tanesi gösteriliyor — diğerlerini görmek için isteğinizi daraltın.",
     "cancel": "Bunların hiçbiri"
+  },
+  "titles": {
+    "newChat": "Yeni Sohbet",
+    "workAssistant": "İş Asistanı"
   }
 }

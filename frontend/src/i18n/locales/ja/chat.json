@@ -575,5 +575,9 @@
     "unnamed": "（名前なし）",
     "truncated": "{{total}}件中{{shown}}件を表示しています — 他の候補を表示するには検索条件を絞り込んでください。",
     "cancel": "これらの中に該当なし"
+  },
+  "titles": {
+    "newChat": "新規チャット",
+    "workAssistant": "ワークアシスタント"
   }
 }

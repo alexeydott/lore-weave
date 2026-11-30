@@ -575,5 +575,9 @@
     "unnamed": "（未命名）",
     "truncated": "顯示 {{shown}} / {{total}} — 請縮小搜尋範圍以查看其他結果。",
     "cancel": "都不是"
+  },
+  "titles": {
+    "newChat": "新對話",
+    "workAssistant": "工作助理"
   }
 }

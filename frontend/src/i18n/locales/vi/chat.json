@@ -575,5 +575,9 @@
     "unnamed": "(chưa đặt tên)",
     "truncated": "Đang hiển thị {{shown}} trên {{total}} — hãy thu hẹp yêu cầu để xem các kết quả khác.",
     "cancel": "Không phải những mục này"
+  },
+  "titles": {
+    "newChat": "Chat mới",
+    "workAssistant": "Trợ lý công việc"
   }
 }

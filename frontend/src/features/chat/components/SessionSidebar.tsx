@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/auth';
 import { chatApi } from '../api';
+import { sessionTitleDisplay } from '../lib/sessionTitle';
 import type { ChatSession } from '../types';
 
 // ── SessionItem ─────────────────────────────────────────────────────────────────
@@ -116,7 +117,7 @@ function SessionItem({
                 isActive ? 'text-foreground' : 'text-muted-foreground',
               )}
             >
-              {session.title}
+              {sessionTitleDisplay(session.title, t)}
             </p>
             {session.is_pinned && <Pin className="h-2.5 w-2.5 shrink-0 text-primary" />}
           </div>
@@ -363,7 +364,7 @@ export function SessionSidebar({
                 }}
                 className="cursor-pointer border-l-2 border-transparent px-4 py-2 transition-colors hover:bg-card-foreground/5"
               >
-                <p className="truncate text-[12px] font-medium text-muted-foreground">{r.session_title}</p>
+                <p className="truncate text-[12px] font-medium text-muted-foreground">{sessionTitleDisplay(r.session_title, t)}</p>
                 <p className="mt-0.5 truncate text-[10px] text-muted-foreground/70">
                   {r.snippet.replace(/\*\*/g, '')}
                 </p>

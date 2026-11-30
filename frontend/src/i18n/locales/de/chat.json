@@ -575,5 +575,9 @@
     "unnamed": "(unbenannt)",
     "truncated": "Es werden {{shown}} von {{total}} angezeigt — verfeinern Sie Ihre Suche, um weitere Ergebnisse zu sehen.",
     "cancel": "Keine davon"
+  },
+  "titles": {
+    "newChat": "Neuer Chat",
+    "workAssistant": "Arbeitsassistent"
   }
 }

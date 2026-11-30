@@ -3,6 +3,7 @@ import { Archive, ChevronsUpDown, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { useChatSession } from '../providers';
+import { sessionTitleDisplay } from '../lib/sessionTitle';
 import type { ChatSession } from '../types';
 
 interface SessionSwitcherProps {
@@ -94,7 +95,7 @@ export function SessionSwitcher({ scopeProjectId, className }: SessionSwitcherPr
         className="flex min-w-0 max-w-full items-center gap-1 rounded-md px-1.5 py-1 text-left hover:bg-secondary"
       >
         <span className="truncate text-sm font-semibold text-foreground">
-          {activeSession?.title ?? t('switcher.no_active')}
+          {activeSession ? sessionTitleDisplay(activeSession.title, t) : t('switcher.no_active')}
         </span>
         <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
       </button>
@@ -131,7 +132,7 @@ export function SessionSwitcher({ scopeProjectId, className }: SessionSwitcherPr
                       isActive ? 'text-foreground' : 'text-muted-foreground',
                     )}
                   >
-                    {s.title}
+                    {sessionTitleDisplay(s.title, t)}
                   </p>
                   <p className="truncate text-[10px] text-muted-foreground">
                     {modelNameMap?.get(s.model_ref) ??

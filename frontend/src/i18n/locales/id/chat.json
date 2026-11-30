@@ -575,5 +575,9 @@
     "unnamed": "(tanpa nama)",
     "truncated": "Menampilkan {{shown}} dari {{total}} — persempit permintaan Anda untuk melihat lainnya.",
     "cancel": "Tidak ada yang sesuai"
+  },
+  "titles": {
+    "newChat": "Chat Baru",
+    "workAssistant": "Asisten Kerja"
   }
 }
