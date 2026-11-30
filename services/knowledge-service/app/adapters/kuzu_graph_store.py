@@ -200,6 +200,28 @@ class KuzuGraphStore:
         rows = await self._run(" ".join(q) + " RETURN n", params)
         return [_to_entity(self._props(r)) for r in rows]
 
+    async def resolve_entities_by_names(
+        self, *, user_id: str, project_id: str | None, names: list[str],
+        include_archived: bool = False, exclude_project_ids: list[str] | None = None,
+    ) -> dict[str, Entity | None]:
+        """Batch best-match per name — the `[0]` element `find_entities_by_name`
+        ranks first, keyed by the requested name (None = miss).
+
+        LOOP FALLBACK, not a batched read: the one-query batch lives in the
+        Neo4j adapter's repo (G2, 2026-11-30). Results identical to N singular
+        calls; this adapter is EVALUATION-ONLY, so unbatched I/O is acceptable
+        until the T43 harness shows the operation hot here.
+        """
+        out: dict[str, Entity | None] = {}
+        for name in names:
+            matches = await self.find_entities_by_name(
+                user_id=user_id, project_id=project_id, name=name,
+                include_archived=include_archived,
+                exclude_project_ids=exclude_project_ids,
+            )
+            out[name] = matches[0] if matches else None
+        return out
+
     async def neighborhood(
         self, *, user_id: str, glossary_entity_id: str, project_id: str | None = None,
         rel_cap: int = 50, as_of: int | None = None,
@@ -375,6 +397,21 @@ class KuzuGraphStore:
                 oid = row["pid"] if arm == "outgoing" else row["eid"]
                 out.append(self._to_relation({**row, "sid": sid, "oid": oid}))
         return out[:limit]
+
+    async def relations_for_entities(
+        self, *, user_id: str, entity_ids: list[str], project_id: str | None = None,
+        min_confidence: float = 0.8, as_of: int | None = None, limit: int = 100,
+    ) -> dict[str, list[Relation]]:
+        """Batch BOTH-direction read, per-entity capped — LOOP FALLBACK (see
+        `resolve_entities_by_names`). Results identical to N
+        `relations_for(direction="both")` calls."""
+        out: dict[str, list[Relation]] = {}
+        for eid in entity_ids:
+            out[eid] = await self.relations_for(
+                user_id=user_id, entity_id=eid, project_id=project_id,
+                min_confidence=min_confidence, as_of=as_of, limit=limit,
+            )
+        return out
 
     async def get_relation(self, *, user_id: str, relation_id: str) -> Relation | None:
         """`None` is a MISS, never a permission error — a caller must not be able to learn

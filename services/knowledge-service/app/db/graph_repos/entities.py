@@ -69,6 +69,7 @@ __all__ = [
     "get_entity",
     "get_entity_by_id_any_owner",
     "find_entities_by_name",
+    "resolve_entities_by_names",
     "find_entities_by_vector",
     "set_entity_embedding",
     "find_entities_needing_embedding",
@@ -1274,6 +1275,102 @@ async def find_entities_by_name(
         exclude_project_ids=list(exclude_project_ids or []),
     )
     return [_node_to_entity(record["e"]) async for record in result]
+
+
+# ── resolve_entities_by_names (M1a bridge batching, 2026-11-30) ────────
+#
+# The Mode 3 M1a passage→graph bridge (app/context/selectors/facts.py) resolved
+# its candidate pool with a SEQUENTIAL `find_entities_by_name` loop — up to
+# 40 round trips, each of which is a NodeByLabelScan: the alias-membership arm
+# (`$name IN e.aliases`) is unindexable, so the planner unions an index seek
+# with a scan over EVERY :Entity row in the database. Measured on the live dev
+# graph (16,370 :Entity nodes, the user's 3,560-entity book, Neo4j 2026.03,
+# warm page cache): p50 18ms per lookup, 737ms for the 40-lookup pool, with a
+# cold-cache spike of 16.7s on a single lookup — all inside a 0.3s per-turn
+# budget. The bridge therefore timed out on EVERY assembly (log: "Mode 3 M1a
+# passage→graph bridge timeout"), and NO budget value fixes that while the
+# I/O pattern stands.
+#
+# This query resolves the WHOLE pool in ONE round trip and ONE scan: the
+# candidates ride in as parameters, every scanned row is tested against all of
+# them at once (a list comprehension with range/list indexing — the T87-
+# established AGE-safe constructs), and the per-name ranking (anchor_score
+# DESC, confidence DESC, name ASC — exactly `find_entities_by_name`'s
+# ORDER BY, applied per wanted name) collapses to the best match with
+# `collect(...)[0]`. Same predicates, same ranking, same "first match" the
+# loop consumed. The canonical forms are computed HERE, one per requested
+# name, because Cypher cannot replicate `canonicalize_entity_name` — matching
+# `$raws[i] IN e.aliases` keeps the display-name arm honest.
+#
+# ⚠️ Concatenation, not `.format()` (same lesson as list_entities_filtered's
+# NB): the archived predicate is spliced as a string so the `{`-safe idiom the
+# NB documents stays intact.
+_RESOLVE_BY_NAMES_WHERE = """
+MATCH (e:Entity)
+WHERE e.user_id = $user_id
+  AND ($project_id IS NULL OR e.project_id = $project_id)
+  AND (size($exclude_project_ids) = 0
+       OR NOT coalesce(e.project_id, '') IN $exclude_project_ids)
+"""
+
+_RESOLVE_BY_NAMES_TAIL = """
+WITH e,
+     [i IN range(0, size($canonicals) - 1)
+      WHERE e.canonical_name = $canonicals[i] OR $raws[i] IN e.aliases] AS hits
+WHERE size(hits) > 0
+UNWIND hits AS hitIndex
+WITH $raws[hitIndex] AS wanted, e
+ORDER BY e.anchor_score DESC, e.confidence DESC, e.name ASC
+WITH wanted, collect(e)[0] AS best
+RETURN wanted AS name, best AS e
+"""
+
+
+async def resolve_entities_by_names(
+    session: CypherSession,
+    *,
+    user_id: str,
+    project_id: str | None,
+    names: list[str],
+    include_archived: bool = False,
+    exclude_project_ids: list[str] | None = None,
+) -> dict[str, Entity | None]:
+    """Batch `find_entities_by_name` best-matches — ONE query for the pool.
+
+    For each requested name, the entity `find_entities_by_name` would have
+    ranked FIRST (anchored above discovered, then confidence, then name), or
+    None when the name resolves to nothing. Callers that need the FULL ranked
+    candidate list keep using `find_entities_by_name`; this returns exactly
+    the `[0]` element the resolvers consume.
+
+    Returns a dict keyed by the EXACT requested name; every requested name is
+    present (None = miss), so a caller cannot confuse a miss with a dropped
+    row. Duplicate request names are resolved once. Empty `names` returns {}
+    without touching the database.
+    """
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for raw in names:
+        if isinstance(raw, str) and raw not in seen:
+            seen.add(raw)
+            ordered.append(raw)
+    if not ordered:
+        return {}
+    out: dict[str, Entity | None] = {name: None for name in ordered}
+    archived_predicate = "" if include_archived else "  AND e.archived_at IS NULL\n"
+    cypher = _RESOLVE_BY_NAMES_WHERE + archived_predicate + _RESOLVE_BY_NAMES_TAIL
+    result = await run_read(
+        session,
+        cypher,
+        user_id=user_id,
+        project_id=project_id,
+        raws=list(ordered),
+        canonicals=[canonicalize_entity_name(n) for n in ordered],
+        exclude_project_ids=list(exclude_project_ids or []),
+    )
+    async for record in result:
+        out[record["name"]] = _node_to_entity(record["e"])
+    return out
 
 
 async def resolve_participant_anchors(

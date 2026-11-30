@@ -256,7 +256,12 @@ def test_implementations_match_the_port_signatures(impl):
     # `include_archived` — while `isinstance(store, GraphStore)` reported **True** for the
     # same object. `runtime_checkable` compares method NAMES, not parameters, so the
     # Protocol alone would have let a mis-shaped adapter into T43's comparison.
-    for name in ("resolve_or_merge_entity", "find_entities_by_name", "neighborhood",
+    for name in ("resolve_or_merge_entity", "find_entities_by_name",
+                 # G2 (2026-11-30): the M1a bridge's batched resolve + batched 1-hop.
+                 # Same rule as every entry below — on the port without being HERE
+                 # means no adapter's shape is checked.
+                 "resolve_entities_by_names", "relations_for_entities",
+                 "neighborhood",
                  "archive_entity", "restore_entity", "upsert_relation", "relations_for",
                  # T17 2026-08-12: the port grew by DEMAND. Adding the method to the port
                  # without adding it HERE would leave the new operation unchecked in every

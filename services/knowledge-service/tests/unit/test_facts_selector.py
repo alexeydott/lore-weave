@@ -83,6 +83,14 @@ def _fact(content: str) -> Fact:
 # symbols. The selector now calls `get_graph_store(session).<method>`, so the fake moves to a
 # store object and the fixture installs it. Each test still assigns its own mocks onto
 # `_STORE`, so the arrange/assert shape is unchanged — only the seam moved.
+#
+# G2 (2026-11-30): the RESOLVE seam moved again — `_resolve_entity_ids` and the
+# M1a bridge now call `resolve_entities_by_names` (batch), and the bridge's 1-hop
+# stage calls `relations_for_entities` (batch). The fixture's DEFAULT batch-resolve
+# delegates to whatever `_STORE.find_entities_by_name` holds, so the L2 tests below
+# keep arranging the singular mock and still see their entity through the batch; the
+# bridge tests arrange the batch mocks directly, because what they assert IS the
+# batched I/O shape (one resolve call, one relation call, capped anchor set).
 _STORE = SimpleNamespace()
 
 
@@ -91,9 +99,60 @@ def _install_graph_store(monkeypatch):
     """Fresh defaults per test, so one test's mocks cannot leak into the next."""
     _STORE.find_entities_by_name = AsyncMock(return_value=[])
     _STORE.relations_for = AsyncMock(return_value=[])
+
+    async def _default_batch_resolve(*, names, **_kw):
+        # Delegate to the singular mock per name — matches what the real
+        # batch returns for the arrangements these tests make (the mocks
+        # ignore everything but the return value).
+        out: dict = {}
+        for name in names:
+            matches = await _STORE.find_entities_by_name(name=name)
+            out[name] = matches[0] if matches else None
+        return out
+
+    _STORE.resolve_entities_by_names = AsyncMock(side_effect=_default_batch_resolve)
+    _STORE.relations_for_entities = AsyncMock(return_value={})
     monkeypatch.setattr(
         "app.context.selectors.facts.get_graph_store", lambda _s: _STORE)
     return _STORE
+
+
+@pytest.mark.asyncio
+async def test_select_resolves_through_the_batch_read(monkeypatch):
+    """G2 — `_resolve_entity_ids` resolves the WHOLE intent-entity set with ONE
+    `resolve_entities_by_names` call and never issues the per-name
+    `find_entities_by_name` loop. Each batched resolve is one label scan (the
+    alias arm is unindexable), so the loop was N scans per turn — the same
+    measured pattern that timed the M1a bridge out."""
+    arthur = _entity("Arthur", "e-arthur")
+    lancelot = _entity("Lancelot", "e-lan")
+
+    # A strict stub: only these names, in one call.
+    table = {"Arthur": arthur, "Lancelot": lancelot, "Ghost": None}
+
+    async def batch_resolve(*, names, **_kw):
+        return {n: table.get(n) for n in names}
+
+    _STORE.resolve_entities_by_names = AsyncMock(side_effect=batch_resolve)
+    _STORE.relations_for = AsyncMock(return_value=[])
+    singular = AsyncMock(side_effect=AssertionError(
+        "select_l2_facts must not loop find_entities_by_name"))
+    _STORE.find_entities_by_name = singular
+    monkeypatch.setattr(
+        "app.context.selectors.facts.find_relations_2hop", AsyncMock(return_value=[]))
+    monkeypatch.setattr(
+        "app.context.selectors.facts.list_facts_by_type", AsyncMock(return_value=[]))
+
+    result = await select_l2_facts(
+        MagicMock(),
+        user_id=USER_ID,
+        project_id=PROJECT_ID,
+        intent=_intent(entities=("Arthur", "Lancelot", "Ghost")),
+        tool_facts=False,
+    )
+    _STORE.resolve_entities_by_names.assert_awaited_once()
+    singular.assert_not_called()
+    assert result.total() == 0  # Ghost unresolved → nothing anchored
 
 def test_format_relation_standard():
     r = _relation("r1", "Arthur", "e1", "trusts", "Lancelot", "e2")
@@ -531,17 +590,19 @@ def test_bridge_anchor_names_empty_passages():
 
 @pytest.mark.asyncio
 async def test_expand_from_passages_happy_path(monkeypatch):
-    """Resolve passage anchors → 1-hop expand → new fact strings."""
+    """Resolve passage anchors → 1-hop expand → new fact strings.
+
+    G2: the resolve and the 1-hop expansion are the BATCHED reads now — one
+    `resolve_entities_by_names` for the pool, one `relations_for_entities` for
+    the anchors."""
     monkeypatch.setattr(
         "app.context.selectors.facts.extract_candidates",
         lambda text, **kw: ["Harker"],
     )
     harker = _entity("Harker", "e-harker")
     r1 = _relation("r1", "Harker", "e-harker", "works_for", "Hawkins", "e-hawk")
-    _STORE.find_entities_by_name = (AsyncMock(return_value=[harker])
-    )
-    _STORE.relations_for = (AsyncMock(return_value=[r1])
-    )
+    _STORE.resolve_entities_by_names = AsyncMock(return_value={"Harker": harker})
+    _STORE.relations_for_entities = AsyncMock(return_value={"e-harker": [r1]})
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
@@ -562,10 +623,8 @@ async def test_expand_dedups_against_existing_facts(monkeypatch):
     harker = _entity("Harker", "e-harker")
     r1 = _relation("r1", "Harker", "e-harker", "works_for", "Hawkins", "e-hawk")
     r2 = _relation("r2", "Harker", "e-harker", "knows", "Mina", "e-mina")
-    _STORE.find_entities_by_name = (AsyncMock(return_value=[harker])
-    )
-    _STORE.relations_for = (AsyncMock(return_value=[r1, r2])
-    )
+    _STORE.resolve_entities_by_names = AsyncMock(return_value={"Harker": harker})
+    _STORE.relations_for_entities = AsyncMock(return_value={"e-harker": [r1, r2]})
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
@@ -585,10 +644,10 @@ async def test_expand_dedups_by_entity_id(monkeypatch):
     )
     harker = _entity("Harker", "e-harker")
     r1 = _relation("r1", "Harker", "e-harker", "works_for", "Hawkins", "e-hawk")
-    find_by_name = AsyncMock(return_value=[harker])  # both names → same entity
-    find_1hop = AsyncMock(return_value=[r1])
-    _STORE.find_entities_by_name = (find_by_name)
-    _STORE.relations_for = (find_1hop)
+    resolve_batch = AsyncMock(return_value={"Harker": harker, "Jonathan": harker})
+    expand_batch = AsyncMock(return_value={"e-harker": [r1]})
+    _STORE.resolve_entities_by_names = (resolve_batch)
+    _STORE.relations_for_entities = (expand_batch)
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
@@ -597,7 +656,9 @@ async def test_expand_dedups_by_entity_id(monkeypatch):
     )
     assert out == ["Harker — works_for — Hawkins"]
     # both names resolved, but the 1-hop expansion ran only ONCE (dedup by id)
-    assert find_1hop.await_count == 1
+    assert expand_batch.await_count == 1
+    # G2 — and the expansion is the BATCHED read: one call, not one per anchor.
+    expand_batch.assert_awaited_once()
 
 
 @pytest.mark.asyncio
@@ -607,10 +668,9 @@ async def test_expand_skips_unresolved_names(monkeypatch):
         "app.context.selectors.facts.extract_candidates",
         lambda text, **kw: ["Ghost"],
     )
-    _STORE.find_entities_by_name = (AsyncMock(return_value=[])  # no match
-    )
-    find_1hop = AsyncMock(return_value=[])
-    _STORE.relations_for = (find_1hop)
+    _STORE.resolve_entities_by_names = AsyncMock(return_value={"Ghost": None})  # no match
+    find_1hop = AsyncMock(return_value={})
+    _STORE.relations_for_entities = (find_1hop)
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
@@ -632,10 +692,8 @@ async def test_expand_caps_total_new_facts(monkeypatch):
         _relation(f"r{i}", "Harker", "e-harker", f"pred{i}", f"Obj{i}", f"e{i}")
         for i in range(10)
     ]
-    _STORE.find_entities_by_name = (AsyncMock(return_value=[harker])
-    )
-    _STORE.relations_for = (AsyncMock(return_value=many)
-    )
+    _STORE.resolve_entities_by_names = AsyncMock(return_value={"Harker": harker})
+    _STORE.relations_for_entities = AsyncMock(return_value={"e-harker": many})
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
@@ -692,18 +750,19 @@ async def test_expand_resolve_then_cap_junk_does_not_starve(monkeypatch):
     lin = _entity("Lin", "e-lin")
     kai = _entity("Kai", "e-kai")
 
-    async def _resolve(*, user_id, project_id, name):  # T17: the port passes no session
-        return {"Lin": [lin], "Kai": [kai]}.get(name, [])  # only Lin/Kai resolve
+    async def _resolve(*, names, **_kw):  # G2: the batch takes the whole pool
+        # Only Lin/Kai resolve; the 5 junk candidates come back None.
+        return {n: {"Lin": lin, "Kai": kai}.get(n) for n in names}
 
-    _STORE.find_entities_by_name = (_resolve)
+    _STORE.resolve_entities_by_names = AsyncMock(side_effect=_resolve)
     r_lin = _relation("r1", "Lin", "e-lin", "mentor_of", "Kai", "e-kai")
     r_kai = _relation("r2", "Kai", "e-kai", "member_of", "Sect", "e-sect")
     rels = {"e-lin": [r_lin], "e-kai": [r_kai]}
 
-    async def _one_hop(*, user_id, project_id, entity_id, min_confidence, limit):  # T17
-        return rels.get(entity_id, [])
+    async def _one_hop(*, entity_ids, **_kw):  # G2: the batch takes the anchor set
+        return {eid: rels.get(eid, []) for eid in entity_ids}
 
-    _STORE.relations_for = (_one_hop)
+    _STORE.relations_for_entities = AsyncMock(side_effect=_one_hop)
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
@@ -723,19 +782,23 @@ async def test_expand_resolved_anchor_cap_bounds_expansion(monkeypatch):
         "app.context.selectors.facts.extract_candidates",
         lambda text, **kw: cands,
     )
-    ents = {n: [_entity(n, f"e-{n}")] for n in cands}
+    ents = {n: _entity(n, f"e-{n}") for n in cands}
 
-    async def _resolve(*, user_id, project_id, name):  # T17: the port passes no session
-        return ents.get(name, [])
+    async def _resolve(*, names, **_kw):  # G2: the batch takes the whole pool
+        return {n: ents.get(n) for n in names}
 
-    one_hop = AsyncMock(return_value=[_relation("r", "X", "e-x", "knows", "Y", "e-y")])
-    _STORE.find_entities_by_name = (_resolve)
-    _STORE.relations_for = (one_hop)
+    expand_batch = AsyncMock(
+        return_value={"e-Aaa": [_relation("r", "X", "e-x", "knows", "Y", "e-y")]}
+    )
+    _STORE.resolve_entities_by_names = AsyncMock(side_effect=_resolve)
+    _STORE.relations_for_entities = (expand_batch)
     out = await expand_facts_from_passages(
         MagicMock(),
         user_id=USER_ID, project_id=PROJECT_ID,
         passage_texts=["prose"], already_anchored_names=set(), existing_facts=set(),
         max_anchors=1,
     )
-    assert one_hop.await_count == 1  # only ONE anchor expanded
+    assert expand_batch.await_count == 1  # ONE batched expansion call, not N loops
+    # …and the batch carries ONLY the capped anchor set (rank-order first hit).
+    assert expand_batch.await_args.kwargs["entity_ids"] == ["e-Aaa"]
     assert len(out) == 1

@@ -32,6 +32,7 @@ from app.db.graph_repos.entities import (
     find_entities_by_name,
     get_neighborhood_by_glossary_id,
     merge_entity,
+    resolve_entities_by_names,
     restore_entity,
 )
 from app.db.graph_repos.entity_status import status_at_order
@@ -41,7 +42,12 @@ from app.db.graph_repos.events import Event, list_events_filtered, list_events_i
 from app.db.graph_repos import facts as _facts_repo
 from app.db.graph_repos import events as _event_repo
 from app.db.graph_repos import relations as _rel_repo
-from app.db.graph_repos.relations import Relation, create_relation, find_relations_for_entity
+from app.db.graph_repos.relations import (
+    Relation,
+    create_relation,
+    find_relations_for_entities,
+    find_relations_for_entity,
+)
 from app.domain.graph_labels import COUNTABLE_LABELS
 from app.domain.graph_models import Fact
 from app.ports.graph_store import EventAxis, RelationDirection
@@ -90,6 +96,25 @@ class Neo4jGraphStore:
             self._session,
             user_id=user_id, project_id=project_id, name=name,
             include_archived=include_archived, exclude_project_ids=exclude_project_ids,
+        )
+
+    async def resolve_entities_by_names(
+        self,
+        *,
+        user_id: str,
+        project_id: str | None,
+        names: list[str],
+        include_archived: bool = False,
+        exclude_project_ids: list[str] | None = None,
+    ) -> dict[str, Entity | None]:
+        # G2 — the M1a bridge's resolve loop runs HERE, on this engine, so this
+        # is the adapter that gets the one-query batch; the other adapters loop
+        # their singular read (identical results, unbatched I/O).
+        return await resolve_entities_by_names(
+            self._session,
+            user_id=user_id, project_id=project_id, names=list(names),
+            include_archived=include_archived,
+            exclude_project_ids=exclude_project_ids,
         )
 
     async def neighborhood(
@@ -327,6 +352,27 @@ class Neo4jGraphStore:
             direction, as_of, len(out), int((time.perf_counter() - started) * 1000),
         )
         return out
+
+    async def relations_for_entities(
+        self,
+        *,
+        user_id: str,
+        entity_ids: list[str],
+        project_id: str | None = None,
+        min_confidence: float = 0.8,
+        as_of: int | None = None,
+        limit: int = 100,
+    ) -> dict[str, list[Relation]]:
+        # G2 — the batched twin of `relations_for(direction="both")`: one UNWIND
+        # round trip for the whole anchor set, same filters/ranking/per-entity cap.
+        # The port says `as_of`; the repo says `as_of_ordinal` (see relations_for
+        # above for why the two names disagree).
+        return await find_relations_for_entities(
+            self._session,
+            user_id=user_id, entity_ids=list(entity_ids),
+            project_id=project_id, min_confidence=min_confidence,
+            as_of_ordinal=as_of, limit=limit,
+        )
 
     # ── status ───────────────────────────────────────────────────────
 

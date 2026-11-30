@@ -67,6 +67,7 @@ __all__ = [
     "create_relation",
     "recreate_relation",
     "find_relations_for_entity",
+    "find_relations_for_entities",
     "find_relations_2hop",
     "get_project_subgraph",
     "invalidate_relation",
@@ -637,6 +638,146 @@ async def find_relations_for_entity(
         )
         async for record in result
     ]
+
+
+# ── find_relations_for_entities (M1a bridge batching, 2026-11-30) ─────
+#
+# The Mode 3 M1a bridge expanded its ≤6 resolved anchors with a SEQUENTIAL
+# `find_relations_for_entity` loop — 6 more round trips on top of the
+# 40-name resolve loop (measured warm: p50 36ms per call, 220ms total) inside
+# the same 0.3s per-turn budget. This is the same read in ONE round trip:
+# UNWIND the anchor ids, keep the per-anchor ranking (confidence DESC,
+# predicate ASC — the singular query's ORDER BY), cap per anchor with a
+# collect slice — what LIMIT does for the singular query, done per GROUP,
+# which is why the slice is a second WITH after the ORDER BY.
+#
+# ⚠️ THE ANCHOR IS THE MATCH KEY, NOT AN OR. The singular query writes
+# `(subj.id = $entity_id OR obj.id = $entity_id)` and the planner turns that
+# into a union of two unique-id seeks. Under UNWIND the same OR does NOT
+# become per-row seeks — PROFILEd on the live dev graph (2026-11-30, 6
+# anchors, 16.9k edges): the planner fell back to a near-full directed-edge
+# expansion (~98k rows planned) and the one-round-trip query ran ~196ms,
+# barely better than the six sequential ones it replaced. Anchoring the
+# pattern on the unique-constrained node — `(a:Entity {id: eid})-[r]-(peer)`
+# undirected — restores the seek per anchor, and the undirected match returns
+# every edge EXACTLY ONCE per anchor (self-loops included: verified on Neo4j
+# 2026.03 with a self-edge — 3 rows for a node with self+outgoing+incoming,
+# matching the singular query's row-for-row).
+#
+# The edge's real start/end orientation is NOT known in Cypher (an
+# undirected match binds `a` = the anchor, `peer` = the other end), so the
+# query returns both endpoint property dicts and the ROW MAPPER below
+# re-orients them from the relation's own `subject_id`/`object_id`
+# properties — the same fields `_edge_props_to_relation` already keys off.
+#
+# The three `collect`s share ONE aggregation over the same ordered rows, so
+# the i-th element of each list is the same row — the correspondence a map
+# literal would have carried is preserved without one (the collect/slice/
+# range/index constructs are the T87-established AGE-safe set).
+#
+# This is a BOTH-directions read: `find_relations_for_entity`'s default, and
+# the only shape the bridge consumes. Single-direction reads keep using the
+# singular function.
+_FIND_RELATIONS_FOR_ENTITIES_CYPHER = """
+UNWIND $entity_ids AS eid
+MATCH (a:Entity {id: eid})-[r:RELATES_TO]-(peer:Entity)
+WHERE a.user_id = $user_id
+  AND peer.user_id = $user_id
+  AND ($project_id IS NULL OR a.project_id = $project_id)
+  AND ($project_id IS NULL OR peer.project_id = $project_id)
+  AND r.confidence >= $min_confidence
+  AND r.valid_until IS NULL
+  AND ($as_of_ordinal IS NULL
+       OR (r.valid_from_ordinal <= $as_of_ordinal
+           AND (r.valid_to_ordinal IS NULL OR $as_of_ordinal < r.valid_to_ordinal)))
+  AND (NOT $exclude_pending OR coalesce(r.pending_validation, false) = false)
+  AND ($include_archived_peer OR peer.archived_at IS NULL)
+WITH eid, r, a, peer
+ORDER BY eid, r.confidence DESC, r.predicate ASC
+WITH eid, collect(r)[0..$limit] AS rs, collect(a)[0..$limit] AS anchors,
+     collect(peer)[0..$limit] AS peers
+WITH eid, rs, anchors, peers, range(0, size(rs) - 1) AS idxs
+UNWIND idxs AS i
+RETURN eid AS anchor_id,
+       properties(rs[i]) AS rel,
+       properties(anchors[i]) AS anchor_props,
+       properties(peers[i]) AS peer_props
+"""
+
+
+async def find_relations_for_entities(
+    session: CypherSession,
+    *,
+    user_id: str,
+    entity_ids: list[str],
+    project_id: str | None = None,
+    min_confidence: float = 0.8,
+    exclude_pending: bool = True,
+    include_archived_peer: bool = False,
+    as_of_ordinal: int | None = None,
+    limit: int = 100,
+) -> dict[str, list[Relation]]:
+    """Batch 1-hop BOTH-direction read for several entities — ONE round trip.
+
+    Returns `{entity_id: top-N edges}` with the SAME per-entity filters,
+    ranking and cap semantics as looping `find_relations_for_entity` (both
+    directions, confidence >= min, valid_until IS NULL, pending excluded,
+    archived peers excluded, per-entity `limit`), keyed by the requested id;
+    every requested id is present (empty list = no live edges), so a caller
+    cannot confuse "no edges" with a dropped row. Duplicate ids are read once.
+
+    `as_of_ordinal` (plan T18) reads the edges that were true AT a story
+    position with the same half-open convention as the singular read;
+    positionless edges are EXCLUDED by an as-of read for the same reason.
+    """
+    if not entity_ids:
+        return {}
+    if min_confidence < 0.0 or min_confidence > 1.0:
+        raise ValueError(
+            f"min_confidence must be in [0,1], got {min_confidence}"
+        )
+    if limit <= 0:
+        raise ValueError(f"limit must be positive, got {limit}")
+    for eid in entity_ids:
+        if not isinstance(eid, str) or not eid:
+            raise ValueError(
+                "entity_ids must be non-empty strings, got "
+                f"{eid!r} — the singular read raises for the same input"
+            )
+    # Dedup preserving order: a repeated id is one lookup, not two.
+    ordered: list[str] = list(dict.fromkeys(entity_ids))
+    result = await run_read(
+        session,
+        _FIND_RELATIONS_FOR_ENTITIES_CYPHER,
+        user_id=user_id,
+        entity_ids=ordered,
+        project_id=project_id,
+        min_confidence=min_confidence,
+        exclude_pending=exclude_pending,
+        include_archived_peer=include_archived_peer,
+        as_of_ordinal=as_of_ordinal,
+        limit=limit,
+    )
+    out: dict[str, list[Relation]] = {eid: [] for eid in ordered}
+    async for record in result:
+        rel_props = dict(record["rel"])
+        anchor_props = dict(record["anchor_props"])
+        peer_props = dict(record["peer_props"])
+        # Re-orient the undirected match: the relation's OWN subject_id tells
+        # which endpoint dict is the subject. (anchor_props["id"] == the
+        # requested anchor id, so this is exact, not heuristic.)
+        if rel_props.get("subject_id") == record["anchor_id"]:
+            subject, object_ = anchor_props, peer_props
+        else:
+            subject, object_ = peer_props, anchor_props
+        out[record["anchor_id"]].append(
+            _edge_props_to_relation(
+                rel_props=rel_props,
+                subject=subject,
+                object_=object_,
+            )
+        )
+    return out
 
 
 # ── find_relations_2hop ───────────────────────────────────────────────

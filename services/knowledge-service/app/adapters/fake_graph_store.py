@@ -164,6 +164,34 @@ class FakeGraphStore:
             out.append(e)
         return out
 
+    async def resolve_entities_by_names(
+        self,
+        *,
+        user_id: str,
+        project_id: str | None,
+        names: list[str],
+        include_archived: bool = False,
+        exclude_project_ids: list[str] | None = None,
+    ) -> dict[str, Entity | None]:
+        """Batch best-match per name — the `[0]` element `find_entities_by_name`
+        ranks first, keyed by the requested name (None = miss).
+
+        The fake loops the singular read: in memory that IS one operation —
+        there is no round trip to batch. What must agree with the real
+        adapters is the RESULT SHAPE and the per-name best-match ranking, so
+        every bridge/selector test leaning on this double encodes the same
+        contract the Neo4j query implements.
+        """
+        out: dict[str, Entity | None] = {}
+        for name in names:
+            matches = await self.find_entities_by_name(
+                user_id=user_id, project_id=project_id, name=name,
+                include_archived=include_archived,
+                exclude_project_ids=exclude_project_ids,
+            )
+            out[name] = matches[0] if matches else None
+        return out
+
     async def neighborhood(
         self,
         *,
@@ -662,6 +690,27 @@ class FakeGraphStore:
             out.append(r)
         out.sort(key=lambda r: (-r.confidence, r.predicate))
         return out[:limit]
+
+    async def relations_for_entities(
+        self,
+        *,
+        user_id: str,
+        entity_ids: list[str],
+        project_id: str | None = None,
+        min_confidence: float = 0.8,
+        as_of: int | None = None,
+        limit: int = 100,
+    ) -> dict[str, list[Relation]]:
+        """Batch BOTH-direction read, per-entity capped — the fake loops the
+        singular read (in memory that is one operation; see
+        `resolve_entities_by_names` for why the shape is what must agree)."""
+        out: dict[str, list[Relation]] = {}
+        for eid in entity_ids:
+            out[eid] = await self.relations_for(
+                user_id=user_id, entity_id=eid, project_id=project_id,
+                min_confidence=min_confidence, as_of=as_of, limit=limit,
+            )
+        return out
 
     # ── status ───────────────────────────────────────────────────────
 

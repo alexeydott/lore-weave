@@ -102,6 +102,38 @@ class GraphStore(Protocol):
         entity the author archived."""
         ...
 
+    async def resolve_entities_by_names(
+        self,
+        *,
+        user_id: str,
+        project_id: str | None,
+        names: list[str],
+        include_archived: bool = False,
+        exclude_project_ids: list[str] | None = None,
+    ) -> dict[str, Entity | None]:
+        """Batch name resolution — the BEST `find_entities_by_name` match per name,
+        for the whole pool in one store round trip.
+
+        2026-11-30 (G2): added for the Mode 3 M1a passage→graph bridge, whose
+        per-candidate resolve loop measured 40 SEQUENTIAL lookups against a
+        0.3s per-turn budget — 737ms warm, 16.7s on a cold page cache — and
+        timed out every turn (the "Mode 3 M1a passage→graph bridge timeout"
+        log that degraded canon grounding). Each alias-armed name lookup is a
+        full label scan (the `$name IN e.aliases` arm is unindexable), so the
+        batching is not a nicety; it is the difference between the feature
+        running and the feature being off.
+
+        Contract: `{requested name: best match or None}` — the same `[0]`
+        element `find_entities_by_name` would rank first (anchored above
+        discovered, then confidence, then name), every requested name present
+        in the dict so a miss is distinguishable from a dropped row. Same
+        predicates as the singular read: archived excluded by default, alias
+        matching on the RAW display name, canonical matching on the
+        canonicalized form. A caller that needs the full ranked candidate list
+        keeps using `find_entities_by_name`.
+        """
+        ...
+
     async def neighborhood(
         self,
         *,
@@ -197,6 +229,36 @@ class GraphStore(Protocol):
         edge (`valid_from_ordinal IS NULL`) is EXCLUDED** by an as-of read: it cannot be
         placed on the axis, and including it would silently mix untimed legacy data into an
         answer whose entire value is that it is timed.
+        """
+        ...
+
+    async def relations_for_entities(
+        self,
+        *,
+        user_id: str,
+        entity_ids: list[str],
+        project_id: str | None = None,
+        min_confidence: float = 0.8,
+        as_of: int | None = None,
+        limit: int = 100,
+    ) -> dict[str, list[Relation]]:
+        """Batch 1-hop read for several entities — BOTH directions, per-entity top-`limit`,
+        one store round trip.
+
+        2026-11-30 (G2): added alongside `resolve_entities_by_names` for the
+        same M1a bridge — its second stage looped `relations_for` per resolved
+        anchor (6 measured round trips, 220ms warm) inside the same 0.3s
+        budget.
+
+        Contract: `{entity_id: edges}` with the SAME filters, ranking and cap
+        semantics as looping `relations_for` with `direction="both"` — the
+        singular read's `ORDER BY confidence DESC, predicate ASC` applied per
+        entity, capped at `limit` per entity (what LIMIT does for one entity,
+        per group here). Every requested id is present (empty list = no live
+        edges) so a miss is distinguishable from a dropped row. The as-of
+        window is `relations_for`'s, not a second one — half-open,
+        positionless EXCLUDED — because one definition is the whole point of
+        having it.
         """
         ...
 
