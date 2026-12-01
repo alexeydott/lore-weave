@@ -4,7 +4,7 @@ import { test, expect } from './helpers/dev-session';
 // CI (SwiftShader readback of the full tilemap on a 4-vCPU runner — two
 // bake runs failed identically at the default 30s). Give every test in
 // this file a 120s budget; locally the same capture takes ~2s.
-test.setTimeout(120_000);
+test.setTimeout(180_000);
 
 // TMP-Q6 chunk C — Playwright visual regression baseline for the
 // MetadataPanel `DecorationFamilyBreakdown` section.

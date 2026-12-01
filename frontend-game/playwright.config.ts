@@ -30,7 +30,10 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // 2026-12-01: 2 — the blocking backend smoke must survive a single slow-
+    // runner spike (round 46558027755: both attempts of one test hit the
+    // 120s budget on a loaded 4-vCPU runner; zero code changes vs green).
+    retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? 'github' : 'list',
 
   use: {
