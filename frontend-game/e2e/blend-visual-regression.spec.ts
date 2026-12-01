@@ -34,10 +34,6 @@ test.setTimeout(120_000);
 // Skip strategy mirrors blend-calibration.spec.ts: probe /livez first.
 
 const SCREENSHOT_OPTS = {
-  // 2026-12-01: per-ASSERTION capture timeout — the default 30s is the
-  // slow step under software-GL on the runner (element-stability wait +
-  // SwiftShader readback). The test-level 120s budget does not lift it.
-  timeout: 90_000,
   // Allow up to 2% pixel diff to absorb headless WebGL driver noise.
   // Calibrated during chunk-C VERIFY: Stage-2 in headless chromium
   // renders at ~9fps with software rasterisation, so back-to-back
@@ -48,7 +44,10 @@ const SCREENSHOT_OPTS = {
   // for Playwright's stability checker to find two consecutive
   // identical frames. Default is 5s which is shorter than the
   // ~110ms-per-frame headless render rate × the retry budget.
-  timeout: 30_000,
+  // 2026-12-01: 30s lost on the runner — the stability wait plus the
+  // SwiftShader readback blow past it under load (bake#5 still failed at
+  // 30s; this key was silently overriding the raised value before).
+  timeout: 90_000,
   // Disable CSS animations (HUD pulse, etc.) — doesn't affect WebGL
   // canvas but keeps overlay state stable.
   animations: 'disabled' as const,
