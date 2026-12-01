@@ -161,11 +161,15 @@ parked in its own tier and is deliberately NOT in this ranking):**
    outbox way, with emit-assertion tests (`TestPatchAttributeValue_EmitsUserEntityUpdated`).
    DEFERRED row 043 discharged as ADDRESSED (`f8f7a2385`). LESSON recorded: a grep hit's
    enclosing function must be verified before declaring a site broken.
-2. **DEFERRED 163 (3) — the spend guardrail is disarmed.** The live
-   `usage-billing` container runs `GUARDRAIL_DEFAULT_DAILY/MONTHLY_USD=99000000` (verified via
-   printenv) — the 402 brake can never fire. Arming is now safe (163-1 fixed local pricing);
-   the cap NUMBER is the owner's call (asked 2026-11-28, no answer yet — NOT armed without
-   one), the wiring is the fix.
+2. ~~DEFERRED 163 (3) — the spend guardrail is disarmed.~~ **ARMED 2026-12-01.** The owner
+   chose **$50/month**; the daily window mirrors it (a day cannot outspend the month;
+   tighter-window-wins is test-covered). Live-verified on the recreated container: reserve
+   $51 → **HTTP 402 INSUFFICIENT_BUDGET**, reserve $0.01 → 200. Shipped in `infra/.env`
+   (untracked) + `infra/.env.example` with the dated rationale. NUANCE recorded in DEFERRED:
+   per-user `spend_guardrails` rows are seeded from the env default at first reserve — an env
+   change alone does not re-arm existing users; the two stale $99M rows got a one-shot UPDATE.
+   With this, **Tier 1 is EMPTY** — every bug from the 2026-11-28 ranking is fixed or
+   discharged.
 3. ~~DEFERRED 163 (4) — token capture missing for `text-embedding-bge-m3`.~~ **FIXED
    2026-11-30** (`767efc80a`): root cause = LM Studio answers `usage.prompt_tokens: 0` for
    `/v1/embeddings` (live-verified LE-059b) — the capture chain was already faithful (8262/8262
