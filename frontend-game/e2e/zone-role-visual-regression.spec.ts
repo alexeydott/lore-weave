@@ -26,6 +26,10 @@ test.setTimeout(120_000);
 // BEFORE Playwright bakes a bad PNG.
 
 const SCREENSHOT_OPTS = {
+  // 2026-12-01: per-ASSERTION capture timeout — the default 30s is the
+  // slow step under software-GL on the runner (element-stability wait +
+  // SwiftShader readback). The test-level 120s budget does not lift it.
+  timeout: 90_000,
   // Same calibration as TMP-Q3+Q4 chunk-C goldens: 2% pixel diff
   // tolerance absorbs headless software-WebGL float-precision drift;
   // 30s timeout gives the stability checker time to find two

@@ -34,6 +34,10 @@ test.setTimeout(120_000);
 // Skip strategy mirrors blend-calibration.spec.ts: probe /livez first.
 
 const SCREENSHOT_OPTS = {
+  // 2026-12-01: per-ASSERTION capture timeout — the default 30s is the
+  // slow step under software-GL on the runner (element-stability wait +
+  // SwiftShader readback). The test-level 120s budget does not lift it.
+  timeout: 90_000,
   // Allow up to 2% pixel diff to absorb headless WebGL driver noise.
   // Calibrated during chunk-C VERIFY: Stage-2 in headless chromium
   // renders at ~9fps with software rasterisation, so back-to-back

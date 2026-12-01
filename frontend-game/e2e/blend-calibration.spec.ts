@@ -1,5 +1,9 @@
 import { test, expect } from './helpers/dev-session';
 
+// 2026-12-01 — UI toggling + two captures under software-GL on the runner
+// blow the default 30s test timeout (observed in CI). 90s budget.
+test.setTimeout(90_000);
+
 // TMP-Q3 chunk A LOW-2 fix — empirical visual calibration for the
 // Stage-1 Blur defaults. Captures two screenshots of the foundation
 // tilemap (blend ON vs OFF) and asserts the rendered bytes DIFFER.
