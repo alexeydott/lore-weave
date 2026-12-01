@@ -104,6 +104,30 @@ The fork's main accumulated every upstream branch carrying unmerged work:
 | `feat/on-prem-single-port` (runtime code) | **NOT MERGED — deliberate** (the single-port overlay architecture was rejected), **but its shared-code SECURITY half was extracted and merged** (2026-11-28, `2f744c253` + `21fc92a1c`: internal-endpoint auth gates, stream tickets, private-media mode, per-IP limiter, CORS allowlist, WS/SSE token hygiene — 48 files, skipped: overlay runtime, S11 mTLS machinery, the duplicate BFF limiter). The remaining unmerged delta is overlay-only by classification. |
 | everything else (`release/v0.1.0`, `feat/frontend-tools-mcp-migration`, `feat/game-logic`, `refactor/*`, `feature/human-sim-remediation`, stale dependabot) | ahead=0 of upstream/main — already on the fork via upstream syncs; the stale dependabot bases are superseded by the fork's own dep management. |
 
+**Re-audit 2026-12-01 (fork main 543 ahead / 0 behind upstream/main) — every branch re-verified:**
+
+- Regenerated dependabot groups with EMPTY deltas vs fork main (branch tree ==
+  its merge-base tree → ancestors, nothing of their own): `piikms/go-minor-patch-bbe24380a8`,
+  `lore-enrichment-service/python-json-logger`, `chat-service/json-repair-gte-0.63.2`,
+  `cms-frontend/jsdom-30.0.1`, `jsdom-30.0.1`.
+- `dependabot/github_actions/actions-all-c30a0576e3` — **SUPERSEDED**: all seven
+  target workflows on the fork already carry majors ≥ the branch's (checkout v7,
+  setup-python v7, setup-go v7 — several as the fork's deliberate full-SHA pins);
+  the only unmatched delta is `setup-rust-toolchain` v1→v2, held at the v1 SHA by
+  fork stability policy.
+- `dependabot/pip/services/knowledge-service/datasets-5.0.1` — fork already pins
+  exactly `datasets==5.0.1`. SUPERSEDED.
+- `dependabot/pip/infra/mcp-2.0.0` — fork already had `mcp==2.0.0` in
+  `infra/python-constraints.txt`; branch adds nothing. BUT the re-audit exposed a
+  real fork-side gap: that constraints file (COPY'd into SIX service images) still
+  pinned `mcp==2.0.0` — below the `>=2.2` CVE-2026-59951 floor the migration
+  established. RAISED to `mcp>=2.2,<3`; pip dry-run: 2.2+ resolves, `mcp==1.30.0`
+  under the constraints is ResolutionImpossible.
+- `dependabot/npm_and_yarn/frontend/vite-plugin-static-copy-4.1.1` — **MERGED**
+  2026-12-01: fork's frontend was on ^3.4.0; now ^4.1.1, `vite build` green +
+  772 FE tests green. (5.1.2 exists; the branch's ^4.1.1 taken as the faithful
+  integration target.)
+
 ## 6a · Session close 2026-11-28 — what landed, what remains
 
 Everything above is per-topic; this is the session-level balance.

@@ -1,9 +1,11 @@
 # Runtime dependency constraints for Python services.
 #
-# mcp 2.0 (2026-07-28) is the CURRENT major: `mcp.server.fastmcp` moved to
-# `mcp.server.mcpserver` (MCPServer), and the loreweave_mcp kit + all six
-# Python provider services were migrated onto it on branch p3/mcp2. The
-# services now REQUIRE >=2, so a clean rebuild must never fall back to 1.x
-# (whose FastMCP class is gone from this codebase's imports).
+# mcp 2.x: `mcp.server.fastmcp` moved to `mcp.server.mcpserver` (MCPServer),
+# and the loreweave_mcp kit + all six Python provider services were migrated
+# onto it on branch p3/mcp2, then the whole fleet moved to the 2.2+ line
+# (ed004ccd4, pins `>=2.2,<3` — the floor closes CVE-2026-59951, fixed in
+# 2.2). A clean rebuild must never land on 1.x (whose FastMCP class is gone
+# from this codebase's imports) nor on <2.2 (the CVE window).
 # 1.30.0 (2026-10-24, CVE-2026-59951) was the last 1.x this fleet ran.
-mcp==2.0.0
+mcp>=2.2,<3
+
