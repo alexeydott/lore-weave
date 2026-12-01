@@ -189,9 +189,11 @@ parked in its own tier and is deliberately NOT in this ranking):**
    measured cadence); the otel/url playbook applies each time.
 9. **TS 7 ×6** (§5) — blocked on ts-jest/@nestjs/cli support; cms-frontend and poc pilot it.
 10. **spec-16 editor retirement** (§2) — blocked on `D-STUDIO-MOBILE-SHELL`, a PO decision.
-11. **Studio session smokes** (§2) + **CI-visual-goldens rebake** (DEFERRED.md) +
-    **T8/T17 e2e evidence** (§3) — all TEST/EVIDENCE work: parked by request, taken when the
-    PO wants acceptance evidence. NEW PARKED (2026-11-30, found during the 043 discharge):
+11. **Studio session smokes** (§2) + **T8/T17 e2e evidence** (§3) — all TEST/EVIDENCE work: parked by request, taken when the
+    PO wants acceptance evidence. ~~CI-visual-goldens rebake~~ — **DONE 2026-12-01**: the
+    backend-smoke job's real gates were found (CORS 5174/5176, RequireAuth, fail-closed session
+    wipe, the screenshot's own 30s timeout) and fixed; goldens rebaked on the runner; the job is
+    BLOCKING and green (46556361102). NEW PARKED (2026-11-30, found during the 043 discharge):
     glossary-service `TestSystemAttrDescriptions_SeedsDescriptionsAndRefreshesHash` is RED AT
     BASE — the Seed now ships 103 system_attributes with 100 descriptions pre-filled, so the
     test's "93 empty pre-migration" premise can never hold; what the test should pin now is a

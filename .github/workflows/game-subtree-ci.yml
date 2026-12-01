@@ -135,18 +135,17 @@ jobs:
   frontend-game-e2e-with-backend:
     name: frontend-game backend smoke (AC-DECO-8 + AC-BIOME-8 + visual goldens)
     runs-on: ubuntu-latest
-    # 2026-11-28 (coordinator): this job arrived with the decoration-family
-    # merge and had NEVER executed anywhere (upstream's own tree never ran
-    # it on this shape either). First CI run: the blend-FPS probe cannot
-    # see the game canvas in the runner's chromium-headless-shell (no
-    # WebGL path proven) and the PNG goldens were baked against UPSTREAM's
-    # MetadataPanel, which lacks this fork's TreasureBreakdown section —
-    # so both failure classes are environmental, not regressions this
-    # fork introduced. Advisory (continue-on-error) until the goldens are
-    # rebaked against THIS fork's UI via the visual-snapshots-bake
-    # workflow and the canvas path is proven in CI. Tracked:
-    # docs/deferred/DEFERRED.md (CI-visual-goldens row).
-    continue-on-error: true
+    # 2026-11-28 → 2026-12-01: this job arrived with the decoration-family
+    # merge, never passed anywhere, and ran ADVISORY (continue-on-error) for
+    # three days. The 2026-11-28 note blamed an unproven WebGL path and
+    # upstream-baked goldens; the actual gates (found 2026-11-30/12-01) were:
+    # a stale CORS default (5174 vs the game's 5176), the lw_auth RequireAuth
+    # gate, the fail-closed session wipe in authedJson, and the canvas
+    # screenshot's own 30s timeout under software GL — fixed in 84b025970,
+    # 5c99810e1 and ccc18e982; linux goldens rebaked on the runner
+    # (a4d55b6cc, f0e596bb5). FIRST FULLY GREEN RUN: 46556361102
+    # (15351ba86). The job is BLOCKING as of this commit. History:
+    # docs/deferred/DEFERRED.md (CI-visual-goldens row, discharged).
     # Fork policy: pin every action to a full SHA (same pins the sibling
     # jobs in this workflow already carry) + explicit job timeout.
     timeout-minutes: 60
