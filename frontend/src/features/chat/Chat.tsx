@@ -7,6 +7,7 @@ import { ChatEmptyState } from './components/ChatEmptyState';
 import { SessionSwitcher } from './components/SessionSwitcher';
 import { useEmbeddedChatBinding } from './useEmbeddedChatBinding';
 import { useAssistantAutoSession } from './useAssistantAutoSession';
+import { embeddedAutoSelectAllowed } from './lib/embeddedAutoSelect';
 import { useGlossaryDisplayLanguage } from '@/features/glossary/hooks/useGlossaryDisplayLanguage';
 
 interface ChatProps {
@@ -108,14 +109,24 @@ function EmbeddedChat({ bookId, actionBar, className, composeMode, sessionKind }
   // visit. Auto-select the most recent session once the list loads (the list
   // is newest-first). Book-scoped bindings keep their own flow — a binding
   // that NEEDS a new session must not silently adopt an old one.
+  //
+  // `needsNewSession` is only the binding hook's FINAL answer, delivered
+  // asynchronously (project lookup + a book-scoped list fetch); until then it
+  // is a stale `false`. So for a book-scoped panel this effect must not select
+  // at all: on 2026-12-05 a fresh book's studio selected `sessions[0]` on that
+  // stale flag — the user's most-recent session of ANOTHER book — and the hook's
+  // project-bind step then re-pointed that session at the new book. The hook
+  // already covers every book-scoped case (book_id / project_id match → direct
+  // book_id fetch → else "needs a new session").
   const autoSelectedRef = useRef(false);
   useEffect(() => {
     if (autoSelectedRef.current || sessionsLoading || activeSession) return;
     // Wait for the list BEFORE arming the one-shot (see ChatPage twin).
     if (!sessions.length) return;
+    if (!embeddedAutoSelectAllowed(bookId, needsNewSession)) return;
     autoSelectedRef.current = true;
-    if (!needsNewSession) selectSession(sessions[0]);
-  }, [sessions, sessionsLoading, activeSession, needsNewSession, selectSession]);
+    selectSession(sessions[0]);
+  }, [sessions, sessionsLoading, activeSession, needsNewSession, selectSession, bookId]);
 
   // F-QC-1 — the diary assistant auto-creates its session (default model, book-bound) instead of greeting
   // the user with the generic new-chat dialog. suppressGenericDialog is true while the assistant owns the

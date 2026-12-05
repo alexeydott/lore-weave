@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor, act } from '@testing-library/react';
 import type { ChatSession } from '../types';
 
 // ARCH-1 C5 — the editor AI panel binding logic: resolve the book's project,
@@ -160,6 +160,41 @@ describe('useEmbeddedChatBinding', () => {
     // give effects a tick
     await waitFor(() => expect(listProjectsMock).toHaveBeenCalled());
     expect(patchSessionMock).not.toHaveBeenCalled();
+  });
+
+  it('NEVER re-tags a session that belongs to ANOTHER book (cross-book corruption guard)', async () => {
+    // 2026-12-05, live: a fresh book's studio adopted the previous book's
+    // most-recent session (the embedded auto-select raced this hook), and this
+    // bind step then patched that foreign session's project_id to the new book
+    // — the other book's chat silently lost its memory scope. book_id is the
+    // ownership fact: a session bound elsewhere is not ours to move.
+    listProjectsMock.mockResolvedValue({ items: [{ project_id: 'proj-9' }] });
+    patchSessionMock.mockResolvedValue(makeSession({ project_id: 'proj-9' }));
+    const foreign = makeSession({ session_id: 's-foreign', book_id: 'book-OTHER', project_id: 'proj-OTHER' });
+    const d = deps({ activeSession: foreign });
+
+    renderHook(() => useEmbeddedChatBinding(d));
+
+    await waitFor(() => expect(listProjectsMock).toHaveBeenCalled());
+    // let every effect (and its microtasks) settle before asserting the negative
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    });
+    expect(patchSessionMock).not.toHaveBeenCalled();
+    expect(d.updateActiveSession).not.toHaveBeenCalled();
+  });
+
+  it('still binds a session of THIS book that is not yet bound to the project', async () => {
+    listProjectsMock.mockResolvedValue({ items: [{ project_id: 'proj-9' }] });
+    patchSessionMock.mockResolvedValue(makeSession({ session_id: 's-mine', book_id: 'book-1', project_id: 'proj-9' }));
+    const mine = makeSession({ session_id: 's-mine', book_id: 'book-1', project_id: null });
+    const d = deps({ activeSession: mine });
+
+    renderHook(() => useEmbeddedChatBinding(d));
+
+    await waitFor(() =>
+      expect(patchSessionMock).toHaveBeenCalledWith('tok-test', 's-mine', { project_id: 'proj-9' }),
+    );
   });
 
   it('degrades to no-project (null) when the book has no knowledge project', async () => {

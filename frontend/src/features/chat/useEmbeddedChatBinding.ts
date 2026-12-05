@@ -126,6 +126,14 @@ export function useEmbeddedChatBinding({
   // 3. Bind a newly-active session to the book's project.
   useEffect(() => {
     if (!accessToken || !activeSession || !projectId) return;
+    // A session bound to ANOTHER book is never ours to re-tag. `book_id` is the
+    // ownership fact: the embedded auto-select used to race this hook (step 2
+    // answers asynchronously) and make the user's most-recent session — of any
+    // book — active in a fresh book's studio, and this patch then re-pointed
+    // that session's project at the current book, silently corrupting the other
+    // book's chat (found live 2026-12-05). Only an unbound session, or one
+    // already on this book, may be bound to this book's project.
+    if (bookId && activeSession.book_id && activeSession.book_id !== bookId) return;
     if (activeSession.project_id === projectId) {
       if (needsNewSession) setNeedsNewSession(false);
       return;
@@ -138,7 +146,7 @@ export function useEmbeddedChatBinding({
         // Surface it so the user understands why the assistant lacks book lore.
         toast.warning("Couldn't link this chat to the book's memory — replies may lack book context.");
       });
-  }, [accessToken, activeSession, projectId, needsNewSession, updateActiveSession]);
+  }, [accessToken, activeSession, projectId, needsNewSession, updateActiveSession, bookId]);
 
   return { projectId, needsNewSession };
 }
