@@ -131,13 +131,27 @@ pin_isolated_shard() {
 shard_own_cpu() { docker stats --no-stream --format '{{.CPUPerc}}|{{.BlockIO}}|{{.MemUsage}}' "$ISO_C" 2>/dev/null || echo "n/a|n/a|n/a"; }
 
 wait_healthy() { # container...
-  local c  # local — bash dynamic scope would otherwise leak this into a caller's `c`
+  local c ok  # local — bash dynamic scope would otherwise leak these into a caller's vars
   for c in "$@"; do
+    ok=0
     for _ in $(seq 1 60); do
-      docker exec "$c" pg_isready -U "$PG_USER" >/dev/null 2>&1 && break
+      # Probe TCP, NOT the default unix socket. On a FRESH volume the postgres
+      # entrypoint first runs a transient init server bound to the socket only
+      # (listen_addresses=''), which answers "ready" to a socket probe and is
+      # then torn down for the real one — so a single socket success is not
+      # readiness. Nightly 2026-12-03 hit exactly that: the loop broke on the
+      # init server, the re-check a moment later failed, NOTRUN 1.5 s after the
+      # containers started. The TCP listener exists only once the REAL server
+      # is up, and two consecutive successes close the remaining flip window.
+      if docker exec "$c" pg_isready -h 127.0.0.1 -U "$PG_USER" >/dev/null 2>&1; then
+        ok=$((ok + 1))
+        [ "$ok" -ge 2 ] && break
+      else
+        ok=0
+      fi
       sleep 1
     done
-    docker exec "$c" pg_isready -U "$PG_USER" >/dev/null 2>&1 || notrun "shard ${c} never became ready"
+    [ "$ok" -ge 2 ] || notrun "shard ${c} never became ready (no stable TCP pg_isready in 60s)"
   done
 }
 

@@ -47,7 +47,12 @@ x-shard-pg: &shard-pg
     - -c
     - max_wal_size=4GB
   healthcheck:
-    test: ["CMD-SHELL", "pg_isready -U foundation"]
+    # TCP, not the default unix socket: on a FRESH volume the entrypoint first
+    # runs a transient init server on the socket only, which answers a socket
+    # probe and is then torn down — the health state flips during init. The TCP
+    # listener exists only once the real server is up (same fix as
+    # scripts/perf/scale-rig.sh wait_healthy; nightly 2026-12-03).
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U foundation"]
     interval: 5s
     retries: 15
   networks: [scale-net]

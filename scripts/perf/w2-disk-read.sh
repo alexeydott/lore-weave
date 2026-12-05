@@ -14,8 +14,21 @@
 # Linux runner is where this executes. Uses a throwaway --memory-capped alpine+fio
 # container (only the docker host is required, not the scale rig).
 #
-# Verdict: NOTRUN(2) non-Linux / no docker; FAIL(1) the big-dataset reads were NOT
-# slower than the cached small-dataset (cache not the bound / vacuous); PASS(0).
+# The cache state is EXPLICIT (rewritten 2026-12-05 after two red nightlies on an
+# unchanged HEAD). fio's default invalidate=1 drops the file from the page cache
+# before every job, so the old "cached" run was really "cold, warming up for 8 s":
+# on a host where that warm-up does not take (12-04: small=7717 / big=7592 IOPS —
+# the cache never paid off) both numbers collapse to disk speed and the drill
+# FAILED on the ENVIRONMENT, not on a violation. Now each dataset is read twice in
+# ONE container: COLD (fio default, cache dropped) and WARM (the file is read once
+# to prime the cache as far as the cap allows, then fio invalidate=0).
+#
+# Verdict: NOTRUN(2) non-Linux / no docker / fio mute / docker did not apply the
+# cap inside the container / page-cache hits are not materially faster than disk
+# reads on this host (the premise does not hold — nothing was measured).
+# FAIL(1): the premise held AND the cap is in force, yet the >cap dataset still
+# read at >= half the cached small-dataset rate (cache not the bound / vacuous).
+# PASS(0): dataset>RAM random-read thrashes.
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 
@@ -32,22 +45,47 @@ fail()   { log "FAIL: $*"; exit 1; }
 
 linux_ok() { [ "$(uname -s 2>/dev/null)" = "Linux" ]; }
 
-# Run fio random-read of a <sizeMB> file inside a --memory=<MEM> container; print
-# read IOPS. Uses fio's JSON output (robust) instead of the terse field index,
-# which varies by terse version — grep the read.iops number out of the JSON.
-fio_iops() { # sizeMB
+# docker --memory syntax as used here (256m / 1g / plain bytes) → bytes.
+mem_bytes() {
+  case "$1" in
+    *[mM]) echo $(( ${1%[mM]} * 1048576 )) ;;
+    *[gG]) echo $(( ${1%[gG]} * 1073741824 )) ;;
+    *)     echo "$1" ;;
+  esac
+}
+
+# One --memory=$MEM alpine+fio container per dataset; prints three lines:
+#   CG <bytes>   the cgroup limit the container really runs under (cgroup v2
+#                memory.max / v1 memory.limit_in_bytes; "max" = uncapped)
+#   COLD <iops>  randread with fio's default invalidate=1 → the disk baseline
+#   WARM <iops>  `cat ds > /dev/null` first (pages charged to this cgroup; the
+#                >cap dataset is evicted down to the cap as it is read), then
+#                randread with --invalidate=0 → whatever the cache can serve
+# IOPS comes from fio's JSON (the terse field index varies by fio version).
+probe() { # sizeMB
   local size="$1"
   docker run --rm --memory="$MEM" --memory-swap="$MEM" "$IMG" sh -c "
     set -e
     apk add --no-cache fio >/dev/null 2>&1
     cd /tmp
     fio --name=prep --rw=write --bs=1m --size=${size}m --filename=ds --end_fsync=1 >/dev/null 2>&1
-    # Random-read the dataset; with --memory=${MEM} a >cap file can't be cached.
-    fio --name=randread --rw=randread --bs=4k --size=${size}m --filename=ds \
-        --runtime=8 --time_based --direct=0 --output-format=json 2>/dev/null \
-      | tr -d ' ' | grep -m1 '\"iops\":' | sed 's/.*\"iops\":\([0-9.]*\).*/\1/'
+    iops() { fio --name=randread --rw=randread --bs=4k --size=${size}m --filename=ds \
+               --runtime=8 --time_based --direct=0 --output-format=json \"\$@\" 2>/dev/null \
+             | tr -d ' ' | grep -m1 '\"iops\":' | sed 's/.*\"iops\":\([0-9.]*\).*/\1/'; }
+    cg=max
+    if [ -r /sys/fs/cgroup/memory.max ]; then cg=\$(cat /sys/fs/cgroup/memory.max)
+    elif [ -r /sys/fs/cgroup/memory/memory.limit_in_bytes ]; then cg=\$(cat /sys/fs/cgroup/memory/memory.limit_in_bytes)
+    fi
+    echo \"CG \$cg\"
+    echo \"COLD \$(iops)\"
+    cat ds > /dev/null
+    echo \"WARM \$(iops --invalidate=0)\"
   "
 }
+
+field() { printf '%s\n' "$1" | awk -v k="$2" '$1==k{print $2}'; }
+# numeric and not above the requested cap (5% slack for cgroup v1 page rounding)
+capped() { case "$1" in ''|max|*[!0-9]*) return 1 ;; esac; [ "$1" -le $(( WANT + WANT / 20 )) ]; }
 
 main() {
   if ! linux_ok; then
@@ -55,17 +93,40 @@ main() {
   fi
   command -v docker >/dev/null 2>&1 || notrun "docker not available"
 
-  log "small dataset (${SMALL}MB < ${MEM} cap) — should be page-cache-served ..."
-  local small_iops; small_iops="$(fio_iops "$SMALL" | tail -1)"
-  log "big dataset (${BIG}MB > ${MEM} cap) — should thrash the disk ..."
-  local big_iops; big_iops="$(fio_iops "$BIG" | tail -1)"
-  [ -n "$small_iops" ] && [ -n "$big_iops" ] || notrun "fio produced no IOPS (image/fio unavailable?)"
+  WANT="$(mem_bytes "$MEM")"
+  log "small dataset (${SMALL}MB < ${MEM} cap): cold, then primed ..."
+  local s; s="$(probe "$SMALL" | tail -3)"
+  log "big dataset (${BIG}MB > ${MEM} cap): cold, then primed (only the cap can stay cached) ..."
+  local b; b="$(probe "$BIG" | tail -3)"
 
-  log "read IOPS: small(cached)=${small_iops} big(thrash)=${big_iops}"
+  local s_cg s_cold s_warm b_cg b_cold b_warm
+  s_cg="$(field "$s" CG)";  s_cold="$(field "$s" COLD)";  s_warm="$(field "$s" WARM)"
+  b_cg="$(field "$b" CG)";  b_cold="$(field "$b" COLD)";  b_warm="$(field "$b" WARM)"
+  local f
+  for f in "$s_cg" "$s_cold" "$s_warm" "$b_cg" "$b_cold" "$b_warm"; do
+    case "$f" in
+      ''|*[!0-9.]*) notrun "probe mute (image/fio/cgroup unavailable?) — small cg='${s_cg}' cold='${s_cold}' warm='${s_warm}'; big cg='${b_cg}' cold='${b_cold}' warm='${b_warm}'" ;;
+    esac
+  done
+
+  log "cgroup memory limit inside the containers: small=${s_cg} big=${b_cg} (requested ${WANT} = --memory=${MEM})"
+  log "read IOPS  small: cold=${s_cold} warm=${s_warm}   big: cold=${b_cold} warm=${b_warm}"
+
+  # Premise 1 — the cap is real: docker must have applied --memory INSIDE the container.
+  capped "$s_cg" && capped "$b_cg" \
+    || notrun "docker did not apply --memory=${MEM} inside the container (limit reported: small=${s_cg} big=${b_cg}) — the page cache cannot be capped on this host"
+
+  # Premise 2 — page-cache hits are visible on this host: the primed small dataset
+  # must read several times faster than the same dataset cold. When it does not,
+  # the host is not serving these reads from a page cache (sandboxed IO, no
+  # effective cache, ...) and no thrash contrast can be measured here.
+  awk -v w="$s_warm" -v c="$s_cold" 'BEGIN{exit !(w >= 4 * c)}' \
+    || notrun "page-cache hits are not materially faster than disk reads on this host (small warm=${s_warm} vs cold=${s_cold} IOPS) — the drill's premise (cache hit vs cache miss) does not hold here"
+
   # The thrash bound: the >cap dataset must read SUBSTANTIALLY slower than the
   # cached one. Require big < small/2 (cache eviction is the real bound).
-  awk -v s="$small_iops" -v b="$big_iops" 'BEGIN{exit !(b < s/2)}' \
-    || fail "big-dataset IOPS (${big_iops}) NOT < half the cached small-dataset IOPS (${small_iops}) — the page cache was not the bound (cap not enforced / vacuous)"
-  log "PASS: dataset>RAM random-read thrashes (IOPS ${big_iops} << cached ${small_iops}) — page-cache eviction is the read bound"
+  awk -v s="$s_warm" -v b="$b_warm" 'BEGIN{exit !(b < s/2)}' \
+    || fail "big-dataset warm IOPS (${b_warm}) NOT < half the cached small-dataset IOPS (${s_warm}) — the cap (${MEM}) is in force and the cache works, yet the >cap dataset was not disk-bound (cap not constraining the page cache / vacuous)"
+  log "PASS: dataset>RAM random-read thrashes (warm IOPS ${b_warm} << cached ${s_warm}; disk baseline small cold=${s_cold}) — page-cache eviction is the read bound"
 }
 main "$@"
