@@ -231,6 +231,66 @@ parked in its own tier and is deliberately NOT in this ranking):**
 
 ---
 
+## 6b · Session close 2026-12-05 — visual pass, nightly S12, an embedded-chat bug
+
+Scope: a browser pass through the author's main path (create book, import chapters,
+glossary extraction, co-author chat) in the Russian UI, the nightly S12 NOTRUN, and
+CI green on `03359a949` as the base. The findings and the deferred tail are recorded
+under the same date in `docs/deferred/DEFERRED.md`.
+
+**Landed:**
+
+- **A data-corruption bug in the embedded co-author chat — found by the pass itself
+  and fixed the same session.** Opening the panel inside a book selected the
+  account's most recent session even when it belonged to another book, and the
+  binding effect then re-tagged it. Auto-select is now refused inside a book and
+  the binding skips sessions tagged with a different `book_id`; both are pinned by
+  tests and were re-verified live on the rebuilt bundle.
+- **The frontend image is buildable again, and CI now notices when it would not
+  be.** A package.json bump on 2026-12-01 (`38fcc4c55`) left the lockfile behind,
+  so the Dockerfile's `npm ci` refused every build for four days while all
+  workflows stayed green. The lockfile is regenerated and a new blocking workflow,
+  `lockfile-sync`, validates every standalone lockfile on each push.
+- **Nightly S12 NOTRUN (2026-12-03): two root causes fixed.** The scale rig
+  trusted the postgres image's transient init server; it now waits for a stable
+  TCP-ready signal or declares NOTRUN with a reason. The W2 disk-read probe read
+  the page cache's contrast as its verdict; it now measures its own memory cap,
+  reports NOTRUN when the environment cannot show the contrast, and judges only the
+  big-set-versus-small-set ratio.
+- **Localization sweep on the tested path** — the import dialog, chapter titles
+  from prose-first files, the glossary and entity-editor display layer, extraction
+  and campaign strings, and the co-author chat (English leaks, three-form Russian
+  plurals, UI-language timestamps) across 18 locales. All four i18n gates green.
+- **Small fix:** chapter changes now invalidate the book query too, so a card's
+  chapter count is current without a reload.
+
+**Queue delta, against the tiers in §6a:**
+
+- Tier 1 gained one bug and lost it the same day (the embedded-chat re-binding);
+  it is EMPTY again.
+- New open items are listed in DEFERRED under 2026-12-05: the Russian plural tail
+  (246 of 278 count-keys), browser-locale formatting of dates and numbers (91
+  call sites), the native file input in the New book dialog, Mac shortcut glyphs on
+  every platform, and the "Tasks" naming collision in the sidebar.
+- One more workflow to read in a red CI round: `lockfile-sync` is blocking.
+
+**Lessons worth keeping — each cost time this session:**
+
+- `npm ci --dry-run` is not dry under npm 9.2.0: it removes an existing
+  node_modules before validating the lockfile. Nine directories were emptied on the
+  dev machine and restored with `npm ci`; the CI guard therefore runs on a copy.
+- The served bundle was a week old while every workflow was green. "CI is green"
+  says nothing about an artifact no workflow builds — verify a shipped frontend
+  change by a new literal in the served bundle, never by a build's exit code alone.
+- The first locale batch of this session would have been a red push: 41 plural keys
+  existed in `en` and nowhere else, which `scripts/i18n-completeness-gate.py`
+  refuses. Run the four i18n gates after every locale batch, not only vitest.
+- A local `tsc` that reports "two instances of @types/react" in untouched files is
+  a stale workspace, not a code error — the Docker build's `tsc --noEmit` passed
+  with 0 errors on the same tree.
+
+---
+
 ## 6 · House rules
 
 - New dated plans in this folder need a `Reconciles:` line (enforced by

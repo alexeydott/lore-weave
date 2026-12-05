@@ -371,6 +371,22 @@ manifests, and generated agent skills remain local and are intentionally exclude
 If upstream introduces a merge conflict, the workflow stops without pushing; resolve the conflict
 on `main`, then rerun the workflow.
 
+### Fork status — 2026-12-05
+
+- **CI**: green on `main` at `03359a949`; a new blocking workflow, `lockfile-sync`, joined the
+  push set with this update.
+- **What this fork carries beyond upstream**: the upstream-branch accumulation (§5 of the plans
+  index), the Nest-12 gateway migration, the mcp 2.x migration, the dependency-vulnerability
+  baseline, the nightly-conformance repairs, and the Russian display layer. Upstream `main` has
+  not moved since 2026-09-13; the fork is ahead, not behind.
+- **Latest session**: a browser pass through create book → import chapters → glossary → co-author
+  chat found and fixed a data-corruption bug in the embedded chat, an unbuildable frontend image
+  (lockfile drift since 2026-12-01), two root causes of the nightly S12 NOTRUN, and a batch of
+  localization debts on the tested path.
+- **Open**: the honest backlog, each item with its reason, is in
+  [docs/deferred/DEFERRED.md](docs/deferred/DEFERRED.md); the debt queue and its tiers are in the
+  [plans index](docs/plans/README.md). No known bug is open.
+
 ---
 
 ## Contributing

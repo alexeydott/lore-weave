@@ -298,3 +298,99 @@
 - **Discharge**: the job flipped to BLOCKING once its run came back green —
   46556361102 on `15351ba86`, the first fully-green backend smoke since the
   job existed.
+
+## Visual pass 2026-12-05 — book, chapter import, glossary, co-author (RU UI)
+
+A scripted pass in the in-app browser with live models, on a fresh test book of
+three plain-text chapters: create book, import, glossary extraction (6 kinds,
+3 chapters: 94 found / 63 created / 27 updated / 4 skipped / 0 errors in 2 min 46 s),
+then the co-author chat. The agent answered a question about the book in Russian
+after loading tools and calling `story_search` and `book_read` on its own (25.9 s,
+78 430 input / 819 output tokens) — the whole path works end to end. What the pass
+found splits as follows.
+
+**Fixed in the same session:**
+
+- **The co-author panel re-bound another book's chat session (data corruption).**
+  Opening the panel in book B selected the account's most recent session — even
+  one belonging to book A — and the binding effect then overwrote that session's
+  `project_id` with B's. Reproduced live: one real session of another book was
+  re-tagged during this pass and was repaired with a one-shot `UPDATE` (verified
+  before and after). Fix: auto-select is refused inside a book
+  (`frontend/src/features/chat/lib/embeddedAutoSelect.ts`), and the binding
+  effect skips a session tagged with a different `book_id`
+  (`frontend/src/features/chat/useEmbeddedChatBinding.ts`); both are pinned by
+  tests. Live-verified on the rebuilt bundle: a book without chats shows "no chat
+  selected" plus the new-chat dialog, and the other book's session keeps its
+  project.
+- **The frontend Docker image had been unbuildable since 2026-12-01.** Commit
+  `38fcc4c55` moved `vite-plugin-static-copy` to `^4.1.1` in package.json and
+  left `frontend/package-lock.json` at 3.4.0, so the Dockerfile's `npm ci` refused
+  every build. Nothing in CI installs the frontend (the game workspace is pnpm and
+  the audits only read lockfiles), so every workflow stayed green while the served
+  bundle was a week old. Fix: the lockfile regenerated with the Docker build's own
+  npm (one version changed, 7 lines), plus a new blocking workflow,
+  `.github/workflows/lockfile-sync.yml`, which runs `npm ci --dry-run` on a COPY
+  of each standalone lockfile's two manifests — green on this tree, red on the
+  drifted lockfile, red on an empty list, each proven on the job body itself. The
+  copy is load-bearing: under npm 9.2.0 that same command removes an existing
+  node_modules before validating anything, dry-run or not.
+- **Nightly S12 reported NOTRUN 1.5 s after starting (2026-12-03), for two
+  unrelated reasons.** (1) `scripts/perf/scale-rig.sh` trusted a single
+  `pg_isready` success, which the postgres image's transient init server (unix
+  socket only) also answers, so the rig ran its shard steps against a server that
+  was still restarting. It now requires two consecutive TCP successes within 60 s
+  or declares NOTRUN with a reason; the healthcheck in
+  `infra/scale/docker-compose.scale.yml` agrees with it. (2)
+  `scripts/perf/w2-disk-read.sh` read the page cache's cold/warm contrast as its
+  verdict, so a machine whose cache was already warm could not pass. It now
+  measures the cgroup memory cap itself, reports NOTRUN (environment) when the
+  cap is not applied or the cache contrast is absent, and judges only the
+  big-set-versus-small-set ratio. A scaled-down local run ends PASS.
+- **Localization debts on the tested path** (code plus 18 locales; the four i18n
+  gates and a real i18next resolution probe are green). The chapter-import dialog
+  and its review list were English-only, and a plain-text chapter whose first line
+  is prose was titled with that whole sentence
+  (`frontend/src/components/import/parseChapters.ts`). The glossary kind badge,
+  attribute names, the tag placeholder and the auto-extracted evidence note
+  bypassed the display layer. Extraction progress, duration and token lines, the
+  world-picker placeholder and the campaign-wizard block reasons carried raw
+  English or raw keys. The co-author chat leaked English (the thinking label, the
+  "thought for" label, the empty-chat prompt, the "attached" and "voice" badges),
+  its context chip used one fixed plural per noun where Russian has three forms
+  ("1 skills"), and its timestamps followed the browser's locale instead of the
+  UI language.
+
+**Deferred — found and measured, not fixed, each with what it takes:**
+
+- **Russian plural tail: 246 of 278 count-keys still have no `few`/`many` forms**
+  (32 are covered after this session). Not hand-translated in bulk, because the
+  existing pipeline cannot produce them: `scripts/i18n_translate.py` fills exactly
+  the keys `en` has, and a language's own plural categories have no `en`
+  counterpart — which is why every one of them was missing in the first place.
+  Hand-editing 246 keys would be the drift that pipeline exists to prevent. It
+  takes plural-aware generation (emit the CLDR category keys per locale) plus a
+  ratchet that lists count-keys lacking their categories.
+- **Dates, times and numbers follow the browser locale, not the UI language.**
+  91 `toLocale*String()` calls under `frontend/src` pass no locale, so a Russian
+  reader sees `12/5/2026` and `5:46:19 PM`. Fixed here only for the chat message
+  timestamp and the context chip. It takes one shared formatter bound to the UI
+  language, then a sweep.
+- **The New book dialog still uses a native file input** — its "Choose File / No
+  file chosen" button is browser chrome and never localizes, while the import
+  dialog got a styled dropzone. It takes reusing that dropzone.
+- **Mac shortcut glyphs on every platform** — `⌘P` and `⌘⇧P` are shown on Windows
+  and Linux. It takes a platform-aware shortcut label helper.
+- **Two sidebar entries both read "Tasks" in RU** (campaigns and the jobs feed).
+  A product naming decision, not a bug.
+- **Extraction wizard**: the kind checkboxes have no accessible names, and the
+  "parallel LLM calls = 3" setting looked sequential in the run journal — whether
+  the setting is honoured was not verified.
+- **The studio welcome tab still promises** that panels "will be added one by
+  one" — placeholder copy from before the panel catalog existed.
+- **The new-chat modal covers the "use my default chat model" banner**, so the
+  banner can only be answered once the modal has been dealt with.
+- **Chat metric labels stay technical** (`TTFT 1440ms`, `25.9s`) — developer-facing
+  by design; localize only if the metrics ever leave the metrics view.
+- **`frontend/src/i18n/locales/ms/glossaryEditor.json` is not canonical JSON**
+  (pre-existing): any tool that rewrites it produces a whole-file diff.

@@ -29,11 +29,28 @@ pre-release identifiers, what "release" vs "pre-release" means for this repo, ar
   keeps each run's traces in its own folder, and appends one line per run to
   `frontend/tests/e2e/runs/LEDGER.jsonl`. `scripts/e2e/why-red.py` gathers a failed test's trace,
   service logs, LLM jobs and clock steps with one command. (#288)
+- **A CI check that every npm lockfile still satisfies its package.json** (the `lockfile-sync`
+  workflow). The frontend image installs with `npm ci`, which refuses a drifted lockfile — a drift
+  that used to surface only inside a Docker build, with every other workflow green.
 
 ### Changed
 
 ### Fixed
 
+- **The co-author chat no longer takes over a conversation of another book.** Inside a book's
+  Studio the panel offered the account's most recent conversation even when it belonged to a
+  different book, and re-bound it to the current one.
+- **A plain-text chapter that opens with prose is no longer titled with its whole first sentence**,
+  and a leading chapter number is dropped from imported file names.
+- **More of the author's path is translated in all 18 UI languages**: the chapter-import dialog and
+  its review list, the co-author chat's thinking labels and empty state, extraction progress and
+  results, and the campaign wizard's block reasons. Russian counts use the correct plural forms on
+  that path (book list, import, extraction, chat).
+- **Chat timestamps follow the UI language** instead of the browser's locale.
+- **The frontend Docker image builds again**: the npm lockfile is back in sync with `package.json`;
+  it had drifted since 2026-12-01.
+- **The nightly scale checks report NOTRUN with a reason** instead of failing when a database shard
+  is still starting, or when the host cannot show the page-cache contrast a disk probe assumed.
 - An LM Studio model-load abort ("Engine protocol startup was aborted") is now retried as
   contention and no longer counts toward the provider's circuit breaker. (#286)
 - Every failed upstream attempt is now logged with its error class, so a breaker that opens can be
