@@ -1,0 +1,103 @@
+name: lockfile-sync
+
+# WHY THIS WORKFLOW EXISTS (2026-12-05)
+# ------------------------------------
+# `frontend/` ships ONLY through its Dockerfile, and the Dockerfile's installer is
+# `npm ci` from the committed `frontend/package-lock.json` — that is the entire
+# point of committing it (see the comment in frontend/Dockerfile). `npm ci` REFUSES
+# to install when package.json and the lockfile disagree.
+#
+# Nothing else in CI installs the frontend: the game workspace is pnpm, and the
+# audits only READ lockfiles — they audit whatever tree the lockfile describes, not
+# the tree package.json asks for. So a version bump that touches package.json
+# without regenerating the lockfile passes every existing check, and the first
+# `npm ci` that notices is the one inside a Docker build.
+#
+# That is how 38fcc4c55 (vite-plugin-static-copy ^3.4.0 → ^4.1.1 in package.json,
+# lockfile left at 3.4.0) left the image UNBUILDABLE from 2026-12-01 to 2026-12-05
+# with every other workflow green.
+#
+# WHAT IT RUNS — the same installer the Dockerfile runs, with --dry-run, ON A COPY.
+# `npm ci` validates the lockfile against package.json before the dry-run
+# short-circuit, so the check installs nothing and needs no network, about a second
+# per lockfile. The copy is load-bearing, not tidiness: `npm ci` REMOVES an existing
+# node_modules before it validates anything, and npm 9.2.0 does that under --dry-run
+# as well. Run in the checkout, this exact command emptied nine node_modules
+# directories on a dev machine on 2026-12-05. In a scratch directory there is
+# nothing to remove, whatever the npm version.
+#
+# Proven on this exact job body, in node:22-alpine / npm 10.9.9, 2026-12-05:
+#   RED   on the drifted frontend lockfile — EUSAGE, "lock file's
+#         vite-plugin-static-copy@3.4.0 does not satisfy vite-plugin-static-copy@4.1.1",
+#         exit 1, the ::error line names frontend/;
+#   GREEN on the regenerated one, and on all 9 lockfiles of this tree;
+#   RED   on an EMPTY lockfile list (a loop over nothing checks nothing).
+#
+# Every standalone package-lock.json is checked, not just the frontend's: the
+# other eight directories install with `npm install` today, which silently resolves
+# the drift instead of refusing it — the same failure, quieter. A directory that
+# switches to `npm ci` is already covered. (The pnpm workspace is covered by
+# game-subtree-ci's `pnpm install --frozen-lockfile`.)
+#
+# LIMIT OF THE COPY. A manifest that depends on a sibling by `file:` or `link:` cannot
+# be resolved from a scratch directory and would read as a false RED. None of the nine
+# does today. If one ever does, copy that sibling next to the manifest in the scratch
+# directory — do not move the check back into the checkout.
+#
+# HOW TO FIX A RED — regenerate the lockfile with the npm the Docker build uses,
+# from the repo root:
+#
+#   docker run --rm -v "$PWD/<dir>:/app" -w /app node:25-alpine \
+#     npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+#
+# then commit package-lock.json together with package.json. Never hand-edit a
+# lockfile: the integrity hash is the part that matters.
+
+on:
+  push:
+    branches: [main, "mmo-rpg/**"]
+  pull_request:
+    branches: [main, "mmo-rpg/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  npm-ci-honours-every-lockfile:
+    name: every package-lock.json satisfies its package.json (npm ci --dry-run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: npm ci --dry-run for every package-lock.json, on a copy of its two manifests
+        shell: bash
+        run: |
+          set -uo pipefail
+          fail=0
+          count=0
+          scratch=$(mktemp -d)
+          while IFS= read -r lock; do
+            dir=$(dirname "$lock")
+            count=$((count + 1))
+            echo "::group::npm ci --dry-run $dir"
+            # The COPY, never the checkout: `npm ci` removes an existing node_modules
+            # BEFORE it validates the lockfile, and npm 9 does so under --dry-run too.
+            work="$scratch/$count"
+            mkdir -p "$work"
+            cp "$dir/package.json" "$dir/package-lock.json" "$work/"
+            if ! ( cd "$work" && npm ci --dry-run --ignore-scripts --no-audit --no-fund --loglevel=error ); then
+              echo "::error::$dir/package-lock.json does not satisfy its package.json — regenerate it (see the header of .github/workflows/lockfile-sync.yml)"
+              fail=1
+            fi
+            echo "::endgroup::"
+          done < <(git ls-files '*package-lock.json' | grep -v '/node_modules/')
+          # A loop over an EMPTY list is a check that passes without checking.
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no package-lock.json found — the pathspec no longer matches; fix this job"
+            fail=1
+          fi
+          echo "checked $count lockfile(s)"
+          exit "$fail"
