@@ -162,5 +162,14 @@
     "cause": {
       "h": "Neden"
     }
+  },
+  "blocked": {
+    "name": "Bu kampanyaya bir ad verin.",
+    "pick_book": "İşlenecek kitabı seçin.",
+    "no_project": "Bu kitabın henüz bir bilgi projesi yok — kampanya çalıştırmadan önce bir tane oluşturun.",
+    "chapter_order": "İlk bölüm son bölümden önce olmalıdır.",
+    "both_models": "Bir Çıkarıcı ve bir Çevirmen modeli seçin.",
+    "extractor": "Bir Çıkarıcı modeli seçin.",
+    "translator": "Bir Çevirmen modeli seçin."
   }
 }

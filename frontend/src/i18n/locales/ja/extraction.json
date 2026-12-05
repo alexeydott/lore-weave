@@ -101,7 +101,14 @@
     "cancelRequested": "キャンセルを要求しました",
     "background": "バックグラウンドで実行",
     "backgroundToast": "抽出はバックグラウンドで実行中です。",
-    "viewInJobs": "ジョブで表示"
+    "viewInJobs": "ジョブで表示",
+    "failedChapters": "{{count}} 件失敗",
+    "journal_pending": "待機中",
+    "journal_running": "実行中",
+    "journal_completed": "完了",
+    "journal_failed": "失敗",
+    "journalEntities": "{{count}} 件のエンティティ",
+    "journalEntities_other": "{{count}} 件のエンティティ"
   },
   "results": {
     "title": "抽出完了",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "すべての{{n}}バッチが新規に抽出されました。",
     "cacheForced": "（リクエストによりキャッシュをバイパスしました）",
     "cacheRerunHint": "その後、種類の定義を変更した場合は、「常に再抽出する」を選択して再実行してください。",
-    "cacheServed": "今回の実行の{{pct}}%（{{total}}バッチ中{{cached}}バッチ）は、再読み込みではなく、前回の抽出から再利用されました。"
+    "cacheServed": "今回の実行の{{pct}}%（{{total}}バッチ中{{cached}}バッチ）は、再読み込みではなく、前回の抽出から再利用されました。",
+    "durationMinutes": "{{m}}分{{s}}秒",
+    "durationSeconds": "{{s}}秒",
+    "tokenLine": "入力 {{input}} + 出力 {{output}} = 合計 {{total}}"
   },
   "button": {
     "extract": "用語集を抽出",

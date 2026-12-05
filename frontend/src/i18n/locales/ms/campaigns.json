@@ -162,5 +162,14 @@
     "cause": {
       "h": "Punca"
     }
+  },
+  "blocked": {
+    "name": "Berikan nama kepada kempen ini.",
+    "pick_book": "Pilih buku untuk diproses.",
+    "no_project": "Buku ini belum mempunyai projek pengetahuan — cipta satu sebelum menjalankan kempen.",
+    "chapter_order": "Bab pertama mesti didahulukan sebelum bab terakhir.",
+    "both_models": "Pilih model Pengekstrak dan model Penterjemah.",
+    "extractor": "Pilih model Pengekstrak.",
+    "translator": "Pilih model Penterjemah."
   }
 }

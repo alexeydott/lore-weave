@@ -162,5 +162,14 @@
     "cause": {
       "h": "Cause"
     }
+  },
+  "blocked": {
+    "name": "Give this campaign a name.",
+    "pick_book": "Pick the book to run over.",
+    "no_project": "This book has no knowledge project yet — create one before running a campaign.",
+    "chapter_order": "The first chapter must come before the last.",
+    "both_models": "Pick an Extractor and a Translator model.",
+    "extractor": "Pick an Extractor model.",
+    "translator": "Pick a Translator model."
   }
 }

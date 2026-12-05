@@ -80,7 +80,8 @@
     "type": {
       "quote": "Petikan",
       "summary": "Ringkasan",
-      "reference": "Rujukan"
+      "reference": "Rujukan",
+      "extraction_quote": "Petikan pengekstrakan"
     },
     "provenance": {
       "ambiguous": "Padanan tidak disahkan",
@@ -136,7 +137,8 @@
       "open_source": "Buka bab sumber",
       "delete_title": "Padam",
       "translated": "Diterjemah ({{lang}})",
-      "note_label": "Nota: {{note}}"
+      "note_label": "Nota: {{note}}",
+      "note_auto_extracted": "diekstrak secara automatik oleh saluran pengekstrakan glosari"
     },
     "tab": {
       "no_evidences": "Tiada bukti ditemui",
@@ -165,5 +167,8 @@
     "pending_new": "Akan diringkaskan selepas pengekstrakan seterusnya",
     "sources": "Sebutan mentah ({{count}})",
     "empty": "Tiada sebutan lagi"
+  },
+  "attr": {
+    "tags_placeholder": "+ Tambah teg"
   }
 }

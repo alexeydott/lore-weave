@@ -1,5 +1,6 @@
 import { usePagedList } from '@/components/pagination/usePagedList';
 import { Pager } from '@/components/pagination/Pager';
+import { useTranslation } from 'react-i18next';
 import type { ParsedChapter } from './parseChapters';
 
 interface Props {
@@ -23,6 +24,7 @@ export function ChapterImportReview({
   onSetAllIncluded,
   pageSize = 50,
 }: Props) {
+  const { t } = useTranslation('books');
   const total = chapters.length;
   const { page, setPage, pageCount, start, pageItems: slice } = usePagedList(chapters, pageSize);
   const includedCount = chapters.reduce((n, c) => n + (c.included ? 1 : 0), 0);
@@ -41,7 +43,7 @@ export function ChapterImportReview({
               className="h-3.5 w-3.5 rounded border-border accent-primary"
             />
             <span className="text-muted-foreground">
-              {includedCount} / {total} selected
+              {t('importChapters.selected', { included: includedCount, total })}
             </span>
           </label>
         </div>
@@ -59,7 +61,7 @@ export function ChapterImportReview({
               type="checkbox"
               checked={c.included}
               onChange={(e) => onSetIncluded(c.id, e.target.checked)}
-              aria-label={`Include ${c.filename}`}
+              aria-label={t('importChapters.include', { filename: c.filename })}
               className="h-3.5 w-3.5 shrink-0 rounded border-border accent-primary"
             />
             <span className="w-10 shrink-0 text-right font-mono text-[10px] text-muted-foreground">

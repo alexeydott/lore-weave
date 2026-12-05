@@ -101,7 +101,14 @@
     "cancelRequested": "Cancellation requested",
     "background": "Run in background",
     "backgroundToast": "Extraction is running in the background.",
-    "viewInJobs": "View in Jobs"
+    "viewInJobs": "View in Jobs",
+    "failedChapters": "{{count}} failed",
+    "journal_pending": "pending",
+    "journal_running": "running",
+    "journal_completed": "completed",
+    "journal_failed": "failed",
+    "journalEntities": "{{count}} entity",
+    "journalEntities_other": "{{count}} entities"
   },
   "results": {
     "title": "Extraction Complete",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "All {{n}} batches were extracted fresh.",
     "cacheForced": "(cache was bypassed by request)",
     "cacheRerunHint": "If you changed a kind definition since then, re-run with \"Always re-extract\".",
-    "cacheServed": "{{pct}}% of this run ({{cached}} of {{total}} batches) was REUSED from a previous extraction, not re-read."
+    "cacheServed": "{{pct}}% of this run ({{cached}} of {{total}} batches) was REUSED from a previous extraction, not re-read.",
+    "durationMinutes": "{{m}}m {{s}}s",
+    "durationSeconds": "{{s}}s",
+    "tokenLine": "{{input}} in + {{output}} out = {{total}} total"
   },
   "button": {
     "extract": "Extract Glossary",

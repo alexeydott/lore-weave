@@ -128,5 +128,8 @@
   "maps": {
     "empty": "Henüz harita yok. Bir tane oluşturmak için asistana «bu dünyanın haritasını yap» de.",
     "heading": "Haritalar"
+  },
+  "picker": {
+    "search_placeholder": "Dünyalarınızı ada göre arayın…"
   }
 }

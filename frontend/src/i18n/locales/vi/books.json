@@ -678,5 +678,37 @@
     "search": "Tìm kiếm câu chuyện…",
     "subtitle": "Những gì câu chuyện đã tiết lộ tính đến phần bạn đang đọc — không có nội dung tiết lộ trước từ các chương sau."
   },
-  "extractionConflictHint": "Việc trích xuất hiện đang nghiêng về \"{{name}}\" cho thực thể này, nhưng chưa đủ để đổi loại. Cả hai cách đọc đều được giữ."
+  "extractionConflictHint": "Việc trích xuất hiện đang nghiêng về \"{{name}}\" cho thực thể này, nhưng chưa đủ để đổi loại. Cả hai cách đọc đều được giữ.",
+  "importChapters": {
+    "title": "Nhập chương",
+    "description": "Chọn thư mục hoặc tệp (.txt để nhập hàng loạt, hoặc .docx/.epub). Trước khi nhập, hệ thống áp dụng sắp xếp tự nhiên mà không cần sắp xếp lại thủ công.",
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "working": "Đang xử lý…",
+    "import_button": "Nhập {{count}} chương",
+    "import_button_other": "Nhập {{count}} chương",
+    "err_read": "Không đọc được tệp: {{message}}",
+    "err_not_auth": "Chưa đăng nhập",
+    "err_nothing": "Chưa chọn gì để nhập.",
+    "err_batch": "Đợt {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Đã nhập — đã tạo {{count}} chương",
+    "complete_other": "Đã nhập — đã tạo {{count}} chương",
+    "skipped": "đã bỏ qua {{count}} (đã nhập trước đó)",
+    "drop_hint": "Kéo và thả, hoặc",
+    "choose_files": "Chọn tệp",
+    "choose_folder": "Chọn thư mục",
+    "formats": ".txt (hàng loạt) · .docx · .epub · .fb2 — tối đa 200 MB mỗi tệp",
+    "reading": "Đang đọc tệp… {{done}}/{{total}}",
+    "importing": "Đang nhập các chương… {{done}}/{{total}}",
+    "remove": "Gỡ bỏ",
+    "sel_files": "Chọn các tệp",
+    "sel_folder": "Chọn một thư mục",
+    "uploading": "Đang tải tài liệu lên… {{pct}}%",
+    "waiting": "Đang chờ worker nhập…",
+    "importing_title": "Đang nhập {{title}}…",
+    "converting": "Đang chuyển đổi tài liệu…",
+    "selected": "Đã chọn {{included}} / {{total}}",
+    "include": "Bao gồm {{filename}}"
+  }
 }

@@ -101,7 +101,14 @@
     "cancelRequested": "বাতিল করার অনুরোধ করা হয়েছে",
     "background": "ব্যাকগ্রাউন্ডে চালান",
     "backgroundToast": "এক্সট্রাকশন ব্যাকগ্রাউন্ডে চলছে।",
-    "viewInJobs": "জবসে দেখুন"
+    "viewInJobs": "জবসে দেখুন",
+    "failedChapters": "{{count}}টি ব্যর্থ",
+    "journal_pending": "অপেক্ষমান",
+    "journal_running": "চলছে",
+    "journal_completed": "সম্পন্ন",
+    "journal_failed": "ব্যর্থ",
+    "journalEntities": "{{count}}টি সত্তা",
+    "journalEntities_other": "{{count}}টি সত্তা"
   },
   "results": {
     "title": "এক্সট্রাকশন সম্পন্ন হয়েছে",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "সবগুলো {{n}} ব্যাচ নতুন করে এক্সট্র্যাক্ট করা হয়েছে।",
     "cacheForced": "(অনুরোধের মাধ্যমে ক্যাশ বাইপাস করা হয়েছে)",
     "cacheRerunHint": "আপনি যদি এর পরে কোনো কাইন্ড ডেফিনিশন পরিবর্তন করে থাকেন, তবে «Always re-extract» দিয়ে পুনরায় রান করুন।",
-    "cacheServed": "এই রানের {{pct}}% ({{total}} এর মধ্যে {{cached}}টি ব্যাচ) আগের এক্সট্রাকশন থেকে পুনরায় ব্যবহার করা হয়েছে, নতুন করে পড়া হয়নি।"
+    "cacheServed": "এই রানের {{pct}}% ({{total}} এর মধ্যে {{cached}}টি ব্যাচ) আগের এক্সট্রাকশন থেকে পুনরায় ব্যবহার করা হয়েছে, নতুন করে পড়া হয়নি।",
+    "durationMinutes": "{{m}} মিন {{s}} সে",
+    "durationSeconds": "{{s}} সে",
+    "tokenLine": "ইনপুট {{input}} + আউটপুট {{output}} = মোট {{total}}"
   },
   "button": {
     "extract": "গ্লসারি এক্সট্রাক্ট করুন",

@@ -17,6 +17,7 @@ import { EmptyState, ConfirmDialog, FloatingActionBar, FloatingActionDivider } f
 import { cn } from '@/lib/utils';
 import { CreateEntityModal } from './tiering/CreateEntityModal';
 import { useBookOntology } from '../hooks/useBookOntology';
+import { localizedKindLabel } from '@/features/wiki/wikiLabels';
 import { EntityEditorModal } from '@/components/entity-editor';
 import { ExtractionWizard } from '@/features/extraction/ExtractionWizard';
 import { GlossaryTranslateWizard } from '@/features/glossary-translate/GlossaryTranslateWizard';
@@ -36,6 +37,9 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 function KindBadge({ kind, faded }: { kind: GlossaryEntitySummary['kind']; faded?: boolean }) {
+  // kind.name is the canonical-English ontology name ("Character", "Location") —
+  // show the RU overlay when the UI is Russian, exactly like the kind pickers.
+  const { i18n } = useTranslation('books');
   return (
     <span
       className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
@@ -46,7 +50,7 @@ function KindBadge({ kind, faded }: { kind: GlossaryEntitySummary['kind']; faded
       }
     >
       <span>{kind.icon}</span>
-      {kind.name}
+      {localizedKindLabel(i18n?.language, kind)}
     </span>
   );
 }

@@ -162,5 +162,14 @@
     "cause": {
       "h": "Cause"
     }
+  },
+  "blocked": {
+    "name": "Donnez un nom à cette campagne.",
+    "pick_book": "Choisissez le livre à traiter.",
+    "no_project": "Ce livre n’a pas encore de projet de connaissances — créez-en un avant de lancer une campagne.",
+    "chapter_order": "Le premier chapitre doit précéder le dernier.",
+    "both_models": "Choisissez un modèle d’extraction et un modèle de traduction.",
+    "extractor": "Choisissez un modèle d’extraction.",
+    "translator": "Choisissez un modèle de traduction."
   }
 }

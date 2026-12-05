@@ -80,7 +80,8 @@
     "type": {
       "quote": "引用",
       "summary": "摘要",
-      "reference": "參照"
+      "reference": "參照",
+      "extraction_quote": "擷取引文"
     },
     "provenance": {
       "ambiguous": "比對不確定",
@@ -136,7 +137,8 @@
       "open_source": "開啟來源章節",
       "delete_title": "刪除",
       "translated": "已翻譯（{{lang}}）",
-      "note_label": "備註：{{note}}"
+      "note_label": "備註：{{note}}",
+      "note_auto_extracted": "由詞彙表擷取流程自動擷取"
     },
     "tab": {
       "no_evidences": "找不到佐證",
@@ -165,5 +167,8 @@
     "pending_new": "下次擷取後將進行摘要",
     "sources": "原始提及 ({{count}})",
     "empty": "尚無提及"
+  },
+  "attr": {
+    "tags_placeholder": "+ 新增標籤"
   }
 }

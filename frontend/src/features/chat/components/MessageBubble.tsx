@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BookOpen, FileText, Mic } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ChatMessage, ChatOutput } from '../types';
@@ -60,6 +61,7 @@ export function MessageBubble({
   onSwitchBranch,
 }: MessageBubbleProps) {
   const isUser = message.role === 'user';
+  const { t, i18n } = useTranslation('chat');
   const rawContent = message.content;
 
   // Separate context from user message
@@ -108,7 +110,7 @@ export function MessageBubble({
                   )}
                 >
                   {CONTEXT_PILL_ICON[type]}
-                  {name.length > 20 ? name.slice(0, 20) + '\u2026' : name} attached
+                  {name.length > 20 ? name.slice(0, 20) + '\u2026' : name} {t('message.attached')}
                 </span>
               );
             })}
@@ -178,8 +180,8 @@ export function MessageBubble({
           <p className={cn('mt-1 flex items-center gap-1.5 text-[9px] text-muted-foreground/50', isUser ? 'justify-end' : 'justify-start')}>
             {isUser && contentParts?.input_method === 'voice' && (
               <span className="inline-flex items-center gap-0.5 text-primary/60">
-                <Mic className="h-2.5 w-2.5" />
-                voice
+                  <Mic className="h-2.5 w-2.5" />
+                  {t('message.voice_badge')}
               </span>
             )}
             {!isUser && contentParts?.voice_tts_sentences != null && contentParts.voice_tts_sentences > 0 && (
@@ -191,17 +193,20 @@ export function MessageBubble({
                 )} title={`TTFT: ${contentParts.time_to_first_token_ms ?? '?'}ms`} />
                 {showMetrics && (
                   <span className="text-muted-foreground/40">
-                    TTFT {contentParts.time_to_first_token_ms ?? '?'}ms
-                    · {contentParts.response_time_ms ?? '?'}ms total
-                    · {contentParts.voice_tts_sentences} sentences
+                    {t('message.voice_metrics', {
+                      ttft: contentParts.time_to_first_token_ms ?? '?',
+                      total: contentParts.response_time_ms ?? '?',
+                      count: contentParts.voice_tts_sentences,
+                    })}
                   </span>
                 )}
               </>
             )}
             {isUser && contentParts?.input_method === 'voice' && showMetrics && contentParts.stt_ms != null && (
-              <span className="text-muted-foreground/40">STT {contentParts.stt_ms}ms</span>
+              <span className="text-muted-foreground/40">{t('message.stt_ms', { ms: contentParts.stt_ms })}</span>
             )}
-            {new Date(message.created_at).toLocaleTimeString()}
+            {/* The UI language, not the browser's: a ru reader gets 17:46:19, not 5:46:19 PM. */}
+            {new Date(message.created_at).toLocaleTimeString(i18n?.language)}
           </p>
         )}
       </div>

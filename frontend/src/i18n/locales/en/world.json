@@ -128,5 +128,8 @@
   "maps": {
     "empty": "No maps yet. Ask the assistant to “make a map of this world” to create one.",
     "heading": "Maps"
+  },
+  "picker": {
+    "search_placeholder": "Search your worlds by name…"
   }
 }

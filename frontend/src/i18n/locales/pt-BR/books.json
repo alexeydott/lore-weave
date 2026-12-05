@@ -678,5 +678,37 @@
     "search": "Pesquisar na história...",
     "subtitle": "O que a história revelou até o ponto em que você está lendo — sem spoilers de capítulos posteriores."
   },
-  "extractionConflictHint": "A extração atualmente pende para \"{{name}}\" nesta entidade, mas não o suficiente para mudar seu tipo. Ambas as leituras são mantidas."
+  "extractionConflictHint": "A extração atualmente pende para \"{{name}}\" nesta entidade, mas não o suficiente para mudar seu tipo. Ambas as leituras são mantidas.",
+  "importChapters": {
+    "title": "Importar capítulos",
+    "description": "Escolha uma pasta ou arquivos (.txt para importação em massa, ou .docx/.epub). Antes da importação é aplicada uma ordenação natural, sem reordenação manual.",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "working": "Trabalhando…",
+    "import_button": "Importar {{count}} capítulo",
+    "import_button_other": "Importar {{count}} capítulos",
+    "err_read": "Falha ao ler os arquivos: {{message}}",
+    "err_not_auth": "Não autenticado",
+    "err_nothing": "Nada selecionado para importar.",
+    "err_batch": "Lote {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Importação concluída — {{count}} capítulo criado",
+    "complete_other": "Importação concluída — {{count}} capítulos criados",
+    "skipped": "{{count}} ignorados (já importados)",
+    "drop_hint": "Arraste e solte, ou",
+    "choose_files": "Escolher arquivos",
+    "choose_folder": "Escolher pasta",
+    "formats": ".txt (em lote) · .docx · .epub · .fb2 — máx. 200 MB por documento",
+    "reading": "Lendo arquivos… {{done}}/{{total}}",
+    "importing": "Importando capítulos… {{done}}/{{total}}",
+    "remove": "Remover",
+    "sel_files": "Selecionar arquivos",
+    "sel_folder": "Selecionar uma pasta",
+    "uploading": "Enviando o documento… {{pct}} %",
+    "waiting": "Aguardando um worker de importação…",
+    "importing_title": "Importando {{title}}…",
+    "converting": "Convertendo o documento…",
+    "selected": "{{included}} / {{total}} selecionados",
+    "include": "Incluir {{filename}}"
+  }
 }

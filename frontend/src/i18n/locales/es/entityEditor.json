@@ -80,7 +80,8 @@
     "type": {
       "quote": "Cita",
       "summary": "Resumen",
-      "reference": "Referencia"
+      "reference": "Referencia",
+      "extraction_quote": "Cita de extracción"
     },
     "provenance": {
       "ambiguous": "Coincidencia no verificada",
@@ -136,7 +137,8 @@
       "open_source": "Abrir el capítulo fuente",
       "delete_title": "Eliminar",
       "translated": "Traducido ({{lang}})",
-      "note_label": "Nota: {{note}}"
+      "note_label": "Nota: {{note}}",
+      "note_auto_extracted": "extraído automáticamente por la canalización de extracción del glosario"
     },
     "tab": {
       "no_evidences": "No se encontraron evidencias",
@@ -165,5 +167,8 @@
     "pending_new": "Se resumirá tras la próxima extracción",
     "sources": "Menciones directas ({{count}})",
     "empty": "Aún no hay menciones"
+  },
+  "attr": {
+    "tags_placeholder": "+ Añadir etiqueta"
   }
 }

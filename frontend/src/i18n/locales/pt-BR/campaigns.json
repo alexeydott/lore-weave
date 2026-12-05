@@ -162,5 +162,14 @@
     "cause": {
       "h": "Causa"
     }
+  },
+  "blocked": {
+    "name": "Dê um nome a esta campanha.",
+    "pick_book": "Escolha o livro para processar.",
+    "no_project": "Este livro ainda não tem um projeto de conhecimento — crie um antes de executar uma campanha.",
+    "chapter_order": "O primeiro capítulo deve vir antes do último.",
+    "both_models": "Escolha um modelo de extração e um de tradução.",
+    "extractor": "Escolha um modelo de extração.",
+    "translator": "Escolha um modelo de tradução."
   }
 }

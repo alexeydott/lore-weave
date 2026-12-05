@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useBookOntology } from '@/features/glossary/hooks/useBookOntology';
+import { localizedAttrLabel } from '@/features/wiki/wikiLabels';
 import type { GlossaryEntity } from '@/features/glossary/types';
 
 // S-06 — the "add-later" GUI the audit named ("an LLM can fill it, you can't"): if the ontology
@@ -21,7 +22,7 @@ export function AddAttributeValueSection({
   onAdd: (attributeDefId: string, value: string) => Promise<void>;
   onAdded: () => void;
 }) {
-  const { t } = useTranslation('entityEditor');
+  const { t, i18n } = useTranslation('entityEditor');
   const ont = useBookOntology(bookId);
   const { attributes } = ont.ontology;
   const [selectedDefId, setSelectedDefId] = useState('');
@@ -29,8 +30,25 @@ export function AddAttributeValueSection({
   const [busy, setBusy] = useState(false);
 
   const present = new Set(entity.attribute_values.map((v) => v.attr_def_id));
+  // The book ontology holds one row per (kind, code, active GENRE): with seven
+  // genres active the same attribute showed up seven times in this picker and
+  // every genre-copy counted as "missing" (found live 2026-12-05 — "Name" ×7).
+  // An attribute is present when ANY of its rows has a value, and it is
+  // offered once (the lowest sort_order row).
+  const presentCodes = new Set(
+    entity.attribute_values.flatMap((v) => {
+      const own = attributes.find((a) => a.attr_id === v.attr_def_id);
+      return own ? [own.code] : [];
+    }),
+  );
+  const seenCodes = new Set<string>();
   const missing = attributes
-    .filter((a) => a.kind_id === entity.kind.kind_id && !present.has(a.attr_id))
+    .filter((a) => a.kind_id === entity.kind.kind_id && !present.has(a.attr_id) && !presentCodes.has(a.code))
+    .filter((a) => {
+      if (seenCodes.has(a.code)) return false;
+      seenCodes.add(a.code);
+      return true;
+    })
     .sort((a, b) => a.sort_order - b.sort_order);
 
   if (missing.length === 0) return null;
@@ -66,7 +84,7 @@ export function AddAttributeValueSection({
         >
           <option value="">{t('modal.add_attr_pick', { defaultValue: 'Pick an attribute…' })}</option>
           {missing.map((a) => (
-            <option key={a.attr_id} value={a.attr_id}>{a.name}</option>
+            <option key={a.attr_id} value={a.attr_id}>{localizedAttrLabel(i18n?.language, a)}</option>
           ))}
         </select>
         <input

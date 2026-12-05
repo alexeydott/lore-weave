@@ -56,7 +56,12 @@ export function ChaptersTab({ bookId }: ChaptersTabProps) {
   const chapters = data?.items ?? [];
   const total = data?.total ?? 0;
 
-  const invalidate = () => queryClient.invalidateQueries({ queryKey: ['chapters', bookId] });
+  // The book header ("· N глав") reads the `book` query: a chapters-only
+  // invalidation left it stale right after an import ("0 глав", 2026-12-05).
+  const invalidate = () => {
+    void queryClient.invalidateQueries({ queryKey: ['chapters', bookId] });
+    void queryClient.invalidateQueries({ queryKey: ['book', bookId] });
+  };
 
   const handleCreate = async () => {
     if (!accessToken || !newLang) return;

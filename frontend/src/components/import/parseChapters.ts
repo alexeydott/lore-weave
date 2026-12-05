@@ -37,8 +37,32 @@ export function naturalCompare(a: string, b: string): number {
 
 const CJK_HEADER = /^\s*第\s*\d+\s*[章节回卷]\s*(.+?)\s*$/;
 
-/** Preview a chapter title: CJK header in content → filename after first dash →
- *  filename (sans extension). Capped to 120 chars. */
+/** A heading is short and does not end a sentence; a prose opener ("Караван
+ *  выходил из Акташа на рассвете, когда соляные пустоши…") is neither. CJK
+ *  headers are matched explicitly, so this only decides whether a NON-header
+ *  first line may stand as the title. */
+function looksLikeProse(line: string): boolean {
+  const words = line.split(/\s+/).length;
+  return line.length > 80 || words > 12 || (words >= 6 && /[.!?…]["»”')\]]*\s*$/.test(line));
+}
+
+/** Filename sans extension, and without a LEADING numbering segment
+ *  ("01 - Караван.txt" / "012. Караван.txt" → "Караван"; "Глава 1. Начало.txt"
+ *  is not numbered-led and stays whole). */
+function titleFromFilename(filename: string): string {
+  const base = filename.replace(/\.[^.]+$/, '');
+  const titled = base.replace(/^\s*\d+\s*(?:[-–—.)]\s*)?/, '').trim();
+  return titled || base.trim();
+}
+
+/** Preview a chapter title: CJK header in content → first line when it reads as
+ *  a heading → filename after its numbering → filename (sans extension). Capped
+ *  to 120 chars.
+ *
+ *  The first line used to win unconditionally, so a chapter file that opens on
+ *  prose (no "Глава N" heading) was imported with a 120-char sentence for its
+ *  title — in every list, the studio tree and the evidence cards (seen live
+ *  2026-12-05). A prose opener now falls back to the file name. */
 export function parseChapterTitle(filename: string, content: string): string {
   const lines = content.split('\n', 6);
   for (const raw of lines) {
@@ -46,11 +70,9 @@ export function parseChapterTitle(filename: string, content: string): string {
     if (!line) continue;
     const m = line.match(CJK_HEADER);
     if (m) return cap(m[1].trim());
-    return cap(line); // first non-empty line, if not a header
+    return looksLikeProse(line) ? cap(titleFromFilename(filename)) : cap(line);
   }
-  const base = filename.replace(/\.[^.]+$/, '');
-  const dash = base.indexOf('-');
-  return cap(dash >= 0 ? base.slice(dash + 1) : base);
+  return cap(titleFromFilename(filename));
 }
 
 function cap(s: string): string {

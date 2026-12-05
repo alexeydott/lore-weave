@@ -101,7 +101,14 @@
     "cancelRequested": "İptal talebi alındı",
     "background": "Arka planda çalıştır",
     "backgroundToast": "Çıkarım arka planda devam ediyor.",
-    "viewInJobs": "İşlemlerden Görüntüle"
+    "viewInJobs": "İşlemlerden Görüntüle",
+    "failedChapters": "{{count}} başarısız",
+    "journal_pending": "bekliyor",
+    "journal_running": "çalışıyor",
+    "journal_completed": "tamamlandı",
+    "journal_failed": "başarısız",
+    "journalEntities": "{{count}} varlık",
+    "journalEntities_other": "{{count}} varlık"
   },
   "results": {
     "title": "Çıkarım Tamamlandı",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "Tüm {{n}} grup yeni baştan çıkarıldı.",
     "cacheForced": "(istek nedeniyle önbellek atlandı)",
     "cacheRerunHint": "Eğer o zamandan bu yana bir tür tanımını değiştirdiyseniz, «Her zaman yeniden çıkar» seçeneğiyle tekrar çalıştırın.",
-    "cacheServed": "Bu çalıştırmanın %{{pct}}'si ({{cached}} / {{total}} grup), yeniden okunmak yerine önceki bir çıkarımdan YENİDEN KULLANILDI."
+    "cacheServed": "Bu çalıştırmanın %{{pct}}'si ({{cached}} / {{total}} grup), yeniden okunmak yerine önceki bir çıkarımdan YENİDEN KULLANILDI.",
+    "durationMinutes": "{{m}} dk {{s}} sn",
+    "durationSeconds": "{{s}} sn",
+    "tokenLine": "giriş {{input}} + çıkış {{output}} = toplam {{total}}"
   },
   "button": {
     "extract": "Sözlüğü Çıkar",

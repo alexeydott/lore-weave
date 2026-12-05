@@ -678,5 +678,37 @@
     "search": "Search the story…",
     "subtitle": "What the story has revealed up to where you are reading — no spoilers from later chapters."
   },
-  "extractionConflictHint": "Extraction currently leans \"{{name}}\" for this entity, but not by enough to change its kind. Both readings are kept."
+  "extractionConflictHint": "Extraction currently leans \"{{name}}\" for this entity, but not by enough to change its kind. Both readings are kept.",
+  "importChapters": {
+    "title": "Import Chapters",
+    "description": "Choose a folder or files (.txt for bulk, or .docx/.epub). Review and reorder-free natural sorting is applied before import.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "working": "Working…",
+    "import_button": "Import {{count}} chapter",
+    "import_button_other": "Import {{count}} chapters",
+    "err_read": "Failed to read files: {{message}}",
+    "err_not_auth": "Not authenticated",
+    "err_nothing": "Nothing selected to import.",
+    "err_batch": "Batch {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Import complete — {{count}} chapter created",
+    "complete_other": "Import complete — {{count}} chapters created",
+    "skipped": "{{count}} skipped (already imported)",
+    "drop_hint": "Drag & drop, or",
+    "choose_files": "Choose files",
+    "choose_folder": "Choose folder",
+    "formats": ".txt (bulk) · .docx · .epub · .fb2 — max 200 MB per doc",
+    "reading": "Reading files… {{done}}/{{total}}",
+    "importing": "Importing chapters… {{done}}/{{total}}",
+    "remove": "Remove",
+    "sel_files": "Select files",
+    "sel_folder": "Select a folder",
+    "uploading": "Uploading document… {{pct}}%",
+    "waiting": "Waiting for an import worker…",
+    "importing_title": "Importing {{title}}…",
+    "converting": "Converting document…",
+    "selected": "{{included}} / {{total}} selected",
+    "include": "Include {{filename}}"
+  }
 }

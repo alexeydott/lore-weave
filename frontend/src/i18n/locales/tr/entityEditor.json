@@ -80,7 +80,8 @@
     "type": {
       "quote": "Alıntı",
       "summary": "Özet",
-      "reference": "Referans"
+      "reference": "Referans",
+      "extraction_quote": "Çıkarım alıntısı"
     },
     "provenance": {
       "ambiguous": "Doğrulanmamış eşleşme",
@@ -136,7 +137,8 @@
       "open_source": "Kaynak bölümü aç",
       "delete_title": "Sil",
       "translated": "Çevrildi ({{lang}})",
-      "note_label": "Not: {{note}}"
+      "note_label": "Not: {{note}}",
+      "note_auto_extracted": "sözlük çıkış hattı tarafından otomatik çıkarıldı"
     },
     "tab": {
       "no_evidences": "Kanıt bulunamadı",
@@ -165,5 +167,8 @@
     "pending_new": "Bir sonraki çıkarma işleminden sonra özetlenecek",
     "sources": "Ham atıflar ({{count}})",
     "empty": "Henüz atıf yok"
+  },
+  "attr": {
+    "tags_placeholder": "+ Etiket ekle"
   }
 }

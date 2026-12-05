@@ -101,7 +101,14 @@
     "cancelRequested": "กำลังดำเนินการยกเลิก",
     "background": "รันในเบื้องหลัง",
     "backgroundToast": "การดึงข้อมูลกำลังทำงานอยู่ในเบื้องหลัง",
-    "viewInJobs": "ดูในงานทั้งหมด"
+    "viewInJobs": "ดูในงานทั้งหมด",
+    "failedChapters": "ล้มเหลว {{count}}",
+    "journal_pending": "รอดำเนินการ",
+    "journal_running": "กำลังทำงาน",
+    "journal_completed": "เสร็จสิ้น",
+    "journal_failed": "ล้มเหลว",
+    "journalEntities": "{{count}} เอนทิตี",
+    "journalEntities_other": "{{count}} เอนทิตี"
   },
   "results": {
     "title": "การดึงข้อมูลเสร็จสมบูรณ์",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "สกัดข้อมูลใหม่ทั้งหมด {{n}} ชุด",
     "cacheForced": "(ข้ามการใช้แคชตามคำขอ)",
     "cacheRerunHint": "หากคุณมีการเปลี่ยนคำจำกัดความของประเภทข้อมูลหลังจากนี้ ให้รันใหม่อีกครั้งด้วยตัวเลือก «สกัดข้อมูลใหม่เสมอ»",
-    "cacheServed": "{{pct}}% ของการรันครั้งนี้ ({{cached}} จาก {{total}} ชุด) เป็นการใช้ข้อมูลเดิมจากครั้งก่อน ไม่ได้เป็นการอ่านใหม่"
+    "cacheServed": "{{pct}}% ของการรันครั้งนี้ ({{cached}} จาก {{total}} ชุด) เป็นการใช้ข้อมูลเดิมจากครั้งก่อน ไม่ได้เป็นการอ่านใหม่",
+    "durationMinutes": "{{m}} นาที {{s}} วินาที",
+    "durationSeconds": "{{s}} วินาที",
+    "tokenLine": "เข้า {{input}} + ออก {{output}} = รวม {{total}}"
   },
   "button": {
     "extract": "ดึงข้อมูลคำศัพท์",

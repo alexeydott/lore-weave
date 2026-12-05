@@ -101,7 +101,14 @@
     "cancelRequested": "已要求取消",
     "background": "在背景執行",
     "backgroundToast": "擷取作業正在背景執行。",
-    "viewInJobs": "在工作中檢視"
+    "viewInJobs": "在工作中檢視",
+    "failedChapters": "{{count}} 個失敗",
+    "journal_pending": "等待中",
+    "journal_running": "執行中",
+    "journal_completed": "已完成",
+    "journal_failed": "失敗",
+    "journalEntities": "{{count}} 個實體",
+    "journalEntities_other": "{{count}} 個實體"
   },
   "results": {
     "title": "提取完成",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "所有 {{n}} 個批次皆為全新擷取。",
     "cacheForced": "（請求已跳過快取）",
     "cacheRerunHint": "若您在此之後更改了類型定義，請使用「一律重新擷取」重新執行。",
-    "cacheServed": "本次執行中有 {{pct}}%（共 {{cached}} / {{total}} 個批次）是從先前的擷取中「重複使用」，而非重新讀取。"
+    "cacheServed": "本次執行中有 {{pct}}%（共 {{cached}} / {{total}} 個批次）是從先前的擷取中「重複使用」，而非重新讀取。",
+    "durationMinutes": "{{m}} 分 {{s}} 秒",
+    "durationSeconds": "{{s}} 秒",
+    "tokenLine": "輸入 {{input}} + 輸出 {{output}} = 共 {{total}}"
   },
   "button": {
     "extract": "提取詞彙表",

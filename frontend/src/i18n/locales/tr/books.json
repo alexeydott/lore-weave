@@ -678,5 +678,37 @@
     "search": "Hikâyede ara…",
     "subtitle": "Okuduğunuz yere kadar hikâyenin ortaya çıkardığı bilgiler — sonraki bölümlerden sürprizbozan içermez."
   },
-  "extractionConflictHint": "Çıkartım şu an bu varlık için \"{{name}}\" tarafına eğilimli, ama türünü değiştirecek kadar değil. Her iki okuma korunur."
+  "extractionConflictHint": "Çıkartım şu an bu varlık için \"{{name}}\" tarafına eğilimli, ama türünü değiştirecek kadar değil. Her iki okuma korunur.",
+  "importChapters": {
+    "title": "Bölümleri İçe Aktar",
+    "description": "Bir klasör veya dosyalar seçin (toplu içe aktarma için .txt ya da .docx/.epub). İçe aktarmadan önce elle yeniden sıralama gerektirmeyen doğal sıralama uygulanır.",
+    "close": "Kapat",
+    "cancel": "Vazgeç",
+    "working": "İşleniyor…",
+    "import_button": "{{count}} bölümü içe aktar",
+    "import_button_other": "{{count}} bölümü içe aktar",
+    "err_read": "Dosyalar okunamadı: {{message}}",
+    "err_not_auth": "Kimlik doğrulanmadı",
+    "err_nothing": "İçe aktarılacak bir şey seçilmedi.",
+    "err_batch": "Parti {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "İçe aktarma tamamlandı — {{count}} bölüm oluşturuldu",
+    "complete_other": "İçe aktarma tamamlandı — {{count}} bölüm oluşturuldu",
+    "skipped": "{{count}} atlandı (zaten içe aktarılmış)",
+    "drop_hint": "Sürükle & bırak, veya",
+    "choose_files": "Dosyaları seç",
+    "choose_folder": "Klasörü seç",
+    "formats": ".txt (toplu) · .docx · .epub · .fb2 — belge başına en fazla 200 MB",
+    "reading": "Dosyalar okunuyor… {{done}}/{{total}}",
+    "importing": "Bölümler içe aktarılıyor… {{done}}/{{total}}",
+    "remove": "Kaldır",
+    "sel_files": "Dosyaları seçin",
+    "sel_folder": "Bir klasör seçin",
+    "uploading": "Belge yükleniyor… %{{pct}}",
+    "waiting": "Bir içe aktarma işçisi bekleniyor…",
+    "importing_title": "{{title}} içe aktarılıyor…",
+    "converting": "Belge dönüştürülüyor…",
+    "selected": "{{included}} / {{total}} seçildi",
+    "include": "{{filename}} dosyasını dahil et"
+  }
 }

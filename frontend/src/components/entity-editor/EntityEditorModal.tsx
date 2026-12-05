@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { localizedAttrLabel } from '@/features/wiki/wikiLabels';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X, Save, Loader2, Link2, Languages, FileText, Tag, Trash2, History, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
@@ -495,7 +496,7 @@ function AttrGrid({ attrs, getValue, onChange, pendingChanges, translationLang, 
   // S-06 — remove a value row (non-system attrs only). Absent ⇒ no remove button.
   onRemove?: (attrValueId: string) => void;
 }) {
-  const { t } = useTranslation('entityEditor');
+  const { t, i18n } = useTranslation('entityEditor');
   const rendered: ReactNode[] = [];
   let shortBuffer: ReactNode[] = [];
 
@@ -547,7 +548,7 @@ function AttrGrid({ attrs, getValue, onChange, pendingChanges, translationLang, 
     const card = (
       <AttrCard
         key={attr.attr_value_id}
-        name={def.name}
+        name={localizedAttrLabel(i18n?.language, def)}
         code={def.code}
         fieldType={def.field_type}
         isSystem={def.is_system}

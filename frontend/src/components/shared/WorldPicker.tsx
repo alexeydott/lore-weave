@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Search, X, Globe, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/auth';
@@ -32,6 +33,8 @@ interface Props {
 
 export function WorldPicker({ value, onChange, disabled, placeholder, limit = 200, onCreateNew }: Props) {
   const { accessToken } = useAuth();
+  // The placeholder was a hard-coded English literal (2026-12-05 RU visual pass).
+  const { t } = useTranslation('world');
   const [worlds, setWorlds] = useState<World[] | null>(null);
   const [total, setTotal] = useState(0);
   const [selectedWorld, setSelectedWorld] = useState<World | null>(null);
@@ -194,7 +197,7 @@ export function WorldPicker({ value, onChange, disabled, placeholder, limit = 20
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          placeholder={placeholder ?? 'Search your worlds by name…'}
+          placeholder={placeholder ?? t('picker.search_placeholder')}
           className="flex-1 bg-transparent text-sm outline-none disabled:opacity-60"
         />
       </div>

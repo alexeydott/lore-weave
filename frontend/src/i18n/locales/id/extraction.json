@@ -101,7 +101,14 @@
     "cancelRequested": "Pembatalan diminta",
     "background": "Jalankan di latar belakang",
     "backgroundToast": "Ekstraksi sedang berjalan di latar belakang.",
-    "viewInJobs": "Lihat di Tugas"
+    "viewInJobs": "Lihat di Tugas",
+    "failedChapters": "{{count}} gagal",
+    "journal_pending": "menunggu",
+    "journal_running": "berjalan",
+    "journal_completed": "selesai",
+    "journal_failed": "gagal",
+    "journalEntities": "{{count}} entitas",
+    "journalEntities_other": "{{count}} entitas"
   },
   "results": {
     "title": "Ekstraksi Selesai",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "Semua {{n}} batch diekstraksi secara segar.",
     "cacheForced": "(cache dilewati oleh permintaan)",
     "cacheRerunHint": "Jika Anda mengubah definisi jenis sejak saat itu, jalankan ulang dengan «Selalu ekstrak ulang».",
-    "cacheServed": "{{pct}}% dari sesi ini ({{cached}} dari {{total}} batch) DIGUNAKAN KEMBALI dari ekstraksi sebelumnya, bukan dibaca ulang."
+    "cacheServed": "{{pct}}% dari sesi ini ({{cached}} dari {{total}} batch) DIGUNAKAN KEMBALI dari ekstraksi sebelumnya, bukan dibaca ulang.",
+    "durationMinutes": "{{m}} mnt {{s}} dtk",
+    "durationSeconds": "{{s}} dtk",
+    "tokenLine": "{{input}} masuk + {{output}} keluar = {{total}} total"
   },
   "button": {
     "extract": "Ekstrak Glosarium",

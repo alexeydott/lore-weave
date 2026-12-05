@@ -128,5 +128,8 @@
   "maps": {
     "empty": "Aún no hay mapas. Pide al asistente que «cree un mapa de este mundo» para crear uno.",
     "heading": "Mapas"
+  },
+  "picker": {
+    "search_placeholder": "Busca tus mundos por nombre…"
   }
 }

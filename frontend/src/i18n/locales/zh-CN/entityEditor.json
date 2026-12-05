@@ -80,7 +80,8 @@
     "type": {
       "quote": "引用",
       "summary": "摘要",
-      "reference": "参考"
+      "reference": "参考",
+      "extraction_quote": "提取引文"
     },
     "provenance": {
       "ambiguous": "未验证匹配",
@@ -136,7 +137,8 @@
       "open_source": "打开原文章节",
       "delete_title": "删除",
       "translated": "已翻译 ({{lang}})",
-      "note_label": "备注: {{note}}"
+      "note_label": "备注: {{note}}",
+      "note_auto_extracted": "由术语表提取流程自动提取"
     },
     "tab": {
       "no_evidences": "未找到证据",
@@ -165,5 +167,8 @@
     "pending_new": "将在下次提取后进行汇总",
     "sources": "原始提及 ({{count}})",
     "empty": "暂无提及"
+  },
+  "attr": {
+    "tags_placeholder": "+ 添加标签"
   }
 }

@@ -101,7 +101,14 @@
     "cancelRequested": "रद्द करने का अनुरोध किया गया",
     "background": "बैकग्राउंड में चलाएं",
     "backgroundToast": "निष्कर्षण बैकग्राउंड में चल रहा है।",
-    "viewInJobs": "Jobs में देखें"
+    "viewInJobs": "Jobs में देखें",
+    "failedChapters": "{{count}} विफल",
+    "journal_pending": "लंबित",
+    "journal_running": "चल रहा है",
+    "journal_completed": "पूर्ण",
+    "journal_failed": "विफल",
+    "journalEntities": "{{count}} इकाई",
+    "journalEntities_other": "{{count}} इकाई"
   },
   "results": {
     "title": "निष्कर्षण पूरा हुआ",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "सभी {{n}} बैच ताज़ा निकाले गए थे।",
     "cacheForced": "(अनुरोध द्वारा कैश को बायपास किया गया)",
     "cacheRerunHint": "यदि आपने तब से किसी प्रकार की परिभाषा (kind definition) को बदल दिया है, तो «Always re-extract» के साथ पुन: चलाएँ।",
-    "cacheServed": "इस रन का {{pct}}% ({{cached}} में से {{total}} बैच) पिछले निष्कर्षण से पुन: उपयोग (REUSE) किया गया था, इसे फिर से नहीं पढ़ा गया।"
+    "cacheServed": "इस रन का {{pct}}% ({{cached}} में से {{total}} बैच) पिछले निष्कर्षण से पुन: उपयोग (REUSE) किया गया था, इसे फिर से नहीं पढ़ा गया।",
+    "durationMinutes": "{{m}} मि {{s}} से",
+    "durationSeconds": "{{s}} से",
+    "tokenLine": "इनपुट {{input}} + आउटपुट {{output}} = कुल {{total}}"
   },
   "button": {
     "extract": "शब्दावली निकालें",

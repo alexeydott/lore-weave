@@ -80,7 +80,8 @@
     "type": {
       "quote": "ข้อความอ้างอิง",
       "summary": "บทสรุป",
-      "reference": "การอ้างอิง"
+      "reference": "การอ้างอิง",
+      "extraction_quote": "ข้อความจากการสกัดข้อมูล"
     },
     "provenance": {
       "ambiguous": "ข้อมูลที่ตรงกันแต่ยังไม่ได้รับการยืนยัน",
@@ -136,7 +137,8 @@
       "open_source": "เปิดบทต้นฉบับ",
       "delete_title": "ลบ",
       "translated": "แปลแล้ว ({{lang}})",
-      "note_label": "บันทึก: {{note}}"
+      "note_label": "บันทึก: {{note}}",
+      "note_auto_extracted": "สกัดโดยอัตโนมัติโดยกระบวนการสกัดคลังคำศัพท์"
     },
     "tab": {
       "no_evidences": "ไม่พบหลักฐาน",
@@ -165,5 +167,8 @@
     "pending_new": "จะถูกสรุปหลังจากการดึงข้อมูลครั้งถัดไป",
     "sources": "การกล่าวถึงดิบ ({{count}})",
     "empty": "ยังไม่มีการกล่าวถึง"
+  },
+  "attr": {
+    "tags_placeholder": "+ เพิ่มแท็ก"
   }
 }

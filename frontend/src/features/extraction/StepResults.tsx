@@ -18,21 +18,22 @@ function formatTokens(n: number): string {
   return String(n);
 }
 
-function formatDuration(startedAt: string | null, finishedAt: string | null): string {
-  if (!startedAt || !finishedAt) return '';
+function durationParts(startedAt: string | null, finishedAt: string | null): { mins: number; secs: number } | null {
+  if (!startedAt || !finishedAt) return null;
   const ms = new Date(finishedAt).getTime() - new Date(startedAt).getTime();
   const secs = Math.round(ms / 1000);
-  if (secs < 60) return `${secs}s`;
-  const mins = Math.floor(secs / 60);
-  const remSecs = secs % 60;
-  return `${mins}m ${remSecs}s`;
+  return { mins: Math.floor(secs / 60), secs: secs % 60 };
 }
 
 export function StepResults({ jobStatus, costEstimate, onClose, onViewGlossary, onRestart }: StepResultsProps) {
   const { t } = useTranslation('extraction');
 
   const s = jobStatus;
-  const duration = formatDuration(s.started_at, s.finished_at);
+  // "2m 46s" was a hard-coded English unit format; the units follow the UI language now.
+  const parts = durationParts(s.started_at, s.finished_at);
+  const duration = parts
+    ? (parts.mins > 0 ? t('results.durationMinutes', { m: parts.mins, s: parts.secs }) : t('results.durationSeconds', { s: parts.secs }))
+    : '';
   const total = s.entities_created + s.entities_updated + s.entities_skipped;
   const isFailed = s.status === 'failed';
   const isCancelled = s.status === 'cancelled';
@@ -108,7 +109,11 @@ export function StepResults({ jobStatus, costEstimate, onClose, onViewGlossary, 
           <div>
             <p className="text-xs font-medium">{t('results.tokenUsage')}</p>
             <p className="text-[10px] text-muted-foreground mt-0.5">
-              {formatTokens(s.total_input_tokens)} in + {formatTokens(s.total_output_tokens)} out = {formatTokens(s.total_input_tokens + s.total_output_tokens)} total
+              {t('results.tokenLine', {
+                input: formatTokens(s.total_input_tokens),
+                output: formatTokens(s.total_output_tokens),
+                total: formatTokens(s.total_input_tokens + s.total_output_tokens),
+              })}
             </p>
           </div>
           {costEstimate && (

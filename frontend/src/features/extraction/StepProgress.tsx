@@ -110,7 +110,7 @@ export function StepProgress({ jobId, onComplete, onBackground }: StepProgressPr
           {status.failed_chapters > 0 && (
             <span className="text-destructive flex items-center gap-1">
               <AlertTriangle className="h-3 w-3" />
-              {status.failed_chapters} failed
+              {t('progress.failedChapters', { count: status.failed_chapters })}
             </span>
           )}
         </div>
@@ -150,8 +150,9 @@ export function StepProgress({ jobId, onComplete, onBackground }: StepProgressPr
                 'text-muted-foreground'
               }
             >
-              {ch.chapter_id.slice(0, 8)}… {ch.status}
-              {ch.entities_found != null && ` — ${ch.entities_found} entities`}
+              {/* Status + count were hard-coded English ("running — 0 entities") under a localized UI. */}
+              {ch.chapter_id.slice(0, 8)}… {t(`progress.journal_${ch.status}`, { defaultValue: ch.status })}
+              {ch.entities_found != null && ` — ${t('progress.journalEntities', { count: ch.entities_found })}`}
               {ch.error_message && ` — ${ch.error_message}`}
             </div>
           ))}

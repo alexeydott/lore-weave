@@ -101,7 +101,14 @@
     "cancelRequested": "已请求取消",
     "background": "后台运行",
     "backgroundToast": "提取任务正在后台运行。",
-    "viewInJobs": "在任务列表中查看"
+    "viewInJobs": "在任务列表中查看",
+    "failedChapters": "{{count}} 个失败",
+    "journal_pending": "等待中",
+    "journal_running": "进行中",
+    "journal_completed": "已完成",
+    "journal_failed": "失败",
+    "journalEntities": "{{count}} 个实体",
+    "journalEntities_other": "{{count}} 个实体"
   },
   "results": {
     "title": "提取完成",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "所有 {{n}} 个批次均为全新提取。",
     "cacheForced": "（请求已绕过缓存）",
     "cacheRerunHint": "如果您自那时起更改了类型定义，请使用“始终重新提取”进行重新运行。",
-    "cacheServed": "本次运行中有 {{pct}}%（{{cached}} / {{total}} 个批次）重用了之前的提取结果，而非重新读取。"
+    "cacheServed": "本次运行中有 {{pct}}%（{{cached}} / {{total}} 个批次）重用了之前的提取结果，而非重新读取。",
+    "durationMinutes": "{{m}}分{{s}}秒",
+    "durationSeconds": "{{s}}秒",
+    "tokenLine": "输入 {{input}} + 输出 {{output}} = 共 {{total}}"
   },
   "button": {
     "extract": "提取术语表",

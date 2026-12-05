@@ -17,10 +17,13 @@ function wizard() {
   return renderHook(() => useCampaignWizard());
 }
 
+// Repo test convention: the global react-i18next mock returns the KEY (vitest.setup.ts),
+// so the reasons are asserted on their i18n keys — they used to be hard-coded English
+// literals, which is exactly what this suite pinned before the 2026-12-05 RU i18n pass.
 describe('useCampaignWizard — blockedReason (T23)', () => {
   it('names the MISSING NAME on the first step', () => {
     const { result } = wizard();
-    expect(result.current.blockedReason(0)).toMatch(/name/i);
+    expect(result.current.blockedReason(0)).toBe('blocked.name');
   });
 
   it('names the missing knowledge project specifically', () => {
@@ -29,7 +32,7 @@ describe('useCampaignWizard — blockedReason (T23)', () => {
       result.current.setField('name', 'Batch run');
       result.current.setField('bookId', 'b1');
     });
-    expect(result.current.blockedReason(0)).toMatch(/knowledge project/i);
+    expect(result.current.blockedReason(0)).toBe('blocked.no_project');
   });
 
   it('returns null once the step is satisfiable, so nothing renders (NV-7)', () => {
@@ -45,10 +48,9 @@ describe('useCampaignWizard — blockedReason (T23)', () => {
 
   it('distinguishes WHICH model role is missing, not just that one is', () => {
     const { result } = wizard();
-    expect(result.current.blockedReason(2)).toMatch(/extractor and a translator/i);
+    expect(result.current.blockedReason(2)).toBe('blocked.both_models');
     act(() => result.current.setPick('extractor', 'm1'));
-    expect(result.current.blockedReason(2)).toMatch(/translator/i);
-    expect(result.current.blockedReason(2)).not.toMatch(/extractor and/i);
+    expect(result.current.blockedReason(2)).toBe('blocked.translator');
   });
 
   it('agrees with canAdvance — a reason without a block, or a block without a reason, is a bug', () => {

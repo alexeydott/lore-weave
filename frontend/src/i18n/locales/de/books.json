@@ -678,5 +678,37 @@
     "search": "In der Geschichte suchen…",
     "subtitle": "Was die Geschichte bis zu der Stelle, an der Sie gerade lesen, enthüllt hat — keine Spoiler aus späteren Kapiteln."
   },
-  "extractionConflictHint": "Die Extraktion neigt aktuell zu „{{name}}\" für diese Entität, aber nicht genug, um den Typ zu wechseln. Beide Lesarten bleiben erhalten."
+  "extractionConflictHint": "Die Extraktion neigt aktuell zu „{{name}}\" für diese Entität, aber nicht genug, um den Typ zu wechseln. Beide Lesarten bleiben erhalten.",
+  "importChapters": {
+    "title": "Kapitel importieren",
+    "description": "Wählen Sie einen Ordner oder Dateien (.txt für Sammelimport oder .docx/.epub). Vor dem Import wird eine natürliche Sortierung ohne manuelles Umsortieren angewendet.",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "working": "Wird verarbeitet…",
+    "import_button": "{{count}} Kapitel importieren",
+    "import_button_other": "{{count}} Kapitel importieren",
+    "err_read": "Dateien konnten nicht gelesen werden: {{message}}",
+    "err_not_auth": "Nicht angemeldet",
+    "err_nothing": "Nichts zum Importieren ausgewählt.",
+    "err_batch": "Stapel {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Import abgeschlossen — {{count}} Kapitel erstellt",
+    "complete_other": "Import abgeschlossen — {{count}} Kapitel erstellt",
+    "skipped": "{{count}} übersprungen (bereits importiert)",
+    "drop_hint": "Ziehen Sie Dateien hierher oder",
+    "choose_files": "Dateien wählen",
+    "choose_folder": "Ordner wählen",
+    "formats": ".txt (Sammel) · .docx · .epub · .fb2 — max. 200 MB pro Dokument",
+    "reading": "Dateien werden gelesen… {{done}}/{{total}}",
+    "importing": "Kapitel werden importiert… {{done}}/{{total}}",
+    "remove": "Entfernen",
+    "sel_files": "Dateien auswählen",
+    "sel_folder": "Ordner auswählen",
+    "uploading": "Dokument wird hochgeladen… {{pct}} %",
+    "waiting": "Warten auf einen Import-Worker…",
+    "importing_title": "{{title}} wird importiert…",
+    "converting": "Dokument wird konvertiert…",
+    "selected": "{{included}} / {{total}} ausgewählt",
+    "include": "{{filename}} einschließen"
+  }
 }

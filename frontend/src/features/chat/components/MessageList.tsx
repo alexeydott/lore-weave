@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageBubble } from './MessageBubble';
 import type { ChatMessage } from '../types';
 
@@ -41,6 +42,7 @@ export function MessageList({
   onSwitchBranch,
 }: MessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation('chat');
 
   // Auto-scroll on new messages or when streaming content changes
   // Use length thresholds to avoid firing on every single character
@@ -52,7 +54,7 @@ export function MessageList({
   if (messages.length === 0 && !isStreaming) {
     return (
       <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-muted-foreground">Send a message to start chatting.</p>
+        <p className="text-sm text-muted-foreground">{t('message.empty_prompt')}</p>
       </div>
     );
   }

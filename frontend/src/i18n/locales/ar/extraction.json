@@ -101,7 +101,15 @@
     "cancelRequested": "تم طلب الإلغاء",
     "background": "التشغيل في الخلفية",
     "backgroundToast": "عملية الاستخراج جارية في الخلفية.",
-    "viewInJobs": "عرض في المهام"
+    "viewInJobs": "عرض في المهام",
+    "failedChapters": "فشل {{count}}",
+    "journal_pending": "قيد الانتظار",
+    "journal_running": "قيد التشغيل",
+    "journal_completed": "مكتمل",
+    "journal_failed": "فشل",
+    "journalEntities": "{{count}} كيان",
+    "journalEntities_other": "{{count}} كيان",
+    "journalEntities_few": "{{count}} كيانات"
   },
   "results": {
     "title": "اكتمل الاستخراج",
@@ -129,7 +137,10 @@
     "cacheAllFresh": "تم استخراج جميع الدفعات {{n}} بشكل جديد.",
     "cacheForced": "(تم تجاوز التخزين المؤقت بناءً على الطلب)",
     "cacheRerunHint": "إذا قمت بتغيير تعريف النوع منذ ذلك الحين، فأعد التشغيل باستخدام «إعادة الاستخراج دائمًا».",
-    "cacheServed": "تمت إعادة استخدام {{pct}}% من هذه العملية ({{cached}} من أصل {{total}} دفعة) من عملية استخراج سابقة، ولم يتم إعادة قراءتها."
+    "cacheServed": "تمت إعادة استخدام {{pct}}% من هذه العملية ({{cached}} من أصل {{total}} دفعة) من عملية استخراج سابقة، ولم يتم إعادة قراءتها.",
+    "durationMinutes": "{{m}} د {{s}} ث",
+    "durationSeconds": "{{s}} ث",
+    "tokenLine": "دخل {{input}} + خرج {{output}} = الإجمالي {{total}}"
   },
   "button": {
     "extract": "استخراج المسرد",

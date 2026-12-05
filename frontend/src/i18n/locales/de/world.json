@@ -128,5 +128,8 @@
   "maps": {
     "empty": "Noch keine Karten vorhanden. Bitte den Assistenten bitten, „eine Karte dieser Welt zu erstellen“, um eine neue zu generieren.",
     "heading": "Karten"
+  },
+  "picker": {
+    "search_placeholder": "Welten nach Namen durchsuchen…"
   }
 }

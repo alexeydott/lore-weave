@@ -162,5 +162,14 @@
     "cause": {
       "h": "Nguyên nhân"
     }
+  },
+  "blocked": {
+    "name": "Đặt tên cho chiến dịch này.",
+    "pick_book": "Chọn sách để chạy.",
+    "no_project": "Cuốn sách này chưa có dự án tri thức — hãy tạo một dự án trước khi chạy.",
+    "chapter_order": "Chương đầu tiên phải nằm trước chương cuối.",
+    "both_models": "Chọn một mô hình trích xuất và một mô hình dịch.",
+    "extractor": "Chọn mô hình trích xuất.",
+    "translator": "Chọn mô hình dịch."
   }
 }

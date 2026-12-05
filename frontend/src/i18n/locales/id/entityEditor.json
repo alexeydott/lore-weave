@@ -80,7 +80,8 @@
     "type": {
       "quote": "Kutipan",
       "summary": "Ringkasan",
-      "reference": "Referensi"
+      "reference": "Referensi",
+      "extraction_quote": "Kutipan ekstraksi"
     },
     "provenance": {
       "ambiguous": "Kecocokan tidak terverifikasi",
@@ -136,7 +137,8 @@
       "open_source": "Buka bab sumber",
       "delete_title": "Hapus",
       "translated": "Diterjemahkan ({{lang}})",
-      "note_label": "Catatan: {{note}}"
+      "note_label": "Catatan: {{note}}",
+      "note_auto_extracted": "diekstrak otomatis oleh alur ekstraksi glosarium"
     },
     "tab": {
       "no_evidences": "Tidak ada bukti ditemukan",
@@ -165,5 +167,8 @@
     "pending_new": "Akan diringkas setelah ekstraksi berikutnya",
     "sources": "Mentahan penyebutan ({{count}})",
     "empty": "Belum ada penyebutan"
+  },
+  "attr": {
+    "tags_placeholder": "+ Tambah tag"
   }
 }

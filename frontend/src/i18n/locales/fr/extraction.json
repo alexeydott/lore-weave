@@ -101,7 +101,14 @@
     "cancelRequested": "Annulation demandée",
     "background": "Exécuter en arrière-plan",
     "backgroundToast": "L'extraction s'exécuterait en arrière-plan.",
-    "viewInJobs": "Voir dans les tâches"
+    "viewInJobs": "Voir dans les tâches",
+    "failedChapters": "{{count}} en échec",
+    "journal_pending": "en attente",
+    "journal_running": "en cours",
+    "journal_completed": "terminé",
+    "journal_failed": "échec",
+    "journalEntities": "{{count}} entité",
+    "journalEntities_other": "{{count}} entités"
   },
   "results": {
     "title": "Extraction terminée",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "Tous les {{n}} lots ont été extraits de manière fraîche.",
     "cacheForced": "(le cache a été contourné par la requête)",
     "cacheRerunHint": "Si vous avez modifié une définition de type depuis lors, relancez avec « Toujours réextraire ».",
-    "cacheServed": "{{pct}} % de cette exécution ({{cached}} sur {{total}} lots) a été RÉUTILISÉ depuis une extraction précédente, sans être relu."
+    "cacheServed": "{{pct}} % de cette exécution ({{cached}} sur {{total}} lots) a été RÉUTILISÉ depuis une extraction précédente, sans être relu.",
+    "durationMinutes": "{{m}} min {{s}} s",
+    "durationSeconds": "{{s}} s",
+    "tokenLine": "{{input}} entrée + {{output}} sortie = {{total}} au total"
   },
   "button": {
     "extract": "Extraire le glossaire",

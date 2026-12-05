@@ -80,7 +80,8 @@
     "type": {
       "quote": "Zitat",
       "summary": "Zusammenfassung",
-      "reference": "Referenz"
+      "reference": "Referenz",
+      "extraction_quote": "Extraktionszitat"
     },
     "provenance": {
       "ambiguous": "Nicht verifizter Treffer",
@@ -136,7 +137,8 @@
       "open_source": "Quellkapitel öffnen",
       "delete_title": "Löschen",
       "translated": "Übersetzt ({{lang}})",
-      "note_label": "Notiz: {{note}}"
+      "note_label": "Notiz: {{note}}",
+      "note_auto_extracted": "automatisch durch die Glossar-Extraktions-Pipeline extrahiert"
     },
     "tab": {
       "no_evidences": "Keine Belege gefunden",
@@ -165,5 +167,8 @@
     "pending_new": "Wird nach der nächsten Extraktion zusammengefasst",
     "sources": "Roh-Erwähnungen ({{count}})",
     "empty": "Noch keine Erwähnungen"
+  },
+  "attr": {
+    "tags_placeholder": "+ Tag hinzufügen"
   }
 }

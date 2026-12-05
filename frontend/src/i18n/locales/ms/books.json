@@ -678,5 +678,37 @@
     "search": "Cari dalam cerita...",
     "subtitle": "Apa yang telah didedahkan oleh cerita sehingga ke bahagian yang anda baca — tiada spoiler daripada bab seterusnya."
   },
-  "extractionConflictHint": "Pengekstrakan kini condong kepada \"{{name}}\" untuk entiti ini, tetapi tidak cukup untuk menukar jenisnya. Kedua-dua bacaan dikekalkan."
+  "extractionConflictHint": "Pengekstrakan kini condong kepada \"{{name}}\" untuk entiti ini, tetapi tidak cukup untuk menukar jenisnya. Kedua-dua bacaan dikekalkan.",
+  "importChapters": {
+    "title": "Import Bab",
+    "description": "Pilih folder atau fail (.txt untuk import pukal, atau .docx/.epub). Susunan semula jadi tanpa penyusunan semula manual diterapkan sebelum import.",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "working": "Memproses…",
+    "import_button": "Import {{count}} bab",
+    "import_button_other": "Import {{count}} bab",
+    "err_read": "Gagal membaca fail: {{message}}",
+    "err_not_auth": "Tidak disahkan",
+    "err_nothing": "Tiada apa-apa dipilih untuk import.",
+    "err_batch": "Batch {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Import selesai — {{count}} bab dicipta",
+    "complete_other": "Import selesai — {{count}} bab dicipta",
+    "skipped": "{{count}} dilangkau (sudah diimport)",
+    "drop_hint": "Seret & lepaskan, atau",
+    "choose_files": "Pilih fail",
+    "choose_folder": "Pilih folder",
+    "formats": ".txt (pukal) · .docx · .epub · .fb2 — maks. 200 MB setiap dokumen",
+    "reading": "Membaca fail… {{done}}/{{total}}",
+    "importing": "Mengimport bab… {{done}}/{{total}}",
+    "remove": "Buang",
+    "sel_files": "Pilih fail",
+    "sel_folder": "Pilih folder",
+    "uploading": "Memuat naik dokumen… {{pct}}%",
+    "waiting": "Menunggu pekerja import…",
+    "importing_title": "Mengimport {{title}}…",
+    "converting": "Menukar dokumen…",
+    "selected": "{{included}} / {{total}} dipilih",
+    "include": "Sertakan {{filename}}"
+  }
 }

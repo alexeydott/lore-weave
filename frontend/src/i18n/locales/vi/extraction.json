@@ -101,7 +101,14 @@
     "cancelRequested": "Đã yêu cầu hủy",
     "background": "Chạy nền",
     "backgroundToast": "Quá trình trích xuất đang chạy ở chế độ nền.",
-    "viewInJobs": "Xem trong Tác vụ"
+    "viewInJobs": "Xem trong Tác vụ",
+    "failedChapters": "{{count}} thất bại",
+    "journal_pending": "đang chờ",
+    "journal_running": "đang chạy",
+    "journal_completed": "hoàn tất",
+    "journal_failed": "thất bại",
+    "journalEntities": "{{count}} thực thể",
+    "journalEntities_other": "{{count}} thực thể"
   },
   "results": {
     "title": "Trích xuất hoàn tất",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "Tất cả {{n}} lô đã được trích xuất mới.",
     "cacheForced": "(đã bỏ qua bộ nhớ đệm theo yêu cầu)",
     "cacheRerunHint": "Nếu bạn đã thay đổi định nghĩa loại kể từ đó, hãy chạy lại với tùy chọn «Luôn trích xuất lại».",
-    "cacheServed": "{{pct}}% của lần chạy này ({{cached}} trên {{total}} lô) được TÁI SỬ DỤNG từ lần trích xuất trước, không phải đọc lại."
+    "cacheServed": "{{pct}}% của lần chạy này ({{cached}} trên {{total}} lô) được TÁI SỬ DỤNG từ lần trích xuất trước, không phải đọc lại.",
+    "durationMinutes": "{{m}} ph {{s}} giây",
+    "durationSeconds": "{{s}} giây",
+    "tokenLine": "{{input}} vào + {{output}} ra = {{total}} tổng"
   },
   "button": {
     "extract": "Trích xuất Glossary",

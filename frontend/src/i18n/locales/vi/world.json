@@ -128,5 +128,8 @@
   "maps": {
     "empty": "Chưa có bản đồ nào. Hãy yêu cầu trợ lý “tạo bản đồ của thế giới này” để bắt đầu.",
     "heading": "Bản đồ"
+  },
+  "picker": {
+    "search_placeholder": "Tìm kiếm thế giới của bạn theo tên…"
   }
 }

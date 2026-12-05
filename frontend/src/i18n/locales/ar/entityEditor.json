@@ -80,7 +80,8 @@
     "type": {
       "quote": "اقتباس",
       "summary": "ملخص",
-      "reference": "مرجع"
+      "reference": "مرجع",
+      "extraction_quote": "اقتباس الاستخراج"
     },
     "provenance": {
       "ambiguous": "تطابق غير مؤكد",
@@ -136,7 +137,8 @@
       "open_source": "فتح الفصل المصدر",
       "delete_title": "حذف",
       "translated": "مترجم ({{lang}})",
-      "note_label": "ملاحظة: {{note}}"
+      "note_label": "ملاحظة: {{note}}",
+      "note_auto_extracted": "مستخرج تلقائيًا بواسطة مسار استخراج المسرد"
     },
     "tab": {
       "no_evidences": "لم يتم العثور على أدلة",
@@ -165,5 +167,8 @@
     "pending_new": "سيتم التلخيص بعد عملية الاستخراج التالية",
     "sources": "الإشارات الخام ({{count}})",
     "empty": "لا توجد إشارات بعد"
+  },
+  "attr": {
+    "tags_placeholder": "+ إضافة وسم"
   }
 }

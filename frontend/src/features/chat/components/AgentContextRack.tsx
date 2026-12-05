@@ -82,7 +82,7 @@ export function AgentContextRack({
   onExternalAddClose,
   onOpenBreakdown,
 }: AgentContextRackProps) {
-  const { t } = useTranslation('chat');
+  const { t, i18n } = useTranslation('chat');
   const [modalOpen, setModalOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -105,9 +105,19 @@ export function AgentContextRack({
   else if (Object.keys(sv).length > 0) lastServersRef.current = sv;
   const liveServers = sv && Object.keys(sv).length > 0 ? sv : lastServersRef.current;
 
+  // One `count` per t() call, so each noun takes its own plural key and the
+  // template only arranges the words — "1 навыков" was a fixed plural in a
+  // language with three forms. Numbers group by the UI language, not the browser's.
+  const fmt = (n: number) => n.toLocaleString(i18n?.language);
+  const words = {
+    tools: fmt(summary.tools),
+    toolWord: t('rack.tool', { count: summary.tools }),
+    skills: fmt(summary.skills),
+    skillWord: t('rack.skill', { count: summary.skills }),
+  };
   const summaryText = summary.tokens != null
-    ? t('rack.summary', { tools: summary.tools, skills: summary.skills, tokens: summary.tokens.toLocaleString() })
-    : t('rack.summary_no_tokens', { tools: summary.tools, skills: summary.skills });
+    ? t('rack.summary', { ...words, tokens: fmt(summary.tokens), tokWord: t('context_panel.tok') })
+    : t('rack.summary_no_tokens', words);
 
   return (
     <div className="border-t border-border bg-muted/20 px-3 py-2" data-testid="agent-context-rack">

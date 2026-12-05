@@ -101,7 +101,14 @@
     "cancelRequested": "취소 요청됨",
     "background": "백그라운드에서 실행",
     "backgroundToast": "추출 작업이 백그라운드에서 실행 중입니다.",
-    "viewInJobs": "작업 목록에서 보기"
+    "viewInJobs": "작업 목록에서 보기",
+    "failedChapters": "{{count}}개 실패",
+    "journal_pending": "대기 중",
+    "journal_running": "실행 중",
+    "journal_completed": "완료됨",
+    "journal_failed": "실패",
+    "journalEntities": "엔터티 {{count}}개",
+    "journalEntities_other": "엔터티 {{count}}개"
   },
   "results": {
     "title": "추출 완료",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "모든 {{n}}개 배치가 새로 추출되었습니다.",
     "cacheForced": "(요청에 의해 캐시를 건너뛰었습니다)",
     "cacheRerunHint": "그 이후에 종류 정의를 변경했다면, «항상 새로 추출» 옵션으로 다시 실행하세요.",
-    "cacheServed": "이번 실행의 {{pct}}% (배치 {{total}}개 중 {{cached}}개)가 다시 읽지 않고 이전 추출에서 재사용되었습니다."
+    "cacheServed": "이번 실행의 {{pct}}% (배치 {{total}}개 중 {{cached}}개)가 다시 읽지 않고 이전 추출에서 재사용되었습니다.",
+    "durationMinutes": "{{m}}분 {{s}}초",
+    "durationSeconds": "{{s}}초",
+    "tokenLine": "입력 {{input}} + 출력 {{output}} = 총 {{total}}"
   },
   "button": {
     "extract": "용어집 추출",

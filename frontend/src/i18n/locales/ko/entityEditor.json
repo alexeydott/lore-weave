@@ -80,7 +80,8 @@
     "type": {
       "quote": "인용",
       "summary": "요약",
-      "reference": "참조"
+      "reference": "참조",
+      "extraction_quote": "추출 인용"
     },
     "provenance": {
       "ambiguous": "검증되지 않은 일치",
@@ -136,7 +137,8 @@
       "open_source": "원문 챕터 열기",
       "delete_title": "삭제",
       "translated": "번역됨 ({{lang}})",
-      "note_label": "메모: {{note}}"
+      "note_label": "메모: {{note}}",
+      "note_auto_extracted": "용어집 추출 파이프라인이 자동 추출함"
     },
     "tab": {
       "no_evidences": "증거를 찾을 수 없습니다",
@@ -165,5 +167,8 @@
     "pending_new": "다음 추출 후 요약됩니다",
     "sources": "원문 언급 ({{count}}개)",
     "empty": "언급된 내용이 없습니다"
+  },
+  "attr": {
+    "tags_placeholder": "+ 태그 추가"
   }
 }

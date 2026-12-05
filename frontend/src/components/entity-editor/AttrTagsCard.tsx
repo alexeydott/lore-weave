@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import type { AttrFieldProps } from './AttrTextCard';
 
 export function AttrTagsCard({ value, onChange }: AttrFieldProps) {
+  const { t: translate } = useTranslation('entityEditor');
   const tags = value ? value.split(',').map((t) => t.trim()).filter(Boolean) : [];
   const [input, setInput] = useState('');
 
@@ -34,7 +36,7 @@ export function AttrTagsCard({ value, onChange }: AttrFieldProps) {
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
         onBlur={addTag}
-        placeholder="+ Add tag"
+        placeholder={translate('attr.tags_placeholder')}
         className="min-w-[80px] flex-1 bg-transparent px-1 py-0.5 text-xs outline-none placeholder:text-muted-foreground/40"
       />
     </div>

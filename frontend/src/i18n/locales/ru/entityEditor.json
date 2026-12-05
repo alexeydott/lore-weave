@@ -13,8 +13,14 @@
     "move_to_trash": "В корзину",
     "meta": {
       "chapters": "{{count}} глав",
+      "chapters_one": "{{count}} глава",
+      "chapters_few": "{{count}} главы",
       "translations": "{{count}} переводов",
-      "evidences": "{{count}} доказательств"
+      "translations_one": "{{count}} перевод",
+      "translations_few": "{{count}} перевода",
+      "evidences": "{{count}} доказательств",
+      "evidences_one": "{{count}} доказательство",
+      "evidences_few": "{{count}} доказательства"
     },
     "scope_label": {
       "placeholder": "Уточнение (напр., мир/реальность)...",
@@ -80,7 +86,8 @@
     "type": {
       "quote": "Цитата",
       "summary": "Резюме",
-      "reference": "Ссылка"
+      "reference": "Ссылка",
+      "extraction_quote": "Цитата из извлечения"
     },
     "provenance": {
       "ambiguous": "Неподтвержденное совпадение",
@@ -136,7 +143,8 @@
       "open_source": "Открыть исходную главу",
       "delete_title": "Удалить",
       "translated": "Переведено ({{lang}})",
-      "note_label": "Примечание: {{note}}"
+      "note_label": "Примечание: {{note}}",
+      "note_auto_extracted": "извлечено автоматически конвейером извлечения глоссария"
     },
     "tab": {
       "no_evidences": "Доказательства не найдены",
@@ -165,5 +173,8 @@
     "pending_new": "Будет резюмировано после следующего извлечения",
     "sources": "Сырые упоминания ({{count}})",
     "empty": "Упоминаний пока нет"
+  },
+  "attr": {
+    "tags_placeholder": "+ Добавить метку"
   }
 }

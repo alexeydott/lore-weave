@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   MODEL_ROLES,
   type CreateCampaignPayload,
@@ -63,6 +64,9 @@ function pickPair(ref: string | null) {
 export function useCampaignWizard() {
   const [stepIndex, setStepIndex] = useState(0);
   const [form, setForm] = useState<WizardForm>(INITIAL);
+  // The "why you cannot advance" reasons were hard-coded English (2026-12-05 RU pass:
+  // "Give this campaign a name." as a live-region status under a Russian wizard).
+  const { t } = useTranslation('campaigns');
 
   const setField = useCallback(
     <K extends keyof WizardForm>(key: K, value: WizardForm[K]) =>
@@ -92,31 +96,31 @@ export function useCampaignWizard() {
   const blockedReason = useCallback(
     (step: number): string | null => {
       if (step === 0) {
-        if (!form.name.trim()) return 'Give this campaign a name.';
-        if (!form.bookId) return 'Pick the book to run over.';
+        if (!form.name.trim()) return t('blocked.name', { defaultValue: 'Give this campaign a name.' });
+        if (!form.bookId) return t('blocked.pick_book', { defaultValue: 'Pick the book to run over.' });
         if (!form.projectId) {
-          return 'This book has no knowledge project yet — create one before running a campaign.';
+          return t('blocked.no_project', { defaultValue: 'This book has no knowledge project yet — create one before running a campaign.' });
         }
         return null;
       }
       if (step === 1) {
         const { chapterFrom: lo, chapterTo: hi } = form;
         if (lo !== null && hi !== null && lo > hi) {
-          return 'The first chapter must come before the last.';
+          return t('blocked.chapter_order', { defaultValue: 'The first chapter must come before the last.' });
         }
         return null;
       }
       if (step === 2) {
         if (!form.picks.extractor && !form.picks.translator) {
-          return 'Pick an Extractor and a Translator model.';
+          return t('blocked.both_models', { defaultValue: 'Pick an Extractor and a Translator model.' });
         }
-        if (!form.picks.extractor) return 'Pick an Extractor model.';
-        if (!form.picks.translator) return 'Pick a Translator model.';
+        if (!form.picks.extractor) return t('blocked.extractor', { defaultValue: 'Pick an Extractor model.' });
+        if (!form.picks.translator) return t('blocked.translator', { defaultValue: 'Pick a Translator model.' });
         return null;
       }
       return null;
     },
-    [form],
+    [form, t],
   );
 
   const canAdvance = useCallback(

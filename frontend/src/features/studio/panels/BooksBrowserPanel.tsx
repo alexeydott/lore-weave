@@ -283,7 +283,7 @@ export function BooksBrowserPanel(props: IDockviewPanelProps) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Or import an FB2 book</label>
+            <label className="text-sm font-medium">{t('create.import_file')}</label>
             <input
               type="file"
               accept=".fb2,application/x-fictionbook+xml,text/xml,application/xml"
@@ -291,7 +291,7 @@ export function BooksBrowserPanel(props: IDockviewPanelProps) {
               onChange={(event) => setNewFB2File(event.target.files?.[0] ?? null)}
               className="w-full rounded-md border bg-background px-3 py-2 text-sm"
             />
-            {newFB2File && <p className="text-xs text-muted-foreground">Source metadata will set the book title and details.</p>}
+            {newFB2File && <p className="text-xs text-muted-foreground">{t('create.import_metadata_hint')}</p>}
           </div>
           <FB2ImportProgress
             stage={newFB2ImportStage}

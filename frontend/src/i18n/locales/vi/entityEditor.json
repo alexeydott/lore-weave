@@ -80,7 +80,8 @@
     "type": {
       "quote": "Trích dẫn",
       "summary": "Tóm tắt",
-      "reference": "Tham chiếu"
+      "reference": "Tham chiếu",
+      "extraction_quote": "Trích dẫn trích xuất"
     },
     "provenance": {
       "ambiguous": "Khớp chưa chắc",
@@ -136,7 +137,8 @@
       "open_source": "Mở chương nguồn",
       "delete_title": "Xóa",
       "translated": "Đã dịch ({{lang}})",
-      "note_label": "Ghi chú: {{note}}"
+      "note_label": "Ghi chú: {{note}}",
+      "note_auto_extracted": "được trích xuất tự động bởi quy trình trích xuất bảng thuật ngữ"
     },
     "tab": {
       "no_evidences": "Không tìm thấy dẫn chứng",
@@ -165,5 +167,8 @@
     "pending_new": "Sẽ được tóm tắt sau lần trích xuất tiếp theo",
     "sources": "Lần nhắc gốc ({{count}})",
     "empty": "Chưa có lần nhắc nào"
+  },
+  "attr": {
+    "tags_placeholder": "+ Thêm thẻ"
   }
 }

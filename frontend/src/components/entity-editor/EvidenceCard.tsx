@@ -3,6 +3,11 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, Loader2, Pencil, Trash2, X } from 'lucide-react';
 import type { EvidenceListItem, EvidenceType, PatchEvidencePayload } from '@/features/glossary/types';
 
+/** The glossary-extraction pipeline stamps this exact English note on every
+ *  evidence row it creates (stored data, not UI copy). Render it through the
+ *  display layer, like the canonical-English kind/attribute labels. */
+const AUTO_EXTRACTED_NOTE = 'auto-extracted by glossary extraction pipeline';
+
 const EVIDENCE_TYPES: EvidenceType[] = ['quote', 'summary', 'reference'];
 const TYPE_COLORS: Record<EvidenceType, string> = {
   quote: 'bg-emerald-500/15 text-emerald-400',
@@ -188,7 +193,9 @@ export function EvidenceCard({
       )}
       {item.note && (
         <p className="text-[10px] text-muted-foreground italic">
-          {t('evidence.card.note_label', { note: item.note })}
+          {t('evidence.card.note_label', {
+            note: item.note === AUTO_EXTRACTED_NOTE ? t('evidence.card.note_auto_extracted', { defaultValue: item.note }) : item.note,
+          })}
         </p>
       )}
     </div>

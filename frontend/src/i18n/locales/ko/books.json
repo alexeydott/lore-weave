@@ -678,5 +678,37 @@
     "search": "스토리 검색…",
     "subtitle": "현재 읽고 있는 시점까지 스토리에서 밝혀진 내용 — 이후 장의 스포일러는 포함되지 않습니다."
   },
-  "extractionConflictHint": "이 엔티티의 추출은 현재 \"{{name}}\" 쪽으로 기울어 있지만 유형을 바꿀 만큼은 아닙니다. 두 해석이 모두 유지됩니다."
+  "extractionConflictHint": "이 엔티티의 추출은 현재 \"{{name}}\" 쪽으로 기울어 있지만 유형을 바꿀 만큼은 아닙니다. 두 해석이 모두 유지됩니다.",
+  "importChapters": {
+    "title": "장 가져오기",
+    "description": "폴더 또는 파일을 선택하세요 (.txt는 일괄, 또는 .docx/.epub). 가져오기 전에 수동 재정렬이 필요 없는 자연 정렬이 적용됩니다.",
+    "close": "닫기",
+    "cancel": "취소",
+    "working": "처리 중…",
+    "import_button": "장 {{count}}개 가져오기",
+    "import_button_other": "장 {{count}}개 가져오기",
+    "err_read": "파일을 읽지 못했습니다: {{message}}",
+    "err_not_auth": "인증되지 않음",
+    "err_nothing": "가져올 항목이 선택되지 않았습니다.",
+    "err_batch": "배치 {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "가져오기 완료 — 장 {{count}}개 생성됨",
+    "complete_other": "가져오기 완료 — 장 {{count}}개 생성됨",
+    "skipped": "{{count}}개 건너뜀(이미 가져옴)",
+    "drop_hint": "끌어다 놓기 또는",
+    "choose_files": "파일 선택",
+    "choose_folder": "폴더 선택",
+    "formats": ".txt(일괄) · .docx · .epub · .fb2 — 문서당 최대 200 MB",
+    "reading": "파일 읽는 중… {{done}}/{{total}}",
+    "importing": "장을 가져오는 중… {{done}}/{{total}}",
+    "remove": "제거",
+    "sel_files": "파일 선택",
+    "sel_folder": "폴더 선택",
+    "uploading": "문서 업로드 중… {{pct}}%",
+    "waiting": "가져오기 워커 대기 중…",
+    "importing_title": "{{title}} 가져오는 중…",
+    "converting": "문서 변환 중…",
+    "selected": "{{included}} / {{total}} 선택됨",
+    "include": "{{filename}} 포함"
+  }
 }

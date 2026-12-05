@@ -128,5 +128,8 @@
   "maps": {
     "empty": "Belum ada peta. Minta pembantu untuk “buatkan peta dunia ini” untuk mencipta satu.",
     "heading": "Peta"
+  },
+  "picker": {
+    "search_placeholder": "Cari dunia anda mengikut nama…"
   }
 }

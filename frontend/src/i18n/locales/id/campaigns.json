@@ -162,5 +162,14 @@
     "cause": {
       "h": "Penyebab"
     }
+  },
+  "blocked": {
+    "name": "Beri nama kampanye ini.",
+    "pick_book": "Pilih buku yang akan diproses.",
+    "no_project": "Buku ini belum memiliki proyek pengetahuan — buat satu sebelum menjalankan kampanye.",
+    "chapter_order": "Bab pertama harus berada sebelum bab terakhir.",
+    "both_models": "Pilih model Ekstraktor dan model Penerjemah.",
+    "extractor": "Pilih model Ekstraktor.",
+    "translator": "Pilih model Penerjemah."
   }
 }

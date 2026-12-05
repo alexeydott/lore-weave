@@ -80,7 +80,8 @@
     "type": {
       "quote": "उद्धरण",
       "summary": "सारांश",
-      "reference": "संदर्भ"
+      "reference": "संदर्भ",
+      "extraction_quote": "निष्कर्षण उद्धरण"
     },
     "provenance": {
       "ambiguous": "असत्यापित मिलान",
@@ -136,7 +137,8 @@
       "open_source": "स्रोत अध्याय खोलें",
       "delete_title": "हटाएं",
       "translated": "अनुवादित ({{lang}})",
-      "note_label": "नोट: {{note}}"
+      "note_label": "नोट: {{note}}",
+      "note_auto_extracted": "शब्दकोश निष्कर्षण पाइपलाइन द्वारा स्वतः निकाला गया"
     },
     "tab": {
       "no_evidences": "कोई प्रमाण नहीं मिला",
@@ -165,5 +167,8 @@
     "pending_new": "अगले निष्कर्षण के बाद सारांशित किया जाएगा",
     "sources": "कच्चे उल्लेख ({{count}})",
     "empty": "अभी तक कोई उल्लेख नहीं"
+  },
+  "attr": {
+    "tags_placeholder": "+ टैग जोड़ें"
   }
 }

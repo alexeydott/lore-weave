@@ -678,5 +678,37 @@
     "search": "Rechercher dans l'histoire…",
     "subtitle": "Ce que l'histoire a révélé jusqu'à votre lecture actuelle — sans spoilers des chapitres suivants."
   },
-  "extractionConflictHint": "L'extraction penche actuellement vers « {{name}} » pour cette entité, mais pas assez pour changer son type. Les deux lectures sont conservées."
+  "extractionConflictHint": "L'extraction penche actuellement vers « {{name}} » pour cette entité, mais pas assez pour changer son type. Les deux lectures sont conservées.",
+  "importChapters": {
+    "title": "Importer des chapitres",
+    "description": "Choisissez un dossier ou des fichiers (.txt pour un import en masse, ou .docx/.epub). Un tri naturel, sans réordonnancement manuel, est appliqué avant l’import.",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "working": "Traitement en cours…",
+    "import_button": "Importer {{count}} chapitre",
+    "import_button_other": "Importer {{count}} chapitres",
+    "err_read": "Impossible de lire les fichiers : {{message}}",
+    "err_not_auth": "Non authentifié",
+    "err_nothing": "Rien à importer : aucune sélection.",
+    "err_batch": "Lot {{n}} : {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Import terminé — {{count}} chapitre créé",
+    "complete_other": "Import terminé — {{count}} chapitres créés",
+    "skipped": "{{count}} ignoré(s) (déjà importé(s))",
+    "drop_hint": "Glissez-déposez, ou",
+    "choose_files": "Choisir des fichiers",
+    "choose_folder": "Choisir un dossier",
+    "formats": ".txt (en masse) · .docx · .epub · .fb2 — 200 Mo max par document",
+    "reading": "Lecture des fichiers… {{done}}/{{total}}",
+    "importing": "Import des chapitres… {{done}}/{{total}}",
+    "remove": "Retirer",
+    "sel_files": "Sélectionner des fichiers",
+    "sel_folder": "Sélectionner un dossier",
+    "uploading": "Envoi du document… {{pct}} %",
+    "waiting": "En attente d’un worker d’import…",
+    "importing_title": "Import de {{title}}…",
+    "converting": "Conversion du document…",
+    "selected": "{{included}} / {{total}} sélectionné(s)",
+    "include": "Inclure {{filename}}"
+  }
 }

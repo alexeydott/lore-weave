@@ -678,5 +678,37 @@
     "search": "Cari cerita...",
     "subtitle": "Apa yang telah terungkap dalam cerita hingga bagian yang sedang Anda baca — tanpa spoiler dari bab selanjutnya."
   },
-  "extractionConflictHint": "Ekstraksi saat ini condong ke \"{{name}}\" untuk entitas ini, tetapi belum cukup untuk mengubah jenisnya. Kedua pembacaan dipertahankan."
+  "extractionConflictHint": "Ekstraksi saat ini condong ke \"{{name}}\" untuk entitas ini, tetapi belum cukup untuk mengubah jenisnya. Kedua pembacaan dipertahankan.",
+  "importChapters": {
+    "title": "Impor Bab",
+    "description": "Pilih folder atau berkas (.txt untuk impor massal, atau .docx/.epub). Pengurutan alami tanpa penyusunan ulang manual diterapkan sebelum impor.",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "working": "Memproses…",
+    "import_button": "Impor {{count}} bab",
+    "import_button_other": "Impor {{count}} bab",
+    "err_read": "Gagal membaca berkas: {{message}}",
+    "err_not_auth": "Belum terautentikasi",
+    "err_nothing": "Tidak ada yang dipilih untuk diimpor.",
+    "err_batch": "Batch {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "Impor selesai — {{count}} bab dibuat",
+    "complete_other": "Impor selesai — {{count}} bab dibuat",
+    "skipped": "{{count}} dilewati (sudah diimpor)",
+    "drop_hint": "Seret & lepas, atau",
+    "choose_files": "Pilih berkas",
+    "choose_folder": "Pilih folder",
+    "formats": ".txt (massal) · .docx · .epub · .fb2 — maks. 200 MB per dokumen",
+    "reading": "Membaca berkas… {{done}}/{{total}}",
+    "importing": "Mengimpor bab… {{done}}/{{total}}",
+    "remove": "Hapus",
+    "sel_files": "Pilih berkas",
+    "sel_folder": "Pilih folder",
+    "uploading": "Mengunggah dokumen… {{pct}}%",
+    "waiting": "Menunggu worker impor…",
+    "importing_title": "Mengimpor {{title}}…",
+    "converting": "Mengonversi dokumen…",
+    "selected": "{{included}} / {{total}} dipilih",
+    "include": "Sertakan {{filename}}"
+  }
 }

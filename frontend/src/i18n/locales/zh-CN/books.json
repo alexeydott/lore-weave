@@ -678,5 +678,37 @@
     "search": "搜索故事……",
     "subtitle": "截至你当前阅读进度故事所揭示的内容 —— 不包含后续章节的剧透。"
   },
-  "extractionConflictHint": "提取目前倾向于此实体的「{{name}}」，但不足以改变其类型。两种读法都会保留。"
+  "extractionConflictHint": "提取目前倾向于此实体的「{{name}}」，但不足以改变其类型。两种读法都会保留。",
+  "importChapters": {
+    "title": "导入章节",
+    "description": "选择文件夹或文件（.txt 用于批量导入，或 .docx/.epub）。导入前会应用自然排序，无需手动重排。",
+    "close": "关闭",
+    "cancel": "取消",
+    "working": "处理中…",
+    "import_button": "导入 {{count}} 章",
+    "import_button_other": "导入 {{count}} 章",
+    "err_read": "读取文件失败：{{message}}",
+    "err_not_auth": "未登录",
+    "err_nothing": "没有选择可导入的内容。",
+    "err_batch": "第 {{n}} 批：{{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "导入完成 — 已创建 {{count}} 章",
+    "complete_other": "导入完成 — 已创建 {{count}} 章",
+    "skipped": "跳过 {{count}} 章（已导入）",
+    "drop_hint": "拖放文件，或",
+    "choose_files": "选择文件",
+    "choose_folder": "选择文件夹",
+    "formats": ".txt（批量）· .docx · .epub · .fb2 — 每个文档最大 200 MB",
+    "reading": "正在读取文件… {{done}}/{{total}}",
+    "importing": "正在导入章节… {{done}}/{{total}}",
+    "remove": "移除",
+    "sel_files": "选择文件",
+    "sel_folder": "选择文件夹",
+    "uploading": "正在上传文档… {{pct}}%",
+    "waiting": "正在等待导入工作进程…",
+    "importing_title": "正在导入《{{title}}》…",
+    "converting": "正在转换文档…",
+    "selected": "已选择 {{included}} / {{total}}",
+    "include": "包含 {{filename}}"
+  }
 }

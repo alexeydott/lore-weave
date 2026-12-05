@@ -80,7 +80,8 @@
     "type": {
       "quote": "引用",
       "summary": "要約",
-      "reference": "参照"
+      "reference": "参照",
+      "extraction_quote": "抽出引用"
     },
     "provenance": {
       "ambiguous": "一致が不確実",
@@ -136,7 +137,8 @@
       "open_source": "出典の章を開く",
       "delete_title": "削除",
       "translated": "翻訳済み（{{lang}}）",
-      "note_label": "メモ: {{note}}"
+      "note_label": "メモ: {{note}}",
+      "note_auto_extracted": "用語集抽出パイプラインにより自動抽出"
     },
     "tab": {
       "no_evidences": "根拠が見つかりません",
@@ -165,5 +167,8 @@
     "pending_new": "次の抽出後に要約されます",
     "sources": "元の記述 ({{count}})",
     "empty": "まだ記述がありません"
+  },
+  "attr": {
+    "tags_placeholder": "+ タグを追加"
   }
 }

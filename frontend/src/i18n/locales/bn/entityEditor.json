@@ -80,7 +80,8 @@
     "type": {
       "quote": "উদ্ধৃতি",
       "summary": "সারসংক্ষেপ",
-      "reference": "রেফারেন্স"
+      "reference": "রেফারেন্স",
+      "extraction_quote": "নিষ্কাশন উদ্ধৃতি"
     },
     "provenance": {
       "ambiguous": "অনিশ্চিত মিল",
@@ -136,7 +137,8 @@
       "open_source": "মূল অধ্যায়টি খুলুন",
       "delete_title": "মুছে ফেলুন",
       "translated": "অনুবাদিত ({{lang}})",
-      "note_label": "নোট: {{note}}"
+      "note_label": "নোট: {{note}}",
+      "note_auto_extracted": "শব্দকোষ নিষ্কাশন পাইপলাইন দ্বারা স্বয়ংক্রিয়ভাবে নিষ্কাশিত"
     },
     "tab": {
       "no_evidences": "কোনো প্রমাণ পাওয়া যায়নি",
@@ -165,5 +167,8 @@
     "pending_new": "পরবর্তী এক্সট্রাকশনের পরে সারসংক্ষেপ করা হবে",
     "sources": "কাঁচা উল্লেখ ({{count}})",
     "empty": "এখনো কোনো উল্লেখ নেই"
+  },
+  "attr": {
+    "tags_placeholder": "+ ট্যাগ যোগ করুন"
   }
 }

@@ -35,6 +35,23 @@ describe('parseChapterTitle', () => {
   it('falls back to filename-after-dash when content is empty', () => {
     expect(parseChapterTitle('0007-天心剑法.txt', '')).toBe('天心剑法');
   });
+
+  // 2026-12-05 live import: three .txt chapters that open on prose were created
+  // with a 120-char sentence as the title (chapter list, studio tree, evidence cards).
+  it('a prose opener is NOT a title — falls back to the file name minus its numbering', () => {
+    const prose = 'Караван выходил из Акташа на рассвете, когда соляные пустоши ещё дышали ночной прохладой. Марат шёл вперёд.\n\nДальше — текст.';
+    expect(parseChapterTitle('01 - Караван.txt', prose)).toBe('Караван');
+    expect(parseChapterTitle('012. Соляные ворота.txt', 'Соляные ворота встретили караван лязгом засовов на рассвете.\n\nТекст.')).toBe('Соляные ворота');
+  });
+
+  it('a short heading-like first line still becomes the title', () => {
+    expect(parseChapterTitle('03.txt', 'Глава 3. Ночной пикет\n\nТекст главы.')).toBe('Глава 3. Ночной пикет');
+    expect(parseChapterTitle('x.txt', 'Interlude\nbody')).toBe('Interlude');
+  });
+
+  it('a file name that is only a number is kept whole', () => {
+    expect(parseChapterTitle('1984.txt', '')).toBe('1984');
+  });
 });
 
 describe('filterTxtFiles', () => {

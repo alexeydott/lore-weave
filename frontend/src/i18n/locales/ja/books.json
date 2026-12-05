@@ -678,5 +678,37 @@
     "search": "物語を検索…",
     "subtitle": "現在読んでいる箇所までに物語で明らかになった内容です。後の章のネタバレは含まれません。"
   },
-  "extractionConflictHint": "このエンティティの抽出は現在「{{name}}」に傾いていますが、種別を変更するには十分ではありません。両解釈が保持されます。"
+  "extractionConflictHint": "このエンティティの抽出は現在「{{name}}」に傾いていますが、種別を変更するには十分ではありません。両解釈が保持されます。",
+  "importChapters": {
+    "title": "章のインポート",
+    "description": "フォルダまたはファイルを選択してください（一括は .txt、または .docx/.epub）。インポート前に手動の並べ替え不要な自然順ソートが適用されます。",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "working": "処理中…",
+    "import_button": "{{count}} 章をインポート",
+    "import_button_other": "{{count}} 章をインポート",
+    "err_read": "ファイルを読み込めませんでした: {{message}}",
+    "err_not_auth": "未認証です",
+    "err_nothing": "インポートする項目が選択されていません。",
+    "err_batch": "バッチ {{n}}: {{message}}",
+    "err_file": "{{file}}: {{message}}",
+    "complete": "インポート完了 — {{count}} 章を作成しました",
+    "complete_other": "インポート完了 — {{count}} 章を作成しました",
+    "skipped": "{{count}} 件をスキップ（既にインポート済み）",
+    "drop_hint": "ドラッグ＆ドロップ、または",
+    "choose_files": "ファイルを選択",
+    "choose_folder": "フォルダを選択",
+    "formats": ".txt（一括）· .docx · .epub · .fb2 — 1ファイル最大200 MB",
+    "reading": "ファイルを読み込み中… {{done}}/{{total}}",
+    "importing": "章をインポート中… {{done}}/{{total}}",
+    "remove": "削除",
+    "sel_files": "ファイルを選択",
+    "sel_folder": "フォルダを選択",
+    "uploading": "ドキュメントをアップロード中… {{pct}}%",
+    "waiting": "インポートワーカーを待機中…",
+    "importing_title": "「{{title}}」をインポート中…",
+    "converting": "ドキュメントを変換中…",
+    "selected": "{{included}} / {{total}} 選択済み",
+    "include": "{{filename}} を含める"
+  }
 }

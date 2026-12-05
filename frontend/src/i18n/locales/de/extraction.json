@@ -101,7 +101,14 @@
     "cancelRequested": "Abbruch angefordert",
     "background": "Im Hintergrund ausführen",
     "backgroundToast": "Die Extraktion läuft im Hintergrund.",
-    "viewInJobs": "In Jobs ansehen"
+    "viewInJobs": "In Jobs ansehen",
+    "failedChapters": "{{count}} fehlgeschlagen",
+    "journal_pending": "ausstehend",
+    "journal_running": "läuft",
+    "journal_completed": "abgeschlossen",
+    "journal_failed": "fehlgeschlagen",
+    "journalEntities": "{{count}} Entität",
+    "journalEntities_other": "{{count}} Entitäten"
   },
   "results": {
     "title": "Extraktion abgeschlossen",
@@ -129,7 +136,10 @@
     "cacheAllFresh": "Alle {{n}} Batches wurden frisch extrahiert.",
     "cacheForced": "(Cache wurde durch Anfrage umgangen)",
     "cacheRerunHint": "Falls Sie die Definition einer Art seitdem geändert haben, führen Sie den Vorgang mit „Immer neu extrahieren“ erneut aus.",
-    "cacheServed": "{{pct}} % dieses Durchlaufs ({{cached}} von {{total}} Batches) wurde aus einer vorherigen Extraktion WIEDERVERWENDET und nicht neu gelesen."
+    "cacheServed": "{{pct}} % dieses Durchlaufs ({{cached}} von {{total}} Batches) wurde aus einer vorherigen Extraktion WIEDERVERWENDET und nicht neu gelesen.",
+    "durationMinutes": "{{m}} Min. {{s}} s",
+    "durationSeconds": "{{s}} s",
+    "tokenLine": "{{input}} ein + {{output}} aus = {{total}} gesamt"
   },
   "button": {
     "extract": "Glossar extrahieren",

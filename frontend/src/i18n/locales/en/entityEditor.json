@@ -80,7 +80,8 @@
     "type": {
       "quote": "Quote",
       "summary": "Summary",
-      "reference": "Reference"
+      "reference": "Reference",
+      "extraction_quote": "Extraction quote"
     },
     "provenance": {
       "ambiguous": "Unverified match",
@@ -136,7 +137,8 @@
       "open_source": "Open the source chapter",
       "delete_title": "Delete",
       "translated": "Translated ({{lang}})",
-      "note_label": "Note: {{note}}"
+      "note_label": "Note: {{note}}",
+      "note_auto_extracted": "auto-extracted by the glossary extraction pipeline"
     },
     "tab": {
       "no_evidences": "No evidences found",
@@ -165,5 +167,8 @@
     "pending_new": "Will be summarized after the next extraction",
     "sources": "Raw mentions ({{count}})",
     "empty": "No mentions yet"
+  },
+  "attr": {
+    "tags_placeholder": "+ Add tag"
   }
 }
