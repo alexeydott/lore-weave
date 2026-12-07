@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FormDialog } from '@/components/shared';
 import type { CreateResearchJobReq, ResearchEstimate } from '../../researchApi';
+import { formatDecimal } from '@/lib/formatMoney';
 
 type Props = {
   kindName: string;
@@ -42,7 +43,7 @@ export function ResearchLaunchModal({ kindName, fetchEstimate, onCreate, onClose
   }, [fetchEstimate]);
 
   const planned = est ? Math.min(maxEntities, est.entity_count) : maxEntities;
-  const estCost = est ? (planned * parseFloat(est.per_search_usd)).toFixed(4) : '—';
+  const estCost = est ? formatDecimal(planned * parseFloat(est.per_search_usd), 4) : '—';
 
   const submit = async () => {
     if (!query.trim()) { setError(true); return; }

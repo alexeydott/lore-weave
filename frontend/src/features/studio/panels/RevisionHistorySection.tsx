@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { useStudioHost } from '../host/StudioHostProvider';
 import { useManuscriptUnit } from '../manuscript/unit/ManuscriptUnitProvider';
 import { useRevisionHistory, type Revision } from '../manuscript/unit/useRevisionHistory';
+import { uiLocale } from '@/i18n/uiLocale';
 
 export function RevisionHistorySection() {
   const { t } = useTranslation('studio');
@@ -114,7 +115,7 @@ export function RevisionHistorySection() {
                     )}
                   </div>
                   {r.message && <p className="mt-0.5 text-muted-foreground">{r.message}</p>}
-                  <p className="mt-0.5 text-muted-foreground">{new Date(r.created_at).toLocaleString()}</p>
+                  <p className="mt-0.5 text-muted-foreground">{new Date(r.created_at).toLocaleString(uiLocale())}</p>
                 </div>
               ))}
               {rev.hasMore && (

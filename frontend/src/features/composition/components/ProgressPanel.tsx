@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Bar, BarChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useProgress, useSetDailyGoal } from '../hooks/useProgress';
 import type { ProgressPoint } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = {
   bookId: string;
@@ -49,15 +50,15 @@ export function ProgressPanel({ bookId, projectId, token }: Props) {
       <div className="grid grid-cols-3 gap-2">
         <Stat
           label={t('progressPanel.today')}
-          value={data.today_words.toLocaleString()}
-          hint={goal ? t('progressPanel.ofGoal', { goal: goal.toLocaleString(), pct }) : t('progressPanel.noGoal')}
+          value={data.today_words.toLocaleString(uiLocale())}
+          hint={goal ? t('progressPanel.ofGoal', { goal: goal.toLocaleString(uiLocale()), pct }) : t('progressPanel.noGoal')}
         />
         <Stat
           label={t('progressPanel.streak')}
           value={data.current_streak > 0 ? `🔥 ${data.current_streak}` : '—'}
           hint={t('progressPanel.streakDays', { count: data.current_streak })}
         />
-        <Stat label={t('progressPanel.bookTotal')} value={data.book_total.toLocaleString()} />
+        <Stat label={t('progressPanel.bookTotal')} value={data.book_total.toLocaleString(uiLocale())} />
       </div>
 
       {/* daily-goal progress bar (only when a goal is set) */}
@@ -65,7 +66,7 @@ export function ProgressPanel({ bookId, projectId, token }: Props) {
         <div data-testid="progress-goal" className="rounded-lg border bg-card px-3 py-2">
           <div className="mb-1 flex items-center justify-between text-[11px] text-muted-foreground">
             <span>{t('progressPanel.dailyGoal')}</span>
-            <span data-testid="progress-goal-readout" className="tabular-nums">{data.today_words.toLocaleString()} / {goal.toLocaleString()}</span>
+            <span data-testid="progress-goal-readout" className="tabular-nums">{data.today_words.toLocaleString(uiLocale())} / {goal.toLocaleString(uiLocale())}</span>
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
             <div
@@ -105,7 +106,7 @@ export function ProgressPanel({ bookId, projectId, token }: Props) {
                 contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 6, fontSize: 11, color: 'hsl(var(--foreground))' }}
                 wrapperStyle={{ outline: 'none' }}
                 cursor={{ fill: 'hsl(var(--muted) / 0.15)' }}
-                formatter={(v) => [Number(v ?? 0).toLocaleString(), t('progressPanel.words')]}
+                formatter={(v) => [Number(v ?? 0).toLocaleString(uiLocale()), t('progressPanel.words')]}
               />
               <Bar dataKey="words" fill="var(--primary)" radius={[2, 2, 0, 0]} />
             </BarChart>

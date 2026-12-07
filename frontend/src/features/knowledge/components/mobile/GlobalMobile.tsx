@@ -7,6 +7,7 @@ import { isVersionConflict } from '../../api';
 import { useSummaries } from '../../hooks/useSummaries';
 import { TOUCH_TARGET_CLASS } from '../../lib/touchTarget';
 import type { Summary } from '../../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // K19f.4 — mobile Global bio editor. Stripped down from GlobalBioTab:
 //   DROPPED: Reset button, Regenerate dialog, Versions panel,
@@ -115,7 +116,7 @@ export function GlobalMobile() {
 
           <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
             <span className="text-muted-foreground tabular-nums">
-              {content.length.toLocaleString()} / {CONTENT_MAX.toLocaleString()}
+              {content.length.toLocaleString(uiLocale())} / {CONTENT_MAX.toLocaleString(uiLocale())}
             </span>
             <div className="flex items-center gap-2">
               {dirty && (

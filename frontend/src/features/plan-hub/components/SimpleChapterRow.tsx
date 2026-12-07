@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 import type { SimpleChapter } from '../hooks/useSimpleChapters';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Status = 'done' | 'drafting' | 'empty';
 
@@ -91,7 +92,7 @@ export function SimpleChapterRow({ chapter: c, index, onOpen, onRename, onDelete
       )}
 
       <span className="flex-shrink-0 font-mono text-[11px] text-muted-foreground">
-        {c.word_count != null && c.word_count > 0 ? t('planHub.simple.words', { n: c.word_count.toLocaleString(), defaultValue: '{{n}}w' }) : '—'}
+        {c.word_count != null && c.word_count > 0 ? t('planHub.simple.words', { n: c.word_count.toLocaleString(uiLocale()), defaultValue: '{{n}}w' }) : '—'}
       </span>
       <span className={cn('w-16 flex-shrink-0 text-right font-mono text-[9.5px] uppercase tracking-wide', machine ? 'text-teal-400' : 'text-muted-foreground')}>
         {machine ? t('planHub.simple.status.aiIdea', 'AI idea') : t(`planHub.simple.status.${s}`, s)}

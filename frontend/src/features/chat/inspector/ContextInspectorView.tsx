@@ -12,6 +12,7 @@ import {
   filterTurns,
   kfmt,
 } from './inspectorMath';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // Context Compiler · Trace Inspector — the container (MVC controller-for-view): it
 // owns the VOLATILE view state (session pick, status/search filter, page, selected
@@ -117,7 +118,7 @@ export function ContextInspectorView({
         <div className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-1 text-right">
           <Kpi label="avg reduction" value={kpis.avgReductionPct != null ? `−${Math.round(kpis.avgReductionPct)}%` : '—'} className="text-green-400" />
           <Kpi label="tokens saved" value={kpis.tokensSaved > 0 ? kfmt(kpis.tokensSaved) : '—'} className="text-accent" />
-          <Kpi label="model window" value={kpis.modelWindow != null ? kpis.modelWindow.toLocaleString() : '—'} />
+          <Kpi label="model window" value={kpis.modelWindow != null ? kpis.modelWindow.toLocaleString(uiLocale()) : '—'} />
         </div>
       </header>
 

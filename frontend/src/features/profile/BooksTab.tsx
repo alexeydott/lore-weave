@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { CatalogBook } from './api';
 import { fetchUserBooks } from './api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = { userId: string };
 
@@ -73,7 +74,7 @@ export function BooksTab({ userId }: Props) {
             )}
             <div className="flex items-center gap-3 text-[11px] text-[var(--muted-fg)]">
               <span>{book.chapter_count} {t('chapters')}</span>
-              <span>{book.view_count.toLocaleString()} {t('readers')}</span>
+              <span>{book.view_count.toLocaleString(uiLocale())} {t('readers')}</span>
               {book.original_language && (
                 <span className="px-1 py-px rounded text-[9px] font-mono bg-[var(--secondary)] text-[var(--muted-fg)]">
                   {book.original_language}

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Job } from '../../types';
 import { formatCost } from '../../lib';
+import { uiLocale } from '@/i18n/uiLocale';
 
 /** Cost & Usage panel: cost prominent (reliable), tokens best-effort, model(s).
  *  Renders nothing when the job carries no usage at all (e.g. a brand-new pending
@@ -14,7 +15,7 @@ export function JobCostUsagePanel({ job }: { job: Job }) {
   if (!hasUsage) return null;
 
   const embedding = typeof job.params?.embedding_model === 'string' ? job.params.embedding_model : null;
-  const num = (n: number | null) => (n != null ? n.toLocaleString() : '—');
+  const num = (n: number | null) => (n != null ? n.toLocaleString(uiLocale()) : '—');
 
   return (
     <div className="grid grid-cols-3 gap-4 rounded-xl border border-primary/35 bg-card p-4">

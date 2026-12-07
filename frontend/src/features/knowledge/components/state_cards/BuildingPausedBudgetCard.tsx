@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StateCardShell, StateActionButton } from './shared';
 import type { ExtractionJobSummary } from '../../types/projectState';
+import { formatDecimal } from '@/lib/formatMoney';
 
 interface Props {
   job: ExtractionJobSummary;
@@ -31,7 +32,7 @@ export function BuildingPausedBudgetCard({
       </p>
       <p className="text-[12px] text-muted-foreground">
         {t('projects.state.cards.building_paused_budget.remaining', {
-          amount: budgetRemaining.toFixed(2),
+          amount: formatDecimal(budgetRemaining, 2),
         })}
       </p>
       <div className="flex gap-2 pt-1">

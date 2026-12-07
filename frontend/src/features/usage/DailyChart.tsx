@@ -1,5 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useTranslation } from 'react-i18next';
+import { uiLocale } from '@/i18n/uiLocale';
 import type { DailyBreakdown } from './types';
 
 type Props = {
@@ -8,11 +9,11 @@ type Props = {
 
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  return d.toLocaleDateString(uiLocale(), { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 function shortDay(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-US', { weekday: 'short' });
+  return new Date(dateStr).toLocaleDateString(uiLocale(), { weekday: 'short' });
 }
 
 function formatTokens(n: number): string {

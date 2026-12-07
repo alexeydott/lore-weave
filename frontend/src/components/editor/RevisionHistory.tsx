@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/shared/Skeleton';
 import { ConfirmDialog } from '@/components/shared';
 import { ContentRenderer } from '@/components/reader/ContentRenderer';
 import type { JSONContent } from '@tiptap/react';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Revision = { revision_id: string; created_at: string; message?: string };
 type PreviewState = { revision: Revision; blocks: JSONContent[] } | null;
@@ -120,7 +121,7 @@ export function RevisionHistory({ bookId, chapterId, onRestore }: {
               </div>
             </div>
             {r.message && <p className="mt-0.5 text-muted-foreground">{r.message}</p>}
-            <p className="mt-0.5 text-muted-foreground">{new Date(r.created_at).toLocaleString()}</p>
+            <p className="mt-0.5 text-muted-foreground">{new Date(r.created_at).toLocaleString(uiLocale())}</p>
           </div>
         ))}
       </div>
@@ -155,7 +156,7 @@ export function RevisionHistory({ bookId, chapterId, onRestore }: {
                 <p className="text-xs font-medium">
                   {t('revision.preview')}
                   <span className="ml-2 text-muted-foreground font-normal">
-                    {new Date(preview.revision.created_at).toLocaleString()}
+                    {new Date(preview.revision.created_at).toLocaleString(uiLocale())}
                   </span>
                 </p>
                 {preview.revision.message && (

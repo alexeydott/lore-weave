@@ -14,6 +14,7 @@ import { ImportDialog } from '@/components/import/ImportDialog';
 import { ExtractionWizard } from '@/features/extraction/ExtractionWizard';
 import { PdfImportWizard } from '@/features/pdf-import/PdfImportWizard';
 import { EpubImportWizard } from '@/features/epub-import/EpubImportWizard';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface ChaptersTabProps {
   bookId: string;
@@ -144,7 +145,7 @@ export function ChaptersTab({ bookId }: ChaptersTabProps) {
       header: t('chapters.col.updated'),
       className: 'w-32 text-xs text-muted-foreground',
       render: (ch) => ch.draft_updated_at
-        ? new Date(ch.draft_updated_at).toLocaleDateString()
+        ? new Date(ch.draft_updated_at).toLocaleDateString(uiLocale())
         : '—',
     },
     {

@@ -23,6 +23,7 @@ import { useOptionalStudioBusSelector } from '../host/StudioHostProvider';
 import { useManuscriptTree } from './useManuscriptTree';
 import { useManuscriptJump } from './useManuscriptJump';
 import { jumpResultToNode, type ManuscriptNode } from './types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface Props {
   bookId: string;
@@ -219,7 +220,7 @@ export function ManuscriptNavigator({ bookId, token, selectedId, onSelect, onNew
 
   // Footer totals (mockup .nav-foot: "10,342 ch · 48,120 sc"). Outline → arc·ch·sc; a flat
   // import → chapters only (no arcs/scenes). Localized thousands separators.
-  const fmt = (n: number) => n.toLocaleString();
+  const fmt = (n: number) => n.toLocaleString(uiLocale());
   const statParts: string[] = [];
   if (counts.arcs != null && counts.arcs > 0) statParts.push(t('manuscript.statArcs', { n: fmt(counts.arcs), defaultValue: '{{n}} arc' }));
   // S-02c B1 — acts count as "act", never "arc".

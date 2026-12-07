@@ -3,6 +3,7 @@ import { CheckCircle2, CircleAlert, Loader2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/auth';
 import { glossaryApi, type BookIntegrityResponse } from '../api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 export function BookIntegrityDialog({ bookId, onClose }: { bookId: string; onClose: () => void }) {
   const { t } = useTranslation('books');
@@ -79,7 +80,7 @@ export function BookIntegrityDialog({ bookId, onClose }: { bookId: string; onClo
             <div className="mt-5 flex items-center gap-2 border-b pb-3">
               {report.status === 'ok' ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <CircleAlert className="h-5 w-5 text-amber-600" />}
               <span className={'text-sm font-semibold ' + statusClass}>{statusLabel(report.status)}</span>
-              <span className="ml-auto text-[10px] text-muted-foreground">{new Date(report.checked_at).toLocaleString()}</span>
+              <span className="ml-auto text-[10px] text-muted-foreground">{new Date(report.checked_at).toLocaleString(uiLocale())}</span>
             </div>
             <ul className="mt-3 space-y-2">
               {report.checks.map((check) => (

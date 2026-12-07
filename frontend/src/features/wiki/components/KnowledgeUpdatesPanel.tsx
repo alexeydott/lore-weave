@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { RefreshCw, X, Check, AlertTriangle, ShieldAlert, Clock, Info, ScanSearch, ExternalLink, GitCompare } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { uiLocale } from '@/i18n/uiLocale';
 import { useAuth } from '@/auth';
 import { useOptionalStudioHost } from '@/features/studio/host/StudioHostProvider';
 import { followStudioLink } from '@/features/studio/host/studioLinks';
@@ -13,6 +14,7 @@ import { useWikiStaleness } from '../hooks/useWikiStaleness';
 import { sourceJumpUrl } from '../lib/stalenessSource';
 import { diffLines } from '../lib/wikiDiff';
 import type { WikiStalenessRow, WikiGenConfig, WikiStalenessDiff } from '../types';
+import { formatUsd } from '@/lib/formatMoney';
 
 /**
  * wiki-llm Phase-2b + W2 — the "Knowledge updates" change-feed (§5.3 DECIDE).
@@ -241,7 +243,7 @@ export function KnowledgeUpdatesPanel({
                 </div>
                 {items.map((r) => {
                   const Icon = severityIcon(r.severity);
-                  const when = new Date(r.detected_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                  const when = new Date(r.detected_at).toLocaleDateString(uiLocale(), { month: 'short', day: 'numeric' });
                   // W6b-1 — jump to the CURRENT source that changed (entity → glossary,
                   // chapter → reader); null for recipe/KG drift (no single source).
                   const jump = sourceJumpUrl(bookId, r.source_ref);
@@ -334,7 +336,7 @@ export function KnowledgeUpdatesPanel({
           <div className="flex items-center gap-3">
             {estTotal != null && selectedEntityIds.length > 0 && (
               <span className="font-mono text-[11px] text-muted-foreground" data-testid="staleness-cost">
-                {t('staleness.estimateLabel')} ~${estTotal.toFixed(2)}
+                {t('staleness.estimateLabel')} ~{formatUsd(estTotal)}
               </span>
             )}
             <button

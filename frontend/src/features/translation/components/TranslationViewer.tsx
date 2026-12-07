@@ -9,6 +9,7 @@ import { ContentRenderer } from '@/components/reader/ContentRenderer';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { TiptapEditor } from '@/components/editor/TiptapEditor';
 import { useEditTranslation } from '../hooks/useEditTranslation';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface TranslationViewerProps {
   bookId?: string;
@@ -176,7 +177,7 @@ export function TranslationViewer({ bookId, chapterId, versionId, isActive, onSe
         <div className="flex items-center gap-2">
           {version.input_tokens != null && (
             <span className="font-mono text-[10px] text-muted-foreground">
-              &uarr;{version.input_tokens?.toLocaleString()} &darr;{version.output_tokens?.toLocaleString()}
+              &uarr;{version.input_tokens?.toLocaleString(uiLocale())} &darr;{version.output_tokens?.toLocaleString(uiLocale())}
             </span>
           )}
           <button

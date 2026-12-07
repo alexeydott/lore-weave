@@ -10,6 +10,7 @@ import { useChatStream } from '../providers';
 import { invalidateAfterConfirm } from '../utils/invalidateAfterConfirm';
 import type { FrontendToolOutcome } from '../hooks/useChatMessages';
 import type { ToolCallRecord } from '../types';
+import { formatUsd } from '@/lib/formatMoney';
 
 // MCP fan-out (C-CONFIRM) — the GENERIC class-C confirm card, keyed on
 // `descriptor` + `domain`. The agent called the universal `confirm_action` tool
@@ -54,7 +55,7 @@ type CardState = null | 'done' | 'expired' | 'error' | 'cancelled' | 'reprice';
 /** Format a USD cost for the re-price card. The BE sends a number (or null when it
  *  couldn't be priced) — render `$x.xx` or a dash, never a bare number. */
 function usd(v: number | null | undefined): string {
-  return typeof v === 'number' ? `$${v.toFixed(2)}` : '—';
+  return typeof v === 'number' ? formatUsd(v) : '—';
 }
 
 // The generic confirm domains, derivable from a dotted action descriptor

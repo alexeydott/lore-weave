@@ -16,6 +16,7 @@ import { jsonSchema } from 'codemirror-json-schema';
 import { getJsonDocumentProvider } from '../documents/registry';
 import { useJsonDocument } from '../documents/useJsonDocument';
 import { jsonEditorTheme } from './jsonEditorTheme';
+import { platformShortcut } from '@/lib/platformShortcuts';
 
 interface JsonEditorParams { docType?: unknown; resourceId?: unknown }
 
@@ -173,7 +174,7 @@ export function JsonEditorPanel(props: IDockviewPanelProps) {
             <button type="button" data-testid="json-editor-save" onClick={onSave}
               disabled={!dirty || !!parseError || status === 'saving'}
               className="rounded px-1.5 py-0.5 hover:bg-secondary hover:text-foreground disabled:opacity-40">
-              {t('editor.save', { defaultValue: 'Save' })} <span className="font-mono text-[10px]">⌘S</span>
+              {t('editor.save', { defaultValue: 'Save' })} <span className="font-mono text-[10px]">{platformShortcut('⌘S')}</span>
             </button>
           </>
         )}

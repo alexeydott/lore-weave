@@ -3,15 +3,17 @@ import { describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { StudioStatusBar } from '../StudioStatusBar';
 import { StudioHostProvider, useRegisterStatusBarItem } from '../../host/StudioHostProvider';
+import { platformShortcut } from '@/lib/platformShortcuts';
 
 // The status bar reads contributed items from the host (#11 F2) — always render inside a provider.
 const withHost = (ui: ReactNode) => render(<StudioHostProvider bookId="b1">{ui}</StudioHostProvider>);
 
 describe('StudioStatusBar', () => {
-  it('shows the book language and the ⌘P hint', () => {
+  it('shows the book language and the quick-open hint, in this platform\'s notation', () => {
     withHost(<StudioStatusBar bookLanguage="vi" bottomOpen={false} onToggleBottom={vi.fn()} />);
     expect(screen.getByText('vi')).toBeTruthy();
-    expect(screen.getByText('⌘P')).toBeTruthy();
+    // ⌘P on a Mac, Ctrl+P everywhere else — the keys the reader's keyboard has
+    expect(screen.getByText(platformShortcut('⌘P'))).toBeTruthy();
   });
 
   it('toggles the bottom panel', () => {

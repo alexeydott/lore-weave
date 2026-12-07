@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Job } from '../../types';
 import { isTerminal } from '../../types';
 import { progressPct, formatDuration } from '../../lib';
+import { uiLocale } from '@/i18n/uiLocale';
 
 /** Detail progress panel: a wide bar + elapsed / throughput / ETA derived from the
  *  progress counts and timestamps. Throughput & ETA only show for a live job with
@@ -43,9 +44,9 @@ export function JobProgressPanel({ job }: { job: Job }) {
     typeof job.params?.llm_calls_done === 'number' ? job.params.llm_calls_done : null;
   let llmCalls: string | null = null;
   if (estCalls != null) {
-    llmCalls = `${(callsDone ?? 0).toLocaleString()} / ${estCalls.toLocaleString()}`;
+    llmCalls = `${(callsDone ?? 0).toLocaleString(uiLocale())} / ${estCalls.toLocaleString(uiLocale())}`;
   } else if (callsDone != null) {
-    llmCalls = callsDone.toLocaleString();
+    llmCalls = callsDone.toLocaleString(uiLocale());
   }
 
   // Extraction workers also publish the currently processed chapter's
@@ -60,7 +61,7 @@ export function JobProgressPanel({ job }: { job: Job }) {
       : null;
   const currentBatchCalls =
     currentBatchDone != null && currentBatchTotal != null
-      ? `${currentBatchDone.toLocaleString()} / ${currentBatchTotal.toLocaleString()}`
+      ? `${currentBatchDone.toLocaleString(uiLocale())} / ${currentBatchTotal.toLocaleString(uiLocale())}`
       : null;
 
   const stat = (labelKey: string, def: string, value: string | null) =>

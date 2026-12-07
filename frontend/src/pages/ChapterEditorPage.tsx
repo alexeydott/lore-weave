@@ -76,6 +76,7 @@ import { ProvenanceTag } from '@/features/composition/components/ProvenanceTag';
 import { useQuery } from '@tanstack/react-query';
 import { OutlineTree } from '@/features/composition/components/OutlineTree';
 import { useChapterPublishGate, publishGateMessages } from '@/features/composition/hooks/usePublishGate';
+import { uiLocale } from '@/i18n/uiLocale';
 
 function wordCount(text: string): number {
   return text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -699,9 +700,9 @@ export function ChapterEditorPage() {
               <span className="text-border">|</span>
             </>
           )}
-          <span>{t('chars', { n: charCount.toLocaleString() })}</span>
+          <span>{t('chars', { n: charCount.toLocaleString(uiLocale()) })}</span>
           <span className="text-border">|</span>
-          <span>{t('words', { n: wc.toLocaleString() })}</span>
+          <span>{t('words', { n: wc.toLocaleString(uiLocale()) })}</span>
           <span className="text-border">|</span>
           <span>{t('paragraphs', { count: paraCount })}</span>
         </div>
@@ -1354,7 +1355,7 @@ export function ChapterEditorPage() {
             {t('connected')}
           </span>
           {chapterLang && <span>{chapterLang}</span>}
-          <span>{t('words', { n: wc.toLocaleString() })}</span>
+          <span>{t('words', { n: wc.toLocaleString(uiLocale()) })}</span>
         </div>
         <div className="flex items-center gap-3">
           <span><kbd className="rounded border border-border bg-secondary px-1 py-px font-mono text-[9px]">Ctrl+B</kbd> {t('left_panel')}</span>

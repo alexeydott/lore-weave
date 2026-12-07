@@ -19,6 +19,7 @@ import { SharingTab } from '@/pages/book-tabs/SharingTab';
 import { EnrichmentTab } from '@/pages/book-tabs/EnrichmentTab';
 import { KnowledgeOntologyTab } from '@/pages/book-tabs/KnowledgeOntologyTab';
 import { BookAssistantDock } from '@/features/chat/BookAssistantDock';
+import { uiLocale } from '@/i18n/uiLocale';
 
 const tabs = [
   { key: '', labelKey: 'detail.tabs.chapters' },
@@ -93,7 +94,7 @@ export function BookDetailPage() {
             {book.updated_at && (
               <>
                 <span className="text-border">·</span>
-                <span>{t('detail.updated', { date: new Date(book.updated_at).toLocaleDateString() })}</span>
+                <span>{t('detail.updated', { date: new Date(book.updated_at).toLocaleDateString(uiLocale()) })}</span>
               </>
             )}
             {bookStats && bookStats.total_readers > 0 && (

@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { wikiApi } from '../api';
 import type { WikiGenConfig } from '../types';
 import type { TriggerArgs } from '../hooks/useWikiGenJob';
+import { formatUsd } from '@/lib/formatMoney';
 
 /**
  * wiki-llm M7b-2a — the unified Generate dialog (PO decision A). The model
@@ -130,7 +131,7 @@ export function GenerateWikiDialog({
   });
   const rawPerArticle = configQuery.data ? Number(configQuery.data.cost_per_article_usd) : NaN;
   const perArticle = Number.isFinite(rawPerArticle) ? rawPerArticle : null;
-  const fmtUsd = (n: number) => `$${n.toFixed(2)}`;
+  const fmtUsd = (n: number) => formatUsd(n);
 
   // W6a — advisory context lines (all lazy-gated so they never fire on a plain
   // WikiTab load). Language is the book's source language (a cheap proxy for the

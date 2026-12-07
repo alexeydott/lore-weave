@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthoringRunsList } from '@/features/composition/authoringRuns/hooks';
 import { ACTIVE_RUN_STATUSES } from '@/features/composition/authoringRuns/fsm';
 import { runStatusBadgeClass } from './statusBadge';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface Props {
   bookId: string;
@@ -95,7 +96,7 @@ export function RunsListView({ bookId, onOpenRun, onNewRun }: Props) {
                 </td>
                 <td className="px-2 py-1.5 font-mono">${r.spent_usd} / ${r.budget_usd}</td>
                 <td className="px-2 py-1.5 font-mono text-[10.5px]">
-                  {r.created_at ? new Date(r.created_at).toLocaleString() : '—'}
+                  {r.created_at ? new Date(r.created_at).toLocaleString(uiLocale()) : '—'}
                 </td>
               </tr>
             ))}

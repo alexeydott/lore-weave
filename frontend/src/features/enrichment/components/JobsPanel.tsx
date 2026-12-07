@@ -4,6 +4,7 @@ import { Skeleton, StatusBadge } from '@/components/shared';
 import { useEnrichmentJobs } from '../hooks/useEnrichmentJobs';
 import { useEnrichmentContext } from '../context/EnrichmentContext';
 import { tierOf, classifyJobError } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 /** Job list + status + resume (the cost-cap-paused jobs the background worker
  *  re-drives). Polls while a job is active. */
@@ -80,16 +81,16 @@ export function JobsPanel() {
               {/* D-JOURNEY-ENRICH-COST-UNITS: these are TOKEN counts (the C1 cost-cap),
                   not dollars — show integer tokens with a `tok` unit, never a `$`. */}
               <td className="px-3 py-2 font-mono text-xs" data-testid={`job-cost-${j.job_id}`}>
-                {Math.round(j.actual_cost).toLocaleString()}
+                {Math.round(j.actual_cost).toLocaleString(uiLocale())}
                 {j.max_spend != null && (
                   <span className="text-muted-foreground">
-                    {' '}/ {Math.round(j.max_spend).toLocaleString()}
+                    {' '}/ {Math.round(j.max_spend).toLocaleString(uiLocale())}
                   </span>
                 )}
                 <span className="text-muted-foreground"> tok</span>
               </td>
               <td className="px-3 py-2 text-xs text-muted-foreground">
-                {new Date(j.created_at).toLocaleString()}
+                {new Date(j.created_at).toLocaleString(uiLocale())}
               </td>
               <td className="px-3 py-2 text-right">
                 {j.status === 'paused' && (

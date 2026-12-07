@@ -3,6 +3,7 @@ import { BookOpen, GitCompare, RefreshCw } from 'lucide-react';
 import type { LanguageVersionGroup, VersionSummary } from '../api';
 import { cn } from '@/lib/utils';
 
+
 const STATUS_STYLES: Record<string, string> = {
   completed: 'text-[#3dba6a]',
   running: 'text-[#5496e8]',
@@ -57,7 +58,7 @@ export function VersionSidebar({
       <div className="border-b border-border px-4 py-3">
         <h2 className="font-serif text-sm font-semibold leading-tight">{chapterTitle}</h2>
         <p className="mt-1 text-[10px] text-muted-foreground">
-          {wordCount ? t('sidebar.words', { count: wordCount.toLocaleString() }) : ''}
+          {wordCount ? t('sidebar.words', { count: wordCount }) : ''}
           {wordCount && originalLanguage ? ' · ' : ''}
           {originalLanguage ?? ''}
         </p>

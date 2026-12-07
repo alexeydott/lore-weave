@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import type { ContextTraceFrame } from '../types';
 import { gaugeState, kfmt, statusMeta, turnReductionPct } from './inspectorMath';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // The Inspector hero — a semicircle context-pressure gauge (compiled fill, target
 // tick, color state) + the raw / compiled / reduction numbers + the full status
@@ -84,8 +85,8 @@ export function PressureGauge({ frame }: { frame: ContextTraceFrame }) {
         </div>
 
         <div className="grid flex-1 grid-cols-3 gap-4">
-          <Num label="raw (naive)" value={raw != null ? raw.toLocaleString() : '—'} className="text-red-400" />
-          <Num label="compiled sent" value={compiled.toLocaleString()} className="text-emerald-400" />
+          <Num label="raw (naive)" value={raw != null ? raw.toLocaleString(uiLocale()) : '—'} className="text-red-400" />
+          <Num label="compiled sent" value={compiled.toLocaleString(uiLocale())} className="text-emerald-400" />
           <Num
             label="reduction"
             value={reduction != null ? `−${Math.round(reduction)}%` : '—'}

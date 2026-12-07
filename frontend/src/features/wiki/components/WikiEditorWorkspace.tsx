@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/shared/Skeleton';
 import { ConfirmDialog } from '@/components/shared';
 import { getWikiEditorDraft, setWikiEditorDraft, clearWikiEditorDraft } from '../lib/wikiEditorDraftCache';
 import { cn } from '@/lib/utils';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // 15_wiki_panels.md B2 — the shared article-editing workspace (DOCK-2 "no fork"): the SAME
 // implementation the classic `WikiEditorPage` route and the studio's `wiki-editor` dock panel
@@ -136,7 +137,7 @@ function RevisionPanel({ bookId, articleId }: { bookId: string; articleId: strin
             <p className="mt-0.5 text-muted-foreground">{rev.summary || 'No summary'}</p>
             <div className="mt-1 flex items-center justify-between">
               <span className="text-[10px] text-muted-foreground">
-                {new Date(rev.created_at).toLocaleDateString()}
+                {new Date(rev.created_at).toLocaleDateString(uiLocale())}
               </span>
               {rev.version < (items[0]?.version ?? 0) && (
                 <button

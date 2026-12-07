@@ -8,6 +8,7 @@ import { useChatStreamOptional } from '../providers/ChatStreamContext';
 import { cn } from '@/lib/utils';
 import type { ContextItem, ContextType } from './types';
 
+
 type PickerTab = 'book' | 'chapter' | 'glossary';
 
 interface ContextPickerProps {
@@ -290,7 +291,7 @@ export function ContextPicker({ attached, onAttach, onDetach, onClose }: Context
                         {ch.title || ch.original_filename || t('context.untitled')}
                       </p>
                       <p className="text-[10px] text-muted-foreground">
-                        {t('context.words', { count: Math.round(ch.byte_size / 5).toLocaleString() })}
+                        {t('context.words', { count: Math.round(ch.byte_size / 5) })}
                       </p>
                     </div>
                     {isAttached && <span className="text-[10px] text-accent">{'\u2713'} {t('context.attached')}</span>}

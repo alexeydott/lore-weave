@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { formatUsd } from '@/lib/formatMoney';
 
 interface Props {
   spentUsd: string;
@@ -15,7 +16,7 @@ export function SpentBudgetBar({ spentUsd, budgetUsd }: Props) {
     return (
       <div className="text-sm">
         <span className="text-muted-foreground">{t('monitor.spent', { defaultValue: 'Spent' })}: </span>
-        <span className="font-medium">${spent.toFixed(4)}</span>
+        <span className="font-medium">{formatUsd(spent, 4)}</span>
         <span className="text-muted-foreground"> · {t('monitor.uncapped', { defaultValue: 'uncapped' })}</span>
       </div>
     );
@@ -29,7 +30,7 @@ export function SpentBudgetBar({ spentUsd, budgetUsd }: Props) {
     <div className="flex flex-col gap-1">
       <div className="flex justify-between text-sm">
         <span className="text-muted-foreground">{t('monitor.budget', { defaultValue: 'Budget' })}</span>
-        <span className="font-medium">${spent.toFixed(4)} / ${budget.toFixed(2)}</span>
+        <span className="font-medium">{formatUsd(spent, 4)} / {formatUsd(budget)}</span>
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
         <div className={`h-full ${tone}`} style={{ width: `${pct}%` }} role="progressbar"

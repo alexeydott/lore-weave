@@ -10,6 +10,7 @@ import { useExtractionJobs } from '../../hooks/useExtractionJobs';
 import { TOUCH_TARGET_CLASS } from '../../lib/touchTarget';
 import { knowledgeApi, type ExtractionJobWire } from '../../api';
 import type { ExtractionJobStatus } from '../../types/projectState';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // K19f.3 — mobile Jobs list. Merges active + history from
 // useExtractionJobs, sorts running/paused first, renders one card
@@ -52,7 +53,7 @@ function formatDate(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString(uiLocale(), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -256,9 +257,9 @@ export function JobsMobile() {
                       {t('mobile.jobs.detail.items')}
                     </dt>
                     <dd className="tabular-nums">
-                      {job.items_processed.toLocaleString()}
+                      {job.items_processed.toLocaleString(uiLocale())}
                       {job.items_total != null && (
-                        <> / {job.items_total.toLocaleString()}</>
+                        <> / {job.items_total.toLocaleString(uiLocale())}</>
                       )}
                     </dd>
                     <dt className="text-muted-foreground">

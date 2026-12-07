@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BookOpen, Clock, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/auth';
 import { booksApi, type ReadingHistoryEntry } from '@/features/books/api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type BookGroup = {
   book_id: string;
@@ -95,7 +96,7 @@ export default function ReadingHistoryPage() {
                       <span>{t('history.chapters_read', { count: g.chapters.length })}</span>
                       <span>{t('history.fully_read', { percent: completion })}</span>
                       <span className="text-muted-foreground/50">
-                        {t('history.last_read', { date: new Date(g.last_read).toLocaleDateString() })}
+                        {t('history.last_read', { date: new Date(g.last_read).toLocaleDateString(uiLocale()) })}
                       </span>
                     </div>
                     {/* Progress bar */}

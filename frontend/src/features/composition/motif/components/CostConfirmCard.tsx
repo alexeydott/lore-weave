@@ -6,6 +6,8 @@
 // the api layer. Render-only.
 import { useTranslation } from 'react-i18next';
 import type { CostEstimate } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
+import { formatUsd } from '@/lib/formatMoney';
 
 type Props = {
   estimate: CostEstimate;
@@ -23,11 +25,11 @@ export function CostConfirmCard({ estimate, whatItDoes, confirming, onConfirm, o
       <dl className="mt-2 grid grid-cols-3 gap-2 text-xs">
         <div>
           <dt className="text-neutral-500">{t('motif.cost.usd', { defaultValue: 'Est. cost' })}</dt>
-          <dd data-testid="motif-cost-usd" className="font-medium">${estimate.est_usd.toFixed(2)}</dd>
+          <dd data-testid="motif-cost-usd" className="font-medium">{formatUsd(estimate.est_usd)}</dd>
         </div>
         <div>
           <dt className="text-neutral-500">{t('motif.cost.tokens', { defaultValue: 'Est. tokens' })}</dt>
-          <dd className="font-medium">{estimate.est_tokens.toLocaleString()}</dd>
+          <dd className="font-medium">{estimate.est_tokens.toLocaleString(uiLocale())}</dd>
         </div>
         <div>
           <dt className="text-neutral-500">{t('motif.cost.quota', { defaultValue: 'Quota left' })}</dt>

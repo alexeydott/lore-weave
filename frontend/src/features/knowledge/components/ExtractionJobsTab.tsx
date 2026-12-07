@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useAuth } from '@/auth';
 import { cn } from '@/lib/utils';
+import { dateTimeFormat } from '@/i18n/uiLocale';
 import { useExtractionJobs } from '../hooks/useExtractionJobs';
 import { knowledgeApi, type ExtractionJobWire } from '../api';
 import { JobProgressBar } from './JobProgressBar';
@@ -32,15 +33,15 @@ import { CostSummary } from './CostSummary';
 // cursor pagination the cap is meaningless: the user scrolls + clicks
 // Load more to see as much history as they want.
 
-// review-impl L3: hoisted to module scope so JobRow doesn't allocate a
-// fresh formatter on every render. Matches the USD_FORMATTER pattern
-// in JobProgressBar.
-const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat(undefined, {
+// review-impl L3: hoisted to module scope, and `dateTimeFormat` caches one formatter
+// per interface language on it, so JobRow doesn't allocate a fresh one on every
+// render. Matches the USD_OPTIONS pattern in JobProgressBar.
+const SHORT_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   month: 'short',
   day: 'numeric',
   hour: '2-digit',
   minute: '2-digit',
-});
+};
 
 type SectionProps = {
   title: string;
@@ -173,13 +174,13 @@ function ErrorBanner({
   );
 }
 
-// Minimal date formatter — ISO timestamp → "Apr 19, 12:00". i18n-safe
-// via `Intl.DateTimeFormat` with undefined locale (picks browser
-// default). K19b.7 may later swap to a relative formatter ("2h ago").
+// Minimal date formatter — ISO timestamp → "Apr 19, 12:00". Formatted for the
+// interface language, not the browser's; K19b.7 may later swap to a relative
+// formatter ("2h ago").
 function formatShortDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return SHORT_DATE_FORMATTER.format(d);
+  return dateTimeFormat(SHORT_DATE_OPTIONS).format(d);
 }
 
 /** K19b.5 retry state — consolidated per review-design R1. */

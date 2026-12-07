@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { usePlanRunsList } from '../hooks/usePlanRunsList';
 import type { PlanRunStatus } from '../types';
 import { useAuth } from '@/auth';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface Props {
   bookId: string;
@@ -96,7 +97,7 @@ export function PlanRunsListView({ bookId, onOpenRun, onNewRun }: Props) {
                   </span>
                 </td>
                 <td className="px-2 py-1.5 font-mono text-[10.5px]">
-                  {r.created_at ? new Date(r.created_at).toLocaleString() : '—'}
+                  {r.created_at ? new Date(r.created_at).toLocaleString(uiLocale()) : '—'}
                 </td>
                 <td className="px-2 py-1.5 text-right">
                   {/* BE-4 — archive/restore; stopPropagation so the row-click doesn't open the run. */}

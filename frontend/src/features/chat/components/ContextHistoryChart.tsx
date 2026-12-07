@@ -8,6 +8,7 @@ import {
   type BreakdownCategory,
 } from './ContextBreakdownPanel';
 import type { ContextHistoryPoint, MemoryKnowledgeBreakdown } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // W1-residual — the per-turn token HISTORY view of the breakdown panel. A
 // recharts stacked bar per assistant turn (x = turn seq, y = tokens, one stack
@@ -147,7 +148,7 @@ function HistoryTooltip({ active, payload, label, labelFor, turnLabel, totalLabe
     <div className="rounded-md border border-border bg-card p-2 text-[10px] shadow-lg" data-testid="context-history-tooltip">
       <div className="mb-1 flex items-baseline justify-between gap-3 font-medium text-foreground">
         <span>{turnLabel} {label}</span>
-        <span className="font-mono tabular-nums">{totalLabel}: {total.toLocaleString()}</span>
+        <span className="font-mono tabular-nums">{totalLabel}: {total.toLocaleString(uiLocale())}</span>
       </div>
       <div className="flex flex-col gap-0.5">
         {rows
@@ -158,7 +159,7 @@ function HistoryTooltip({ active, payload, label, labelFor, turnLabel, totalLabe
                 <span className="inline-block h-2 w-2 rounded-sm" style={{ background: p.color }} />
                 {labelFor(p.dataKey)}
               </span>
-              <span className="font-mono tabular-nums">{(p.value ?? 0).toLocaleString()}</span>
+              <span className="font-mono tabular-nums">{(p.value ?? 0).toLocaleString(uiLocale())}</span>
             </div>
           ))}
       </div>

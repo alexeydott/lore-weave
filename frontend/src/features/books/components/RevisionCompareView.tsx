@@ -8,6 +8,7 @@ import { useRevisionCompare } from '@/features/books/hooks/useRevisionCompare';
 import { RevisionDiff } from '@/features/books/components/RevisionDiff';
 import type { RevisionSummary } from '@/features/books/types';
 import { studioChapterPath } from '@/lib/studioRoutes';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = {
   token: string | null;
@@ -25,7 +26,7 @@ type Props = {
 };
 
 function revLabel(r: RevisionSummary): string {
-  const when = new Date(r.created_at).toLocaleString();
+  const when = new Date(r.created_at).toLocaleString(uiLocale());
   return r.message ? `${when} — ${r.message}` : when;
 }
 

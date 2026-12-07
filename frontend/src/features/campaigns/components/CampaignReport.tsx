@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useCampaignReport } from '../hooks/useCampaignQueries';
 import type { ErrorGroup } from '../types';
+import { formatUsd } from '@/lib/formatMoney';
 
 /** G1 — completion / wake-up report, shown by the monitor once a campaign is
  *  terminal (completed/failed/cancelled): outcome grid + spend-vs-estimate +
@@ -15,7 +16,7 @@ export function CampaignReport({ campaignId, bookId }: { campaignId: string; boo
 
   const translated = r.stages.translation?.done ?? 0;
   const errors = r.error_groups.reduce((n, g) => n + g.count, 0);
-  const money = (v: string | null) => (v == null ? '—' : `$${Number(v).toFixed(2)}`);
+  const money = (v: string | null) => (v == null ? '—' : formatUsd(Number(v)));
   const estBand = r.est_usd_low != null && r.est_usd_high != null
     ? `${money(r.est_usd_low)}–${money(r.est_usd_high)}` : null;
   const dur = r.duration_seconds != null

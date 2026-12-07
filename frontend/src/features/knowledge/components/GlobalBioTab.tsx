@@ -9,6 +9,7 @@ import type { Summary } from '../types';
 import { VersionsPanel } from './VersionsPanel';
 import { PreferencesSection } from './PreferencesSection';
 import { RegenerateBioDialog } from './RegenerateBioDialog';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // Mirrors SummaryContent = Annotated[str, StringConstraints(max_length=50000)]
 // in services/knowledge-service/app/db/models.py. Same pattern as
@@ -163,7 +164,7 @@ export function GlobalBioTab() {
       <div className="mb-4">
         <h2 className="mb-1 font-serif text-sm font-semibold">{t('global.title')}</h2>
         <p className="text-[12px] text-muted-foreground">
-          {t('global.description', { max: CONTENT_MAX.toLocaleString() })}
+          {t('global.description', { max: CONTENT_MAX.toLocaleString(uiLocale()) })}
         </p>
       </div>
 
@@ -188,13 +189,13 @@ export function GlobalBioTab() {
 
           <div className="mt-2 flex items-center justify-between">
             <span className="text-[11px] text-muted-foreground">
-              {content.length.toLocaleString()} / {CONTENT_MAX.toLocaleString()}
+              {content.length.toLocaleString(uiLocale())} / {CONTENT_MAX.toLocaleString(uiLocale())}
               <span
                 className="ml-3"
                 data-testid="global-token-estimate"
               >
                 {t('global.tokenEstimate', {
-                  tokens: tokenEstimate.toLocaleString(),
+                  tokens: tokenEstimate.toLocaleString(uiLocale()),
                 })}
               </span>
               {global?.version != null && (

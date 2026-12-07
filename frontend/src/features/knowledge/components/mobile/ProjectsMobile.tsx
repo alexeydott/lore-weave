@@ -7,6 +7,7 @@ import { useProjects } from '../../hooks/useProjects';
 import { TOUCH_TARGET_CLASS } from '../../lib/touchTarget';
 import type { Project } from '../../types';
 import { BuildGraphDialog } from '../BuildGraphDialog';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // K19f.2 — mobile Projects list. Stacked cards per project keeping
 // only the read-heavy surface: name + project_type + extraction_status
@@ -37,7 +38,7 @@ function formatLastExtracted(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString(uiLocale(), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

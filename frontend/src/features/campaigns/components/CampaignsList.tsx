@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
 import { useCampaigns } from '../hooks/useCampaignQueries';
 import { StatusBadge } from './StatusBadge';
+import { formatUsd } from '@/lib/formatMoney';
 
 /** /campaigns landing (view): the user's campaigns + a New-campaign CTA. */
 export function CampaignsList() {
@@ -36,7 +37,7 @@ export function CampaignsList() {
                   <span className="font-medium">{c.name}</span>
                   <span className="text-[12px] text-muted-foreground">
                     {t('list.chapters', { defaultValue: '{{count}} chapters', count: c.total_chapters })}
-                    {c.budget_usd ? ` · $${Number(c.spent_usd).toFixed(2)} / $${Number(c.budget_usd).toFixed(2)}` : ` · $${Number(c.spent_usd).toFixed(2)}`}
+                    {c.budget_usd ? ` · ${formatUsd(Number(c.spent_usd))} / ${formatUsd(Number(c.budget_usd))}` : ` · ${formatUsd(Number(c.spent_usd))}`}
                   </span>
                   {/* #2 polish — progress bar (translation done / total). */}
                   {c.progress_done != null && c.total_chapters > 0 && (

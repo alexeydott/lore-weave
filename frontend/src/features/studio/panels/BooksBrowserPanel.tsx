@@ -10,9 +10,11 @@ import { FilterToolbar, Pagination, EmptyState, FormDialog, StatusBadge, Skeleto
 import { LanguageDisplay } from '@/components/shared/LanguageDisplay';
 import { useBooksList, hashToHue } from '@/features/books/hooks/useBooksList';
 import { FB2ImportProgress } from '@/features/books/components/FB2ImportProgress';
+import { BookFilePicker } from '@/features/books/components/BookFilePicker';
 import { useStudioHost } from '../host/StudioHostProvider';
 import { useStudioPanel } from './useStudioPanel';
 import type { IDockviewPanelProps } from 'dockview-react';
+import { uiLocale } from '@/i18n/uiLocale';
 
 export function BooksBrowserPanel(props: IDockviewPanelProps) {
   useStudioPanel('books', props.api);
@@ -176,7 +178,7 @@ export function BooksBrowserPanel(props: IDockviewPanelProps) {
                   {book.updated_at && (
                     <>
                       <span className="text-border">·</span>
-                      <span>{new Date(book.updated_at).toLocaleDateString()}</span>
+                      <span>{new Date(book.updated_at).toLocaleDateString(uiLocale())}</span>
                     </>
                   )}
                 </div>
@@ -282,17 +284,7 @@ export function BooksBrowserPanel(props: IDockviewPanelProps) {
               className="w-full resize-none rounded-md border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
           </div>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium">{t('create.import_file')}</label>
-            <input
-              type="file"
-              accept=".fb2,application/x-fictionbook+xml,text/xml,application/xml"
-              data-testid="book-fb2-import-input"
-              onChange={(event) => setNewFB2File(event.target.files?.[0] ?? null)}
-              className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-            />
-            {newFB2File && <p className="text-xs text-muted-foreground">{t('create.import_metadata_hint')}</p>}
-          </div>
+          <BookFilePicker file={newFB2File} onChange={setNewFB2File} disabled={isFB2ImportBusy} />
           <FB2ImportProgress
             stage={newFB2ImportStage}
             progress={newFB2ImportProgress}

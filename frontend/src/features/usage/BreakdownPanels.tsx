@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { ProviderBreakdown, PurposeBreakdown } from './types';
 import { purposeColor } from './types';
+import { formatUsd } from '@/lib/formatMoney';
 
 const PROVIDER_COLORS: Record<string, string> = {
   anthropic: '#d4a574',
@@ -69,7 +70,7 @@ export function BreakdownPanels({ byProvider, byPurpose, periodLabel }: Props) {
                 {formatTokens(item.total_tokens)}
               </span>
               <span className="w-14 text-right font-mono text-[10px] text-muted-foreground">
-                ${item.total_cost_usd.toFixed(2)}
+                {formatUsd(item.total_cost_usd)}
               </span>
             </div>
           ))}

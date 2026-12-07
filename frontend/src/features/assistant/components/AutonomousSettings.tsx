@@ -4,6 +4,7 @@
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import type { AutonomousJobKind } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface JobMeta {
   kind: AutonomousJobKind;
@@ -59,7 +60,7 @@ export function AutonomousSettings({ loading, isEnabled, nextFireAt, savingKind,
                   <div className="text-sm">{t(job.labelKey)}</div>
                   <div className="text-xs text-muted-foreground">
                     {/* Effective state, stated plainly (SET rule: never a hidden default). */}
-                    {on ? (next ? t('autonomous.next', { time: new Date(next).toLocaleString() }) : t('autonomous.on')) : t(job.descKey)}
+                    {on ? (next ? t('autonomous.next', { time: new Date(next).toLocaleString(uiLocale()) }) : t('autonomous.on')) : t(job.descKey)}
                   </div>
                 </div>
                 <button

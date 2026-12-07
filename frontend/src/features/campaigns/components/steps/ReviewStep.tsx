@@ -8,6 +8,7 @@ import type {
   EstimateRequest,
   EstimateResponse,
 } from '../../types';
+import { formatUsd } from '@/lib/formatMoney';
 
 interface Props {
   buildEstimateRequest: () => EstimateRequest;
@@ -62,7 +63,7 @@ export function ReviewStep({ buildEstimateRequest, buildCreatePayload, budgetUsd
     : budgetCode === 'tooLarge' ? t('review.budgetTooLarge', { defaultValue: 'Budget is too large.' })
     : null;
 
-  const money = (v: string) => `$${Number(v).toFixed(4)}`;
+  const money = (v: string) => formatUsd(Number(v), 4);
   // #5 polish — compact token count (31.0M / 3.2K / 0).
   const tok = (n: number) =>
     n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n);

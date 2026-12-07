@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { ArrowLeft, CircleHelp, LayoutDashboard, Search, Settings, PanelsTopLeft, Factory } from 'lucide-react';
 import { StudioLayoutButton } from './StudioLayoutButton';
 import { PanelPicker } from '../layout/PanelPicker';
+import { platformShortcut } from '@/lib/platformShortcuts';
 
 interface Props {
   bookId: string;
@@ -56,7 +57,7 @@ export function StudioTopBar({ bookId, bookTitle, onOpenQuickOpen, onOpenGuide }
       >
         <Search className="h-3 w-3" />
         <span className="truncate">{t('palette.placeholder', { defaultValue: 'Go to chapter, scene, arc…' })}</span>
-        <kbd className="ml-auto rounded border border-border px-1.5 py-px font-mono text-[10px]">⌘P</kbd>
+        <kbd className="ml-auto rounded border border-border px-1.5 py-px font-mono text-[10px]">{platformShortcut('⌘P')}</kbd>
       </button>
 
       {/* Panel-layout preset menu — arranges the open dock panels into N columns / a grid

@@ -9,11 +9,12 @@ import { McpEditKeyDialog } from './McpEditKeyDialog';
 import { McpKeyAuditView } from './McpKeyAuditView';
 import { McpApprovalsPanel } from './McpApprovalsPanel';
 import { splitScopes, type McpKey } from './api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 function fmtDate(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString(uiLocale());
 }
 
 export function McpAccessTab() {

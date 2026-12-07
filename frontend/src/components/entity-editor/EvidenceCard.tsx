@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Loader2, Pencil, Trash2, X } from 'lucide-react';
 import type { EvidenceListItem, EvidenceType, PatchEvidencePayload } from '@/features/glossary/types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 /** The glossary-extraction pipeline stamps this exact English note on every
  *  evidence row it creates (stored data, not UI copy). Render it through the
@@ -174,7 +175,7 @@ export function EvidenceCard({
         )}
         <span className="flex-1" />
         <span className="text-muted-foreground">
-          {new Date(item.created_at).toLocaleDateString()}
+          {new Date(item.created_at).toLocaleDateString(uiLocale())}
         </span>
         <button type="button" onClick={onEdit} className="p-1 text-muted-foreground hover:text-foreground transition-colors" title={t('evidence.card.edit_title')}>
           <Pencil className="h-3 w-3" />

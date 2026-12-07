@@ -15,6 +15,7 @@ import { useActivity } from '../hooks/useActivity';
 import { AllAppsDrawer, APPS_SHEET_ID } from './AllAppsDrawer';
 import { useSheetRoute } from '@/components/shared/Sheet';
 import type { HomeBook, HomeJob } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 const LAUNCHER = [
   { to: '/books', icon: BookOpen, label: 'Write' },
@@ -30,7 +31,7 @@ function greeting(): string {
   return 'Good evening';
 }
 function today(): string {
-  return new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  return new Date().toLocaleDateString(uiLocale(), { weekday: 'long', month: 'long', day: 'numeric' });
 }
 function timeAgo(iso?: string): string {
   if (!iso) return '';

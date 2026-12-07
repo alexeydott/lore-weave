@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '@/auth';
 import type { WikiContribution } from './api';
 import { fetchWikiContributions } from './api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = { userId: string; isSelf: boolean };
 
@@ -62,7 +63,7 @@ export function WikiTab({ userId, isSelf }: Props) {
               )}
             </div>
             <div className="text-[11px] text-[var(--muted-fg)]">
-              {c.kind.name} · {new Date(c.last_contributed_at).toLocaleDateString()}
+              {c.kind.name} · {new Date(c.last_contributed_at).toLocaleDateString(uiLocale())}
             </div>
           </div>
         </Link>

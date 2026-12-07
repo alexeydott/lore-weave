@@ -1,4 +1,5 @@
 import type { Book, Chapter } from '@/features/books/api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 export type TrashType = 'book' | 'chapter' | 'glossary' | 'chat';
 
@@ -28,7 +29,7 @@ export function bookToTrashItem(book: Book): TrashItem {
 
 export function chapterToTrashItem(chapter: Chapter, bookTitle?: string): TrashItem {
   const words = Math.round((chapter.byte_size ?? 0) / 5);
-  const wordLabel = words > 0 ? `${words.toLocaleString()} words` : 'empty';
+  const wordLabel = words > 0 ? `${words.toLocaleString(uiLocale())} words` : 'empty';
   return {
     id: chapter.chapter_id,
     type: 'chapter',

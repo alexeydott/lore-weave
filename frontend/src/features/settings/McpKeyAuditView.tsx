@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import type { McpAuditRow } from './api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // Outcome → chip style. Denials/limits are visually distinct so an owner can spot
 // abuse at a glance.
@@ -18,7 +19,7 @@ const OUTCOME_STYLE: Record<McpAuditRow['outcome'], string> = {
 
 function fmtTime(iso: string): string {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString();
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(uiLocale());
 }
 
 /**

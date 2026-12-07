@@ -5,6 +5,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useManuscriptUnit } from '../manuscript/unit/ManuscriptUnitProvider';
+import { uiLocale } from '@/i18n/uiLocale';
 
 const CJK_RE = /[぀-ヿ㐀-䶿一-鿿가-힯]/g;
 
@@ -26,7 +27,7 @@ export function WordCountStatusItem() {
     <span data-testid="status-word-count">
       {count == null
         ? t('status.wordsPlaceholder', { defaultValue: '— words' })
-        : t('status.words', { count, defaultValue: `${count.toLocaleString()} words` })}
+        : t('status.words', { count, defaultValue: `${count.toLocaleString(uiLocale())} words` })}
     </span>
   );
 }

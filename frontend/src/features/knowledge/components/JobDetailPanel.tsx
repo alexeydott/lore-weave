@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/auth';
 import { cn } from '@/lib/utils';
+import { dateTimeFormat, numberFormat } from '@/i18n/uiLocale';
 import { formatMinutes } from '@/lib/formatMinutes';
 import { knowledgeApi, type ExtractionJobWire } from '../api';
 import { useJobProgressRate } from '../hooks/useJobProgressRate';
@@ -45,7 +46,7 @@ const ACTIVE_STATUSES: ReadonlySet<ExtractionJobWire['status']> = new Set([
 function formatCost(raw: string): string {
   const n = Number(raw);
   if (!Number.isFinite(n)) return `$${raw}`;
-  return new Intl.NumberFormat(undefined, {
+  return numberFormat({
     style: 'currency',
     currency: 'USD',
     minimumFractionDigits: 2,
@@ -53,18 +54,18 @@ function formatCost(raw: string): string {
   }).format(n);
 }
 
-const LONG_DATE_FORMATTER = new Intl.DateTimeFormat(undefined, {
+const LONG_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
   hour: '2-digit',
   minute: '2-digit',
-});
+};
 
 function formatLongDate(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : LONG_DATE_FORMATTER.format(d);
+  return Number.isNaN(d.getTime()) ? iso : dateTimeFormat(LONG_DATE_OPTIONS).format(d);
 }
 
 function MetadataRow({ label, value }: { label: string; value: React.ReactNode }) {

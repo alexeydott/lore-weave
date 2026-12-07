@@ -5,6 +5,7 @@ import { booksApi, type Book, type Chapter, type ReadingProgress } from '@/featu
 import { versionsApi } from '@/features/translation/api';
 import type { LanguageOption } from '@/components/reader/TOCSidebar';
 import { extractText } from '@/lib/tiptap-utils';
+import { uiLocale } from '@/i18n/uiLocale';
 
 /** CJK Unicode ranges: CJK Unified Ideographs, Hiragana, Katakana, Hangul */
 const CJK_REGEX = /[　-鿿가-힯＀-￯]/;
@@ -19,13 +20,13 @@ export function computeReadingStats(blocks: JSONContent[], language?: string) {
     // CJK: count characters (excluding spaces/punctuation), ~400 chars/min
     const chars = text.replace(/[\s\p{P}]/gu, '').length;
     const minutes = Math.max(1, Math.round(chars / 400));
-    return { count: chars.toLocaleString(), unit: 'chars', minutes };
+    return { count: chars.toLocaleString(uiLocale()), unit: 'chars', minutes };
   }
 
   // Latin: count words, ~230 wpm
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const minutes = Math.max(1, Math.round(words / 230));
-  return { count: words.toLocaleString(), unit: 'words', minutes };
+  return { count: words.toLocaleString(uiLocale()), unit: 'words', minutes };
 }
 
 /**

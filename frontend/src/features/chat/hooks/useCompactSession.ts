@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/auth';
 import { chatApi } from '../api';
 import { useChatSession } from '../providers';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // W3 — the "Compact now" controller (MVC: this hook owns the logic/state; the
 // ContextBreakdownPanel only renders what it's handed). Calls the persisted
@@ -41,8 +42,8 @@ export function useCompactSession(): CompactControls {
           trimmed ? { instructions: trimmed } : {},
         );
         toast.success(t('context_panel.compact.success', {
-          before: result.tokens_before_estimate.toLocaleString(),
-          after: result.tokens_after_estimate.toLocaleString(),
+          before: result.tokens_before_estimate.toLocaleString(uiLocale()),
+          after: result.tokens_after_estimate.toLocaleString(uiLocale()),
         }));
         // Refresh from the server (marker + message_count etc. all current) so
         // the panel indicator and any other session consumer see the compact.

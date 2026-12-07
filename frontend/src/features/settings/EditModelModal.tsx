@@ -11,6 +11,7 @@ import { LOCAL_PROVIDER_KINDS } from '@/features/ai-models/api';
 import { KNOWN_FLAGS } from './CapabilityFlags';
 import { CapabilityFlags } from './CapabilityFlags';
 import { TagEditor } from './TagEditor';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = {
   model: UserModel;
@@ -314,7 +315,7 @@ export function EditModelModal({ model, onClose, onUpdated }: Props) {
             />
             <p className="mt-1 text-[11px] text-muted-foreground">
               {derivedMaxOutput
-                ? t('model_modal.max_output_hint', { n: derivedMaxOutput.toLocaleString() })
+                ? t('model_modal.max_output_hint', { n: derivedMaxOutput.toLocaleString(uiLocale()) })
                 : t('model_modal.max_output_no_context')}
             </p>
           </div>

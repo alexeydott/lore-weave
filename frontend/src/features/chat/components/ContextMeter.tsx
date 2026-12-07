@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { ContextBreakdownPanel } from './ContextBreakdownPanel';
 import type { CompactControls } from '../hooks/useCompactSession';
 import type { ContextBudget } from '../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // RAID Wave A3 — the chat header context-budget meter (industry-standard
 // "context used %" indicator). Pure render component: the event→state wiring
@@ -116,7 +117,7 @@ export function ContextMeter({
   );
   if (budget.baseline_tokens != null) {
     titleLines.push(
-      t('header.context_meter.baseline', { tokens: budget.baseline_tokens.toLocaleString() }),
+      t('header.context_meter.baseline', { tokens: budget.baseline_tokens.toLocaleString(uiLocale()) }),
     );
   }
   const title = titleLines.join('\n');

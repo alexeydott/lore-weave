@@ -7,9 +7,10 @@ import { useTranslation } from 'react-i18next';
 import { Pencil } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useBudget } from './useBudget';
+import { formatUsd } from '@/lib/formatMoney';
 
 function usd(n: number): string {
-  return `$${n.toFixed(2)}`;
+  return formatUsd(n);
 }
 
 // LimitRow renders one window (daily / monthly): a usage bar of

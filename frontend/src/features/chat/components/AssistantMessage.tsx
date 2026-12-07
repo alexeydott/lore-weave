@@ -32,6 +32,7 @@ import { useActivityUndo } from '../hooks/useActivityUndo';
 import { firePasteToEditor } from '../utils/pasteToEditor';
 import type { ActivityEvent, ToolCallRecord } from '../types';
 import type { RecordEditChange } from '../actionsApi';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface AssistantMessageProps {
   content: string;
@@ -496,8 +497,8 @@ export function AssistantMessage({
                   {t('input.fast')}
                 </span>
               )}
-              {inputTokens != null && <span>&uarr;{inputTokens.toLocaleString()}</span>}
-              {outputTokens != null && <span>&darr;{outputTokens.toLocaleString()}</span>}
+              {inputTokens != null && <span>&uarr;{inputTokens.toLocaleString(uiLocale())}</span>}
+              {outputTokens != null && <span>&darr;{outputTokens.toLocaleString(uiLocale())}</span>}
               {responseTimeMs != null && (
                 <span>&middot; {(responseTimeMs / 1000).toFixed(1)}s</span>
               )}

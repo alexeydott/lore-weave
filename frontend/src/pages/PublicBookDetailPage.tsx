@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { booksApi } from '@/features/books/api';
 import { Pagination } from '@/components/shared/Pagination';
 import { useBookViewTracker } from '@/hooks/useBookViewTracker';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -169,7 +170,7 @@ export function PublicBookDetailPage() {
             {book.created_at && (
               <>
                 <span>&middot;</span>
-                <span>{new Date(book.created_at).toLocaleDateString()}</span>
+                <span>{new Date(book.created_at).toLocaleDateString(uiLocale())}</span>
               </>
             )}
           </div>
@@ -250,7 +251,7 @@ export function PublicBookDetailPage() {
                   <p className="truncate text-[13px] font-medium">{ch.title || t('detail.untitled')}</p>
                   {ch.word_count_estimate != null && ch.word_count_estimate > 0 && (
                     <p className="mt-0.5 text-[11px] text-muted-foreground">
-                      {t('detail.words', { count: ch.word_count_estimate.toLocaleString() })}
+                      {t('detail.words', { count: ch.word_count_estimate })}
                     </p>
                   )}
                 </div>
@@ -290,7 +291,7 @@ export function PublicBookDetailPage() {
         <div className="rounded-lg border border-border bg-card p-3">
           <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{t('detail.stat_published')}</p>
           <p className="mt-1 text-sm font-medium">
-            {book.created_at ? new Date(book.created_at).toLocaleDateString() : t('detail.na')}
+            {book.created_at ? new Date(book.created_at).toLocaleDateString(uiLocale()) : t('detail.na')}
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DrawerSearchHit } from '../api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // K19e.4 — slide-over detail panel for a :Passage drawer. The BE
 // already returned the full ``text`` on the list response (no detail
@@ -26,7 +27,7 @@ function formatCreatedAt(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString(uiLocale(), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

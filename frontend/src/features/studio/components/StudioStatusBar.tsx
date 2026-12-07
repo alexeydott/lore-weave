@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { PanelBottom } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useStatusBarItems } from '../host/StudioHostProvider';
+import { platformShortcut } from '@/lib/platformShortcuts';
 
 interface Props {
   bookLanguage?: string;
@@ -41,8 +42,8 @@ export function StudioStatusBar({ bookLanguage, bottomOpen, onToggleBottom }: Pr
           "no model" span always contradicted the real model shown in the editor's inline toolbar
           (S1 blackbox finding D-S1-MODEL-INDICATOR). Removed until a real producer registers one. */}
       {/* Palette hints (VS Code): ⌘P Quick Open · ⌘⇧P Command Palette. */}
-      <span className="font-mono" title={t('palette.quickOpenTitle', { defaultValue: 'Go to chapter, scene, arc' })}>⌘P</span>
-      <span className="font-mono" title={t('palette.commandPlaceholder', { defaultValue: 'Type a command…' })}>⌘⇧P</span>
+      <span className="font-mono" title={t('palette.quickOpenTitle', { defaultValue: 'Go to chapter, scene, arc' })}>{platformShortcut('⌘P')}</span>
+      <span className="font-mono" title={t('palette.commandPlaceholder', { defaultValue: 'Type a command…' })}>{platformShortcut('⌘⇧P')}</span>
     </div>
   );
 }

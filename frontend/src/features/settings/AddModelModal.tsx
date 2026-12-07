@@ -10,6 +10,7 @@ import { invalidateUserModelsCache } from '@/components/model-picker/useUserMode
 import { KNOWN_FLAGS } from './CapabilityFlags';
 import { CapabilityFlags } from './CapabilityFlags';
 import { TagEditor } from './TagEditor';
+import { uiLocale } from '@/i18n/uiLocale';
 
 const CAP_STYLES: Record<string, string> = {
   chat: 'bg-green-500/10 text-green-400 border-green-500/15',
@@ -211,7 +212,7 @@ export function AddModelModal({ provider, onClose, onAdded }: Props) {
             </button>
             {syncedAt && (
               <span className="text-[9px] text-muted-foreground">
-                {new Date(syncedAt).toLocaleString()}
+                {new Date(syncedAt).toLocaleString(uiLocale())}
               </span>
             )}
           </div>
@@ -319,7 +320,7 @@ export function AddModelModal({ provider, onClose, onAdded }: Props) {
                       'Too small for chat: the assistant tools alone need about {{floor}} tokens '
                       + 'before any of your book is added, so a chat here will fail before it starts. '
                       + 'Use a larger window, or keep this model for non-chat work.',
-                    floor: CHAT_CONTEXT_FLOOR.toLocaleString(),
+                    floor: CHAT_CONTEXT_FLOOR.toLocaleString(uiLocale()),
                   })}
                 </p>
               )}
@@ -340,7 +341,7 @@ export function AddModelModal({ provider, onClose, onAdded }: Props) {
             />
             <p className="mt-1 text-[11px] text-muted-foreground">
               {derivedMaxOutput
-                ? t('model_modal.max_output_hint', { n: derivedMaxOutput.toLocaleString() })
+                ? t('model_modal.max_output_hint', { n: derivedMaxOutput.toLocaleString(uiLocale()) })
                 : t('model_modal.max_output_no_context')}
             </p>
           </div>

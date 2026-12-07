@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { UsageSummary } from './types';
+import { formatUsd } from '@/lib/formatMoney';
 
 function formatTokens(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
@@ -90,7 +91,7 @@ export function StatCards({ summary, periodLabel }: Props) {
       />
       <StatCard
         label={t('stats.estimated_cost', { period: periodLabel })}
-        value={`$${summary.total_cost_usd.toFixed(2)}`}
+        value={formatUsd(summary.total_cost_usd)}
         trend={{ ...costTrend, sentiment: costTrend.direction === 'up' ? 'negative' : 'positive' }}
       />
       <StatCard

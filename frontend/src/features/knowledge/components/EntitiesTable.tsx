@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import type { Entity } from '../api';
 import { anchorPercent, entityStatus, statusGlyph } from '../lib/entityStatus';
 import { entityKindLabel } from '../lib/entityKinds';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // K19d.1 — presentational entities table. Row click + Enter/Space
 // set selectedEntityId on the parent tab. a11y: rows are focusable
@@ -35,7 +36,7 @@ function formatRelativeDate(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString(uiLocale(), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

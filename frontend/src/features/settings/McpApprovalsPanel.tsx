@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, ShieldAlert, X } from 'lucide-react';
 import { useMcpApprovals } from './useMcpApprovals';
 import type { McpApproval } from './api';
+import { formatDecimal } from '@/lib/formatMoney';
 
 // P4 / OD-2 — the owner's pending-approval queue for headless agent actions. A
 // DEFAULT public key's Tier-W action is held here; Approve executes it (cost lands
@@ -40,7 +41,7 @@ export function McpApprovalsPanel() {
                     <code className="font-mono">{a.tool_name}</code>
                     <span>{t('mcp.approvals.key_label', { key: a.key_id.slice(0, 8) })}</span>
                     {a.cost_estimate_usd != null && (
-                      <span>{t('mcp.approvals.cost_label', { cost: a.cost_estimate_usd.toFixed(4) })}</span>
+                      <span>{t('mcp.approvals.cost_label', { cost: formatDecimal(a.cost_estimate_usd, 4) })}</span>
                     )}
                   </div>
                 </div>

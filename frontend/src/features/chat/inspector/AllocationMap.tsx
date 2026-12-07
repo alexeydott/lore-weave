@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import type { ContextTraceFrame } from '../types';
 import { CATEGORY_COLORS, computeBreakdown } from '../components/ContextBreakdownPanel';
 import { kfmt } from './inspectorMath';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // The allocation map — where the compiled tokens went, per category. Reuses the
 // SAME computeBreakdown math + CATEGORY_COLORS as the header meter (single source
@@ -32,7 +33,7 @@ export function AllocationMap({ frame }: { frame: ContextTraceFrame }) {
                 key={r.key}
                 className={cn('transition-[width] duration-500', CATEGORY_COLORS[r.key])}
                 style={{ width: `${(r.tokens / total) * 100}%` }}
-                title={`${catLabel(r.key)} · ${r.tokens.toLocaleString()} tok · ${Math.round((r.tokens / total) * 100)}%`}
+                title={`${catLabel(r.key)} · ${r.tokens.toLocaleString(uiLocale())} tok · ${Math.round((r.tokens / total) * 100)}%`}
                 data-alloc-seg={r.key}
               />
             ))}
@@ -42,7 +43,7 @@ export function AllocationMap({ frame }: { frame: ContextTraceFrame }) {
               <div key={r.key} className="flex items-center gap-1.5 text-[11px]">
                 <span className={cn('h-2.5 w-2.5 rounded-[3px]', CATEGORY_COLORS[r.key])} />
                 <span className="text-muted-foreground">{catLabel(r.key)}</span>
-                <span className="font-mono text-foreground">{r.tokens.toLocaleString()}</span>
+                <span className="font-mono text-foreground">{r.tokens.toLocaleString(uiLocale())}</span>
               </div>
             ))}
           </div>

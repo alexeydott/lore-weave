@@ -51,6 +51,7 @@ import { resolveComposeModel } from '@/features/composition/modelRoles';
 import { isChatSafeDefault } from '@/features/ai-models/api';
 
 import type { StudioToolRegistration } from '../host/types';
+import { platformShortcut } from '@/lib/platformShortcuts';
 
 export function EditorPanel(props: IDockviewPanelProps) {
   const { t } = useTranslation('studio');
@@ -590,7 +591,7 @@ export function EditorPanel(props: IDockviewPanelProps) {
           disabled={!isDirty || state.saveState === 'saving'}
           className="rounded px-1.5 py-0.5 hover:bg-secondary hover:text-foreground disabled:opacity-40"
         >
-          {t('editor.save', { defaultValue: 'Save' })} <span className="font-mono text-[10px]">⌘S</span>
+          {t('editor.save', { defaultValue: 'Save' })} <span className="font-mono text-[10px]">{platformShortcut('⌘S')}</span>
         </button>
         {/* #16 1.4 — Publish Gate, reused as-is from the legacy chapter editor (DOCK-2, no fork). */}
         <div className="mx-1 h-4 w-px bg-border" aria-hidden="true" />

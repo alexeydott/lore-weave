@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { numberFormat } from '@/i18n/uiLocale';
 import type { ExtractionJobStatus } from '../types/projectState';
 
 // K19b.4 — reusable job-progress visual. Renders a status-coloured bar
@@ -40,20 +41,20 @@ function computePct(
 }
 
 // review-impl L4: BE ships Decimal fields as strings ("1234.56", "0.00"
-// or "5"). Format once for display so `$5 / $100` / `$1,234.56 / $10`
-// / `$0.00` all render consistently. Intl.NumberFormat handles
-// locale-default grouping without pulling in i18n — currency-label
+// or "5"). Format once for display so `$5 / $100 / $1,234.56 / $10`
+// / `$0.00` all render consistently. The digits follow the interface
+// language (`numberFormat`), the currency stays USD — currency-label
 // localisation lands with K19b.7.
-const USD_FORMATTER = new Intl.NumberFormat(undefined, {
+const USD_OPTIONS: Intl.NumberFormatOptions = {
   style: 'currency',
   currency: 'USD',
   minimumFractionDigits: 2,
   maximumFractionDigits: 4,
-});
+};
 
 function formatCost(raw: string): string {
   const n = Number(raw);
-  return Number.isFinite(n) ? USD_FORMATTER.format(n) : `$${raw}`;
+  return Number.isFinite(n) ? numberFormat(USD_OPTIONS).format(n) : `$${raw}`;
 }
 
 export function JobProgressBar({

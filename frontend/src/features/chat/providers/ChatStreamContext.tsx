@@ -7,6 +7,7 @@ import { usePendingFacts } from '../hooks/usePendingFacts';
 import { useAgentSurface } from '../hooks/useAgentSurface';
 import { useContextRack } from '../hooks/useContextRack';
 import { useChatSession } from './ChatSessionContext';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -154,8 +155,8 @@ export function ChatStreamProvider({
       if (compactionToastedRef.current) return;
       compactionToastedRef.current = true;
       const msg = t('compaction.toast', {
-        before: event.tokens_before.toLocaleString(),
-        after: event.tokens_after.toLocaleString(),
+        before: event.tokens_before.toLocaleString(uiLocale()),
+        after: event.tokens_after.toLocaleString(uiLocale()),
       });
       if (event.summarize_failed || event.overflowed) {
         toast.warning(msg, {

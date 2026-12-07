@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import type { EntityKind, UnknownEntity } from '../types';
 import { useUnknownReview } from '../hooks/useUnknownReview';
 import { ResolveKindModal, type ResolveResult } from './ResolveKindModal';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = {
   bookId: string;
@@ -97,7 +98,7 @@ export function UnknownEntitiesPanel({ bookId, kinds, onClose }: Props) {
                         {e.scope_label}
                       </span>
                     )}
-                    <span>{new Date(e.created_at).toLocaleDateString()}</span>
+                    <span>{new Date(e.created_at).toLocaleDateString(uiLocale())}</span>
                   </div>
                 </div>
                 <button

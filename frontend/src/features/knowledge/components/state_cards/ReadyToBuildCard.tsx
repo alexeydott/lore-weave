@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StateCardShell, StateActionButton } from './shared';
 import type { CostEstimate } from '../../types/projectState';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface Props {
   estimate: CostEstimate;
@@ -25,7 +26,7 @@ export function ReadyToBuildCard({ estimate, onStart, onCancel }: Props) {
           high: estimate.estimated_cost_usd_high,
           chapters: estimate.items.chapters,
           turns: estimate.items.chat_turns,
-          tokens: estimate.estimated_tokens.toLocaleString(),
+          tokens: estimate.estimated_tokens.toLocaleString(uiLocale()),
         })}
       </p>
       <p className="text-[12px] text-muted-foreground">{durationLine}</p>

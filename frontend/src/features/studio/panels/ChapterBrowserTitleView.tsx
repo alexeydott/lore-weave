@@ -27,6 +27,7 @@ import { useStudioHost } from '../host/StudioHostProvider';
 import { useChapterBrowserGroups, type ChapterArcGroup } from '@/features/books/hooks/useChapterBrowserGroups';
 import { TranslateModal } from '@/pages/book-tabs/TranslateModal';
 import { chapterDisplayTitle } from '../manuscript/partsTree';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type SortKey = 'sort_order' | 'updated_at' | 'word_count' | 'lifecycle_state';
 type StatusFilter = 'all' | 'draft' | 'published' | 'trashed';
@@ -481,7 +482,7 @@ export function ChapterBrowserTitleView({ bookId }: { bookId: string }) {
                   <StatusPill status={chapterStatusVariant(c)} />
                   {/* CB3 — word_count may not exist on the API response yet; render gracefully. */}
                   <span className="text-right font-mono text-[11px] text-muted-foreground">{c.word_count ?? '—'}</span>
-                  <span className="text-right text-[10px] text-muted-foreground">{c.updated_at ? new Date(c.updated_at).toLocaleDateString() : '—'}</span>
+                  <span className="text-right text-[10px] text-muted-foreground">{c.updated_at ? new Date(c.updated_at).toLocaleDateString(uiLocale()) : '—'}</span>
                 </div>
               </div>
             );

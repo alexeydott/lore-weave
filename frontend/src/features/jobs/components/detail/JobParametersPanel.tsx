@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserModels } from '@/components/model-picker';
 
 import type { JobParams } from '../../types';
+import { uiLocale } from '@/i18n/uiLocale';
 
 /** Render one param value: scalars as-is, arrays joined, objects as compact JSON,
  *  null/undefined as an em-dash. Keeps the panel schema-free — whatever the
@@ -11,7 +12,7 @@ import type { JobParams } from '../../types';
 function renderValue(v: unknown, modelNames: ReadonlyMap<string, string>): string {
   if (v == null) return '—';
   if (typeof v === 'boolean') return v ? 'true' : 'false';
-  if (typeof v === 'number') return v.toLocaleString();
+  if (typeof v === 'number') return v.toLocaleString(uiLocale());
   if (typeof v === 'string') return (modelNames.get(v) ?? v) || '—';
   if (Array.isArray(v)) return v.length ? v.map((x) => typeof x === 'string' ? (modelNames.get(x) ?? x) : String(x)).join(' · ') : '—';
   try {

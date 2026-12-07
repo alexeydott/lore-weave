@@ -6,6 +6,8 @@ import { Pagination } from '@/components/shared/Pagination';
 import { ExpandedRow } from './ExpandedRow';
 import type { UsageLog, UsageFilters, ProviderKind, RequestStatus } from './types';
 import { KNOWN_PURPOSES, purposeBadgeClass } from './types';
+import { uiLocale } from '@/i18n/uiLocale';
+import { formatDecimal } from '@/lib/formatMoney';
 
 const STATUS_STYLES: Record<string, string> = {
   success: 'bg-green-500/10 text-green-400',
@@ -22,9 +24,9 @@ const PROVIDER_COLORS: Record<string, string> = {
 
 function formatTime(dateStr: string): string {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) +
+  return d.toLocaleDateString(uiLocale(), { month: 'short', day: 'numeric' }) +
     ', ' +
-    d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    d.toLocaleTimeString(uiLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
 type Props = {
@@ -213,11 +215,11 @@ export function RequestLogTable({
                       {log.provider_kind}
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-[11px]">{log.input_tokens.toLocaleString()}</td>
+                  <td className="px-3 py-2 text-right font-mono text-[11px]">{log.input_tokens.toLocaleString(uiLocale())}</td>
                   <td className={cn('px-3 py-2 text-right font-mono text-[11px]', log.request_status !== 'success' && 'text-destructive')}>
-                    {log.output_tokens.toLocaleString()}
+                    {log.output_tokens.toLocaleString(uiLocale())}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-[11px] text-muted-foreground">${log.total_cost_usd.toFixed(3)}</td>
+                  <td className="px-3 py-2 text-right font-mono text-[11px] text-muted-foreground">{formatDecimal(log.total_cost_usd, 3)}</td>
                   <td className="px-3 py-2">
                     <span aria-label={expandedId === log.usage_log_id ? t('log.collapse_details') : t('log.expand_details')}>
                       <ChevronDown

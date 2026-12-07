@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import type { CompactControls } from '../hooks/useCompactSession';
 import type { ContextBudget, MemoryKnowledgeBreakdown } from '../types';
 import { ContextHistoryTab } from './ContextHistoryTab';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // Chat Quality Wave W2 — the /context-style drill-down panel behind a click on
 // the ContextMeter chip. Pure render + a pure exported math helper (unit-
@@ -193,8 +194,8 @@ export function ContextBreakdownPanel({ budget, onManageTools, compact }: Props)
       <div className="mb-2 flex items-baseline justify-between gap-2">
         <span className="text-xs font-semibold text-foreground">{t('context_panel.title')}</span>
         <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
-          {c.usedTokens.toLocaleString()}
-          {c.limitTokens != null ? ` / ${c.limitTokens.toLocaleString()}` : ''} {t('context_panel.tok')}
+          {c.usedTokens.toLocaleString(uiLocale())}
+          {c.limitTokens != null ? ` / ${c.limitTokens.toLocaleString(uiLocale())}` : ''} {t('context_panel.tok')}
         </span>
       </div>
 
@@ -244,7 +245,7 @@ export function ContextBreakdownPanel({ budget, onManageTools, compact }: Props)
         {c.rows.map((row) => (
           <div
             key={row.key}
-            title={`${t(`context_panel.cat.${row.key}`)} · ${row.tokens.toLocaleString()}`}
+            title={`${t(`context_panel.cat.${row.key}`)} · ${row.tokens.toLocaleString(uiLocale())}`}
             className={cn('h-full', CATEGORY_COLORS[row.key])}
             style={{ width: `${Math.max(0.75, (row.tokens / barDenominator) * 100)}%` }}
           />
@@ -294,7 +295,7 @@ export function ContextBreakdownPanel({ budget, onManageTools, compact }: Props)
                 <span className="text-[9px] text-muted-foreground/70">{t('context_panel.coming_soon')}</span>
               )}
               <span className="ml-auto shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
-                {row.tokens.toLocaleString()} · {row.pctOfUsed >= 10 ? Math.round(row.pctOfUsed) : row.pctOfUsed.toFixed(1)}%
+                {row.tokens.toLocaleString(uiLocale())} · {row.pctOfUsed >= 10 ? Math.round(row.pctOfUsed) : row.pctOfUsed.toFixed(1)}%
               </span>
             </div>
             {row.key === 'memory_knowledge' && row.sections && memoryOpen && (
@@ -305,7 +306,7 @@ export function ContextBreakdownPanel({ budget, onManageTools, compact }: Props)
                   .map(([name, tokens]) => (
                     <div key={name} className="flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
                       <span className="truncate">{name}</span>
-                      <span className="font-mono tabular-nums">{tokens.toLocaleString()}</span>
+                      <span className="font-mono tabular-nums">{tokens.toLocaleString(uiLocale())}</span>
                     </div>
                   ))}
               </div>
@@ -325,12 +326,12 @@ export function ContextBreakdownPanel({ budget, onManageTools, compact }: Props)
       <div className="mt-2 flex flex-col gap-0.5 border-t border-border pt-1.5 text-[10px] text-muted-foreground">
         {budget.baseline_tokens != null && (
           <span data-testid="context-baseline-line">
-            {t('header.context_meter.baseline', { tokens: budget.baseline_tokens.toLocaleString() })}
+            {t('header.context_meter.baseline', { tokens: budget.baseline_tokens.toLocaleString(uiLocale()) })}
           </span>
         )}
         {c.freeTokens != null && (
           <span data-testid="context-free-line">
-            {t('context_panel.free', { tokens: c.freeTokens.toLocaleString() })}
+            {t('context_panel.free', { tokens: c.freeTokens.toLocaleString(uiLocale()) })}
           </span>
         )}
         {budget.until_compact_pct != null && (

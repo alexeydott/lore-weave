@@ -4,6 +4,7 @@ import type { TFunction } from 'i18next';
 import { cn } from '@/lib/utils';
 import type { MediaVersion } from '@/features/books/api';
 import { AuthenticatedMediaLink } from '@/components/media/AuthenticatedMedia';
+import { uiLocale } from '@/i18n/uiLocale';
 
 interface VersionTimelineProps {
   versions: MediaVersion[];
@@ -38,7 +39,7 @@ function formatTimeAgo(dateStr: string, t: TFunction): string {
   const days = Math.floor(hours / 24);
   if (days === 1) return t('version.timeago.yesterday');
   if (days < 7) return t('version.timeago.days', { n: days });
-  return new Date(dateStr).toLocaleDateString();
+  return new Date(dateStr).toLocaleDateString(uiLocale());
 }
 
 function formatSize(bytes: number | null): string {

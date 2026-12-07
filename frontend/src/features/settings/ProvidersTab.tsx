@@ -14,6 +14,7 @@ import { DefaultModelsCard } from './DefaultModelsCard';
 import { ModelOrderCard } from './ModelOrderCard';
 import { ExternalServicesCard } from './ExternalServicesCard';
 import { isServiceProvider } from './serviceCatalog';
+import { uiLocale } from '@/i18n/uiLocale';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -332,7 +333,7 @@ export function ProvidersTab() {
                       </span>
                     </div>
                     <span className="text-[11px] text-muted-foreground">
-                      {prov.has_secret ? t('providers.key_configured') : t('providers.no_key')} · {t('providers.added_on', { date: new Date(prov.created_at).toLocaleDateString() })}
+                      {prov.has_secret ? t('providers.key_configured') : t('providers.no_key')} · {t('providers.added_on', { date: new Date(prov.created_at).toLocaleDateString(uiLocale()) })}
                     </span>
                   </div>
                 </div>

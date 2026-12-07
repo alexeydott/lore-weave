@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { booksApi } from '@/features/books/api';
 import { Pagination } from '@/components/shared/Pagination';
 
+
 // ── Types ───────────────────────────────────────────────────────────────────
 
 type SharedBook = {
@@ -291,7 +292,7 @@ export function SharedBookPage() {
                   <p className="truncate text-[13px] font-medium">{ch.title || t('detail.untitled')}</p>
                   {ch.word_count_estimate != null && ch.word_count_estimate > 0 && (
                     <p className="mt-0.5 text-[11px] text-muted-foreground">
-                      {t('detail.words', { count: ch.word_count_estimate.toLocaleString() })}
+                      {t('detail.words', { count: ch.word_count_estimate })}
                     </p>
                   )}
                 </div>

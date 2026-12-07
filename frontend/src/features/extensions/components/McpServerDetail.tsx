@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useMcpServerDetail } from '../hooks/useMcpServers';
 import type { McpServer } from '../types';
 import { McpStatusChip } from './McpServersView';
+import { uiLocale } from '@/i18n/uiLocale';
 
 export function McpServerDetail({ id, onBack }: { id: string; onBack: () => void }) {
   const { t } = useTranslation('extensions');
@@ -29,7 +30,7 @@ export function McpServerDetail({ id, onBack }: { id: string; onBack: () => void
         <Row k={t('mcp.detail.prefix')} v={s.tool_name_prefix} />
         <Row k={t('mcp.detail.egress')} v={(s.egress_allowlist ?? []).join(', ') || '—'} />
         {s.last_health && <Row k={t('mcp.detail.health')} v={s.last_health.ok ? t('mcp.detail.healthOk', { count: s.last_health.tool_count, latency: s.last_health.latency_ms ?? '?' }) : t('mcp.detail.healthError', { error: s.last_health.error ?? t('mcp.detail.unreachable') })} />}
-        {s.last_scanned_at && <Row k={t('mcp.detail.lastScanned')} v={new Date(s.last_scanned_at).toLocaleString()} />}
+        {s.last_scanned_at && <Row k={t('mcp.detail.lastScanned')} v={new Date(s.last_scanned_at).toLocaleString(uiLocale())} />}
       </Section>
 
       <div className="flex flex-wrap gap-2">

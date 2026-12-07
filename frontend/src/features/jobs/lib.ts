@@ -1,4 +1,5 @@
 import { isTerminal, type Job, type JobSseEvent, type JobStatus } from './types';
+import { formatUsd } from '@/lib/formatMoney';
 
 const ts = (s: string | null | undefined): number => (s ? Date.parse(s) : 0);
 
@@ -37,13 +38,13 @@ export function progressPct(progress: Job['progress']): number | null {
   return Math.min(100, Math.round((progress.done / progress.total) * 100));
 }
 
-/** Cost as a $ string. null → null (caller renders an em-dash). A real $0 shows as
- *  "$0.00" (reliable zero — e.g. failed-before-spend — not "unknown"). Sub-cent
- *  nonzero costs use 4 decimals so they don't collapse to "$0.00". */
+/** Cost as a USD string for the interface language. null → null (caller renders an em-dash). A real
+ *  $0 shows as "$0.00" (reliable zero — e.g. failed-before-spend — not "unknown"). Sub-cent
+ *  nonzero costs use 4 decimals so they don't collapse to "$0.00". The digits follow the
+ *  language (grouping, decimal sign, where the sign goes); the currency stays USD. */
 export function formatCost(usd: number | null | undefined): string | null {
   if (usd == null) return null;
-  if (usd > 0 && usd < 0.01) return `$${usd.toFixed(4)}`;
-  return `$${usd.toFixed(2)}`;
+  return formatUsd(usd, usd > 0 && usd < 0.01 ? 4 : 2);
 }
 
 /** Compact token count: 1234 → "1.2k", 1_200_000 → "1.2M". null → null. The 999_500

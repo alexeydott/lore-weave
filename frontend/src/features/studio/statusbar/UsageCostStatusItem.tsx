@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { CircleDollarSign } from 'lucide-react';
 import { useAuth } from '@/auth';
 import { usageApi } from '@/features/usage/api';
+import { formatUsd as toUsd } from '@/lib/formatMoney';
 import { useStudioHost } from '../host/StudioHostProvider';
 import { getStudioPanelDef } from '../panels/catalog';
 
@@ -14,7 +15,7 @@ const REFRESH_MS = 5 * 60_000;
 
 export function formatUsd(cost: number): string {
   if (cost > 0 && cost < 0.01) return '<$0.01';
-  return `$${cost.toFixed(2)}`;
+  return toUsd(cost);
 }
 
 export function UsageCostStatusItem() {

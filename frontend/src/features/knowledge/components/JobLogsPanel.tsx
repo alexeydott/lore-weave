@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { dateTimeFormat } from '@/i18n/uiLocale';
 import { useJobLogs } from '../hooks/useJobLogs';
 import type { JobLog, JobLogLevel } from '../api';
 
@@ -23,11 +24,11 @@ const LEVEL_CLASS: Record<JobLogLevel, string> = {
   error: 'bg-destructive/15 text-destructive',
 };
 
-const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat(undefined, {
+const SHORT_TIME_OPTIONS: Intl.DateTimeFormatOptions = {
   hour: '2-digit',
   minute: '2-digit',
   second: '2-digit',
-});
+};
 
 // C3: auto-scroll fires only when user is within this many pixels of
 // the bottom. A user scrolled up to read earlier logs shouldn't be
@@ -37,7 +38,7 @@ const NEAR_BOTTOM_THRESHOLD_PX = 100;
 function formatShortTime(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return SHORT_DATE_FORMATTER.format(d);
+  return dateTimeFormat(SHORT_TIME_OPTIONS).format(d);
 }
 
 function LogRow({ log }: { log: JobLog }) {

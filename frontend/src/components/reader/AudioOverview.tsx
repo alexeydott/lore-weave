@@ -6,6 +6,8 @@ import { extractSpeakableBlocks, resolveAudioSource, type SpeakableBlock, type A
 import { booksApi } from '@/features/books/api';
 import { loadPrefs } from './TTSSettings';
 import { cn } from '@/lib/utils';
+import { uiLocale } from '@/i18n/uiLocale';
+import { formatDecimal } from '@/lib/formatMoney';
 
 const SOURCE_COLORS: Record<AudioSource | 'none', string> = {
   attached: '#8b5cf6',
@@ -84,9 +86,9 @@ export function AudioOverview({ blocks, aiSegments, bookId, chapterId, token, la
             {t('audio.generate_missing')}
           </div>
           <div className="text-[10px] text-muted-foreground">
-            {t('audio.block_chars', { count: missingCount, chars: totalChars.toLocaleString() })}
+            {t('audio.block_chars', { count: missingCount, chars: totalChars.toLocaleString(uiLocale()) })}
             {estimatedCost > 0 && (
-              <> · {t('audio.est_cost', { cost: estimatedCost.toFixed(4) })}</>
+              <> · {t('audio.est_cost', { cost: formatDecimal(estimatedCost, 4) })}</>
             )}
           </div>
           {generating ? (

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { PublicProfile } from './api';
+import { uiLocale } from '@/i18n/uiLocale';
 
 type Props = {
   profile: PublicProfile;
@@ -21,7 +22,7 @@ function initials(name: string): string {
 
 export function ProfileHeader({ profile, isSelf, onFollow, onUnfollow, followLoading }: Props) {
   const { t } = useTranslation('profile');
-  const joinDate = new Date(profile.created_at).toLocaleDateString(undefined, {
+  const joinDate = new Date(profile.created_at).toLocaleDateString(uiLocale(), {
     year: 'numeric',
     month: 'long',
   });

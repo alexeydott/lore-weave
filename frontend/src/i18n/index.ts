@@ -3,6 +3,8 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import { UI_LOCALES, getLanguageDir } from '@/lib/languages';
+import { setUiLanguage } from '@/i18n/uiLanguage';
+import { platformShortcutPostProcessor } from '@/lib/platformShortcuts';
 
 /**
  * Auto-load every `locales/<lang>/<ns>.json` via a Vite glob instead of ~124
@@ -27,8 +29,14 @@ for (const [path, mod] of Object.entries(modules)) {
   (resources[lang] ??= {})[ns] = mod.default;
 }
 
-/** Apply writing direction (RTL for ar/he) + lang attr on the document root. */
+/**
+ * Record the active language for `uiLocale()`, apply writing direction (RTL for ar/he) and
+ * set the lang attr on the document root. Runs at start and on every language switch.
+ */
 function applyDocumentDir(lng: string): void {
+  // First, and unconditionally: every date and number reads the language from here, and it
+  // must not matter whether a render environment has a `document` to style.
+  setUiLanguage(lng);
   if (typeof document === 'undefined') return;
   document.documentElement.dir = getLanguageDir(lng);
   document.documentElement.lang = lng;
@@ -37,7 +45,13 @@ function applyDocumentDir(lng: string): void {
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
+  // ⌘P / ⌘⇧P / ⌘S are written for macOS; a Windows/Linux reader gets Ctrl+P / Ctrl+Shift+P /
+  // Ctrl+S in every resolved string (see lib/platformShortcuts.ts).
+  .use(platformShortcutPostProcessor)
   .init({
+    // Registering a post-processor is not running it: this is the switch. Measured
+    // 2026-12-06 — with only `.use()` every string still resolved with its glyphs.
+    postProcess: [platformShortcutPostProcessor.name],
     // The glob builds a nested lang→ns→tree map; i18next's Resource type wants
     // ResourceKey leaves (string | object), which `unknown` values don't satisfy.
     resources: resources as Resource,
@@ -73,7 +87,7 @@ i18n
     },
   });
 
-// RTL/bidi: set direction now + on every language switch.
+// RTL/bidi + the recorded UI language: set now + on every language switch.
 i18n.on('languageChanged', applyDocumentDir);
 applyDocumentDir(i18n.language || 'en');
 
