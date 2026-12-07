@@ -32,6 +32,13 @@ pre-release identifiers, what "release" vs "pre-release" means for this repo, ar
 - **A CI check that every npm lockfile still satisfies its package.json** (the `lockfile-sync`
   workflow). The frontend image installs with `npm ci`, which refuses a drifted lockfile — a drift
   that used to surface only inside a Docker build, with every other workflow green.
+- **Plural forms in the UI translator**: `scripts/i18n_translate.py` now generates one form per
+  plural category for every count-key, for each language listed in `scripts/i18n_plurals.py`
+  (Russian so far), and `scripts/i18n_translate.py --plural-import` writes a reviewed batch
+  through the same checks.
+- **A check that numbers read the way the interface language says** (`scripts/i18n-ui-locale-gate.py`):
+  every count-key has its plural forms, and no date or number is formatted for the browser's
+  locale instead of the interface language.
 
 ### Changed
 
@@ -47,6 +54,20 @@ pre-release identifiers, what "release" vs "pre-release" means for this repo, ar
   results, and the campaign wizard's block reasons. Russian counts use the correct plural forms on
   that path (book list, import, extraction, chat).
 - **Chat timestamps follow the UI language** instead of the browser's locale.
+- **Russian counts use the right plural form everywhere**: every count-key in the interface has
+  its forms for 1, for 2–4 and for 5+ (840 forms on 280 keys; before, all but one key read
+  the equivalent of "2 message" / "5 chapter" for some counts).
+- **Every date, time and number follows the UI language** instead of the browser's locale —
+  113 places, from book and job timestamps to chart axis labels.
+- **USD amounts are formatted as numbers, not built as strings**: digit grouping, the decimal
+  sign and the position of the sign follow the UI language (eighteen places — jobs, usage,
+  campaigns, wiki, chat, the reader).
+- **The New book dialog's file field is a styled button** instead of the browser's native
+  "Choose File" control, which never translates.
+- **Keyboard shortcuts are written for the reader's platform**: `⌘P`, `⌘⇧P` and `⌘S` read
+  `Ctrl+P`, `Ctrl+Shift+P` and `Ctrl+S` on Windows and Linux.
+- **In Russian, campaigns are named with the word for "campaign" again** — they read "tasks",
+  the same word as the jobs feed — so the sidebar no longer shows two "Tasks".
 - **The frontend Docker image builds again**: the npm lockfile is back in sync with `package.json`;
   it had drifted since 2026-12-01.
 - **The nightly scale checks report NOTRUN with a reason** instead of failing when a database shard

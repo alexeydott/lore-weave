@@ -525,7 +525,7 @@ outside the window algorithm. `python scripts/causal-coverage-gate.py` re-runs i
 >    merge resolution kept the branch's whole file — which put 96 already-archived sections back
 >    beside the copies still in the archive. The `▶ GAME TIER` entry is deliberately still live:
 >    `actor-hub-figures-gate` anchors a checked region in it.
-> 1. **The local sweep is not CI.** `SWEEP_RC=0 — 91 GREEN` runs 99 of ~200 scripts;
+> 1. **The local sweep is not CI.** `SWEEP_RC=0 — 91 GREEN` runs 100 of ~200 scripts;
 >    `migration-idempotency-validator` is CI-wired only, which is why a non-idempotent migration
 >    passed the sweep and was caught by a live suite (`GD-11`, `GD-12`).
 > 2. **THIS BRANCH IS ~115 COMMITS BEHIND `main`, and that produced a whole class of false work.**
@@ -885,7 +885,7 @@ the two design contracts that are its only specification are in
 move · the Go mirror `contracts/entity_status` still agrees · `actor-hub` and `entity-existence` are clippy- and rustdoc-clean (the other three crates in that command carry a handful of pre-existing doc and clippy warnings, none of them this round's — counts deliberately not stated, because nothing here measures them and a figure with no measurement rule goes stale by construction; run the two commands if you want the numbers — a round-12 verifier measured the flat claim `clippy clean · cargo doc 0 warnings` FALSE, in the sentence that claims every figure in this block is emitted by a checker) ·
 every mutation in the committed
 mutation harness reds its gate's self-test (`python scripts/gate-bite-harness.py` — one mutation per
-PRODUCTION RULE, run it rather than trust this sentence) · the **99**
+PRODUCTION RULE, run it rather than trust this sentence) · the **100**
 gate scripts the pre-commit hook
 wires all green, and every `--self-test` among them runs pre-commit via
 `scripts/gate-self-tests.py`, which DISCOVERS them rather than naming them.

@@ -371,21 +371,25 @@ manifests, and generated agent skills remain local and are intentionally exclude
 If upstream introduces a merge conflict, the workflow stops without pushing; resolve the conflict
 on `main`, then rerun the workflow.
 
-### Fork status — 2026-12-05
+### Fork status — 2026-12-07
 
-- **CI**: green on `main` at `03359a949`; a new blocking workflow, `lockfile-sync`, joined the
-  push set with this update.
+- **CI**: green on `main` at `2c9611995` before this update; the blocking workflow set is
+  unchanged since 2026-12-05 (`lockfile-sync` included).
 - **What this fork carries beyond upstream**: the upstream-branch accumulation (§5 of the plans
   index), the Nest-12 gateway migration, the mcp 2.x migration, the dependency-vulnerability
   baseline, the nightly-conformance repairs, and the Russian display layer. Upstream `main` has
   not moved since 2026-09-13; the fork is ahead, not behind.
-- **Latest session**: a browser pass through create book → import chapters → glossary → co-author
-  chat found and fixed a data-corruption bug in the embedded chat, an unbuildable frontend image
-  (lockfile drift since 2026-12-01), two root causes of the nightly S12 NOTRUN, and a batch of
-  localization debts on the tested path.
+- **Latest session**: numbers now read the way the interface language says. Every Russian
+  count-key has its plural forms (840 forms on 280 keys, where all but one key used to read
+  "2 message" / "5 chapter" for some counts); every date, time and number follows the UI
+  language instead of the browser's (113 places, and every USD amount); the translator generates plural forms and a
+  gate refuses their absence. Three small debts closed with them: a styled file field in the
+  New book dialog, `Ctrl+` instead of `⌘` off Apple platforms, and one "Tasks" in the RU
+  sidebar.
 - **Open**: the honest backlog, each item with its reason, is in
   [docs/deferred/DEFERRED.md](docs/deferred/DEFERRED.md); the debt queue and its tiers are in the
-  [plans index](docs/plans/README.md). No known bug is open.
+  [plans index](docs/plans/README.md). No known bug is open. The largest open item about
+  numbers is Arabic, which has the defect Russian had.
 
 ---
 

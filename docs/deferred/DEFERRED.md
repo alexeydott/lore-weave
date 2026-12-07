@@ -363,6 +363,11 @@ found splits as follows.
 
 **Deferred — found and measured, not fixed, each with what it takes:**
 
+> Five bullets of this list — the Russian plural tail, the browser locale of dates
+> and numbers, the native file input, the Mac shortcut glyphs and the two "Tasks"
+> entries — were discharged on 2026-12-07. See "Number pass 2026-12-07" below; the
+> bullets stay as written because they are what the pass measured.
+
 - **Russian plural tail: 246 of 278 count-keys still have no `few`/`many` forms**
   (32 are covered after this session). Not hand-translated in bulk, because the
   existing pipeline cannot produce them: `scripts/i18n_translate.py` fills exactly
@@ -394,3 +399,117 @@ found splits as follows.
   by design; localize only if the metrics ever leave the metrics view.
 - **`frontend/src/i18n/locales/ms/glossaryEditor.json` is not canonical JSON**
   (pre-existing): any tool that rewrites it produces a whole-file diff.
+
+## Number pass 2026-12-07 — plural forms, interface locale, three small debts (RU UI)
+
+The number half of the 2026-12-05 visual pass, read back against the same Russian
+interface. **Discharged from the list above:** the Russian plural tail, dates and
+numbers in the browser locale, the native file input in the New book dialog, the
+Mac shortcut glyphs, the two "Tasks" sidebar entries.
+
+**Fixed in the same session:**
+
+- **Every Russian count-key has its three forms.** 840 forms (`_one` / `_few` /
+  `_many`) on 280 count-keys across 27 namespaces, 771 of them new; before, one
+  key of 280 was complete and the rest rendered the equivalent of "2 message" / "5 chapter"
+  for some count. A real i18next instance over the committed bundles resolves all 279 base
+  keys at 0, 1, 2, 5, 21, 101 and 111 without one raw key. The forms were authored
+  by review — two model passes over the tail, read back and corrected in eight
+  places — because the machine that found the defect has no local model, and they
+  entered the files through `scripts/i18n_translate.py --plural-import`, which is
+  the translator's own verifier and layout, not an editor.
+- **The translator is plural-aware.** `scripts/i18n_plurals.py` is one table: per
+  language, the plural categories and the numbers each covers. The translator
+  plans a form per category for every count-key, chunks by category so a prompt
+  names one number range, keeps a valid form, retries a `FAILED` one and writes
+  each form right after its base. `--self-test` proves the plumbing against a fake
+  model (17 cases); the model-backed path has not been run against a real one.
+- **Every date, time and number follows the interface language.** 113 call sites
+  under `frontend/src` — 95 passing no locale, 14 passing `undefined` or building
+  a formatter once at module scope (which freezes the language at import), four
+  naming `'en-US'` in the source — now go
+  through `frontend/src/i18n/uiLocale.ts`: `uiLocale()`, plus `numberFormat()` and
+  `dateTimeFormat()` with one cached formatter per language and options. Four keys
+  whose count had been a formatted string (a string in `count` switches plural
+  handling off) take a number again and group inside the string
+  (`{{count, number}}`, 63 strings across 18 locales). The helper reads the
+  language from a value (`frontend/src/i18n/uiLanguage.ts`) and imports nothing
+  else of i18n: its first version imported the i18n bootstrap, and eight suites
+  that mock `react-i18next` in part could not render a component that formats a
+  number.
+- **Money was built as a string.** `` `$${n.toFixed(2)}` `` has no digit grouping
+  and a dot for every language: the jobs feed showed `$498700.00` beside token
+  counts grouped the Russian way. Eighteen places — jobs, usage, campaigns, wiki,
+  the chat confirm card, the reader, the studio status bar — go through
+  `frontend/src/lib/formatMoney.ts`: `formatUsd` with the sign inside the format,
+  `formatDecimal` for a value handed to a translated string that carries its own
+  sign. Four calls in the usage charts also named `'en-US'` in the source and read
+  "Dec 7" in the Russian interface; rule L of the gate now refuses a locale written
+  into the source, and a sixth mutation in the harness covers it.
+- **A gate holds both halves.** `scripts/i18n-ui-locale-gate.py`: rule P, a form
+  per category with the English key's placeholders; rule L, no runtime code
+  formats for the browser's locale or for one written into the source. CI runs it
+  by its filename, the pre-commit hook runs it for locale JSON and frontend
+  TypeScript, and six mutations in `scripts/gate-bite-harness.py` redden its
+  self-test. Rule L paid for itself before it was committed: it found the 14
+  calls a codemod written for 95 had missed. The standard is ML-8 in
+  `docs/standards/multilingual.md`.
+- **Three small debts.** The New book dialog's file field is a styled button over
+  the same hidden input
+  (`frontend/src/features/books/components/BookFilePicker.tsx`). `⌘`, `⌥` and `⇧`
+  resolve to `Ctrl+`, `Alt+` and `Shift+` off Apple platforms, in every translated
+  string and four JSX sites (`frontend/src/lib/platformShortcuts.ts`); the switch
+  is `postProcess` in `frontend/src/i18n/index.ts`, because registering a
+  post-processor does not run it. In RU, campaigns are named with the word for "campaign" again
+  (`nav.campaigns` and 17 strings in
+  `frontend/src/i18n/locales/ru/campaigns.json`), so the sidebar has one "Tasks".
+
+**Deferred — found and measured, not fixed, each with what it takes:**
+
+- **Numbers built as strings are locale-blind by construction, and no gate can see
+  them.** Compact counts (`1.2K`, `4.44M`: 29 lines in 20 files) and bare `toFixed`
+  decimals — scores, durations, percentages, 58 lines in 41 files — show a dot in
+  every language. It takes a shared compact formatter, a decision on the suffix per
+  language (keep `K`, or each language's own abbreviation for a thousand), and a
+  sweep against the tests that pin those strings.
+- **Eighty strings show several numbers and inflect none of them.** i18next selects
+  a plural form for ONE `count` per key; a line such as the knowledge project
+  card's "N entities · N facts · N events · N passages" hardcodes one ending for
+  all four and reads "1 entities" for a single one. It takes one key per number —
+  new `en` copy and 17 locales through the translator — for each of the 80.
+- **Arabic has the defect Russian had, one step worse.** `ar` selects six
+  categories (zero / one / two / few / many / other) and no key carries a `_two`
+  or `_many` form, so 2 reads as a plural and 3–10 reads like 11–99. It takes a
+  row in `scripts/i18n_plurals.py` and a translator run for `ar`. The gate turns
+  red the day the row exists, until that run has happened — the intended order.
+  French, Spanish and Portuguese have a `many` category for millions only; not
+  generated.
+- **The model-backed plural pass has never run against a model.** The plumbing is
+  proven with a fake model. The first real run should be one namespace, on a tree
+  with a form removed, read by a Russian speaker.
+- **English is singular-blind too: about 93 count-keys have no `_one` and read
+  "1 chapters"** (a heuristic — `{{count}}` followed by a plural noun, no `_one` in
+  `en`; among them `card.chapters`, every `entityEditor:modal.meta.*` count, the
+  studio chapter and word counts). Only five of 280 count-keys have a `_one` in
+  `en`; the rest rely on the base reading as the one-form, and for about 93 it
+  does not. Russian now carries `_one` for all of them; the other 16 locales need
+  it too, which is 16 times 93 strings through the regular translator — after the
+  model-backed path has been proven on a real run.
+- **English sources the plural pass inherited:** `staleness.regenerateSelected`
+  carries its `{{count}}` only in the `_other` key; `translate.translate_needed`
+  is singular; `pdf-import:configure.willCreate` nests one count in another
+  ("from {{pages}} pages"); `glossaryTiering:matrix.conflict_note` says "kept
+  both" for any number; `enrichment:ground.ingest` is calqued in RU with the verb for
+  "to prove". Each is an `en` edit plus a regeneration.
+- **A component that only formats numbers does not re-render on a language switch
+  by itself** — nothing subscribes. In practice its parents do, through `t()`;
+  `JobProgressBar` is the one component that renders no text at all.
+- **`Ctrl+` stays `Ctrl+` on a Mac.** The reverse rewrite is left out on purpose:
+  the handlers behind those hints (`useKeyboardShortcuts`, `ChatInputBar`) listen
+  to `ctrlKey` only, so a `⌘` hint would promise a key that does nothing.
+- **English built where no translator can reach it.**
+  `frontend/src/features/trash/types.ts` assembles labels inside the query cache
+  ("N chapter(s)", "N words", "empty", "(untitled)", "from X"); the context
+  inspector (`PressureGauge`, `AllocationMap`) is English by design;
+  `PlatformHomePage.tsx` hardcodes its greeting and weekday names. The first takes
+  label building moved to render.

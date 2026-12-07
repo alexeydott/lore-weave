@@ -291,6 +291,67 @@ under the same date in `docs/deferred/DEFERRED.md`.
 
 ---
 
+## 6c · Session close 2026-12-07 — numbers in the interface language
+
+Scope: the two items the 2026-12-05 pass left open about numbers — 246 Russian
+count-keys without their plural forms and 91 formatting calls bound to the browser's
+locale — plus the three small debts beside them. The findings and the deferred tail
+are recorded under the same date in `docs/deferred/DEFERRED.md`.
+
+**Landed:**
+
+- **Russian plural forms: all 280 count-keys, 840 forms.** 771 were missing; before,
+  one key of 280 was complete. The forms were authored by review and imported through
+  `scripts/i18n_translate.py --plural-import`, the translator's own verifier and
+  layout.
+- **A plural-aware translator and a gate.** One table (`scripts/i18n_plurals.py`)
+  says which categories a language has; the translator plans, prompts, verifies and
+  places a form per category; `scripts/i18n-ui-locale-gate.py` refuses a count-key
+  without its forms and a formatting call with no locale. The gate found the 14
+  calls a codemod for the other 95 had missed, then four more that named a locale in
+  the source. The rule is ML-8 in the multilingual
+  standard, wired in CI, in the pre-commit hook and in the mutation harness.
+- **Every date, time and number follows the interface language** — 113 call sites
+  through `frontend/src/i18n/uiLocale.ts`, with cached per-language formatters
+  replacing five module-scope constants, and eighteen money strings through
+  `frontend/src/lib/formatMoney.ts` instead of `` `$${n.toFixed(2)}` ``.
+- **Three small debts:** the New book dialog's file field is a styled button; the
+  Mac shortcut glyphs resolve to `Ctrl+` / `Alt+` / `Shift+` off Apple platforms;
+  RU campaigns are named "campaigns" again, so the sidebar has one "Tasks".
+- Frontend: the whole suite green, the Docker build's `tsc --noEmit` at 0 errors,
+  all four i18n gates green.
+
+**Queue delta, against the tiers in §6a:**
+
+- The 2026-12-05 tail about numbers is empty.
+- New open items are in DEFERRED under 2026-12-07: Arabic plural forms (six
+  categories, none present), English singular-blind on about 93 count-keys ("1
+  chapters") and the other 16 locales with it, the model-backed plural pass not yet
+  run on a real model, English labels built inside the trash query cache, numbers
+  built as strings (compact counts, bare decimals), and eighty strings that show
+  several numbers and inflect none.
+
+**Lessons worth keeping — each cost time this session:**
+
+- A key that is present and non-empty in every locale can still be wrong for most of
+  the counts it is shown with. Presence gates cannot see grammar; the only check
+  that bites compares a locale to its own plural rule.
+- A codemod finds the pattern it was shown. The first sweep replaced 95 empty-argument
+  calls and left 14 that passed `undefined` or built a formatter at module scope. The
+  gate — written before the second sweep, not after — is what found them.
+- Registering an i18next post-processor is not running it: `.use()` alone left every
+  `⌘` in place. The test that proves the rewrite failed on its first run, which is
+  that test doing its job.
+- A formatting helper must not import the i18n bootstrap. The first `uiLocale()` did,
+  and eight suites that mock `react-i18next` in part could not import any component
+  that formats a number.
+- The live page shows what no static rule can. One look at the Russian interface found
+  English month names in a chart, an ungrouped dollar amount beside a grouped token
+  count, and a counts line that reads "1 entities" — three classes the gates had just
+  certified as clean, in shapes no rule over `toLocale` can reach.
+
+---
+
 ## 6 · House rules
 
 - New dated plans in this folder need a `Reconciles:` line (enforced by
