@@ -346,7 +346,7 @@
     "chapters_count": "{{count}} अध्याय",
     "attached": "संलग्न",
     "untitled": "(शीर्षकहीन)",
-    "words": "{{count}} शब्द",
+    "words": "{{count, number}} शब्द",
     "unnamed": "(अनाम)",
     "no_matches": "कोई मिलान नहीं मिला।",
     "no_items": "कोई आइटम उपलब्ध नहीं है।",

@@ -18,7 +18,7 @@
     "load_draft_failed": "Taslak yüklenemedi: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} kelime",
+    "words": "{{count, number}} kelime",
     "languages": "Diller",
     "original": "Orijinal",
     "running": "çalışıyor",

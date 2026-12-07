@@ -37,7 +37,7 @@
     "chapters_heading": "الفصول",
     "no_chapters_available": "لا توجد فصول متاحة.",
     "untitled": "بدون عنوان",
-    "words": "{{count}} كلمة",
+    "words": "{{count, number}} كلمة",
     "showing_chapters": "عرض {{from}}–{{to}} من أصل {{total}} فصول",
     "stat_chapters": "الفصول",
     "stat_languages": "اللغات",

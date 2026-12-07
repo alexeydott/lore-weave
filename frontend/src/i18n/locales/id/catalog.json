@@ -37,7 +37,7 @@
     "chapters_heading": "Bab",
     "no_chapters_available": "Tidak ada bab yang tersedia.",
     "untitled": "Tanpa Judul",
-    "words": "{{count}} kata",
+    "words": "{{count, number}} kata",
     "showing_chapters": "Menampilkan {{from}}–{{to}} dari {{total}} bab",
     "stat_chapters": "Bab",
     "stat_languages": "Bahasa",

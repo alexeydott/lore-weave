@@ -37,7 +37,7 @@
     "chapters_heading": "Bölümler",
     "no_chapters_available": "Mevcut bölüm bulunmuyor.",
     "untitled": "Başlıksız",
-    "words": "{{count}} kelime",
+    "words": "{{count, number}} kelime",
     "showing_chapters": "{{total}} bölümden {{from}}–{{to}} arası gösteriliyor",
     "stat_chapters": "Bölümler",
     "stat_languages": "Diller",

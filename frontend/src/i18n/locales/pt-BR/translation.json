@@ -26,7 +26,7 @@
     "load_draft_failed": "Falha ao carregar o rascunho: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} palavras",
+    "words": "{{count, number}} palavras",
     "languages": "Idiomas",
     "original": "Original",
     "running": "em execução",

@@ -346,7 +346,7 @@
     "chapters_count": "{{count}} bölüm",
     "attached": "ekli",
     "untitled": "(başlıksız)",
-    "words": "{{count}} kelime",
+    "words": "{{count, number}} kelime",
     "unnamed": "(isimsiz)",
     "no_matches": "Eşleşme bulunamadı.",
     "no_items": "Uygun öğe bulunamadı.",

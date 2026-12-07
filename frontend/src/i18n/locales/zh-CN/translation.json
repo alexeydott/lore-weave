@@ -26,7 +26,7 @@
     "load_draft_failed": "加载草稿失败: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} 个单词",
+    "words": "{{count, number}} 个单词",
     "languages": "语言",
     "original": "原文",
     "running": "运行中",

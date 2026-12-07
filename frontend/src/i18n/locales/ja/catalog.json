@@ -37,7 +37,7 @@
     "chapters_heading": "章",
     "no_chapters_available": "利用可能な章がありません。",
     "untitled": "無題",
-    "words": "{{count}} 語",
+    "words": "{{count, number}} 語",
     "showing_chapters": "{{total}} 章中 {{from}}–{{to}} を表示",
     "stat_chapters": "章数",
     "stat_languages": "言語",

@@ -18,7 +18,7 @@
     "load_draft_failed": "فشل تحميل المسودة: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} كلمة",
+    "words": "{{count, number}} كلمة",
     "languages": "اللغات",
     "original": "الأصل",
     "running": "قيد التشغيل",

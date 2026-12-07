@@ -57,6 +57,7 @@
     "import_file": "Import fail buku",
     "import_file_hint": "Pilih fail FB2 atau EPUB. Aliran import yang sesuai akan dibuka.",
     "import_metadata_hint": "Metadata sumber akan menetapkan tajuk dan butiran buku.",
+    "import_file_choose": "Pilih fail…",
     "submit": "Cipta Buku"
   },
   "empty": {

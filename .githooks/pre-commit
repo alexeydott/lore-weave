@@ -716,6 +716,15 @@ if git diff --cached --name-only | grep -qE 'frontend/src/.*\.tsx?$'; then
   "$PY" "$ROOT/scripts/i18n-key-resolution-gate.py" --staged
 fi
 
+# ML-8 (multilingual.md) — a number reads the way the interface language says. Neither half is
+# visible to the two gates above: a count-key WITHOUT its plural forms is present and non-empty
+# in every locale (279 of 280 were, in Russian, on 2026-12-05), and `x.toLocaleString()` with no
+# locale involves no `t()` call at all. Rule P reads locale JSON, rule L runtime source, so it
+# runs when either kind is staged. Whole-tree scan: both rules only read, about a second.
+if git diff --cached --name-only | grep -qE 'frontend/src/(i18n/locales/.*\.json|.*\.tsx?)$'; then
+  "$PY" "$ROOT/scripts/i18n-ui-locale-gate.py"
+fi
+
 # #292 — the E2E suite is TypeScript that nothing type-checked: frontend/tsconfig.json includes
 # only src/, so ten type errors sat in helpers and specs (a registry row typed without the field a
 # spec read, an untyped poll result). When an E2E file is staged, check the whole E2E project.

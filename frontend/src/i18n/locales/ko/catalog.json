@@ -37,7 +37,7 @@
     "chapters_heading": "챕터",
     "no_chapters_available": "사용 가능한 챕터가 없습니다.",
     "untitled": "제목 없음",
-    "words": "{{count}} 단어",
+    "words": "{{count, number}} 단어",
     "showing_chapters": "{{total}}개 중 {{from}}–{{to}}번째 챕터 표시 중",
     "stat_chapters": "챕터",
     "stat_languages": "언어",

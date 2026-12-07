@@ -37,7 +37,7 @@
     "chapters_heading": "Capítulos",
     "no_chapters_available": "No hay capítulos disponibles.",
     "untitled": "Sin título",
-    "words": "{{count}} palabras",
+    "words": "{{count, number}} palabras",
     "showing_chapters": "Mostrando {{from}}–{{to}} de {{total}} capítulos",
     "stat_chapters": "Capítulos",
     "stat_languages": "Idiomas",

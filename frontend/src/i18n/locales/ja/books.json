@@ -24,7 +24,8 @@
     "submit": "書籍を作成",
     "import_file": "本ファイルをインポート",
     "import_file_hint": "FB2またはEPUBファイルを選択してください。適切なインポートフローが開始されます。",
-    "import_metadata_hint": "ソースのメタデータに基づいて、本のタイトルと詳細が設定されます。"
+    "import_metadata_hint": "ソースのメタデータに基づいて、本のタイトルと詳細が設定されます。",
+    "import_file_choose": "ファイルを選択…"
   },
   "empty": {
     "title": "まだ書籍がありません",

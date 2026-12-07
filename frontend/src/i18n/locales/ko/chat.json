@@ -346,7 +346,7 @@
     "chapters_count": "{{count}}개 챕터",
     "attached": "첨부됨",
     "untitled": "(제목 없음)",
-    "words": "{{count}} 단어",
+    "words": "{{count, number}} 단어",
     "unnamed": "(이름 없음)",
     "no_matches": "일치하는 항목이 없습니다.",
     "no_items": "사용 가능한 항목이 없습니다.",

@@ -346,7 +346,7 @@
     "chapters_count": "{{count}}章",
     "attached": "添付済み",
     "untitled": "(無題)",
-    "words": "{{count}}語",
+    "words": "{{count, number}}語",
     "unnamed": "(名前なし)",
     "no_matches": "一致するものが見つかりません。",
     "no_items": "利用可能なアイテムがありません。",

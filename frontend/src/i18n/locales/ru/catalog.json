@@ -11,6 +11,9 @@
     "lang_all": "Все",
     "clear_genres": "Сбросить жанры",
     "books_found": "Найдено книг: {{count}}",
+    "books_found_one": "Найдено книг: {{count}}",
+    "books_found_few": "Найдено книг: {{count}}",
+    "books_found_many": "Найдено книг: {{count}}",
     "sort_aria": "Сортировать книги по",
     "sort": {
       "recent": "Самые новые",
@@ -20,13 +23,19 @@
     }
   },
   "card": {
-    "chapters_short": "{{count}} гл."
+    "chapters_short": "{{count}} гл.",
+    "chapters_short_one": "{{count}} гл.",
+    "chapters_short_few": "{{count}} гл.",
+    "chapters_short_many": "{{count}} гл."
   },
   "detail": {
     "breadcrumb_browse": "Каталог",
     "public_badge": "Публичная",
     "unlisted_badge": "Не в списке",
     "chapters_count": "{{count}} глав",
+    "chapters_count_one": "{{count}} глава",
+    "chapters_count_few": "{{count}} главы",
+    "chapters_count_many": "{{count}} глав",
     "available_languages": "Доступные языки",
     "original": "Оригинал",
     "start_reading": "Начать чтение",
@@ -37,7 +46,10 @@
     "chapters_heading": "Главы",
     "no_chapters_available": "Главы недоступны.",
     "untitled": "Без названия",
-    "words": "{{count}} слов",
+    "words": "{{count, number}} слов",
+    "words_one": "{{count, number}} слово",
+    "words_few": "{{count, number}} слова",
+    "words_many": "{{count, number}} слов",
     "showing_chapters": "Показано {{from}}–{{to}} из {{total}} глав",
     "stat_chapters": "Главы",
     "stat_languages": "Языки",

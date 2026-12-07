@@ -37,7 +37,7 @@
     "chapters_heading": "Chapters",
     "no_chapters_available": "No chapters available.",
     "untitled": "Untitled",
-    "words": "{{count}} words",
+    "words": "{{count, number}} words",
     "showing_chapters": "Showing {{from}}–{{to}} of {{total}} chapters",
     "stat_chapters": "Chapters",
     "stat_languages": "Languages",

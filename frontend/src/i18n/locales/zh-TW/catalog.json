@@ -37,7 +37,7 @@
     "chapters_heading": "章節",
     "no_chapters_available": "沒有可用的章節。",
     "untitled": "未命名",
-    "words": "{{count}} 字",
+    "words": "{{count, number}} 字",
     "showing_chapters": "顯示 {{total}} 章中的 {{from}}–{{to}}",
     "stat_chapters": "章節數",
     "stat_languages": "語言",

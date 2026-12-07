@@ -57,6 +57,7 @@
     "import_file": "Impor file buku",
     "import_file_hint": "Pilih file FB2 atau EPUB. Alur impor yang sesuai akan terbuka.",
     "import_metadata_hint": "Metadata sumber akan mengatur judul dan detail buku.",
+    "import_file_choose": "Pilih berkas…",
     "submit": "Buat Buku"
   },
   "empty": {

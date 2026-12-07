@@ -24,7 +24,8 @@
     "submit": "建立書籍",
     "import_file": "匯入書籍檔案",
     "import_file_hint": "選擇 FB2 或 EPUB 檔案。系統將開啟對應的匯入流程。",
-    "import_metadata_hint": "來源元數據將設定書籍標題與詳細資訊。"
+    "import_metadata_hint": "來源元數據將設定書籍標題與詳細資訊。",
+    "import_file_choose": "選擇檔案…"
   },
   "empty": {
     "title": "尚無書籍",

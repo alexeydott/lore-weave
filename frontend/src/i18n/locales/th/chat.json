@@ -346,7 +346,7 @@
     "chapters_count": "{{count}} บท",
     "attached": "แนบแล้ว",
     "untitled": "(ไม่มีชื่อ)",
-    "words": "{{count}} คำ",
+    "words": "{{count, number}} คำ",
     "unnamed": "(ไม่ได้ระบุชื่อ)",
     "no_matches": "ไม่พบผลลัพธ์ที่ตรงกัน",
     "no_items": "ไม่มีรายการ",

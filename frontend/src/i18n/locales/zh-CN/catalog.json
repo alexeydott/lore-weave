@@ -37,7 +37,7 @@
     "chapters_heading": "章节",
     "no_chapters_available": "暂无可用章节。",
     "untitled": "未命名",
-    "words": "{{count}} 字",
+    "words": "{{count, number}} 字",
     "showing_chapters": "正在显示第 {{from}}–{{to}} / {{total}} 章",
     "stat_chapters": "章节",
     "stat_languages": "语言",

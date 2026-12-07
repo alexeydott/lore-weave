@@ -346,7 +346,7 @@
     "chapters_count": "{{count}} 个章节",
     "attached": "已附加",
     "untitled": "(未命名)",
-    "words": "{{count}} 字",
+    "words": "{{count, number}} 字",
     "unnamed": "(未命名)",
     "no_matches": "未找到匹配项。",
     "no_items": "暂无可用项目。",

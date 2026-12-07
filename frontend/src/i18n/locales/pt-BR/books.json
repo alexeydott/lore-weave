@@ -57,6 +57,7 @@
     "import_file": "Importar um arquivo de livro",
     "import_file_hint": "Escolha um arquivo FB2 ou EPUB. O fluxo de importação apropriado será aberto.",
     "import_metadata_hint": "Os metadados de origem definirão o título e os detalhes do livro.",
+    "import_file_choose": "Escolher arquivo…",
     "submit": "Criar Livro"
   },
   "empty": {

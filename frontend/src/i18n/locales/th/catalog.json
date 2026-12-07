@@ -37,7 +37,7 @@
     "chapters_heading": "ตอน",
     "no_chapters_available": "ไม่มีตอนให้เลือก",
     "untitled": "ไม่มีชื่อเรื่อง",
-    "words": "{{count}} คำ",
+    "words": "{{count, number}} คำ",
     "showing_chapters": "แสดงตอนที่ {{from}}–{{to}} จากทั้งหมด {{total}} ตอน",
     "stat_chapters": "ตอน",
     "stat_languages": "ภาษา",

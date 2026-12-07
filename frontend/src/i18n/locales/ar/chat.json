@@ -352,7 +352,7 @@
     "chapters_count": "{{count}} فصول",
     "attached": "مرفق",
     "untitled": "(بدون عنوان)",
-    "words": "{{count}} كلمة",
+    "words": "{{count, number}} كلمة",
     "unnamed": "(بدون اسم)",
     "no_matches": "لم يتم العثور على نتائج.",
     "no_items": "لا توجد عناصر متاحة.",

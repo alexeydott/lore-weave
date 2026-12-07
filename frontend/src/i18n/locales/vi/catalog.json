@@ -37,7 +37,7 @@
     "chapters_heading": "Các chương",
     "no_chapters_available": "Không có chương nào.",
     "untitled": "Chưa đặt tên",
-    "words": "{{count}} từ",
+    "words": "{{count, number}} từ",
     "showing_chapters": "Hiển thị {{from}}–{{to}} trên {{total}} chương",
     "stat_chapters": "Số chương",
     "stat_languages": "Ngôn ngữ",

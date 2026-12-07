@@ -57,6 +57,7 @@
     "import_file": "Nhập tệp sách",
     "import_file_hint": "Chọn tệp FB2 hoặc EPUB. Quy trình nhập phù hợp sẽ được mở ra.",
     "import_metadata_hint": "Siêu dữ liệu nguồn sẽ thiết lập tiêu đề và thông tin chi tiết của sách.",
+    "import_file_choose": "Chọn tệp…",
     "submit": "Tạo sách"
   },
   "empty": {

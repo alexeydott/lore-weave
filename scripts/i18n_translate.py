@@ -23,23 +23,38 @@ Design (matches the repo's verify-by-effect / no-silent-drop culture):
      `<lang>/_FAILED.json` report and left as the English source, never blank.
   7. RESUMABLE: a namespace whose output already exists and re-verifies is
      skipped unless --force.
+  8. PLURAL FORMS: a language with more plural categories than `en` authors
+     (`i18n_plurals.PLURAL_FORMS` — Russian: one / few / many) gets one form per
+     category for every count-key: `<key>_few`, `<key>_many`, … No `en` key
+     corresponds to those, so steps 1-7 alone never produced them and 279 of 280
+     count-keys rendered "2 message" (2026-12-05). Same gap-fill discipline as
+     the base keys: a valid form is kept, `--force` regenerates it, a FAILED one
+     is retried. Each form sits right after its base key.
 
 Usage:
   python scripts/i18n_translate.py --langs ru,ar --ns common,notifications   # proof run
   python scripts/i18n_translate.py                                           # all langs × all ns
   python scripts/i18n_translate.py --check ru/common.json                    # verify only
+  python scripts/i18n_translate.py --langs ru --plural-import batch.json     # reviewed forms
+  python scripts/i18n_translate.py --self-test                               # plural pass, fake model
 """
 from __future__ import annotations
 
 import argparse
+import collections
+import contextlib
+import io
 import json
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+
+from i18n_plurals import CATEGORIES, PLURAL_FORMS, count_bases, split_plural_suffix
 
 # ── config ────────────────────────────────────────────────────────────────
 REPO = Path(__file__).resolve().parents[1]
@@ -225,6 +240,172 @@ def _descend(cur, token, want_list):
 
 def placeholders(s: str) -> set[str]:
     return set(PLACEHOLDER_RE.findall(s)) if isinstance(s, str) else set()
+
+
+# ── plural forms ────────────────────────────────────────────────────────────
+# A form is a key `en` does not have — `<key>_few` exists in Russian only — so nothing that
+# compares a locale to `en` can say whether one is right. The verifier below is the whole
+# check, and it is the same one the model pass and `--plural-import` go through:
+# a form is KEPT when it is a non-empty string with the English key's placeholders.
+def valid_form(val, en_text: str) -> bool:
+    return (isinstance(val, str) and bool(val.strip())
+            and placeholders(val) == placeholders(en_text))
+
+
+def kept_forms(code: str, str_leaves: dict[str, str], existing: dict, force: bool,
+               retry_keys: frozenset = frozenset()) -> dict[str, str]:
+    """The plural forms already in the file that re-verify.
+
+    They are LOCALE-ONLY keys, so the loop that carries translated base keys — it walks
+    `en` — never reaches them, and a namespace rewritten for one missing form would lose
+    every valid one beside it.
+    """
+    kept: dict[str, str] = {}
+    if force:
+        return kept
+    for base, en_text in count_bases(str_leaves).items():
+        for cat in PLURAL_FORMS.get(code, ()):
+            key = f"{base}_{cat}"
+            val = existing.get(key)
+            if key not in retry_keys and key not in str_leaves and valid_form(val, en_text):
+                kept[key] = val
+    return kept
+
+
+def plan_plural(code: str, str_leaves: dict[str, str], existing: dict, force: bool,
+                retry_keys: frozenset = frozenset()) -> dict[str, dict[str, str]]:
+    """`{base key: {category: English text}}` for every form `<code>` needs and does not hold.
+
+    Gap-fill, like the base keys: a valid form already in the file is kept — a reviewed
+    batch (`--plural-import`) is never clobbered by a later run — and `--force` regenerates
+    all of them. A key named in `_FAILED.json` is planned again even if it now holds a value,
+    because that value is the English source the last run fell back to.
+    """
+    forms = PLURAL_FORMS.get(code)
+    if not forms:
+        return {}
+    todo: dict[str, dict[str, str]] = {}
+    for base, en_text in count_bases(str_leaves).items():
+        missing = {cat: en_text for cat in forms
+                   if force or f"{base}_{cat}" in retry_keys
+                   or not valid_form(existing.get(f"{base}_{cat}"), en_text)}
+        if missing:
+            todo[base] = missing
+    return todo
+
+
+def plural_chunks(todo: dict[str, dict[str, str]]) -> list[tuple[str, dict[str, str]]]:
+    """`(category, source)` chunks. Every key of a chunk shares one category, so the prompt
+    names one number range and the model has nothing to tell apart."""
+    by_cat: dict[str, dict[str, str]] = {}
+    for base, cats in todo.items():
+        for cat, en_text in cats.items():
+            by_cat.setdefault(cat, {})[f"{base}_{cat}"] = en_text
+    return [(cat, chunk) for cat, src in by_cat.items() for chunk in chunk_items(src)]
+
+
+def plural_system(code: str, cat: str) -> str:
+    """The domain prompt plus the plural task for one category."""
+    return SYSTEM + (
+        f"\n\nPLURAL FORMS. Every key ends in `_{cat}`, a plural category of the target "
+        f"language, and the numbers it covers are: {PLURAL_FORMS[code][cat]}. Translate each "
+        f"value as the sentence reads when {{{{count}}}} is one of THOSE numbers — noun, "
+        f"adjective and verb must agree with it. The English value is the generic template: "
+        f"do not copy its number. Where the target wording does not change with the number, "
+        f"return it as it is.")
+
+
+def order_plural_forms(flat: dict[str, object]) -> dict[str, object]:
+    """Each `<base>_<category>` right after its base, categories in table order, so the forms
+    of one key read as one entry. Every other key keeps its place; a form whose base is
+    absent keeps the place of its first form.
+
+    Grouped by base in a first pass rather than patched in one: the forms of a key arrive
+    from three places — carried from the file, written by this run's chunks, both after
+    keys that follow the base — so a single pass that waits for the base would emit the
+    base first and strand every later form at the end.
+    """
+    rank = {cat: i for i, cat in enumerate(CATEGORIES)}
+    order: list[str] = []
+    forms: dict[str, list[tuple[int, str]]] = {}
+    for key in flat:
+        base, cat = split_plural_suffix(key)
+        if base not in forms:
+            forms[base] = []
+            order.append(base)
+        if cat is not None:
+            forms[base].append((rank[cat], key))
+    out: dict[str, object] = {}
+    for base in order:
+        if base in flat:
+            out[base] = flat[base]
+        for _, key in sorted(forms[base]):
+            out[key] = flat[key]
+    return out
+
+
+def write_namespace(out_path: Path, flat: dict[str, object]) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
+        json.dumps(unflatten(order_plural_forms(flat)), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+
+
+def import_plural_forms(batch_file: Path, langs: list[str]) -> int:
+    """Write a reviewed batch of plural forms for ONE language and exit.
+
+    The first Russian batch (2026-12-06, 840 forms) was authored by review, not by the local
+    model — there was none on the machine that found the defect. A reviewer's forms still
+    enter the file the way generated ones do: through this verifier, in this layout. So a
+    hand edit in an editor stays the one thing ML-7 forbids, and what it forbids it forbids
+    for a reason the file format cannot see.
+
+    FILE is `{"<namespace>": {"<dotted base key>": {"<category>": "<text>", …}}}`. Every
+    form is checked against the `en` key first; ONE bad form refuses the whole batch and
+    writes nothing.
+    """
+    if len(langs) != 1 or langs[0] not in PLURAL_FORMS:
+        print("i18n_translate: --plural-import takes exactly one --langs value, and it must "
+              f"be a language with plural forms ({', '.join(PLURAL_FORMS)})", file=sys.stderr)
+        return 2
+    code = langs[0]
+    batch = json.loads(batch_file.read_text(encoding="utf-8"))
+    bad: list[str] = []
+    writes: dict[Path, list[tuple[str, str]]] = collections.OrderedDict()
+    for ns, bases in batch.items():
+        src_path, out_path = LOCALES_DIR / SRC_LANG / f"{ns}.json", LOCALES_DIR / code / f"{ns}.json"
+        if not (src_path.is_file() and out_path.is_file()):
+            bad.append(f"{ns}: no en/{ns}.json or no {code}/{ns}.json under {LOCALES_DIR}")
+            continue
+        en_flat = flatten(json.loads(src_path.read_text(encoding="utf-8")))
+        en_bases = count_bases({k: v for k, v in en_flat.items() if isinstance(v, str)})
+        for base, forms in bases.items():
+            if base not in en_bases:
+                bad.append(f"{ns}.{base}: not a count-key in en")
+                continue
+            for cat, val in forms.items():
+                if cat not in PLURAL_FORMS[code]:
+                    bad.append(f"{ns}.{base}_{cat}: {code} has no category {cat!r}")
+                elif not valid_form(val, en_bases[base]):
+                    bad.append(f"{ns}.{base}_{cat}: empty, or placeholders other than "
+                               f"{sorted(placeholders(en_bases[base]))} — {val!r}")
+            writes.setdefault(out_path, []).extend(
+                (f"{base}_{cat}", val) for cat, val in forms.items() if cat in PLURAL_FORMS[code])
+    if bad:
+        print(f"i18n_translate: --plural-import REFUSED, nothing written — {len(bad)} bad form(s)")
+        for b in bad[:80]:
+            print(f"  - {b}")
+        return 2
+    written = 0
+    for out_path, pairs in writes.items():
+        flat = flatten(json.loads(out_path.read_text(encoding="utf-8")))
+        for key, val in pairs:
+            flat[key] = val
+        write_namespace(out_path, flat)
+        written += len(pairs)
+    print(f"i18n_translate: --plural-import wrote {written} form(s) for {code} across "
+          f"{len(writes)} namespace(s)")
+    return 0
 
 
 # ── model call ─────────────────────────────────────────────────────────────
@@ -424,15 +605,18 @@ def isolate_retry_soft(p: dict, endonym: str, code: str, script_re: str | None,
     # signal, and it exists for every language — so the isolated retry now runs for
     # all of them.
     src_by_key: dict[str, str] = {}
-    for chunk in p["chunks"]:
+    system_by_key: dict[str, str] = {}
+    for i, chunk in enumerate(p["chunks"]):
         src_by_key.update(chunk)
+        # a plural chunk is retried with ITS prompt — the category it was asked for
+        system_by_key.update({k: p.get("systems", {}).get(i, system) for k in chunk})
     candidates = [k for k, v in p["soft"].items()
                   if k in src_by_key and (v.startswith("possibly untranslated")
                                           or str(v).startswith("FAILED:"))]
     for key in candidates:
         try:
             out, soft = translate_chunk({key: src_by_key[key]}, endonym, code, script_re,
-                                          max_heal=1, system=system)
+                                          max_heal=1, system=system_by_key[key])
         except Exception:
             continue
         fixed = out.get(key)
@@ -483,24 +667,35 @@ def plan_namespace(code: str, ns_path: Path, script_re: str | None, force: bool,
     # listed in _FAILED.json. This makes the tool safe to run anytime — it fills new
     # `en` keys + retries prior failures WITHOUT clobbering existing (incl.
     # hand-authored) translations. `--force` re-translates everything.
+    existing: dict = {}
+    if out_path.exists():
+        try:
+            existing = flatten(json.loads(out_path.read_text(encoding="utf-8")))
+        except Exception:
+            existing = {}
     carry: dict[str, str] = {}
     to_translate = str_leaves
     if out_path.exists() and not force:
-        try:
-            existing = flatten(json.loads(out_path.read_text(encoding="utf-8")))
-            for k, srcv in str_leaves.items():
-                ev = existing.get(k)
-                if (k not in retry_keys and isinstance(ev, str) and ev
-                        and placeholders(ev) == placeholders(srcv)):
-                    carry[k] = ev
-            to_translate = {k: v for k, v in str_leaves.items() if k not in carry}
-            if not to_translate:
-                return {"status": "skip", "code": code, "ns": ns_path.name, "keys": len(str_leaves)}
-        except Exception:
-            carry, to_translate = {}, str_leaves  # unreadable → full re-translate
+        for k, srcv in str_leaves.items():
+            ev = existing.get(k)
+            if (k not in retry_keys and isinstance(ev, str) and ev
+                    and placeholders(ev) == placeholders(srcv)):
+                carry[k] = ev
+        to_translate = {k: v for k, v in str_leaves.items() if k not in carry}
 
+    # PLURAL FORMS are the keys `en` does not have (step 8): planned on their own, with
+    # the same gap-fill rule, and chunked per category. A namespace is up to date only
+    # when neither half has work.
+    carry.update(kept_forms(code, str_leaves, existing, force, retry_keys))
+    plural = plural_chunks(plan_plural(code, str_leaves, existing, force, retry_keys))
+    if not to_translate and not plural:
+        return {"status": "skip", "code": code, "ns": ns_path.name, "keys": len(str_leaves)}
+
+    chunks = chunk_items(to_translate, chunk_chars, max_keys) + [src for _, src in plural]
+    systems = {len(chunks) - len(plural) + i: plural_system(code, cat)
+               for i, (cat, _) in enumerate(plural)}
     return {"status": "work", "code": code, "ns": ns_path.name, "out_path": out_path,
-            "chunks": chunk_items(to_translate, chunk_chars, max_keys),
+            "chunks": chunks, "systems": systems,
             "passthrough": passthrough, "carry": carry, "keys": len(str_leaves),
             "n_new": len(to_translate), "results": {}, "soft": {}}
 
@@ -513,9 +708,7 @@ def assemble_and_write(plan: dict) -> dict:
     for i, chunk in enumerate(plan["chunks"]):
         out = plan["results"].get(i, {})
         translated.update({k: out.get(k, chunk[k]) for k in chunk})
-    plan["out_path"].parent.mkdir(parents=True, exist_ok=True)
-    plan["out_path"].write_text(
-        json.dumps(unflatten(translated), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_namespace(plan["out_path"], translated)
     failed = {k: v for k, v in plan["soft"].items() if str(v).startswith("FAILED")}
     return {"ns": plan["ns"], "keys": plan["keys"], "failed": len(failed),
             "soft": len(plan["soft"]) - len(failed), "failed_keys": list(failed)}
@@ -582,6 +775,165 @@ def _fmt_audit(rows: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def self_test() -> int:
+    """The plural pass end to end against a FAKE model, on a scratch locale tree.
+
+    No model can be assumed on the machine that runs this, and none is needed to prove the
+    plumbing: plan → chunk per category → verify → heal → assemble → order — `main()` itself
+    is driven, through `sys.argv`, so the cases run the code a user runs. Then the properties
+    a one-shot run cannot show: a second run keeps valid forms, a FAILED form is retried, a
+    bad batch is refused whole, a language outside the table gets no forms.
+    """
+    global LOCALES_DIR, call_model
+    real_model, real_dir, real_argv = call_model, LOCALES_DIR, sys.argv
+    cases: list[tuple[str, bool]] = []
+
+    def case(desc: str, cond) -> None:
+        cases.append((desc, bool(cond)))
+        print(f"  {'ok  ' if cond else 'FAIL'} {desc}")
+
+    en = {
+        "items": "{{count}} item", "items_other": "{{count}} items",
+        "plain": "Plain text", "neutral": "{{count}} шт.",
+        "share": "{{count}} of {{total}}", "share_other": "{{count}} of {{total}}",
+    }
+    ru = {
+        "plain": "Простой текст", "neutral": "{{count}} шт.",
+        "items": "{{count}} элемент", "items_other": "{{count}} элементов",
+        "share": "{{count}} из {{total}}", "share_other": "{{count}} из {{total}}",
+        "share_one": "сломанная форма",        # present, the count dropped
+        "items_few": "{{count}} элемента",     # a valid form the run must keep
+    }
+    prompts: list[str] = []
+
+    def make_model(broken: frozenset[str]):
+        def model(system: str, user: str, *, temperature: float = 0.2) -> str:
+            prompts.append(system)
+            if "Full source:\n" in user:                      # a self-heal round
+                body = user.rsplit("Full source:\n", 1)[1]
+            else:
+                body = user[user.rfind("\n\n") + 2:]
+            src = json.loads(body)
+            asked = re.search(r"`_(\w+)`, a plural category", system)
+            out = {}
+            for key, text in src.items():
+                out[key] = f"форма-{asked.group(1)} {text}" if asked else f"перевод {text}"
+                if key in broken:
+                    out[key] = out[key].replace(" {{total}}", "")   # drops a placeholder
+            return json.dumps(out, ensure_ascii=False)
+        return model
+
+    def run(*argv: str) -> int:
+        prompts.clear()
+        sys.argv = ["i18n_translate.py", "--locales-dir", str(root), "--workers", "1", *argv]
+        with contextlib.redirect_stdout(io.StringIO()):
+            return main()
+
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "en").mkdir()
+            (root / "ru").mkdir()
+            (root / "en" / "x.json").write_text(json.dumps(en, ensure_ascii=False), encoding="utf-8")
+            out_path = root / "ru" / "x.json"
+            out_path.write_text(json.dumps(ru, ensure_ascii=False), encoding="utf-8")
+            failed_path = root / "ru" / "_FAILED.json"
+
+            def flat() -> dict:
+                return flatten(json.loads(out_path.read_text(encoding="utf-8")))
+
+            call_model = make_model(frozenset())
+            rc = run("--langs", "ru", "--ns", "x")
+            got = flat()
+            case("the run succeeds", rc == 0)
+            case("a form per category is written for every count-key",
+                 all(f"{b}_{c}" in got for b in ("items", "neutral", "share") for c in PLURAL_FORMS["ru"]))
+            case("a valid form already in the file is kept, not regenerated",
+                 got.get("items_few") == ru["items_few"])
+            case("an invalid form (count dropped) is replaced",
+                 got.get("share_one") == "форма-one {{count}} of {{total}}")
+            case("base keys the run did not touch are byte-identical",
+                 got.get("items") == ru["items"] and got.get("plain") == ru["plain"]
+                 and got.get("items_other") == ru["items_other"])
+            case("one model call per category, each prompt naming ONE number range",
+                 len(prompts) == 3 and sorted(re.search(r"`_(\w+)`, a plural category", p).group(1)
+                                              for p in prompts) == ["few", "many", "one"]
+                 and all(p.count("numbers it covers are") == 1 for p in prompts))
+            order = list(got)
+            case("each form sits right after its base, categories in table order",
+                 order[order.index("neutral"):order.index("neutral") + 4:]
+                 == ["neutral", "neutral_one", "neutral_few", "neutral_many"]
+                 and order[order.index("items"):order.index("items") + 5:]
+                 == ["items", "items_one", "items_few", "items_many", "items_other"])
+            case("nothing is reported FAILED", not failed_path.exists())
+
+            rc = run("--langs", "ru", "--ns", "x")
+            case("a second run finds nothing to do and calls no model", rc == 0 and not prompts)
+
+            # A FAILED form is left as the English source — which has valid placeholders, so
+            # without the report it would read as done forever.
+            got["items_few"] = en["items"]
+            write_namespace(out_path, got)
+            failed_path.write_text(json.dumps({"x.json": ["items_few"]}), encoding="utf-8")
+            rc = run("--langs", "ru", "--ns", "x")
+            case("a form named in _FAILED.json is planned again and fixed",
+                 rc == 0 and len(prompts) == 1 and flat().get("items_few") == "форма-few {{count}} items")
+            case("a resolved report is removed", not failed_path.exists())
+
+            # A model that cannot keep a placeholder: heal exhausts, the form is reported.
+            call_model = make_model(frozenset({"share_one", "share_few", "share_many"}))
+            rc = run("--langs", "ru", "--ns", "x", "--force", "--max-heal", "1")
+            got = flat()
+            report = json.loads(failed_path.read_text(encoding="utf-8")) if failed_path.exists() else {}
+            case("a form the model keeps breaking falls to the English source and is reported",
+                 rc == 0 and all(got.get(k) == en["share"] for k in ("share_one", "share_few", "share_many"))
+                 and sorted(report.get("x.json", [])) == ["share_few", "share_many", "share_one"])
+            call_model = make_model(frozenset())
+            run("--langs", "ru", "--ns", "x")
+            case("the next run retries exactly the reported forms",
+                 len(prompts) == 3 and flat().get("share_few") == "форма-few {{count}} of {{total}}"
+                 and not failed_path.exists())
+
+            # --plural-import: a reviewed batch goes through the same verifier and layout.
+            batch = root / "batch.json"
+            batch.write_text(json.dumps({"x": {
+                "items": {"one": "{{count}} элемент", "few": "{{count}} элемента",
+                          "many": "{{count}} элементов"}}}, ensure_ascii=False), encoding="utf-8")
+            sys.argv = ["i18n_translate.py", "--locales-dir", str(root), "--langs", "ru",
+                        "--plural-import", str(batch)]
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main()
+            got = flat()
+            case("--plural-import writes a valid batch",
+                 rc == 0 and [got.get(f"items_{c}") for c in PLURAL_FORMS["ru"]]
+                 == ["{{count}} элемент", "{{count}} элемента", "{{count}} элементов"])
+            case("an imported form keeps its place after the base",
+                 list(got)[list(got).index("items") + 1: list(got).index("items") + 4]
+                 == ["items_one", "items_few", "items_many"])
+            before = out_path.read_text(encoding="utf-8")
+            batch.write_text(json.dumps({"x": {
+                "share": {"few": "{{count}} из"},          # a dropped placeholder
+                "plain": {"one": "текст"},                 # not a count-key
+            }}, ensure_ascii=False), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main()
+            case("one bad form refuses the whole batch and writes nothing",
+                 rc == 2 and out_path.read_text(encoding="utf-8") == before)
+
+            # A language outside the table is planned exactly as before.
+            rc = run("--langs", "de", "--ns", "x")
+            de = flatten(json.loads((root / "de" / "x.json").read_text(encoding="utf-8")))
+            case("a language outside the plural table gets its keys and no forms",
+                 rc == 0 and set(de) == set(en))
+    finally:
+        call_model, LOCALES_DIR, sys.argv = real_model, real_dir, real_argv
+
+    failed = [desc for desc, ok in cases if not ok]
+    print(f"i18n_translate --self-test: {'FAIL' if failed else 'OK'} "
+          f"({len(cases) - len(failed)}/{len(cases)})")
+    return 1 if failed else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", help="comma list of target codes (default: all)")
@@ -605,7 +957,15 @@ def main() -> int:
     ap.add_argument("--locales-dir",
                     help="locale tree to operate on (default: frontend/src/i18n/locales; "
                          "use packages/i18n/locales for the game client)")
+    ap.add_argument("--plural-import", metavar="FILE",
+                    help="write a reviewed batch of plural forms for the one language named by "
+                         "--langs and exit. No model calls. See import_plural_forms for FILE.")
+    ap.add_argument("--self-test", action="store_true",
+                    help="exercise the plural pass against a fake model on a scratch locale "
+                         "tree and exit. No model, no network.")
     args = ap.parse_args()
+    if args.self_test:
+        return self_test()
 
     global LOCALES_DIR
     if args.locales_dir:
@@ -627,6 +987,8 @@ def main() -> int:
         return 1 if hard else 0
 
     langs = args.langs.split(",") if args.langs else list(TARGETS)
+    if args.plural_import:
+        return import_plural_forms(Path(args.plural_import), langs)
     ns_files = sorted(src_dir.glob("*.json"))
     if args.ns:
         wanted = set(args.ns.split(","))
@@ -682,7 +1044,8 @@ def main() -> int:
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
         futs = {ex.submit(translate_chunk, chunk, TARGETS[p["code"]][0], p["code"],
-                          TARGETS[p["code"]][1], args.max_heal): (p, i)
+                          TARGETS[p["code"]][1], args.max_heal,
+                          p.get("systems", {}).get(i, SYSTEM)): (p, i)
                 for (p, i, chunk) in tasks}
         for fut in as_completed(futs):
             p, i = futs[fut]

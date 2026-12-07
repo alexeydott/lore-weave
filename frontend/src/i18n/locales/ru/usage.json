@@ -41,6 +41,9 @@
     "credits": "Кредиты: {{value}}",
     "avg_per_day": "ср. {{n}}/день",
     "errors": "{{count}} ошибок",
+    "errors_one": "{{count}} ошибка",
+    "errors_few": "{{count}} ошибки",
+    "errors_many": "{{count}} ошибок",
     "vs_prev_period": "отн. прошл. периода",
     "no_prev_data": "— нет данных за прошлый период"
   },
@@ -67,7 +70,10 @@
     "tokens_by_provider": "Токены по провайдерам",
     "tokens_by_purpose": "Токены по назначению",
     "no_data": "Нет данных",
-    "calls": "{{count}} вызовов"
+    "calls": "{{count}} вызовов",
+    "calls_one": "{{count}} вызов",
+    "calls_few": "{{count}} вызова",
+    "calls_many": "{{count}} вызовов"
   },
   "chart": {
     "title": "Ежедневное использование токенов",
@@ -78,6 +84,9 @@
   "log": {
     "request_log": "Журнал запросов",
     "requests_count": "{{count}} запросов",
+    "requests_count_one": "{{count}} запрос",
+    "requests_count_few": "{{count}} запроса",
+    "requests_count_many": "{{count}} запросов",
     "show": "Показать",
     "search_placeholder": "Фильтр на текущей странице...",
     "search_aria": "Поиск в журналах использования на текущей странице",

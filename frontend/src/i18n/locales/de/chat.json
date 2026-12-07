@@ -346,7 +346,7 @@
     "chapters_count": "{{count}} Kapitel",
     "attached": "angehängt",
     "untitled": "(unbetitelt)",
-    "words": "{{count}} Wörter",
+    "words": "{{count, number}} Wörter",
     "unnamed": "(unbenannt)",
     "no_matches": "Keine Treffer gefunden.",
     "no_items": "Keine Elemente verfügbar.",

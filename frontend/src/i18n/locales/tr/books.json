@@ -57,6 +57,7 @@
     "import_file": "Bir kitap dosyası içe aktarın",
     "import_file_hint": "Bir FB2 veya EPUB dosyası seçin. Uygun içe aktarma akışı açılacaktır.",
     "import_metadata_hint": "Kaynak meta verileri kitap başlığını ve ayrıntılarını ayarlayacaktır.",
+    "import_file_choose": "Dosya seç…",
     "submit": "Kitabı Oluştur"
   },
   "empty": {

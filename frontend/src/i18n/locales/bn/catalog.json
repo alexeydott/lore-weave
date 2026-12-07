@@ -37,7 +37,7 @@
     "chapters_heading": "অধ্যায়",
     "no_chapters_available": "কোনো অধ্যায় উপলব্ধ নেই।",
     "untitled": "শিরোনামহীন",
-    "words": "{{count}}টি শব্দ",
+    "words": "{{count, number}}টি শব্দ",
     "showing_chapters": "{{total}}টি অধ্যায়ের মধ্যে {{from}}–{{to}}টি দেখানো হচ্ছে",
     "stat_chapters": "অধ্যায়",
     "stat_languages": "ভাষা",

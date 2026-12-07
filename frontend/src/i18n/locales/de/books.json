@@ -57,6 +57,7 @@
     "import_file": "Buchdatei importieren",
     "import_file_hint": "Wählen Sie eine FB2- oder EPUB-Datei. Der entsprechende Importvorgang wird gestartet.",
     "import_metadata_hint": "Die Quelldaten legen den Buchtitel und die Details fest.",
+    "import_file_choose": "Datei wählen…",
     "submit": "Buch erstellen"
   },
   "empty": {

@@ -26,7 +26,7 @@
     "load_draft_failed": "Failed to load draft: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} words",
+    "words": "{{count, number}} words",
     "languages": "Languages",
     "original": "Original",
     "running": "running",

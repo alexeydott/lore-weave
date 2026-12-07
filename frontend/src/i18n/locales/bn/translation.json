@@ -18,7 +18,7 @@
     "load_draft_failed": "ড্রাফট লোড করতে ব্যর্থ হয়েছে: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} শব্দ",
+    "words": "{{count, number}} শব্দ",
     "languages": "ভাষা",
     "original": "মূল",
     "running": "চলমান",

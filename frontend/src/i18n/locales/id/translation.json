@@ -18,7 +18,7 @@
     "load_draft_failed": "Gagal memuat draf: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} kata",
+    "words": "{{count, number}} kata",
     "languages": "Bahasa",
     "original": "Asli",
     "running": "berjalan",

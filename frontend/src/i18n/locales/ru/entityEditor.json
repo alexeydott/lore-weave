@@ -15,12 +15,15 @@
       "chapters": "{{count}} глав",
       "chapters_one": "{{count}} глава",
       "chapters_few": "{{count}} главы",
+      "chapters_many": "{{count}} глав",
       "translations": "{{count}} переводов",
       "translations_one": "{{count}} перевод",
       "translations_few": "{{count}} перевода",
+      "translations_many": "{{count}} переводов",
       "evidences": "{{count}} доказательств",
       "evidences_one": "{{count}} доказательство",
-      "evidences_few": "{{count}} доказательства"
+      "evidences_few": "{{count}} доказательства",
+      "evidences_many": "{{count}} доказательств"
     },
     "scope_label": {
       "placeholder": "Уточнение (напр., мир/реальность)...",
@@ -172,6 +175,9 @@
     "pending_dirty": "Будет переделано после следующего извлечения",
     "pending_new": "Будет резюмировано после следующего извлечения",
     "sources": "Сырые упоминания ({{count}})",
+    "sources_one": "Сырые упоминания ({{count}})",
+    "sources_few": "Сырые упоминания ({{count}})",
+    "sources_many": "Сырые упоминания ({{count}})",
     "empty": "Упоминаний пока нет"
   },
   "attr": {

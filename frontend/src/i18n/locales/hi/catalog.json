@@ -37,7 +37,7 @@
     "chapters_heading": "अध्याय",
     "no_chapters_available": "कोई अध्याय उपलब्ध नहीं है।",
     "untitled": "शीर्षकहीन",
-    "words": "{{count}} शब्द",
+    "words": "{{count, number}} शब्द",
     "showing_chapters": "{{total}} में से {{from}}–{{to}} अध्याय दिखाए जा रहे हैं",
     "stat_chapters": "अध्याय",
     "stat_languages": "भाषाएँ",

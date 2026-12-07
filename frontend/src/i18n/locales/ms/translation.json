@@ -18,7 +18,7 @@
     "load_draft_failed": "Gagal memuat draf: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} patah perkataan",
+    "words": "{{count, number}} patah perkataan",
     "languages": "Bahasa",
     "original": "Asal",
     "running": "sedang berjalan",

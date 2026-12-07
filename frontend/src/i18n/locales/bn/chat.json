@@ -346,7 +346,7 @@
     "chapters_count": "{{count}}টি অধ্যায়",
     "attached": "সংযুক্ত",
     "untitled": "(শিরোনামহীন)",
-    "words": "{{count}}টি শব্দ",
+    "words": "{{count, number}}টি শব্দ",
     "unnamed": "(নামহীন)",
     "no_matches": "কোনো মিল পাওয়া যায়নি।",
     "no_items": "কোনো আইটেম নেই।",

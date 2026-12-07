@@ -18,7 +18,7 @@
     "load_draft_failed": "โหลดฉบับร่างไม่สำเร็จ: {{error}}"
   },
   "sidebar": {
-    "words": "{{count}} คำ",
+    "words": "{{count, number}} คำ",
     "languages": "ภาษา",
     "original": "ต้นฉบับ",
     "running": "กำลังทำงาน",
