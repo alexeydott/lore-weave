@@ -465,6 +465,9 @@ Mac shortcut glyphs, the two "Tasks" sidebar entries.
   `frontend/src/i18n/locales/ru/campaigns.json`), so the sidebar has one "Tasks".
 
 **Deferred — found and measured, not fixed, each with what it takes:**
+(*2026-12-08: the first four bullets below — strings-as-strings, the eighty
+multi-number lines, Arabic, English `_one` — were closed the next day; see the
+2026-12-08 section at the end of this file.*)
 
 - **Numbers built as strings are locale-blind by construction, and no gate can see
   them.** Compact counts (`1.2K`, `4.44M`: 29 lines in 20 files) and bare `toFixed`
@@ -513,3 +516,90 @@ Mac shortcut glyphs, the two "Tasks" sidebar entries.
   inspector (`PressureGauge`, `AllocationMap`) is English by design;
   `PlatformHomePage.tsx` hardcodes its greeting and weekday names. The first takes
   label building moved to render.
+
+## Number pass 2026-12-08 — every language, every number
+
+The four items the 2026-12-07 section measured and left open are closed: Arabic's
+six plural categories, English's "1 chapters", numbers built as strings, and the
+strings that show several numbers and inflect none of them. All 18 locales are at
+full `en` parity with the new keys; the five i18n gates are green (placeholder
+parity over 162,231 strings; a form per category for 329 count-keys in `ru` and
+`ar`; 87 nested references resolving); the frontend suite is 6850 green; the live
+RU interface renders "2484 сущности · 208 фактов · 111 событий · 681 фрагмент",
+"871 сущность · 8564 факта · 1628 событий · 6800 фрагментов", "2,7 млн",
+"698,2 тыс.", "163 вызова / 101 вызов / 590 вызовов".
+
+**Mechanism — one line of English now inflects every number in it.** i18next
+nesting lets a string resolve a counted phrase from another key with the count
+passed through: a template reads
+`"Showing {{from}}–{{to}} of $t(common:plural.of_chapters, {'count': {{total}}})"`,
+and the nested lookup picks the form for the TARGET language's rule. So:
+
+- `en/common.json` grew a `plural` section: 49 shared counted noun phrases
+  ("chapters", "entities", "of chapters (the phrase a sentence puts after "of")",
+  "existing arcs that continued"), each with a base and a `_one` form, each with a
+  written role saying where it sits in a sentence — the role is what an author of a
+  case language needs to pick the right case.
+- 65 strings across 24 namespaces were rewritten as templates over those phrases,
+  142 count-keys gained an `en` `_one`, and the same was authored for the other 17
+  locales: German, French, Spanish, pt-BR, Turkish, Hindi and Bengali got base+one
+  and full singular agreement; Arabic got six forms per key (dual in the right
+  case, «15 فصلًا» for the 11–99 band, «100 فصل» beyond); the eight
+  no-inflection languages got their counters.
+- **The strings were authored, not machine-translated.** No local model exists, and
+  cloud keys are not spent on bulk translation: 21 authoring tasks, one per locale
+  (Arabic split five ways), each given the exact header list, the English source,
+  the locale's own current strings as terminology references, and a written guide
+  of per-language rules (CLDR categories with real `Intl.PluralRules` output, case
+  choice for Russian's preposition-governed phrases, Arabic dual/tanween rules).
+  Every authored string entered through the new `scripts/i18n_translate.py
+  --import` — the translator's verifier and layout, extended to take several
+  languages in one batch and to accept plain `en` keys beside plural forms; ONE bad
+  string refuses the whole batch. The collector also proves placeholders,
+  nested-reference identity and target-script presence before writing a batch.
+- **The tooling learned the reference shape.** `i18n-key-resolution-gate.py` now
+  reads the en bundle as a CALLER too: every `$t(...)` inside every string value
+  must resolve, and a `count` passed to a key with no `{{count}}` is a finding
+  (10 self-test cases, both failure shapes bitten red by hand). The
+  `i18n-ui-locale-gate.py` verifies a category form against en's OWN form of that
+  category when en has one (its `cta_zero` deliberately drops the count), against
+  the base template otherwise (29 self-test cases).
+- **`formatCompact` / `formatFileSize`.** Compact magnitudes went through
+  `Intl` compact notation for the interface language — "2,7 млн" instead of
+  "2.7M"; the suffix spelling is each locale's own CLDR data (German keeps
+  "12.000" spelled out — the locale decides). 17 screens' hand-rolled
+  `` `${(n / 1000).toFixed(1)}K` `` formatters delegate to it, and 33 display
+  `toFixed` sites (scores, percentages, durations, slider read-outs) went to
+  `formatDecimal`; four copies of a byte-size formatter collapsed into
+  `formatFileSize`. Left out on purpose: the CSV export (machine-formatted by
+  rule), `data-*` attributes, console logging, and two English sentences
+  (`gateChecks.ts`, the STT interim status) that belong to the English-labels debt
+  below.
+
+**Deferred — found and measured, not fixed, each with what it takes:**
+
+- **The model-backed plural pass has never run against a model** (unchanged from
+  2026-12-07). The 2026-12-08 strings were authored by review for the same reason.
+- **Terminology decisions recorded by the authoring pass need a native read.** The
+  shared phrases forced one word per concept per locale where the locale was
+  inconsistent — ru "часть" for a book Part (its labels said "акт"), ja 章 for
+  chapter where a few strings said チャプター, ko 엔티티, ar "كيان" for entity,
+  pt-BR "atos" for Parts against the guide's domain note. Each choice, its
+  alternatives and the refs that decided it are in the authoring reports; a native
+  speaker reviewing ~30 terms per locale would settle them.
+- **English sources the plural pass inherited** (unchanged):
+  `staleness.regenerateSelected` carries its `{{count}}` only in the `_other` key;
+  `translate.translate_needed` is singular; `pdf-import:configure.willCreate` nests
+  one count in another; `glossaryTiering:matrix.conflict_note` says "kept both" for
+  any number; `enrichment:ground.ingest` is calqued in RU. Each is an `en` edit
+  plus a regeneration through `--import`.
+- **A component that only formats numbers does not re-render on a language switch
+  by itself** (unchanged); `JobProgressBar` renders no text at all.
+- **`Ctrl+` stays `Ctrl+` on a Mac** (unchanged; handlers listen to `ctrlKey`
+  only).
+- **English built where no translator can reach it** (unchanged): the trash query
+  cache labels, the context inspector, `PlatformHomePage.tsx`.
+- **A few en templates show a number twice** where the ratio and the phrase share
+  it ("{{done}}/{{total}} searches" renders "3/20 20 searches"). fr and pt-BR
+  authors flagged it; the clean fix is an en edit per key plus re-import, not a
+  locale-side deviation.

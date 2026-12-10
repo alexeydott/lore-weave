@@ -34,11 +34,24 @@ pre-release identifiers, what "release" vs "pre-release" means for this repo, ar
   that used to surface only inside a Docker build, with every other workflow green.
 - **Plural forms in the UI translator**: `scripts/i18n_translate.py` now generates one form per
   plural category for every count-key, for each language listed in `scripts/i18n_plurals.py`
-  (Russian so far), and `scripts/i18n_translate.py --plural-import` writes a reviewed batch
-  through the same checks.
+  (Russian and Arabic), and `scripts/i18n_translate.py --import` writes a reviewed batch —
+  several languages at once, plain keys beside plural forms — through the same checks.
 - **A check that numbers read the way the interface language says** (`scripts/i18n-ui-locale-gate.py`):
   every count-key has its plural forms, and no date or number is formatted for the browser's
   locale instead of the interface language.
+- **One line of text now inflects every number in it.** i18next nesting lets a string resolve a
+  counted phrase from a shared key with the count passed through: 49 shared phrases live in
+  `common`'s `plural` section, 65 strings with several numbers are templates over them, and a
+  line such as the knowledge project card reads "871 сущность · 8564 факта · 1628 событий" with
+  every number agreeing. All 18 locales carry the phrases and the templates, authored per
+  language against its own plural rules (Arabic's six categories, including the dual, included).
+- **Compact numbers and file sizes follow the interface language**: `formatCompact` renders
+  "2,7 млн" where hand-built "2.7M" stood (the suffix spelling is each locale's own CLDR data),
+  `formatFileSize` replaces four copied byte formatters, and 33 display `toFixed` sites went to
+  locale-aware `formatDecimal`. The CSV export stays machine-formatted.
+- **A check that every `$t(...)` reference inside a translated string resolves**
+  (`i18n-key-resolution-gate.py` reads the en bundle as a caller too): a reference to a missing
+  key, or a `count` passed to a key without `{{count}}`, is a finding.
 
 ### Changed
 
@@ -56,9 +69,15 @@ pre-release identifiers, what "release" vs "pre-release" means for this repo, ar
 - **Chat timestamps follow the UI language** instead of the browser's locale.
 - **Russian counts use the right plural form everywhere**: every count-key in the interface has
   its forms for 1, for 2–4 and for 5+ (840 forms on 280 keys; before, all but one key read
-  the equivalent of "2 message" / "5 chapter" for some counts).
+  the equivalent of "2 message" / "5 chapter" for some counts). Arabic now has all six of its
+  forms per count-key (dual included), and English counts read "1 chapter" / "2 chapters"
+  (142 new singular forms), with the other 15 languages carrying the same keys.
 - **Every date, time and number follows the UI language** instead of the browser's locale —
   113 places, from book and job timestamps to chart axis labels.
+- **Compact counts and file sizes are formatted for the UI language** on the usage screens,
+  the jobs feed, charts and the model picker ("2,7 млн" in Russian, the locale's own
+  abbreviation everywhere), and scores, percentages and durations no longer hard-code the
+  decimal point (33 display sites).
 - **USD amounts are formatted as numbers, not built as strings**: digit grouping, the decimal
   sign and the position of the sign follow the UI language (eighteen places — jobs, usage,
   campaigns, wiki, chat, the reader).

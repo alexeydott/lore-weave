@@ -291,6 +291,80 @@ under the same date in `docs/deferred/DEFERRED.md`.
 
 ---
 
+## 6c · Session close 2026-12-08 — every language, every number
+
+Scope: the four items the 2026-12-07 pass measured and left open — Arabic's six
+plural categories, English's "1 chapters" on ~93 keys, numbers assembled as
+strings (compact counts, bare decimals), and the strings that show several numbers
+and inflect none of them. Findings and the deferred tail are recorded under the
+same date in `docs/deferred/DEFERRED.md`.
+
+**Landed:**
+
+- **One line of English now inflects every number in it.** i18next nesting
+  (`$t(common:plural.of_chapters, {'count': {{total}}})`) resolves a counted
+  phrase from a shared key with the count passed through, and i18next picks the
+  form by the target language's own CLDR rule. `en/common.json` gained a
+  `plural` section — 49 shared counted noun phrases with a base, a `_one`, and a
+  written role naming the sentence slot each serves — and 65 strings across 24
+  namespaces became templates over them; 142 count-keys gained an `en` `_one`.
+- **All 17 other locales authored and imported.** 21 authoring tasks (Arabic split
+  five ways), each with the exact header list, English sources, the locale's own
+  strings as terminology references, and per-language rules (the real
+  `Intl.PluralRules` output, case choice for Russian's preposition-governed
+  phrases, the Arabic dual/tanween bands). Everything entered through the new
+  `scripts/i18n_translate.py --import` — the translator's verifier and layout,
+  extended to several languages per batch and to plain `en` keys beside plural
+  forms; one bad string refuses the whole batch. The collector verifies
+  placeholders, nested-reference identity and target-script presence first.
+- **The gate reads references.** `i18n-key-resolution-gate.py` now walks every
+  `$t(...)` inside every en string: the key must resolve, and a `count` passed to
+  a key without `{{count}}` is a finding. `i18n-ui-locale-gate.py` verifies a
+  category form against en's own form of that category when en has one.
+- **Compact numbers and file sizes follow the language.** `formatCompact`
+  (`Intl` compact: "2,7 млн" where "2.7M" stood), `formatFileSize` (four copied
+  byte formatters collapsed), and 33 display `toFixed` sites moved to
+  `formatDecimal`. CSV export stays machine-formatted by rule.
+- Verification: all five i18n gates green (placeholder parity over 162,231
+  strings; 329 count-keys carrying forms per category in `ru` and `ar`; 87 nested
+  references resolving); the frontend suite 6850 green; `tsc --noEmit` 0 errors;
+  the live Russian interface renders the knowledge project card as
+  "2484 сущности · 208 фактов · 111 событий · 681 фрагмент" and "871 сущность ·
+  8564 факта · 1628 событий · 6800 фрагментов", usage as "2,7 млн / 698,2 тыс. /
+  163 вызова".
+
+**Queue delta:**
+
+- The four 2026-12-07 deferred items above are empty.
+- New open items in DEFERRED under 2026-12-08: the authoring pass's terminology
+  decisions (~30 concepts per locale, forced where a locale was inconsistent)
+  want a native read; the unchanged tail (model-backed pass never run on a model,
+  en source oddities, non-re-rendering formatters, `Ctrl+` on Mac,
+  English-built labels) plus one new en wart — a few templates show a number
+  twice where the ratio and the phrase share it.
+
+**Lessons worth keeping — each cost time this session:**
+
+- Generate a syntax shape once, then READ it rendered before mass-producing it.
+  The spec generator emitted `$t(key, {'count': {{var}})` — one `}` short of the
+  closing brace of the options object — and 66 en templates plus 17 locales'
+  copies inherited it; i18next silently degraded to the plural phrase with an
+  unresolved `{{count}}`, five gates green over it. The proof that caught it was
+  a page, not a probe: the same string rendered correctly whenever it was typed
+  by hand (with the brace) and wrongly whenever it came from the spec.
+- `/tmp` on tmpfs is RAM: a runaway log (a `tail -n file >> file` self-appender
+  grew to 33 GB) filled it to 100%, and every concurrent writer — the locale
+  authoring agents — stalled mid-write with empty files. Long job scripts must
+  never append a file to itself, and a wall of agent stalls means "check the
+  disk", not "the agents are slow".
+- Batch-name globs must come from the batch writer, not be guessed: two import
+  waves raced each other because a retry was launched while the first still ran,
+  and one glob pattern (`batch-*-tr.json`) missed the file the collector wrote
+  (`batch-tr-all.json`). One sequential loop with the path parsed from the
+  writer's own output replaced both.
+
+---
+
 ## 6c · Session close 2026-12-07 — numbers in the interface language
 
 Scope: the two items the 2026-12-05 pass left open about numbers — 246 Russian

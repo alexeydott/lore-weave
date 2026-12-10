@@ -371,25 +371,29 @@ manifests, and generated agent skills remain local and are intentionally exclude
 If upstream introduces a merge conflict, the workflow stops without pushing; resolve the conflict
 on `main`, then rerun the workflow.
 
-### Fork status — 2026-12-07
+### Fork status — 2026-12-08
 
-- **CI**: green on `main` at `2c9611995` before this update; the blocking workflow set is
+- **CI**: green on `main` at `aab494f3f` before this update; the blocking workflow set is
   unchanged since 2026-12-05 (`lockfile-sync` included).
 - **What this fork carries beyond upstream**: the upstream-branch accumulation (§5 of the plans
   index), the Nest-12 gateway migration, the mcp 2.x migration, the dependency-vulnerability
   baseline, the nightly-conformance repairs, and the Russian display layer. Upstream `main` has
   not moved since 2026-09-13; the fork is ahead, not behind.
-- **Latest session**: numbers now read the way the interface language says. Every Russian
-  count-key has its plural forms (840 forms on 280 keys, where all but one key used to read
-  "2 message" / "5 chapter" for some counts); every date, time and number follows the UI
-  language instead of the browser's (113 places, and every USD amount); the translator generates plural forms and a
-  gate refuses their absence. Three small debts closed with them: a styled file field in the
-  New book dialog, `Ctrl+` instead of `⌘` off Apple platforms, and one "Tasks" in the RU
-  sidebar.
+- **Latest session**: every language now inflects every number. A line with several counts
+  resolves each of them through i18next nesting into a shared phrase table
+  (`common:plural.*`), so the knowledge project card reads "871 сущность · 8564 факта ·
+  1628 событий · 6800 фрагментов" in Russian and the equivalent in 17 other locales; Arabic
+  carries all six of its plural categories per count-key (dual included); English counts read
+  "1 chapter" / "2 chapters" (142 new singulars); compact magnitudes and file sizes follow the
+  interface language ("2,7 млн" where "2.7M" stood). All strings were authored per language
+  against its own plural rules and entered through the translator's verifier
+  (`scripts/i18n_translate.py --import`); two gates now also read the references inside
+  translated strings and the category forms of every counted key.
 - **Open**: the honest backlog, each item with its reason, is in
   [docs/deferred/DEFERRED.md](docs/deferred/DEFERRED.md); the debt queue and its tiers are in the
-  [plans index](docs/plans/README.md). No known bug is open. The largest open item about
-  numbers is Arabic, which has the defect Russian had.
+  [plans index](docs/plans/README.md). No known bug is open. The number debt's remaining tail is
+  a native-speaker read of ~30 terminology choices per locale and en source oddities listed in
+  DEFERRED.
 
 ---
 
