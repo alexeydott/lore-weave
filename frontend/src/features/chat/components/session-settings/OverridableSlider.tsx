@@ -12,6 +12,7 @@
 // seed we start the slider at is labelled a starting point, never "the default".
 import { TierChip, ClearOverride } from '@/features/chat-ai-settings/components/TierChip';
 import type { FieldResolution } from '@/features/chat-ai-settings/types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 export function OverridableSlider({
   label,
@@ -23,7 +24,7 @@ export function OverridableSlider({
   max,
   step,
   seed,
-  format = (v) => v.toFixed(2),
+  format = (v) => formatDecimal(v, 2),
   onSet,
   onClear,
   testId,

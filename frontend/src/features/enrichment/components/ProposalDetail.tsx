@@ -8,6 +8,7 @@ import { ProvenancePanel } from './ProvenancePanel';
 import { ProposalActionBar } from './ProposalActionBar';
 import { PromoteDialog } from './PromoteDialog';
 import type { Proposal } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 /** Actions surface provided by useProposalActions (the controller). */
 interface ProposalActions {
@@ -56,7 +57,7 @@ export function ProposalDetail({ proposal, actions }: { proposal: Proposal; acti
                   (it stays the persisted/audit identifier), confidence keeps its number. */}
               {t('detail.h0_meta', {
                 origin: t(`prov.origin_value.${proposal.origin}`, { defaultValue: proposal.origin }),
-                confidence: proposal.confidence.toFixed(2),
+                confidence: formatDecimal(proposal.confidence, 2),
                 review: t(`review.${proposal.review_status}`, { defaultValue: proposal.review_status }),
               })}
             </p>

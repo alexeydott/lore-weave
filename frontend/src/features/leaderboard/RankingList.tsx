@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import type { LeaderboardBook } from './api';
 import { RankMedal } from './RankMedal';
 import { TrendArrow } from './TrendArrow';
+import { formatCompact, formatDecimal } from '@/lib/formatMoney';
 
 const GRADIENTS = [
   'from-[#2d1740] to-[#1a1030]',
@@ -133,7 +134,7 @@ export function RankingList({
             <div className="text-center">
               <div className="flex items-center gap-0.5">
                 <Star className="h-3 w-3 fill-primary text-primary" />
-                <span className="text-sm font-bold">{book.avg_rating.toFixed(1)}</span>
+                <span className="text-sm font-bold">{formatDecimal(book.avg_rating, 1)}</span>
               </div>
               <span className="text-[9px] text-muted-foreground">
                 {book.rating_count} {t('ranking.ratings')}
@@ -148,7 +149,7 @@ export function RankingList({
             </div>
 
             <div className="text-center">
-              <span className="text-sm font-semibold">{formatCount(book.unique_readers)}</span>
+              <span className="text-sm font-semibold">{formatCompact(book.unique_readers)}</span>
               <br />
               <span className="text-[9px] text-muted-foreground">{t('ranking.readers')}</span>
             </div>
@@ -172,9 +173,4 @@ export function RankingList({
       )}
     </div>
   );
-}
-
-function formatCount(n: number): string {
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n);
 }

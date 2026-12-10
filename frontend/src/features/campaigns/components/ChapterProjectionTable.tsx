@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useCampaignChapters } from '../hooks/useCampaignQueries';
 import { useRerunFailed } from '../hooks/useCampaignMutations';
 import type { CampaignChapter } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 const PAGE = 200;
 
@@ -115,7 +116,7 @@ export function ChapterProjectionTable(
                   <td className="py-1 pr-3">{cell(c.knowledge_status)}</td>
                   <td className="py-1 pr-3">{cell(c.translation_status)}</td>
                   <td className="py-1 pr-3">{cell(c.eval_status)}</td>
-                  <td className="py-1 pr-3">{c.eval_fidelity_score ? Number(c.eval_fidelity_score).toFixed(2) : '—'}</td>
+                  <td className="py-1 pr-3">{c.eval_fidelity_score ? formatDecimal(Number(c.eval_fidelity_score), 2) : '—'}</td>
                   <td className="py-1 max-w-[20rem] truncate text-destructive" title={c.last_error ?? ''}>{c.last_error ?? ''}</td>
                 </tr>
               ))}

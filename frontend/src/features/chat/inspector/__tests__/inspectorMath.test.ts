@@ -121,9 +121,9 @@ describe('helpers', () => {
     expect(statusMeta('made-up').label).toBe('made-up');
     expect(statusMeta('gated').label).toBe('grounding gated');
   });
-  it('kfmt compacts thousands', () => {
+  it('kfmt compacts thousands (Intl compact for the interface language)', () => {
     expect(kfmt(950)).toBe('950');
     expect(kfmt(1500)).toBe('1.5K');
-    expect(kfmt(21300)).toBe('21K');
+    expect(kfmt(21300)).toBe('21.3K');
   });
 });

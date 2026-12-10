@@ -41,6 +41,7 @@ import { RelationEditDialog } from './RelationEditDialog';
 import { CreateRelationDialog } from './CreateRelationDialog';
 import { Link2 } from 'lucide-react';
 import { TemporalTab } from '../../knowledge-temporal/components/TemporalTab';
+import { formatDecimal } from '@/lib/formatMoney';
 
 // K19d.3 — slide-over entity detail panel (read-only MVP).
 // Opens when EntitiesTab sets `selectedEntityId`; closes via X,
@@ -546,7 +547,7 @@ export function EntityDetailPanel({
                       {t('entities.detail.field.anchor')}
                     </dt>
                     <dd className="tabular-nums">
-                      {detail.entity.anchor_score?.toFixed(2) ?? '0.00'}
+                      {formatDecimal(detail.entity.anchor_score ?? 0, 2)}
                     </dd>
                     {scopeLabel && (
                       <>

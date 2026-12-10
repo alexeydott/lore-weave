@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircle2, XCircle, AlertTriangle, BookOpen, RotateCcw } from 'lucide-react';
 import type { GlossaryTranslateJobStatus, GlossaryTranslateCostEstimate } from './types';
 import { cn } from '@/lib/utils';
+import { formatCompact } from '@/lib/formatMoney';
 
 interface StepResultsProps {
   jobStatus: GlossaryTranslateJobStatus;
@@ -10,12 +11,6 @@ interface StepResultsProps {
   onViewGlossary: () => void;
   /** Re-seed the wizard to step 0 to run another translation without reopening. */
   onRestart: () => void;
-}
-
-function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`;
-  return String(n);
 }
 
 function formatDuration(startedAt: string | null, finishedAt: string | null): string {
@@ -114,13 +109,13 @@ export function StepResults({ jobStatus, costEstimate, onClose, onViewGlossary, 
           <div>
             <p className="text-xs font-medium">{t('results.tokenUsage')}</p>
             <p className="text-[10px] text-muted-foreground mt-0.5">
-              {formatTokens(s.total_input_tokens)} in + {formatTokens(s.total_output_tokens)} out
+              {formatCompact(s.total_input_tokens)} in + {formatCompact(s.total_output_tokens)} out
             </p>
           </div>
           {costEstimate && (
             <p className="text-[10px] text-muted-foreground">
               {t('results.estimated', {
-                tokens: formatTokens(costEstimate.estimated_total_tokens),
+                tokens: formatCompact(costEstimate.estimated_total_tokens),
               })}
             </p>
           )}

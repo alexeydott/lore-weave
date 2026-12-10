@@ -1,17 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import type { AuthorStats, TranslatorStats } from './api';
+import { formatCompact } from '@/lib/formatMoney';
 
 type Props = {
   author: AuthorStats;
   translator: TranslatorStats | null;
   followerCount: number;
 };
-
-function formatNum(n: number): string {
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + 'M';
-  if (n >= 1_000) return (n / 1_000).toFixed(1) + 'K';
-  return String(n);
-}
 
 export function StatsRow({ author, translator, followerCount }: Props) {
   const { t } = useTranslation('profile');
@@ -37,7 +32,7 @@ export function StatsRow({ author, translator, followerCount }: Props) {
             className="text-xl font-bold font-mono"
             style={{ color: s.color }}
           >
-            {formatNum(s.value)}
+            {formatCompact(s.value)}
           </div>
           <div className="text-[10px] text-[var(--muted-fg)] mt-0.5">{s.label}</div>
         </div>

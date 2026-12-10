@@ -11,6 +11,7 @@ import {
   type RunBenchmarkErrorCode,
 } from '../hooks/useRunBenchmark';
 import type { BenchmarkStatus } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 /**
  * K12.4 — Embedding model picker for knowledge projects.
@@ -141,7 +142,7 @@ function BenchmarkBadge({ status }: { status: BenchmarkStatus }) {
         {t('projects.form.benchmarkPassed', {
           defaultValue:
             '✓ Benchmark passed (recall@3 {{recall}}).',
-          recall: status.recall_at_3?.toFixed(2) ?? '—',
+          recall: status.recall_at_3 != null ? formatDecimal(status.recall_at_3, 2) : '—',
         })}
       </span>
     );
@@ -158,7 +159,7 @@ function BenchmarkBadge({ status }: { status: BenchmarkStatus }) {
         {t('projects.form.benchmarkInconclusive', {
           defaultValue:
             '⋯ Benchmark inconclusive (recall@3 {{recall}}) — needs ≥3 passes to validate this model. Re-run it.',
-          recall: status.recall_at_3?.toFixed(2) ?? '—',
+          recall: status.recall_at_3 != null ? formatDecimal(status.recall_at_3, 2) : '—',
         })}
       </span>
     );
@@ -168,7 +169,7 @@ function BenchmarkBadge({ status }: { status: BenchmarkStatus }) {
       {t('projects.form.benchmarkFailed', {
         defaultValue:
           '✗ Benchmark not passing (recall@3 {{recall}}) — this model scored below the quality bar for extraction; try a different embedding model.',
-        recall: status.recall_at_3?.toFixed(2) ?? '—',
+        recall: status.recall_at_3 != null ? formatDecimal(status.recall_at_3, 2) : '—',
       })}
     </span>
   );
@@ -210,7 +211,7 @@ function RunBenchmarkButton({ projectId }: { projectId: string }) {
           defaultValue:
             'Benchmark complete for {{model}} (recall@3 {{recall}}).',
           model: resp.embedding_model,
-          recall: resp.recall_at_3.toFixed(2),
+          recall: formatDecimal(resp.recall_at_3, 2),
         }),
       );
     },

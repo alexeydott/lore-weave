@@ -13,6 +13,7 @@ import { getUploadContext } from './ImageBlockNode';
 import { MediaPrompt } from './MediaPrompt';
 import { useResize } from './useResize';
 import { videoGenApi } from '@/features/video-gen/api';
+import { formatDecimal, formatFileSize } from '@/lib/formatMoney';
 
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100 MB
 const ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm']);
@@ -98,7 +99,7 @@ function validateVideoFile(file: File): { key: string; params?: Record<string, u
     return { key: 'video.err_type', params: { type: file.type } };
   }
   if (file.size > MAX_VIDEO_SIZE) {
-    return { key: 'video.err_size', params: { size: (file.size / 1024 / 1024).toFixed(1) } };
+    return { key: 'video.err_size', params: { size: formatDecimal(file.size / 1024 / 1024, 1) } };
   }
   return null;
 }
@@ -112,9 +113,7 @@ function formatDuration(seconds: number | null): string {
 }
 
 function formatSize(bytes: number | null): string {
-  if (!bytes) return '';
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return formatFileSize(bytes);
 }
 
 // --- NodeView component ---

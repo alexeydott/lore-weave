@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { ProviderBreakdown, PurposeBreakdown } from './types';
 import { purposeColor } from './types';
-import { formatUsd } from '@/lib/formatMoney';
+import { formatCompact, formatUsd } from '@/lib/formatMoney';
 
 const PROVIDER_COLORS: Record<string, string> = {
   anthropic: '#d4a574',
@@ -16,12 +16,6 @@ const PROVIDER_LABELS: Record<string, string> = {
   ollama: 'Ollama',
   lm_studio: 'LM Studio',
 };
-
-function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`;
-  return String(n);
-}
 
 type Props = {
   byProvider: ProviderBreakdown[];
@@ -67,7 +61,7 @@ export function BreakdownPanels({ byProvider, byPurpose, periodLabel }: Props) {
                 </div>
               </div>
               <span className="w-16 text-right font-mono text-[11px] text-muted-foreground">
-                {formatTokens(item.total_tokens)}
+                {formatCompact(item.total_tokens)}
               </span>
               <span className="w-14 text-right font-mono text-[10px] text-muted-foreground">
                 {formatUsd(item.total_cost_usd)}
@@ -108,7 +102,7 @@ export function BreakdownPanels({ byProvider, byPurpose, periodLabel }: Props) {
                 </div>
               </div>
               <span className="w-16 text-right font-mono text-[11px] text-muted-foreground">
-                {formatTokens(item.total_tokens)}
+                {formatCompact(item.total_tokens)}
               </span>
               <span className="w-16 text-right text-[10px] text-muted-foreground">
                 {t('breakdown.calls', { count: item.request_count })}

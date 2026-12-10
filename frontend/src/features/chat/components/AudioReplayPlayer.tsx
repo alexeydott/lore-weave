@@ -8,6 +8,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { Play, Pause, Volume2 } from 'lucide-react';
 import { useAuth } from '@/auth';
 import { cn } from '@/lib/utils';
+import { formatDecimal } from '@/lib/formatMoney';
 
 interface AudioSegment {
   index: number;
@@ -177,7 +178,7 @@ export function AudioReplayPlayer({ sessionId, messageId }: AudioReplayPlayerPro
               )}
               title={seg.text}
             >
-              S{seg.index + 1} {seg.durationS ? `${seg.durationS.toFixed(1)}s` : ''}
+              S{seg.index + 1} {seg.durationS ? `${formatDecimal(seg.durationS, 1)}s` : ''}
             </button>
           ))}
         </div>

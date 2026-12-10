@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/auth';
 import { providerApi } from '@/features/settings/api';
 import { isRecookable, type Proposal, type SourceRef, type SkippedSource } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 /** Surfaces grounding sources (+ license), the recook abstraction (②) attribution,
  *  the generation model, and any sources the licensing gate skipped (① default-deny)
@@ -36,7 +37,7 @@ export function ProvenancePanel({ proposal }: { proposal: Proposal }) {
     <div className="space-y-3 text-xs" data-testid="enrichment-provenance">
       <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
         <Field label={t('prov.technique')} value={proposal.technique} mono />
-        <Field label={t('prov.confidence')} value={proposal.confidence.toFixed(2)} mono />
+        <Field label={t('prov.confidence')} value={formatDecimal(proposal.confidence, 2)} mono />
         <Field label={t('prov.origin')} value={proposal.origin} mono />
         <Field label={t('prov.entity_kind')} value={proposal.entity_kind} mono />
         {model && <Field label={t('prov.model')} value={model} mono />}
@@ -112,7 +113,7 @@ function GroundingRow({ src }: { src: SourceRef }) {
         <LicenseTag license={src.license} />
         {typeof src.score === 'number' && (
           <span className="ml-auto font-mono text-[10px] text-muted-foreground">
-            {src.score.toFixed(3)}
+            {formatDecimal(src.score, 3)}
           </span>
         )}
       </div>

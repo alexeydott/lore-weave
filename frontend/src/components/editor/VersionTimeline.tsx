@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import type { MediaVersion } from '@/features/books/api';
 import { AuthenticatedMediaLink } from '@/components/media/AuthenticatedMedia';
 import { uiLocale } from '@/i18n/uiLocale';
+import { formatFileSize } from '@/lib/formatMoney';
 
 interface VersionTimelineProps {
   versions: MediaVersion[];
@@ -43,10 +44,7 @@ function formatTimeAgo(dateStr: string, t: TFunction): string {
 }
 
 function formatSize(bytes: number | null): string {
-  if (!bytes) return '';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return formatFileSize(bytes);
 }
 
 export function VersionTimeline({

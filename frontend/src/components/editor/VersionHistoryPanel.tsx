@@ -6,6 +6,7 @@ import { booksApi, type MediaVersion } from '@/features/books/api';
 import { VersionTimeline } from './VersionTimeline';
 import { PromptDiff } from './PromptDiff';
 import { cn } from '@/lib/utils';
+import { formatFileSize } from '@/lib/formatMoney';
 
 interface VersionHistoryPanelProps {
   token: string;
@@ -19,9 +20,7 @@ interface VersionHistoryPanelProps {
 }
 
 function formatSize(bytes: number | null): string {
-  if (!bytes) return '';
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return formatFileSize(bytes);
 }
 
 export function VersionHistoryPanel({

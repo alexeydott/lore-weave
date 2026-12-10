@@ -8,6 +8,7 @@ import { aiSettingsApi } from '@/features/chat-ai-settings/api';
 import { accountVoiceFromPrefs } from '@/features/chat-ai-settings/voiceBridge';
 import { type VoicePrefs, loadVoicePrefs, saveVoicePrefs, DEFAULT_VOICE_PREFS } from '../voicePrefs';
 import { cn } from '@/lib/utils';
+import { formatDecimal } from '@/lib/formatMoney';
 
 /** The VoicePrefs leaves that also live in the account home (`user_chat_ai_prefs.voice`).
  *  Editing one of these mirrors up; everything else is voice-panel-only and stays local. */
@@ -229,7 +230,7 @@ export function VoiceSettingsPanel({ open, onClose, embedded = false }: VoiceSet
         </FieldGroup>
 
         {/* Silence Threshold */}
-        <FieldGroup label={`${t('voice.silenceThreshold', 'Silence threshold')} — ${(prefs.silenceThresholdMs / 1000).toFixed(1)}s`}>
+        <FieldGroup label={`${t('voice.silenceThreshold', 'Silence threshold')} — ${formatDecimal(prefs.silenceThresholdMs / 1000, 1)}s`}>
           <input
             type="range"
             min={SILENCE_MIN}

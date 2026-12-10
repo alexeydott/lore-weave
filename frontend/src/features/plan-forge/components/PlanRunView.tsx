@@ -8,6 +8,7 @@ import type {
   PlanSelfCheck,
   PlanValidateReport,
 } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 interface Props {
   run: PlanRunDetail;
@@ -104,7 +105,7 @@ export function PlanRunView({
       {selfCheck && (
         <div data-testid="plan-selfcheck">
           <p className="mb-1 text-[10px] uppercase text-muted-foreground">
-            Self-check · fidelity {selfCheck.fidelity_score != null ? selfCheck.fidelity_score.toFixed(2) : '—'}
+            Self-check · fidelity {selfCheck.fidelity_score != null ? formatDecimal(selfCheck.fidelity_score, 2) : '—'}
           </p>
           {selfCheck.gaps.length === 0 ? (
             <p className="text-muted-foreground">No gaps.</p>
@@ -195,7 +196,7 @@ export function PlanRunView({
               <>
                 <p className="mb-1 text-[10px] uppercase text-muted-foreground">
                   Validate · {validation.passed ? 'passed' : `${blockers.length} blocker(s)`} · fidelity{' '}
-                  {validation.fidelity_score != null ? validation.fidelity_score.toFixed(2) : '—'}
+                  {validation.fidelity_score != null ? formatDecimal(validation.fidelity_score, 2) : '—'}
                 </p>
                 {blockers.length > 0 && (
                   <ul data-testid="plan-validate-blockers" className="space-y-0.5">

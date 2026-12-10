@@ -2,6 +2,7 @@ import { Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LeaderboardAuthor } from './api';
 import { RankMedal } from './RankMedal';
+import { formatCompact, formatDecimal } from '@/lib/formatMoney';
 
 function initials(name: string): string {
   return name
@@ -10,11 +11,6 @@ function initials(name: string): string {
     .map((w) => w[0] ?? '')
     .join('')
     .toUpperCase() || '?';
-}
-
-function formatCount(n: number): string {
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n);
 }
 
 export function AuthorList({
@@ -43,11 +39,11 @@ export function AuthorList({
             <span className="text-[13px] font-medium">{a.display_name || 'Unknown'}</span>
             <div className="mt-0.5 flex gap-1.5">
               <StatPill label={`${a.total_books} book${a.total_books !== 1 ? 's' : ''}`} />
-              <StatPill label={`${formatCount(a.readers)} readers`} />
+              <StatPill label={`${formatCompact(a.readers)} readers`} />
               {a.avg_rating > 0 && (
                 <StatPill>
                   <Star className="h-2.5 w-2.5 fill-primary text-primary" />
-                  {a.avg_rating.toFixed(1)} avg
+                  {formatDecimal(a.avg_rating, 1)} avg
                 </StatPill>
               )}
             </div>

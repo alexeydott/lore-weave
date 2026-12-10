@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { TechniqueBadge, VerifyBadge, ReviewStatusBadge, H0Marker } from './badges';
 import { localizedFlagEvidence } from '../lib/flagEvidence';
 import type { Proposal } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 /** A scannable proposal summary. Click selects (no unmount — the detail is keyed by
  *  id and swaps via CSS/state, per the FE rules). Surfaces the H0 marker, confidence,
@@ -55,7 +56,7 @@ export function ProposalCard({
         <p className="line-clamp-2 text-[11px] text-muted-foreground">{proposal.content}</p>
       )}
       <div className="flex flex-wrap items-center gap-x-2 font-mono text-[10px] text-muted-foreground">
-        <span>{t('card.confidence', { value: proposal.confidence.toFixed(2) })}</span>
+        <span>{t('card.confidence', { value: formatDecimal(proposal.confidence, 2) })}</span>
         <span aria-hidden>·</span>
         <span data-testid="enrichment-card-summary">
           {t('card.summary', { dims: dimCount, sources: srcCount })}

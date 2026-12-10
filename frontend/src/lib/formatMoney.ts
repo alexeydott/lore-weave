@@ -12,8 +12,10 @@ import { numberFormat } from '@/i18n/uiLocale';
  * instead of collapsing to zero, and a price never grows trailing zeros.
  */
 
-/** A USD amount, currency sign included. */
-export function formatUsd(amount: number, digits: 2 | 3 | 4 = 2): string {
+/** A USD amount, currency sign included. `digits: 0` renders a whole-dollar cap ("$500")
+ *  where cents would be noise; a sub-cent amount keeps its four decimals instead of
+ *  collapsing to zero. */
+export function formatUsd(amount: number, digits: 0 | 2 | 3 | 4 = 2): string {
   return numberFormat({
     style: 'currency',
     currency: 'USD',
@@ -28,4 +30,30 @@ export function formatUsd(amount: number, digits: 2 | 3 | 4 = 2): string {
  */
 export function formatDecimal(amount: number, digits: number): string {
   return numberFormat({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
+}
+
+/**
+ * The compact magnitude form — 1500 → "1.5K" (en) / "1,5 тыс." (ru). Every screen that
+ * hand-rolled `` `${(n / 1000).toFixed(1)}K` `` printed a dot and a Latin K in every language;
+ * `Intl` compact notation spells it the way the interface language does.
+ *
+ * The hand-rolled versions differed in decimals per screen (2.2 for tokens, 0.0 for chart
+ * axes, a `Math.round` above 10 000); `maximumFractionDigits: 1` is the one shape every
+ * compact magnitude reads well at, and `Intl` drops the trailing zero ("2M", not "2.0M").
+ */
+export function formatCompact(value: number): string {
+  return numberFormat({ notation: 'compact', maximumFractionDigits: 1 }).format(value);
+}
+
+/**
+ * A file size in the interface language's digits — "2,3 MB" (ru) / "2.3 MB" (en). The unit
+ * stays B/KB/MB: every string in the app writes those; only the digits follow the language.
+ * Four components carried byte-identical copies of this (one dropped the B branch) — the
+ * copies also disagreed below 1024. null/0 → "" (the caller renders nothing).
+ */
+export function formatFileSize(bytes: number | null | undefined): string {
+  if (!bytes) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${formatDecimal(bytes / 1024, 0)} KB`;
+  return `${formatDecimal(bytes / 1024 / 1024, 1)} MB`;
 }

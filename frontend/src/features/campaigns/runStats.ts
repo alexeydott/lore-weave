@@ -1,3 +1,4 @@
+import { formatDecimal } from '@/lib/formatMoney';
 /** G3 — derive the monitor's live run stats (elapsed / throughput / ETA / in-progress)
  *  from existing data (started_at + progress counts). Pure (now passed in) so the
  *  math is unit-testable. ETA is omitted (—) once terminal or when throughput is 0. */
@@ -39,7 +40,7 @@ export function deriveRunStats(a: {
   const etaSec = !a.terminal && perMin > 0 && remaining > 0 ? (remaining / perMin) * 60 : null;
   return {
     elapsed: hms(elapsedSec),
-    throughput: perMin > 0 ? `${perMin.toFixed(1)}/min` : '—',
+    throughput: perMin > 0 ? `${formatDecimal(perMin, 1)}/min` : '—',
     eta: a.terminal || etaSec == null ? '—' : hms(etaSec),
     inProgress: a.inProgress,
   };

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MatchReason } from '../types';
 import { useMotifSimpleMode } from '../context/MotifSimpleModeContext';
+import { formatDecimal } from '@/lib/formatMoney';
 
 export function MatchReasonChip({ reason }: { reason: MatchReason }) {
   const { t } = useTranslation('composition');
@@ -26,10 +27,10 @@ export function MatchReasonChip({ reason }: { reason: MatchReason }) {
       </button>
       {open && (
         <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-2">
-          <dt>{t('motif.match.tension', { defaultValue: 'Tension fit' })}</dt><dd>{reason.tension.toFixed(2)}</dd>
+          <dt>{t('motif.match.tension', { defaultValue: 'Tension fit' })}</dt><dd>{formatDecimal(reason.tension, 2)}</dd>
           <dt>{t('motif.match.genre', { defaultValue: 'Genre' })}</dt><dd>{reason.genre.join(', ') || '—'}</dd>
           <dt>{t('motif.match.precond', { defaultValue: 'Setup' })}</dt><dd>{reason.precond || '—'}</dd>
-          <dt>{t('motif.match.cosine', { defaultValue: 'Similarity' })}</dt><dd>{reason.cosine.toFixed(2)}</dd>
+          <dt>{t('motif.match.cosine', { defaultValue: 'Similarity' })}</dt><dd>{formatDecimal(reason.cosine, 2)}</dd>
         </dl>
       )}
     </div>

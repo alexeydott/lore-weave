@@ -3,6 +3,7 @@
 // result) directly without rendering. No React, no I/O.
 
 import type { ContextTraceFrame, ContextTracePoint, TraceSpanFrame } from '../types';
+import { formatCompact } from '@/lib/formatMoney';
 
 // ── status chips ──────────────────────────────────────────────────────────────
 // The turn's status_flags[] → a label + a Tailwind text-color token. Only the
@@ -126,8 +127,5 @@ export function spanDeltaKind(span: TraceSpanFrame): 'saved' | 'included' | 'rej
 
 /** Compact number format: 12345 → "12.3K". */
 export function kfmt(n: number): string {
-  const a = Math.abs(n);
-  if (a >= 10000) return `${Math.round(n / 1000)}K`;
-  if (a >= 1000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n);
+  return formatCompact(n);
 }

@@ -7,6 +7,7 @@ import { useAuth } from '@/auth';
 import { aiModelsApi, type UserModel } from '@/features/ai-models/api';
 import { cn } from '@/lib/utils';
 import { syncPrefsToServer } from '@/lib/syncPrefs';
+import { formatDecimal } from '@/lib/formatMoney';
 
 type MediaPrefs = {
   ttsModelId: string;
@@ -269,7 +270,7 @@ export function ReadingTab() {
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs font-medium">{t('reading.line_height')}</label>
-              <span className="text-xs font-semibold text-primary">{readerTheme.lineHeight.toFixed(1)}</span>
+              <span className="text-xs font-semibold text-primary">{formatDecimal(readerTheme.lineHeight, 1)}</span>
             </div>
             <input
               type="range" min={1.4} max={2.2} step={0.1}

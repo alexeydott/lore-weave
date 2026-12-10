@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { booksApi } from '@/features/books/api';
 import { MediaPrompt } from './MediaPrompt';
 import { useResize } from './useResize';
+import { formatDecimal } from '@/lib/formatMoney';
 
 // --- Upload context ------------------------------------------------------
 // #16 Phase 2 (2.7) — PER-EDITOR-INSTANCE via `editor.storage.mediaUpload` (mirrors the
@@ -114,7 +115,7 @@ function validateFile(file: File): { key: string; params?: Record<string, unknow
     return { key: 'image.err_type', params: { type: file.type } };
   }
   if (file.size > MAX_FILE_SIZE) {
-    return { key: 'image.err_size', params: { size: (file.size / 1024 / 1024).toFixed(1) } };
+    return { key: 'image.err_size', params: { size: formatDecimal(file.size / 1024 / 1024, 1) } };
   }
   return null;
 }

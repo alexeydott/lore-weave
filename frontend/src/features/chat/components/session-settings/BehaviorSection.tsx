@@ -8,6 +8,7 @@ import type { SessionSettingsEditor } from '@/features/chat-ai-settings/hooks/us
 import { PROMPT_PRESETS, CUSTOM_PRESET_KEY, presetForPrompt, promptForPreset } from '../../prompts/presets';
 import type { ReasoningEffort } from '../../types';
 import { OverridableSlider } from './OverridableSlider';
+import { formatDecimal } from '@/lib/formatMoney';
 
 const EFFORTS: ReasoningEffort[] = ['off', 'low', 'medium', 'high'];
 const SEG = 'flex-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors';
@@ -131,7 +132,7 @@ export function BehaviorSection({ ed }: { ed: SessionSettingsEditor }) {
         overridden={ed.isOverridden('behavior', 'temperature')}
         inherited={ed.inheritedValue('behavior', 'temperature')}
         min={0} max={2} step={0.1} seed={0.7}
-        format={(v) => v.toFixed(1)}
+        format={(v) => formatDecimal(v, 1)}
         onSet={(v) => setGen({ temperature: v })}
         onClear={() => setGen({ temperature: null })}
         hint={t('sessionSettings.behavior.temperatureHint')}

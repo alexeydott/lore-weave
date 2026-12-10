@@ -7,6 +7,7 @@ import { ExtractionWizard } from '@/features/extraction/ExtractionWizard';
 import { useGaps } from '../hooks/useGaps';
 import { useEnrichmentContext } from '../context/EnrichmentContext';
 import { gapToTarget, type Gap, type EnrichTarget } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 /** The trigger side: detect under-described entities (read-only) then auto-enrich
  *  chosen gaps as a background job (technique + gen/embed model + cost-cap). P2/P3
@@ -127,7 +128,7 @@ export function GapsPanel() {
                   </td>
                   <td className="px-3 py-2">
                     <span className="rounded bg-warning/12 px-1.5 py-0.5 font-mono text-[11px] text-warning">
-                      {g.score.toFixed(2)}
+                      {formatDecimal(g.score, 2)}
                     </span>
                   </td>
                   <td className="px-3 py-2 text-right">

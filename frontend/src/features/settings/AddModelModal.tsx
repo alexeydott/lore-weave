@@ -11,6 +11,7 @@ import { KNOWN_FLAGS } from './CapabilityFlags';
 import { CapabilityFlags } from './CapabilityFlags';
 import { TagEditor } from './TagEditor';
 import { uiLocale } from '@/i18n/uiLocale';
+import { formatCompact } from '@/lib/formatMoney';
 
 const CAP_STYLES: Record<string, string> = {
   chat: 'bg-green-500/10 text-green-400 border-green-500/15',
@@ -266,7 +267,7 @@ export function AddModelModal({ provider, onClose, onAdded }: Props) {
                           </div>
                           {m.context_length && (
                             <span className="text-[10px] text-muted-foreground">
-                              {m.context_length >= 1_000_000 ? `${(m.context_length / 1_000_000).toFixed(0)}M` : `${Math.round(m.context_length / 1000)}K`} {t('model_modal.add.ctx')}
+                              {formatCompact(m.context_length)} {t('model_modal.add.ctx')}
                             </span>
                           )}
                           <span className={cn('rounded border px-1.5 py-0.5 text-[9px] font-medium', CAP_STYLES[cap] ?? 'bg-secondary text-muted-foreground')}>

@@ -2,6 +2,7 @@ import { Star, Languages } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LeaderboardAuthor, LeaderboardTranslator } from './api';
 import { RankMedal } from './RankMedal';
+import { formatCompact, formatDecimal } from '@/lib/formatMoney';
 
 function initials(name: string): string {
   return name
@@ -10,11 +11,6 @@ function initials(name: string): string {
     .map((w) => w[0] ?? '')
     .join('')
     .toUpperCase() || '?';
-}
-
-function formatCount(n: number): string {
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n);
 }
 
 export function QuickStatsCards({
@@ -55,12 +51,12 @@ export function QuickStatsCards({
                   {a.total_books} book{a.total_books !== 1 ? 's' : ''}
                 </span>
                 <span className="rounded bg-secondary px-2 py-px text-[10px] text-muted-foreground">
-                  {formatCount(a.readers)} readers
+                  {formatCompact(a.readers)} readers
                 </span>
                 {a.avg_rating > 0 && (
                   <span className="inline-flex items-center gap-0.5 rounded bg-secondary px-2 py-px text-[10px] text-muted-foreground">
                     <Star className="h-2.5 w-2.5 fill-primary text-primary" />
-                    {a.avg_rating.toFixed(1)} avg
+                    {formatDecimal(a.avg_rating, 1)} avg
                   </span>
                 )}
               </div>

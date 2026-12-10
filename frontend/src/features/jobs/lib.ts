@@ -1,5 +1,5 @@
 import { isTerminal, type Job, type JobSseEvent, type JobStatus } from './types';
-import { formatUsd } from '@/lib/formatMoney';
+import { formatCompact, formatUsd } from '@/lib/formatMoney';
 
 const ts = (s: string | null | undefined): number => (s ? Date.parse(s) : 0);
 
@@ -47,17 +47,14 @@ export function formatCost(usd: number | null | undefined): string | null {
   return formatUsd(usd, usd > 0 && usd < 0.01 ? 4 : 2);
 }
 
-/** Compact token count: 1234 → "1.2k", 1_200_000 → "1.2M". null → null. The 999_500
- *  cutoff (not 1_000_000) avoids a rounding artifact: 999_999/1000 → toFixed(0) = "1000"
- *  would render the nonsense "1000k" instead of "1.0M". */
+/** Compact token count for the interface language: 1234 → "1.2K" (en) / "1,2 тыс." (ru);
+ *  999 999 rounds to "1M" the way Intl compact does. null → null. */
 export function formatTokens(n: number | null | undefined): string | null {
   if (n == null) return null;
-  if (n < 1000) return String(n);
-  if (n < 999_500) return `${(n / 1000).toFixed(n < 10_000 ? 1 : 0)}k`;
-  return `${(n / 1_000_000).toFixed(1)}M`;
+  return formatCompact(n);
 }
 
-/** "1.2k → 240k" token pair, or null when BOTH are absent (one-sided still renders). */
+/** "1.2K → 240K" token pair, or null when BOTH are absent (one-sided still renders). */
 export function formatTokenPair(
   tokensIn: number | null | undefined,
   tokensOut: number | null | undefined,

@@ -2,13 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { UsageSummary } from './types';
-import { formatUsd } from '@/lib/formatMoney';
-
-function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return String(n);
-}
+import { formatCompact, formatDecimal, formatUsd } from '@/lib/formatMoney';
 
 type TrendDirection = 'up' | 'down' | 'flat';
 type TrendSentiment = 'positive' | 'negative' | 'neutral';
@@ -48,7 +42,7 @@ function StatCard({ label, value, valueColor, sub, trend }: StatCardProps) {
           ) : (
             <TrendingDown className="h-2.5 w-2.5" />
           )}
-          {trend.direction === 'up' ? '+' : '-'}{trend.pct.toFixed(1)}% {t('stats.vs_prev_period')}
+          {trend.direction === 'up' ? '+' : '-'}{formatDecimal(trend.pct, 1)}% {t('stats.vs_prev_period')}
         </div>
       )}
       {trend && trend.direction === 'flat' && trend.pct === 0 && (
@@ -85,7 +79,7 @@ export function StatCards({ summary, periodLabel }: Props) {
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       <StatCard
         label={t('stats.total_tokens', { period: periodLabel })}
-        value={formatTokens(summary.total_tokens)}
+        value={formatCompact(summary.total_tokens)}
         valueColor="text-primary"
         trend={{ ...tokenTrend, sentiment: tokenTrend.direction === 'up' ? 'negative' : 'positive' }}
       />
@@ -103,7 +97,7 @@ export function StatCards({ summary, periodLabel }: Props) {
       />
       <StatCard
         label={t('stats.error_rate', { period: periodLabel })}
-        value={`${summary.error_rate.toFixed(1)}%`}
+        value={`${formatDecimal(summary.error_rate, 1)}%`}
         valueColor={summary.error_rate < 5 ? 'text-green-500' : 'text-destructive'}
         trend={{ ...errorTrend, sentiment: errorTrend.direction === 'up' ? 'negative' : 'positive' }}
         sub={t('stats.errors', { count: summary.error_count })}

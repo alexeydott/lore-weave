@@ -6,6 +6,7 @@ import type { CompactControls } from '../hooks/useCompactSession';
 import type { ContextBudget, MemoryKnowledgeBreakdown } from '../types';
 import { ContextHistoryTab } from './ContextHistoryTab';
 import { uiLocale } from '@/i18n/uiLocale';
+import { formatDecimal } from '@/lib/formatMoney';
 
 // Chat Quality Wave W2 — the /context-style drill-down panel behind a click on
 // the ContextMeter chip. Pure render + a pure exported math helper (unit-
@@ -295,7 +296,7 @@ export function ContextBreakdownPanel({ budget, onManageTools, compact }: Props)
                 <span className="text-[9px] text-muted-foreground/70">{t('context_panel.coming_soon')}</span>
               )}
               <span className="ml-auto shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
-                {row.tokens.toLocaleString(uiLocale())} · {row.pctOfUsed >= 10 ? Math.round(row.pctOfUsed) : row.pctOfUsed.toFixed(1)}%
+                {row.tokens.toLocaleString(uiLocale())} · {row.pctOfUsed >= 10 ? Math.round(row.pctOfUsed) : formatDecimal(row.pctOfUsed, 1)}%
               </span>
             </div>
             {row.key === 'memory_knowledge' && row.sections && memoryOpen && (

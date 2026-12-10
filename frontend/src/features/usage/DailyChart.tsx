@@ -2,6 +2,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } fro
 import { useTranslation } from 'react-i18next';
 import { uiLocale } from '@/i18n/uiLocale';
 import type { DailyBreakdown } from './types';
+import { formatCompact } from '@/lib/formatMoney';
 
 type Props = {
   data: DailyBreakdown[];
@@ -14,12 +15,6 @@ function formatDate(dateStr: string): string {
 
 function shortDay(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString(uiLocale(), { weekday: 'short' });
-}
-
-function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`;
-  return String(n);
 }
 
 export function DailyChart({ data }: Props) {
@@ -71,7 +66,7 @@ export function DailyChart({ data }: Props) {
               tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }}
               axisLine={false}
               tickLine={false}
-              tickFormatter={formatTokens}
+              tickFormatter={formatCompact}
               width={45}
             />
             <Tooltip
@@ -85,7 +80,7 @@ export function DailyChart({ data }: Props) {
               wrapperStyle={{ outline: 'none' }}
               cursor={{ fill: 'hsl(var(--muted) / 0.15)' }}
               labelFormatter={(_, payload) => payload[0]?.payload?.fullDate ?? ''}
-              formatter={(value, name) => [formatTokens(Number(value ?? 0)), name === 'input_tokens' ? t('chart.input') : t('chart.output')]}
+              formatter={(value, name) => [formatCompact(Number(value ?? 0)), name === 'input_tokens' ? t('chart.input') : t('chart.output')]}
             />
             <Bar dataKey="input_tokens" stackId="a" fill="#3dba6a" radius={[0, 0, 0, 0]} />
             <Bar dataKey="output_tokens" stackId="a" fill="var(--primary)" radius={[3, 3, 0, 0]} />

@@ -8,9 +8,10 @@ import type {
   MiningDefaultDriftResponse,
   MiningOutcomeRecomputeResponse,
 } from '../api';
+import { formatDecimal } from '@/lib/formatMoney';
 
 const pct = (v: number | null): string =>
-  v == null ? '—' : `${(v * 100).toFixed(1)}%`;
+  v == null ? '—' : `${formatDecimal(v * 100, 1)}%`;
 
 // ── Shared shell ──────────────────────────────────────────────────────────
 
@@ -81,7 +82,7 @@ function QualityTable({ rows }: { rows: MiningConfigQualityResponse['items'] }) 
             </td>
             <td className="py-1 pr-4 text-right">{r.run_count}</td>
             <td className="py-1 pr-4 text-right">{pct(r.success_rate)}</td>
-            <td className="py-1 text-right">{r.avg_entities_on_success?.toFixed(1) ?? '—'}</td>
+            <td className="py-1 text-right">{r.avg_entities_on_success != null ? formatDecimal(r.avg_entities_on_success, 1) : '—'}</td>
           </tr>
         ))}
       </tbody>

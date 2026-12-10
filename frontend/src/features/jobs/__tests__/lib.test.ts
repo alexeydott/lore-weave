@@ -91,15 +91,17 @@ describe('formatCost', () => {
 });
 
 describe('formatTokens / formatTokenPair', () => {
+  // The compact shape is Intl's for the interface language: trailing zeros drop ("12K",
+  // not "12.0K") and 999 999 rounds straight to "1M".
   it('null → null', () => expect(formatTokens(null)).toBeNull());
-  it('< 1k verbatim', () => expect(formatTokens(742)).toBe('742'));
-  it('thousands → k', () => expect(formatTokens(7417)).toBe('7.4k'));
+  it('< 1K verbatim', () => expect(formatTokens(742)).toBe('742'));
+  it('thousands → K', () => expect(formatTokens(7417)).toBe('7.4K'));
   it('millions → M', () => expect(formatTokens(1_100_000)).toBe('1.1M'));
-  it('just-under-1M does not round to "1000k"', () => expect(formatTokens(999_999)).toBe('1.0M'));
+  it('just-under-1M rounds to "1M"', () => expect(formatTokens(999_999)).toBe('1M'));
   it('pair joins with arrow, one-sided allowed', () =>
-    expect(formatTokenPair(12000, 9000)).toBe('12k → 9.0k'));
+    expect(formatTokenPair(12000, 9000)).toBe('12K → 9K'));
   it('pair null when both absent', () => expect(formatTokenPair(null, null)).toBeNull());
-  it('pair renders 0 for a missing side', () => expect(formatTokenPair(null, 9000)).toBe('0 → 9.0k'));
+  it('pair renders 0 for a missing side', () => expect(formatTokenPair(null, 9000)).toBe('0 → 9K'));
 });
 
 describe('formatRelative / formatDuration', () => {

@@ -12,6 +12,7 @@ import { KNOWN_FLAGS } from './CapabilityFlags';
 import { CapabilityFlags } from './CapabilityFlags';
 import { TagEditor } from './TagEditor';
 import { uiLocale } from '@/i18n/uiLocale';
+import { formatDecimal } from '@/lib/formatMoney';
 
 type Props = {
   model: UserModel;
@@ -441,7 +442,7 @@ export function EditModelModal({ model, onClose, onUpdated }: Props) {
                     ? t('model_modal.edit.verify_ok_rerank', {
                         defaultValue: 'Ranked {{count}} docs · top {{score}} · {{ms}}ms',
                         count: verifyResult.rankedCount,
-                        score: verifyResult.topScore?.toFixed(3) ?? '—',
+                        score: verifyResult.topScore != null ? formatDecimal(verifyResult.topScore, 3) : '—',
                         ms: verifyResult.latency,
                       })
                     : t('model_modal.edit.verify_ok', { ms: verifyResult.latency })}

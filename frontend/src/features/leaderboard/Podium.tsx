@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import type { LeaderboardBook } from './api';
 import { TrendArrow } from './TrendArrow';
+import { formatCompact, formatDecimal } from '@/lib/formatMoney';
 
 const GRADIENTS = [
   'from-[#2d1740] to-[#1a1030]',
@@ -67,7 +68,7 @@ export function Podium({ books }: { books: LeaderboardBook[] }) {
               {/* Rating */}
               <div className="mt-1 flex items-center gap-0.5">
                 <Star className="h-3 w-3 fill-primary text-primary" />
-                <span className="text-xs font-semibold">{book.avg_rating.toFixed(1)}</span>
+                <span className="text-xs font-semibold">{formatDecimal(book.avg_rating, 1)}</span>
                 {i === 1 && book.rank_change !== 0 && (
                   <span className="ml-1">
                     <TrendArrow change={book.rank_change} />
@@ -88,7 +89,7 @@ export function Podium({ books }: { books: LeaderboardBook[] }) {
                   {book.rank}
                 </span>
                 <span className="mt-1 text-[10px] text-muted-foreground">
-                  {formatCount(book.unique_readers)} readers
+                  {formatCompact(book.unique_readers)} readers
                 </span>
                 {i === 1 && book.favorites_count > 0 && (
                   <span className="mt-0.5 text-[9px] text-primary">
@@ -102,9 +103,4 @@ export function Podium({ books }: { books: LeaderboardBook[] }) {
       </div>
     </div>
   );
-}
-
-function formatCount(n: number): string {
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n);
 }

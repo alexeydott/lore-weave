@@ -59,8 +59,8 @@ describe('CompileTrace', () => {
   it('per-span: delta value renders as −/+/reject/· by kind', () => {
     render(<Harness />);
     const txt = screen.getByTestId('inspector-trace').textContent ?? '';
-    expect(txt).toMatch(/[−-]5\.0K/); // saved (U+2212 minus glyph, kfmt one-decimal)
-    expect(txt).toContain('+3.0K'); // included
+    expect(txt).toMatch(/[−-]5K/); // saved (U+2212 minus glyph, compact form drops the .0)
+    expect(txt).toContain('+3K'); // included
     expect(txt).toContain('·'); // neutral (delta 0, not error)
     expect(txt).toContain('reject'); // error span
   });

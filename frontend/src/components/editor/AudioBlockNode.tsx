@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { booksApi } from '@/features/books/api';
 import { useMediaAuthUrl } from '@/hooks/useMediaAuthUrl';
 import { getUploadContext } from './ImageBlockNode';
+import { formatDecimal, formatFileSize } from '@/lib/formatMoney';
 
 const MAX_AUDIO_SIZE = 20 * 1024 * 1024; // 20 MB
 const ALLOWED_AUDIO_TYPES = new Set([
@@ -96,7 +97,7 @@ function validateAudioFile(file: File): { key: string; params?: Record<string, u
     return { key: 'audio.err_type', params: { type: file.type } };
   }
   if (file.size > MAX_AUDIO_SIZE) {
-    return { key: 'audio.err_size', params: { size: (file.size / 1024 / 1024).toFixed(1) } };
+    return { key: 'audio.err_size', params: { size: formatDecimal(file.size / 1024 / 1024, 1) } };
   }
   return null;
 }
@@ -111,9 +112,7 @@ function formatDuration(ms: number | null): string {
 }
 
 function formatSize(bytes: number | null): string {
-  if (!bytes) return '';
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  return formatFileSize(bytes);
 }
 
 // --- NodeView component ---

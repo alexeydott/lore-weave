@@ -8,7 +8,7 @@ import type {
   EstimateRequest,
   EstimateResponse,
 } from '../../types';
-import { formatUsd } from '@/lib/formatMoney';
+import { formatCompact, formatUsd } from '@/lib/formatMoney';
 
 interface Props {
   buildEstimateRequest: () => EstimateRequest;
@@ -64,9 +64,7 @@ export function ReviewStep({ buildEstimateRequest, buildCreatePayload, budgetUsd
     : null;
 
   const money = (v: string) => formatUsd(Number(v), 4);
-  // #5 polish — compact token count (31.0M / 3.2K / 0).
-  const tok = (n: number) =>
-    n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n);
+  // #5 polish — compact token count, the interface language's shape (31M / 3.2K / 0).
   const fieldCls = 'w-40 rounded-md border bg-input px-3 py-2 text-sm outline-none focus:border-ring';
 
   return (
@@ -129,7 +127,7 @@ export function ReviewStep({ buildEstimateRequest, buildCreatePayload, budgetUsd
                   </td>
                   <td className="py-1 pr-4 text-muted-foreground">{s.status}</td>
                   <td className="py-1 pr-4 text-muted-foreground">
-                    {s.input_tokens || s.output_tokens ? `${tok(s.input_tokens)} / ${tok(s.output_tokens)}` : '—'}
+                    {s.input_tokens || s.output_tokens ? `${formatCompact(s.input_tokens)} / ${formatCompact(s.output_tokens)}` : '—'}
                   </td>
                   <td className="py-1 text-right">{s.status === 'ok' ? money(s.estimated_usd) : '—'}</td>
                 </tr>

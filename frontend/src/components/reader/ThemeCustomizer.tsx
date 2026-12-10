@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useReaderTheme } from '@/providers/ThemeProvider';
 import { cn } from '@/lib/utils';
+import { formatDecimal } from '@/lib/formatMoney';
 
 interface ThemeCustomizerProps {
   open: boolean;
@@ -120,7 +121,7 @@ export function ThemeCustomizer({
                 label={t('theme.line_height')}
                 min={1.4} max={2.2} step={0.05}
                 value={theme.lineHeight}
-                display={theme.lineHeight.toFixed(2)}
+                display={formatDecimal(theme.lineHeight, 2)}
                 onChange={setLineHeight}
               />
               <SliderRow
@@ -134,7 +135,7 @@ export function ThemeCustomizer({
                 label={t('theme.spacing')}
                 min={0.8} max={2.0} step={0.1}
                 value={theme.spacing ?? 1.2}
-                display={`${(theme.spacing ?? 1.2).toFixed(1)}em`}
+                display={`${formatDecimal(theme.spacing ?? 1.2, 1)}em`}
                 onChange={setSpacing}
               />
             </div>

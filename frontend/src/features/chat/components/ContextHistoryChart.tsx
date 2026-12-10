@@ -9,6 +9,7 @@ import {
 } from './ContextBreakdownPanel';
 import type { ContextHistoryPoint, MemoryKnowledgeBreakdown } from '../types';
 import { uiLocale } from '@/i18n/uiLocale';
+import { formatCompact } from '@/lib/formatMoney';
 
 // W1-residual — the per-turn token HISTORY view of the breakdown panel. A
 // recharts stacked bar per assistant turn (x = turn seq, y = tokens, one stack
@@ -47,12 +48,6 @@ export function buildChartData(points: ContextHistoryPoint[]): {
   });
   const activeCategories = BREAKDOWN_CATEGORIES.filter((k) => present.has(k));
   return { data, activeCategories };
-}
-
-function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return String(n);
 }
 
 interface Props {
@@ -102,7 +97,7 @@ export function ContextHistoryChart({ points, loading, error }: Props) {
               tick={{ fontSize: 9, fill: 'var(--muted-foreground)' }}
               axisLine={false}
               tickLine={false}
-              tickFormatter={formatTokens}
+              tickFormatter={formatCompact}
               width={34}
             />
             <Tooltip

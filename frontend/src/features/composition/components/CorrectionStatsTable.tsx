@@ -9,9 +9,10 @@
 import { useTranslation } from 'react-i18next';
 import { useCorrectionStats } from '../hooks/useCorrectionStats';
 import type { ModeCorrectionStats } from '../types';
+import { formatDecimal } from '@/lib/formatMoney';
 
 const pct = (r: number | null) => (r == null ? '—' : `${Math.round(r * 100)}%`);
-const num = (r: number | null) => (r == null ? '—' : r.toFixed(1));
+const num = (r: number | null) => (r == null ? '—' : formatDecimal(r, 1));
 
 export function CorrectionStatsTable(
   { stats }: { stats: NonNullable<ReturnType<typeof useCorrectionStats>['data']> },

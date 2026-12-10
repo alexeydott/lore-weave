@@ -11,6 +11,7 @@ import { useAccountBudget } from '../hooks/useAccountBudget';
 import { AllAppsDrawer, APPS_SHEET_ID } from './AllAppsDrawer';
 import { PushSettingsSheet, NOTIFICATIONS_SHEET_ID } from '@/features/push/PushSettingsSheet';
 import { pushApi } from '@/features/push/api';
+import { formatUsd } from '@/lib/formatMoney';
 
 export function YouPage() {
   const { user, accessToken, logoutLocal } = useAuth();
@@ -73,9 +74,9 @@ export function YouPage() {
         ) : (
           <>
             <div className="flex items-baseline justify-between">
-              <span className="text-lg font-semibold tabular-nums">${budget.spent.toFixed(2)}</span>
+              <span className="text-lg font-semibold tabular-nums">{formatUsd(budget.spent)}</span>
               <span className="text-sm text-muted-foreground tabular-nums">
-                {budget.limit > 0 ? `of $${budget.limit.toFixed(0)}` : 'no cap set'}
+                {budget.limit > 0 ? `of ${formatUsd(budget.limit, 0)}` : 'no cap set'}
               </span>
             </div>
             {budget.limit > 0 && (

@@ -2,6 +2,7 @@ import { usePagedList } from '@/components/pagination/usePagedList';
 import { Pager } from '@/components/pagination/Pager';
 import { useTranslation } from 'react-i18next';
 import type { ParsedChapter } from './parseChapters';
+import { formatDecimal } from '@/lib/formatMoney';
 
 interface Props {
   chapters: ParsedChapter[];
@@ -77,7 +78,7 @@ export function ChapterImportReview({
               {c.filename}
             </span>
             <span className="w-14 shrink-0 text-right text-[10px] text-muted-foreground">
-              {(c.size / 1024).toFixed(1)} KB
+              {formatDecimal(c.size / 1024, 1)} KB
             </span>
           </div>
         ))}

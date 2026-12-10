@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Brain, ChevronDown, ChevronRight } from 'lucide-react';
+import { formatDecimal } from '@/lib/formatMoney';
 
 interface ThinkingBlockProps {
   reasoning: string;
@@ -41,7 +42,7 @@ export function ThinkingBlock({ reasoning, isStreaming, elapsed, contentEmpty }:
 
   if (!reasoning && !isStreaming) return null;
 
-  const timeLabel = elapsed != null ? `${elapsed.toFixed(1)}s` : '';
+  const timeLabel = elapsed != null ? `${formatDecimal(elapsed, 1)}s` : '';
   const isLongThinking = isStreaming && elapsed != null && elapsed > LONG_THINKING_THRESHOLD;
 
   if (isStreaming) {

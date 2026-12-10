@@ -9,6 +9,7 @@ import type {
   ExtractionProfile, ContextFilters, ExtractionProfileKind, CostEstimate,
   ExtractionStrategy, CachePolicy,
 } from './types';
+import { formatCompact } from '@/lib/formatMoney';
 
 interface StepConfirmProps {
   bookId: string;
@@ -25,9 +26,8 @@ interface StepConfirmProps {
 }
 
 function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `~${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `~${(n / 1_000).toFixed(0)}K`;
-  return String(n);
+  // the tilde marks an ESTIMATE; the compact form is the interface language's
+  return n >= 1000 ? `~${formatCompact(n)}` : String(n);
 }
 
 export function StepConfirm({
