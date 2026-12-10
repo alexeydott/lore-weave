@@ -173,6 +173,7 @@
     "h0_note": "Esta es una variante enriquecida (origin=enrichment, confidence<1.0). Solo se convierte en canon cuando la promueves.",
     "h0_banner": "Esta es una variante enriquecida, no el canon original. Solo se convierte en canon cuando la promueves.",
     "dimensions": "{{count}} dimensiones",
+    "dimensions_one": "{{count}} dimensión",
     "show_more": "+ mostrar {{count}} más",
     "show_less": "Mostrar menos",
     "content": "Lore generado",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "conf {{value}}",
-    "summary": "{{dims}} dimensiones · fundamentado en {{sources}} fuentes",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · fundamentado en $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} bandera(s) de advertencia",
+    "advisory_one": "⚠ {{count}} bandera de advertencia",
     "auto_rejected": "Rechazado automáticamente"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Selecciona los modelos de generación + embedding a continuación para enriquecer.",
     "enriching": "Encolando...",
     "enqueued": "Encoladas {{count}} lagunas para enriquecimiento",
+    "enqueued_one": "Encolada {{count}} laguna para enriquecimiento",
     "col": {
       "entity": "Entidad",
       "kind": "Tipo",
@@ -298,8 +301,10 @@
     "ingest": "Ingestar texto",
     "ingesting": "Ingestando...",
     "ingested": "Ingestado — {{count}} fragmento(s) incrustados",
+    "ingested_one": "Ingestado — {{count}} fragmento incrustado",
     "ingest_placeholder": "Pega texto de fuente de dominio público / con licencia para fragmentar + incrustar...",
     "chunks": "{{count}} fragmentos",
+    "chunks_one": "{{count}} fragmento",
     "embedded": "incrustado ✓",
     "partial": "{{done}}/{{total}} incrustados",
     "none": "Aún no hay fuentes registradas.",
@@ -307,14 +312,16 @@
     "recook_refused": "recook rechazado (denegación por defecto)",
     "default_deny": "Denegación por defecto: solo las fuentes de dominio público / con licencia pueden ser recocinadas. Eres responsable de la licencia de las fuentes que registres.",
     "registered": "Fuente registrada",
-    "grounded": "Fundamentado — {{count}} capítulo(s) incrustado(s)"
+    "grounded": "Fundamentado — {{count}} capítulo(s) incrustado(s)",
+    "grounded_one": "Fundamentado — {{count}} capítulo incrustado"
   },
   "ground": {
     "title": "Fundamentar desde capítulos",
     "subtitle": "Elige capítulos específicos para incrustarlos como un corpus de fundamentación: prosa pura más allá de lo que cubren el RAG de conocimiento + el canon del glosario. El texto es tuyo.",
     "no_chapters": "Este libro aún no tiene capítulos.",
-    "showing": "Mostrando los primeros {{shown}} de {{total}} capítulos — la ruta de fundamentación principal (RAG de conocimiento) ya cubre todos los capítulos; esto es para una selección extra deliberada.",
+    "showing": "Mostrando los primeros {{shown}} de $t(common:plural.of_chapters, {'count': {{total}}}) — la ruta de fundamentación principal (RAG de conocimiento) ya cubre todos los capítulos; esto es para una selección extra deliberada.",
     "ingest": "Fundamentar {{count}} capítulo(s)",
+    "ingest_one": "Fundamentar {{count}} capítulo",
     "ingesting": "Incrustando..."
   },
   "jobs": {

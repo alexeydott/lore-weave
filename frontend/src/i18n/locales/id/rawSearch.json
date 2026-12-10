@@ -24,7 +24,7 @@
   "index_drafts": "Indeks draf",
   "index_drafts_busy": "Mengindeks…",
   "index_drafts_hint": "Sematkan bab draf buku ini agar 'Termasuk draf' dapat menemukannya",
-  "index_drafts_done": "Berhasil mengindeks {{indexed}} dari {{chapters}} bab draf",
+  "index_drafts_done": "Berhasil mengindeks {{indexed}} dari $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "Pengindeksan draf gagal.",
   "copy": "Salin teks",
   "copied": "Disalin",

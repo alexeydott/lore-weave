@@ -30,12 +30,14 @@
   },
   "achievement": {
     "booksPublished": "{{count}}冊出版",
+    "booksPublished_other": "{{count}}冊出版",
     "kReaders": "{{count}}K+読者",
+    "kReaders_one": "{{count}}K+読者",
     "hundredReaders": "100+読者",
     "followers": "{{count}}フォロワー",
+    "followers_one": "{{count}}フォロワー",
     "multiLangTranslator": "{{count}}言語翻訳者",
-    "fiftyChapters": "50+章翻訳済み",
-    "booksPublished_other": "{{count}}冊出版"
+    "fiftyChapters": "50+章翻訳済み"
   },
   "loadError": "書籍の読み込みに失敗しました。",
   "noWiki": "まだWiki貢献がありません。",

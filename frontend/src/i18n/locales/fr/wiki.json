@@ -102,7 +102,7 @@
       "perArticle": "Coût estimé : ~{{perArticle}} par article"
     },
     "started": "Génération commencée",
-    "startedTruncated": "Génération de {{selected}} entités sur {{total}} — le reste a été ignoré à cause de la limite. Augmentez la limite pour les inclure.",
+    "startedTruncated": "Génération de {{selected}} sur $t(common:plural.of_entities, {'count': {{total}}}) — le reste a été ignoré à cause de la limite. Augmentez la limite pour les inclure.",
     "noEntities": "Aucune entité correspondante à générer",
     "alreadyRunning": "Une tâche de génération est déjà en cours pour ce livre",
     "notIndexed": "Construisez d'abord le graphe de connaissances pour ce livre",

@@ -13,8 +13,11 @@
     "move_to_trash": "Pindahkan ke Sampah",
     "meta": {
       "chapters": "{{count}} bab",
+      "chapters_one": "{{count}} bab",
       "translations": "{{count}} terjemahan",
-      "evidences": "{{count}} bukti"
+      "translations_one": "{{count}} terjemahan",
+      "evidences": "{{count}} bukti",
+      "evidences_one": "{{count}} bukti"
     },
     "scope_label": {
       "placeholder": "Disambiguasi (mis. dunia/alam)...",

@@ -8,6 +8,7 @@
   "no_content": "Çevrilecek içerik yok",
   "translation_failed": "Çeviri başarısız oldu",
   "translated_blocks": "{{count}} blok çevrildi",
+  "translated_blocks_one": "{{count}} blok çevrildi",
   "text_translation_received": "Metin çevirisi alındı — blok modu önerilir",
   "breadcrumb": {
     "workspace": "Çalışma Alanı",
@@ -63,7 +64,7 @@
   "no_original": "Orijinal kaynak yok — bu bölüm doğrudan editörde oluşturuldu (dosya içe aktarılmadı).",
   "title_placeholder": "Bölüm başlığı",
   "chars": "{{n}} karakter",
-  "words": "{{n}} kelime",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} paragraf",
   "paragraphs_other": "{{count}} paragraf",
   "save_note_placeholder": "Not ekle (isteğe bağlı) — örn. \"flashback sahnesi eklendi\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "Taslak açtığınızdan beri değiştirildi — yayınlamadan önce sayfayı yenileyin.",
     "empty_toast": "Bu bölümün yayınlanacak içeriği yok — önce bir şeyler yazın.",
     "save_first": "Yayınlamadan önce kaydedin",
-    "gate_pending": "{{total}} sahnenin {{pending}} tanesi henüz tamamlanmadı",
+    "gate_pending": "$t(common:plural.of_scenes, {'count': {{total}}}) {{pending}} tanesi henüz tamamlanmadı",
     "gate_no_scenes": "Yayınlamak için en az bir sahne oluşturun ve tamamlayın",
     "gate_canon_blocked": "{{count}} sahne içinde çözülmemiş bir kanon çelişkisi var",
+    "gate_canon_blocked_one": "{{count}} sahne içinde çözülmemiş bir kanon çelişkisi var",
     "gate_unchecked": "{{count}} sahne(de) kanon doğrulanmadı",
+    "gate_unchecked_one": "{{count}} sahnede kanon doğrulanmadı",
     "gate_unchecked_hint": "Bu sahnelerde kontrol edilecek karakterler var ancak çözülmüş bir okuma sırası konumu yok, bu nedenle kanon doğrulanmadı. Yayınlamaya izin verilir — vaktiniz varsa bunları gözden geçirin."
   },
   "knowledge": {

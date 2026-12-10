@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} Bücher",
+    "books_one": "{{count}} Buch",
     "delete": "Welt löschen",
     "delete_blocked": "Verschiebe zuerst die {{count}} Buch/Bücher aus dieser Welt",
+    "delete_blocked_one": "Verschiebe zuerst das {{count}} Buch aus dieser Welt",
     "delete_title": "Diese Welt löschen?",
     "delete_description": "Das Löschen von \"{{name}}\" lässt sich nicht rückgängig machen. Lore, Karten und Zeitleiste gehen mit verloren.",
     "delete_hint": "Eine Welt mit Büchern kann nicht gelöscht werden – verschiebe sie zuerst.",
@@ -51,8 +53,9 @@
     "title": "Welt-Graph",
     "subtitle": "Eine schreibgeschützte Ansicht, wie die Lore deiner Welt miteinander verknüpft ist.",
     "rollupSubtitle": "Eine schreibgeschützte Zusammenfassung der Kanon-Graphen aller enthaltenen Bücher, dargestellt als einzelne Buch-Inseln.",
-    "counts": "{{nodes}} Knoten · {{edges}} Beziehungen",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "zusammengefasst aus {{count}} Buch(en)",
+    "sources_one": "zusammengefasst aus {{count}} Buch",
     "truncated": "zeigt die ersten {{n}} – ein großes Buch kann ein kleineres überlagern",
     "hint": "Scrollen zum Zoomen · Leeren Bereich ziehen zum Verschieben · Knoten klicken für Details",
     "loading": "Welt-Graph wird geladen…",
@@ -63,7 +66,9 @@
     "title": "Welt-Zeitstrahl",
     "subtitle": "Eine schreibgeschützte Zusammenfassung der Kanon-Zeitstrahlen aller enthaltenen Bücher in narrativer Reihenfolge.",
     "counts": "{{count}} Ereignisse",
+    "counts_one": "{{count}} Ereignis",
     "sources": "über {{count}} Buch(e)",
+    "sources_one": "über {{count}} Buch",
     "truncated": "zeigt die ersten {{n}}",
     "chapterLabel": "Kapitel",
     "loading": "Welt-Zeitstrahl wird geladen…",
@@ -123,7 +128,8 @@
     "save": "Speichern",
     "unbind": "Entkoppeln",
     "uploadImage": "Basisbild hochladen",
-    "vertexCapNotice": "{{count}} Eckpunkte — Umgestaltung oberhalb von {{max}} aus Performancegründen deaktiviert."
+    "vertexCapNotice": "{{count}} Eckpunkte — Umgestaltung oberhalb von {{max}} aus Performancegründen deaktiviert.",
+    "vertexCapNotice_one": "{{count}} Eckpunkt — Umgestaltung oberhalb von {{max}} aus Performancegründen deaktiviert."
   },
   "maps": {
     "empty": "Noch keine Karten vorhanden. Bitte den Assistenten bitten, „eine Karte dieser Welt zu erstellen“, um eine neue zu generieren.",

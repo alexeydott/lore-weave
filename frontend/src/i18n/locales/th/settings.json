@@ -277,6 +277,7 @@
       "model_delete_failed": "ลบโมเดลไม่สำเร็จ"
     },
     "delete_blocked": "ไม่สามารถลบโมเดลนี้ได้: มีงานที่กำลังทำงานอยู่ {{count}} รายการ กรุณาหยุดงานเหล่านั้นก่อน",
+    "delete_blocked_one": "ไม่สามารถลบโมเดลนี้ได้: มีงานที่กำลังทำงานอยู่ {{count}} รายการ กรุณาหยุดงานเหล่านั้นก่อน",
     "delete_refs_none": "ไม่มีการอ้างอิง",
     "delete_confirm": "ลบโมเดล «{{name}}» หรือไม่?\n\nการอ้างอิงเหล่านี้จะถูกลบออก: {{refs}}",
     "return_to_form": "กลับไปยังหน้าก่อนหน้า"
@@ -471,6 +472,7 @@
       "title": "เพิ่มโมเดล",
       "subtitle": "เลือกจากโมเดลที่มีให้ใช้งานของ {{provider}}",
       "count_models": "{{count}} โมเดล",
+      "count_models_one": "{{count}} โมเดล",
       "refresh": "รีเฟรช",
       "model": "โมเดล",
       "search_ph": "ค้นหาโมเดล...",
@@ -534,7 +536,9 @@
       "delete_impact": "การอ้างอิงเหล่านี้จะถูกลบออก: {{refs}} กดปุ่มลบอีกครั้งเพื่อยืนยัน",
       "delete_impact_none": "ไม่มี",
       "delete_blocked_count": "การลบถูกระงับ: มีงานที่กำลังทำงานอยู่ {{count}} งาน โปรดหยุดงานเหล่านี้ก่อน",
-      "verify_ok_rerank": "จัดลำดับ {{count}} เอกสาร · สูงสุด {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "การลบถูกระงับ: มีงานที่กำลังทำงานอยู่ {{count}} งาน โปรดหยุดงานเหล่านี้ก่อน",
+      "verify_ok_rerank": "จัดลำดับ {{count}} เอกสาร · สูงสุด {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "จัดลำดับ {{count}} เอกสาร · สูงสุด {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "ดึงข้อมูลโมเดลไม่สำเร็จ: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "โมเดลกลั่นข้อมูลเริ่มต้น",
     "distillHint": "เปลี่ยนแชท \"จบวันของฉัน\" ให้เป็นไดอารีประจำวัน ไม่บังคับ — ถ้าไม่ตั้งค่าจะใช้โมเดลแชทเริ่มต้นของคุณ เลือกโมเดลที่ไม่มี reasoning: โมเดล reasoning จะปล่อยออกมาแต่ reasoning และกลั่นไดอารีออกมาว่างเปล่า",
-    "propagated": "ย้ายแชทที่มีอยู่ {{n}} รายการไปยังค่าเริ่มต้นใหม่แล้ว",
+    "propagated": "ย้าย $t(common:plural.n_existing_chats, {'count': {{n}}})ไปยังค่าเริ่มต้นใหม่แล้ว",
     "propagate_failed": "ย้ายแชทที่มีอยู่ไปยังค่าเริ่มต้นใหม่ไม่สำเร็จ — กรุณาปักหมุดใหม่ด้วยตนเอง"
   },
   "external_services": {
     "delete_blocked": "ไม่สามารถลบเซอร์วิสนี้ได้: โมเดลนี้กำลังถูกใช้งานโดยงานที่กำลังทำงานอยู่ {{count}} งาน โปรดหยุดงานเหล่านี้ก่อน",
+    "delete_blocked_one": "ไม่สามารถลบเซอร์วิสนี้ได้: โมเดลนี้กำลังถูกใช้งานโดยงานที่กำลังทำงานอยู่ {{count}} งาน โปรดหยุดงานเหล่านี้ก่อน",
     "delete_refs_none": "ไม่มีการอ้างอิง",
     "delete_confirm": "ลบเซอร์วิส «{{name}}» หรือไม่?\n\nการอ้างอิงโมเดลเหล่านี้จะถูกลบออก: {{refs}}"
   }

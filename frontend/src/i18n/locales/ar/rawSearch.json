@@ -24,7 +24,7 @@
   "index_drafts": "فهرسة المسودات",
   "index_drafts_busy": "جاري الفهرسة…",
   "index_drafts_hint": "قم بتضمين فصول مسودات هذا الكتاب ليتمكن خيار 'بما في ذلك المسودات' من العثور عليها",
-  "index_drafts_done": "تم فهرسة {{indexed}} من أصل {{chapters}} من فصول المسودات",
+  "index_drafts_done": "تم فهرسة {{indexed}} من أصل $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "فشلت عملية فهرسة المسودات.",
   "copy": "نسخ النص",
   "copied": "تم النسخ",

@@ -24,7 +24,7 @@
   "index_drafts": "Taslakları indeksle",
   "index_drafts_busy": "İndeksleniyor…",
   "index_drafts_hint": "'Taslaklar dahil' seçeneğinin bunları bulabilmesi için bu kitabın taslak bölümlerini gömün",
-  "index_drafts_done": "{{chapters}} taslak bölümden {{indexed}} tanesi indekslendi",
+  "index_drafts_done": "$t(common:plural.of_draft_chapters, {'count': {{chapters}}}) {{indexed}} tanesi indekslendi",
   "index_drafts_error": "Taslak indeksleme başarısız oldu.",
   "copy": "Metni kopyala",
   "copied": "Kopyalandı",

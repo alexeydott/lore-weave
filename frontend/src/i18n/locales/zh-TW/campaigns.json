@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "此書中有 {{count}} 個已發佈的章節。留白則執行整本書。",
+    "intro_one": "此書中有 {{count}} 個已發佈的章節。留白則執行整本書。",
     "from": "從（排序順序）",
     "to": "到（排序順序）",
     "gating": "翻譯節奏",
@@ -34,6 +35,7 @@
     "gatingColdStart": "冷啟動 — 速度較快（在章節知識準備就緒後立即進行翻譯）",
     "invalid": "起始值必須 ≤ 結束值。",
     "inRange": "已選擇 {{count}} 章",
+    "inRange_one": "已選擇 {{count}} 章",
     "nonekPublished": "尚未發佈章節 — 請先進行攝取/發佈。"
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "載入中…",
     "error": "無法載入任務。",
     "empty": "目前尚無任務。建立一個任務來批次翻譯整本書。",
-    "chapters": "{{count}} 章"
+    "chapters": "{{count}} 章",
+    "chapters_one": "{{count}} 章"
   },
   "monitor": {
     "loading": "載入中…",

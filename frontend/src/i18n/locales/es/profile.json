@@ -32,8 +32,10 @@
     "booksPublished": "{{count}} libro publicado",
     "booksPublished_other": "{{count}} libros publicados",
     "kReaders": "{{count}}K+ lectores",
+    "kReaders_one": "{{count}}K+ lector",
     "hundredReaders": "Más de 100 lectores",
     "followers": "{{count}} seguidores",
+    "followers_one": "{{count}} seguidor",
     "multiLangTranslator": "Traductor de {{count}} idiomas",
     "fiftyChapters": "Más de 50 capítulos traducidos"
   },

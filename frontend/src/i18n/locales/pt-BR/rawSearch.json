@@ -24,7 +24,7 @@
   "index_drafts": "Indexar rascunhos",
   "index_drafts_busy": "Indexando...",
   "index_drafts_hint": "Incorpore os rascunhos deste livro para que a opção 'Incl. rascunhos' possa encontrá-los",
-  "index_drafts_done": "Indexados {{indexed}} de {{chapters}} rascunhos",
+  "index_drafts_done": "Indexados: {{indexed}} de $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "Falha na indexação dos rascunhos.",
   "copy": "Copiar texto",
   "copied": "Copiado",

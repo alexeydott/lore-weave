@@ -55,6 +55,7 @@
     "distilling": "Das heutige Gespräch wird in einen Tagebucheintrag umgewandelt…",
     "genericError": "Etwas ist schiefgelaufen.",
     "words": "{{count}} Wörter",
+    "words_one": "{{count}} Wort",
     "kept": "behalten",
     "keep": "Heutigen Eintrag behalten",
     "keptButton": "Behalten ✓",

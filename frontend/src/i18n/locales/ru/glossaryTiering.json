@@ -186,7 +186,7 @@
       "failed": "Ошибка",
       "cancelled": "Отменено"
     },
-    "progress": "Поиск: {{done}}/{{total}}",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} поисков",
     "searches_one": "{{count}} поиск",
     "searches_few": "{{count}} поиска",
@@ -196,7 +196,7 @@
     "sources_few": "{{count}} источника",
     "sources_many": "{{count}} источников",
     "est_cost": "~${{cost}}",
-    "complete_summary": "Готово — {{sources}} источников для {{entities}} сущностей",
+    "complete_summary": "Готово — $t(common:plural.n_sources, {'count': {{sources}}}) для $t(common:plural.of_entities, {'count': {{entities}}})",
     "failed_prefix": "Ошибка",
     "action": {
       "pause": "Пауза",
@@ -213,7 +213,7 @@
       "query_required": "Запрос обязателен",
       "max_entities": "Макс. сущностей",
       "max_results": "Источников на каждую",
-      "entities": "{{planned}} из {{total}} сущностей",
+      "entities": "{{planned}} из $t(common:plural.of_entities, {'count': {{total}}})",
       "cost": "Примерная стоимость ~${{cost}}",
       "indicative": "ориентировочно",
       "estimating": "Расчет…",
@@ -260,7 +260,7 @@
   },
   "batch_translate": {
     "apply": "Применить переводы",
-    "count": "{{n}} объектов для перевода",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}}) для перевода",
     "loading": "Загрузка…",
     "none": "Для этого языка нет непереведенных объектов.",
     "pick_lang": "Выберите целевой язык, чтобы начать.",

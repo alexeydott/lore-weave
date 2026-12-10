@@ -24,7 +24,7 @@
   "index_drafts": "Lập chỉ mục bản nháp",
   "index_drafts_busy": "Đang lập chỉ mục…",
   "index_drafts_hint": "Nhúng các chương nháp của sách này để 'Gồm bản nháp' tìm được",
-  "index_drafts_done": "Đã lập chỉ mục {{indexed}}/{{chapters}} chương nháp",
+  "index_drafts_done": "Đã lập chỉ mục {{indexed}}/$t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "Lập chỉ mục bản nháp thất bại.",
   "copy": "Sao chép",
   "copied": "Đã sao chép",

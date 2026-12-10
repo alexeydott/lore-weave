@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} buku",
+    "books_one": "{{count}} buku",
     "delete": "Hapus dunia",
     "delete_blocked": "Pindahkan dulu {{count}} buku dari dunia ini",
+    "delete_blocked_one": "Pindahkan dulu {{count}} buku dari dunia ini",
     "delete_title": "Hapus dunia ini?",
     "delete_description": "Menghapus \"{{name}}\" tidak bisa dibatalkan. Lore, peta, dan lini masanya ikut hilang.",
     "delete_hint": "Dunia yang berisi buku tidak bisa dihapus — pindahkan dulu.",
@@ -51,8 +53,9 @@
     "title": "Graf dunia",
     "subtitle": "Tampilan baca-saja tentang bagaimana lore dunia Anda saling terhubung.",
     "rollupSubtitle": "Ringkasan baca-saja dari graf kanon setiap buku anggota, ditampilkan bersama sebagai pulau-pulau per buku.",
-    "counts": "{{nodes}} simpul · {{edges}} relasi",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "diringkas dari {{count}} buku",
+    "sources_one": "diringkas dari {{count}} buku",
     "truncated": "menampilkan {{n}} teratas — buku besar dapat menutupi buku yang lebih kecil",
     "hint": "Gulir untuk zoom · seret ruang kosong untuk geser · klik simpul untuk detail",
     "loading": "Memuat graf dunia...",
@@ -63,7 +66,9 @@
     "title": "Lini masa dunia",
     "subtitle": "Ringkasan baca-saja dari lini masa kanon setiap buku anggota, dalam urutan naratif.",
     "counts": "{{count}} peristiwa",
+    "counts_one": "{{count}} peristiwa",
     "sources": "dari {{count}} buku",
+    "sources_one": "dari {{count}} buku",
     "truncated": "menampilkan {{n}} pertama",
     "chapterLabel": "Bab",
     "loading": "Memuat lini masa dunia...",
@@ -123,7 +128,8 @@
     "save": "Simpan",
     "unbind": "Lepas tautan",
     "uploadImage": "Unggah gambar dasar",
-    "vertexCapNotice": "{{count}} vertex — pembentukan ulang dinonaktifkan di atas {{max}} demi performa."
+    "vertexCapNotice": "{{count}} vertex — pembentukan ulang dinonaktifkan di atas {{max}} demi performa.",
+    "vertexCapNotice_one": "{{count}} vertex — pembentukan ulang dinonaktifkan di atas {{max}} demi performa."
   },
   "maps": {
     "empty": "Belum ada peta. Minta asisten untuk “buatkan peta dunia ini” untuk membuatnya.",

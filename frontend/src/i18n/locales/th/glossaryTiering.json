@@ -69,7 +69,9 @@
     "empty_kinds": "ยังไม่มีประเภทที่เชื่อมโยงกับแนวนี้",
     "empty_attrs": "ยังไม่มีคุณลักษณะสำหรับประเภทนี้",
     "count_kinds": "{{count}} ประเภท",
-    "count_attrs": "{{count}} คุณลักษณะ"
+    "count_kinds_one": "{{count}} ประเภท",
+    "count_attrs": "{{count}} คุณลักษณะ",
+    "count_attrs_one": "{{count}} คุณลักษณะ"
   },
   "attr": {
     "editor_title": "คุณลักษณะ",
@@ -113,6 +115,7 @@
     "col_attribute": "คุณลักษณะ",
     "empty_cell": "—",
     "conflict_note": "ถูกกำหนดใน {{count}} แนว → เก็บไว้ทั้งคู่",
+    "conflict_note_one": "ถูกกำหนดใน {{count}} แนว → เก็บไว้ทั้งคู่",
     "select_kind": "เลือกประเภทเพื่อดูเมทริกซ์คุณลักษณะ",
     "no_active": "ไม่มีแนวที่ใช้งานอยู่ เพิ่มแนวเพื่อสร้างเมทริกซ์",
     "cell_inspector": "เซลล์ที่เลือก",
@@ -155,6 +158,7 @@
     "retired_card_title": "{{code}} ถูกยกเลิกการใช้งานจากต้นทางแล้ว",
     "retired_card_body": "ไม่มีอะไรเกิดขึ้นกับข้อมูลของคุณ — ข้อมูลหนังสือและเอนทิตีต่างๆ ของคุณจะถูกแช่แข็งไว้และคงเดิมไว้ทั้งหมด แหล่งข้อมูลที่ถูกยกเลิกจะไม่ลบข้อมูลของผู้ใช้งาน",
     "applied_toast": "อัปเดต {{count}} รายการแล้ว",
+    "applied_toast_one": "อัปเดต {{count}} รายการแล้ว",
     "entity_genre": "แนวเรื่อง",
     "entity_kind": "ประเภท",
     "entity_attribute": "คุณลักษณะ"
@@ -171,11 +175,13 @@
       "failed": "ล้มเหลว",
       "cancelled": "ยกเลิกแล้ว"
     },
-    "progress": "ค้นหาแล้ว {{done}}/{{total}} รายการ",
+    "progress": "ค้นหาแล้ว {{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} การค้นหา",
+    "searches_one": "{{count}} การค้นหา",
     "sources": "{{count}} แหล่งข้อมูล",
+    "sources_one": "{{count}} แหล่งข้อมูล",
     "est_cost": "~${{cost}}",
-    "complete_summary": "เสร็จสิ้น — {{sources}} แหล่งข้อมูล จาก {{entities}} เอนทิตี",
+    "complete_summary": "เสร็จสิ้น — $t(common:plural.n_sources, {'count': {{sources}}}) จาก $t(common:plural.of_entities, {'count': {{entities}}})",
     "failed_prefix": "ล้มเหลว",
     "action": {
       "pause": "หยุดชั่วคราว",
@@ -192,7 +198,7 @@
       "query_required": "จำเป็นต้องระบุคำค้นหา",
       "max_entities": "จำนวนเอนทิตีสูงสุด",
       "max_results": "จำนวนแหล่งข้อมูลต่อรายการ",
-      "entities": "{{planned}} จาก {{total}} เอนทิตี",
+      "entities": "{{planned}} จาก $t(common:plural.of_entities, {'count': {{total}}})",
       "cost": "ค่าใช้จ่ายโดยประมาณ ~${{cost}}",
       "indicative": "โดยประมาณ",
       "estimating": "กำลังคำนวณ…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "ใช้การแปล",
-    "count": "มี {{n}} รายการที่ต้องแปล",
+    "count": "มี $t(common:plural.n_entities, {'count': {{n}}})ที่ต้องแปล",
     "loading": "กำลังโหลด…",
     "none": "ไม่มีรายการที่ยังไม่ได้แปลสำหรับภาษานี้",
     "pick_lang": "เลือกภาษาเป้าหมายเพื่อเริ่มต้น",

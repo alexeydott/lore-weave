@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} bab",
+    "chapters_one": "{{count}} bab",
     "no_language": "Tiada bahasa ditetapkan"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Dipadamkan hari ini",
     "deleted_yesterday": "Dipadamkan semalam",
     "deleted_days_ago": "Dipadamkan {{count}} hari lalu",
+    "deleted_days_ago_one": "Dipadamkan {{count}} hari lalu",
     "tabs": {
       "books": "Buku",
       "chapters": "Bab",
@@ -131,6 +133,7 @@
       "title": "Padam secara kekal?",
       "one": "\"{{title}}\" akan dipadamkan secara kekal. Tindakan ini tidak boleh dibatalkan.",
       "many": "{{count}} item akan dipadamkan secara kekal. Tindakan ini tidak boleh dibatalkan.",
+      "many_one": "{{count}} item akan dipadamkan secara kekal. Tindakan ini tidak boleh dibatalkan.",
       "deleting": "Memadam…",
       "confirm": "Padam Secara Kekal",
       "cancel": "Batal"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) dicipta · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Tolak",
       "clear": "Kosongkan",
       "done": "{{count}} entiti ditetapkan kepada {{status}}",
+      "done_one": "{{count}} entiti ditetapkan kepada {{status}}",
       "select_all_matching": "Pilih semua {{count}} padanan",
       "cap_note": "Pilihan dihadkan kepada {{cap}} entiti",
       "delete": "Padam",
       "deleted": "{{count}} entiti telah dipadam",
+      "deleted_one": "{{count}} entiti telah dipadam",
       "delete_confirm": {
         "title": "Padam {{count}} entiti?",
-        "description": "{{count}} entiti yang dipilih akan dipindahkan ke bakul kitar semula."
+        "title_one": "Padam {{count}} entiti?",
+        "description": "{{count}} entiti yang dipilih akan dipindahkan ke bakul kitar semula.",
+        "description_one": "{{count}} entiti yang dipilih akan dipindahkan ke bakul kitar semula."
       }
     },
     "clear_filters": "Kosongkan semua penapis",
@@ -373,6 +382,7 @@
       "close": "Tutup",
       "unavailable": "semakan tidak tersedia",
       "issues": "{{count}} isu",
+      "issues_one": "{{count}} isu",
       "status": {
         "ok": "Sihat",
         "warning": "Perlu perhatian",
@@ -381,6 +391,7 @@
       "repair": "Baiki secara automatik",
       "repairing": "Membaiki integriti&",
       "repaired": "Pembaikan automatik selesai: {{count}} semakan telah dibaiki.",
+      "repaired_one": "Pembaikan automatik selesai: {{count}} semakan telah dibaiki.",
       "checks": {
         "active_genres": "Genre aktif mestilah tergolong dalam buku ini.",
         "kind_genres": "Pautan jenis-ke-genre mestilah merujuk kepada genre dalam buku ini.",
@@ -643,6 +654,7 @@
     "description_help": "Dipaparkan sebagai teks bantuan semasa mengisi atribut entiti.",
     "options": "Pilihan",
     "options_count": "{{count}} pilihan",
+    "options_count_one": "{{count}} pilihan",
     "add_option": "Tambah Pilihan",
     "genre_scoping": "Skop Genre",
     "genre_scoping_hint": "Kosong = kelihatan untuk semua genre",

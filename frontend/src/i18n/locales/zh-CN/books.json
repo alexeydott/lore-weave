@@ -33,6 +33,7 @@
   },
   "card": {
     "chapters": "{{count}} 个章节",
+    "chapters_one": "{{count}} 个章节",
     "no_language": "未设置语言"
   },
   "detail": {
@@ -77,6 +78,7 @@
     "deleted_today": "今天删除",
     "deleted_yesterday": "昨天删除",
     "deleted_days_ago": "{{count}} 天前删除",
+    "deleted_days_ago_one": "{{count}} 天前删除",
     "tabs": {
       "books": "书籍",
       "chapters": "章节",
@@ -98,6 +100,7 @@
       "title": "确定永久删除？",
       "one": "“{{title}}”将被永久删除。此操作无法撤销。",
       "many": "{{count}} 个项目将被永久删除。此操作无法撤销。",
+      "many_one": "{{count}} 个项目将被永久删除。此操作无法撤销。",
       "deleting": "正在删除…",
       "confirm": "永久删除",
       "cancel": "取消"
@@ -228,13 +231,17 @@
       "reject": "批量拒绝",
       "clear": "清除",
       "done": "已将 {{count}} 个实体设置为 {{status}}",
+      "done_one": "已将 {{count}} 个实体设置为 {{status}}",
       "select_all_matching": "全选所有 {{count}} 个匹配项",
       "cap_note": "选择数量上限为 {{cap}} 个实体",
       "delete": "删除",
       "deleted": "已删除 {{count}} 个实体",
+      "deleted_one": "已删除 {{count}} 个实体",
       "delete_confirm": {
         "title": "确定删除 {{count}} 个实体？",
-        "description": "选中的 {{count}} 个实体将被移至回收站。"
+        "title_one": "确定删除 {{count}} 个实体？",
+        "description": "选中的 {{count}} 个实体将被移至回收站。",
+        "description_one": "选中的 {{count}} 个实体将被移至回收站。"
       }
     },
     "clear_filters": "清除所有筛选",
@@ -271,6 +278,7 @@
       "close": "关闭",
       "unavailable": "检查不可用",
       "issues": "{{count}} 个问题",
+      "issues_one": "{{count}} 个问题",
       "status": {
         "ok": "状态良好",
         "warning": "需要注意",
@@ -279,6 +287,7 @@
       "repair": "自动修复",
       "repairing": "正在修复完整性&",
       "repaired": "自动修复已完成：已修复 {{count}} 项检查。",
+      "repaired_one": "自动修复已完成：已修复 {{count}} 项检查。",
       "checks": {
         "active_genres": "激活的类型必须属于本书。",
         "kind_genres": "类型与类型之间的链接必须指向本书中的类型。",
@@ -540,6 +549,7 @@
     "description_help": "在填写实体属性时作为帮助文本显示。",
     "options": "选项",
     "options_count": "{{count}} 个选项",
+    "options_count_one": "{{count}} 个选项",
     "add_option": "添加选项",
     "genre_scoping": "流派范围",
     "genre_scoping_hint": "留空 = 对所有流派可见",
@@ -629,9 +639,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -657,9 +669,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "已创建 $t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },

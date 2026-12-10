@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "知識圖譜",
-    "counts": "{{nodes}} 個節點 · {{edges}} 個關係",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "顯示前 {{n}} 個 — 展開節點以載入更多",
     "expanding": "展開中…",
     "hint": "滾動以縮放 · 拖曳空白處以平移 · 點擊節點查看詳情 · ⊞ 以展開",
@@ -24,7 +24,7 @@
     "loadFailed": "載入圖譜失敗：{{error}}",
     "empty": "尚無知識圖譜 — 建立此專案以探索其網路。",
     "emptyLens": "沒有符合此視圖的關係 — 請嘗試其他視圖、較早的章節，或清除篩選條件。",
-    "truncatedLens": "正在顯示此視圖的前 {{n}} 條關係",
+    "truncatedLens": "正在顯示此視圖的前 $t(common:plural.n_relations, {'count': {{n}}})",
     "hintLens": "滾動縮放 · 拖曳平移 · 點擊節點查看詳情",
     "lens": {
       "view": "視圖",
@@ -83,7 +83,8 @@
       "book": "書籍",
       "world": "世界觀",
       "none": "—",
-      "triageNudge": "有 {{count}} 個擷取的元素需要進行分類"
+      "triageNudge": "有 {{count}} 個擷取的元素需要進行分類",
+      "triageNudge_one": "有 {{count}} 個擷取的元素需要進行分類"
     },
     "placeholder": {
       "proposals": "待處理提案將顯示於此（C11）。",
@@ -100,6 +101,7 @@
       "top": "最高缺口",
       "topLabel": "最高缺口",
       "topMentions": "提及 {{count}} 次",
+      "topMentions_one": "提及 {{count}} 次",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "此門檻之上沒有缺口。降低最少提及數以顯示更多，或您的詞彙表已相當完整。",
     "error": "無法載入缺口報告。請重試。",
     "mentions": "提及 {{count}} 次",
+    "mentions_one": "提及 {{count}} 次",
     "mentionsTitle": "在全書中被提及的次數",
     "itemFailed": "失敗",
     "bulkPromote": {
+      "cta_zero": "提升至詞彙表",
       "cta_one": "將 {{count}} 項提升至詞彙表",
       "cta_other": "將 {{count}} 項提升至詞彙表",
-      "cta_zero": "提升至詞彙表",
       "progress": "已提升 {{done}} / {{total}}",
       "failedCount": "（{{count}} 項失敗）",
       "allOk": "已將 {{count}} 項提升為詞彙草稿。",
       "allFailed": "全部 {{count}} 項提升皆失敗。請重試。",
+      "allFailed_one": "全部 {{count}} 項提升皆失敗。請重試。",
       "partial": "已提升 {{ok}} 項；{{failed}} 項失敗。"
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "此專案尚未為語意搜尋建立索引。",
     "notIndexedHint": "使用嵌入模型執行擷取以啟用抽屜搜尋。",
     "refreshing": "重新整理中…",
-    "embedCost": "查詢嵌入：{{tokens}} 個 token · ${{cost}}",
+    "embedCost": "查詢嵌入：$t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "重試",
     "fixConfig": "在設定中檢查專案的嵌入模型設定。",
     "unknownError": "未知錯誤。請再試一次。",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{total}} 筆結果中有 {{count}} 筆是您的語言（{{lang}}）；其餘以來源語言顯示。",
+      "partial_one": "{{total}} 筆結果中有 {{count}} 筆是您的語言（{{lang}}）；其餘以來源語言顯示。",
       "none": "沒有您語言（{{lang}}）的結果；改以來源語言顯示。"
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "完成時間",
       "errorTitle": "錯誤",
       "eta": "約剩 {{duration}}",
-      "itemsProgress": "已處理 {{processed}}/{{total}} 項",
+      "itemsProgress": "已處理 {{processed}}/$t(common:plural.of_items, {'count': {{total}}})",
       "actionFailed": "無法{{label}}:{{error}}",
       "actions": {
         "pause": "暫停",
@@ -829,12 +834,12 @@
           "body": "正在取得此範圍的成本估算..."
         },
         "ready_to_build": {
-          "hint": "估算成本：${{low}} – ${{high}} · {{chapters}} 章、{{turns}} 對話、{{tokens}} token",
+          "hint": "估算成本：${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}})、$t(common:plural.n_chat_turns, {'count': {{turns}}})、$t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "約 {{n}} 秒",
           "durationMin": "約 {{n}} 分鐘"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} 項（章節＋聊天＋詞彙表）",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})（章節＋聊天＋詞彙表）",
           "elapsed": "已過：{{elapsed}}",
           "spent": "已花費：${{spent}}",
           "spentOfBudget": "已花費：${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "可重試的錯誤:{{error}}"
         },
         "complete": {
-          "stats": "{{entities}} 實體 · {{facts}} 事實 · {{events}} 事件 · {{passages}} 段落",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "最後抽取:{{date}}"
         },
         "stale": {
-          "body": "自上次抽取以來有 {{count}} 個新章節。立即抽取或忽略。"
+          "body": "自上次抽取以來有 {{count}} 個新章節。立即抽取或忽略。",
+          "body_one": "自上次抽取以來有 {{count}} 個新章節。立即抽取或忽略。"
         },
         "failed": {
           "body": "抽取失敗:{{error}}"
@@ -911,9 +917,9 @@
         "loading": "估算中…",
         "failed": "估算失敗: {{error}}",
         "cost": "預估成本: ${{low}} – ${{high}}",
-        "items": "{{chapters}} 章 · {{turns}} 聊天輪 · 約 {{tokens}} tokens",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · 約 $t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "約 {{seconds}} 秒",
-        "pinned": "釘選情境：+{{tokens}} 個 token（所有視窗共釘選 {{count}} 個）"
+        "pinned": "釘選情境：+$t(common:plural.n_tokens, {'count': {{tokens}}})（所有視窗共釘選 {{count}} 個）"
       },
       "cancel": "取消",
       "confirm": "建立圖譜",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "釘選詞彙表實體，將其強制注入每個抽取視窗——讓稀疏但關鍵的實體即使在未提及的章節也始終被錨定。",
         "autopin": "有 {{count}} 個稀疏但跨度大的實體值得釘選。",
+        "autopin_one": "有 {{count}} 個稀疏但跨度大的實體值得釘選。",
         "autopinApply": "釘選 {{count}} 個建議",
+        "autopinApply_one": "釘選 {{count}} 個建議",
         "loading": "正在載入實體統計…",
         "unavailable": "無法取得實體統計——你仍可在下方手動釘選。",
         "searchPlaceholder": "依名稱搜尋…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "尚未釘選任何項目。",
         "pin": "釘選",
         "unpin": "取消釘選",
-        "budget": "每個視窗 +{{tokens}} 個 token（已釘選 {{count}} 個 × 約50）。",
+        "budget": "每個視窗 +$t(common:plural.n_tokens, {'count': {{tokens}}})（已釘選 {{count}} 個 × 約50）。",
         "noBook": "釘選需要連結的書籍。請先為此專案附加一本書。"
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "開始時間",
       "scopeLabel": "範圍",
       "progressLabel": "進度",
-      "progressValue": "{{processed}} / {{total}} 項",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "已花費",
       "errorLabel": "錯誤",
       "copy": "複製",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "最後確認 — 真的要重建?",
         "description": "現在按下重建會開始刪除並重建。新作業啟動後無法復原。",
-        "descriptionCount": "這將永久「刪除」{{entities}} 個實體、{{events}} 個事件與 {{facts}} 個事實，然後從頭開始重建。此操作無法復原。",
+        "descriptionCount": "這將永久「刪除」$t(common:plural.n_entities, {'count': {{entities}}})、$t(common:plural.n_events, {'count': {{events}}}) 與 $t(common:plural.n_facts, {'count': {{facts}}})，然後從頭開始重建。此操作無法復原。",
         "typePrompt": "請輸入專案名稱以確認"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "儲存失敗",
     "version": "v{{version}}",
     "conflict": "另一個裝置已更新此簡介。請先檢視最新內容再儲存。",
-    "tokenEstimate": "~{{tokens}} 個 token",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "重設",
     "resetting": "重設中…",
     "resetConfirm": "清空簡介",
@@ -1175,6 +1183,7 @@
       "project": "專案",
       "degraded": "降級",
       "multi": "{{count}} 個知識圖譜",
+      "multi_one": "{{count}} 個知識圖譜",
       "assistant_default": "工作助理"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "此對話未連結任何專案。AI 只會看到您的全域簡介。請在對話設定中連結專案,讓 AI 能存取書籍專屬的記憶。",
       "degradedBody": "上一輪對話無法連線到 knowledge service。AI 已切換為僅使用最近訊息的降級模式 — 您的專案記憶暫時未進入 prompt。一旦服務恢復,下一輪會自動恢復。",
       "manage": "管理知識",
-      "multiBody": "此對話同時基於 {{count}} 個知識圖譜 — 事實皆已標記其來源。"
+      "multiBody": "此對話同時基於 {{count}} 個知識圖譜 — 事實皆已標記其來源。",
+      "multiBody_one": "此對話同時基於 {{count}} 個知識圖譜 — 事實皆已標記其來源。"
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "收斂",
       "divergent": "發散"
     },
-    "totalRuns": "共 {{count}} 次執行"
+    "totalRuns": "共 {{count}} 次執行",
+    "totalRuns_one": "共 {{count}} 次執行"
   },
   "triage": {
     "loading": "正在載入分流隊列…",
     "loadFailed": "無法載入分流隊列：{{error}}",
     "empty": "無須分流 — 所有提取的元素皆符合您的架構。",
     "resolved": "已處理 {{count}} 個項目",
+    "resolved_one": "已處理 {{count}} 個項目",
     "resolveFailed": "無法處理：{{error}}",
     "handoffToGlossary": "正在開啟術語表，以便在您的法典中完成此項工作…",
     "itemType": {

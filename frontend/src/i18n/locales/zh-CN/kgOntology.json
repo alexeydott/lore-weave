@@ -34,8 +34,10 @@
     "blockedTitle": "术语表中缺少必要的种类",
     "blockedHelp": "请先在术语表中添加这些节点种类，然后重新采用。",
     "blockedButton": "请先在术语表中添加 {{count}} 个种类",
+    "blockedButton_one": "请先在术语表中添加 {{count}} 个种类",
     "lossTitle": "重新采用将丢弃您的自定义设置",
     "lossHelp": "重新采用会替换项目当前的模式。{{count}} 项自定义设置将被丢弃或覆盖，且无法恢复。",
+    "lossHelp_one": "重新采用会替换项目当前的模式。{{count}} 项自定义设置将被丢弃或覆盖，且无法恢复。",
     "lossProceed": "我理解，继续",
     "lossAcknowledged": "已确认",
     "lossBlockedButton": "请确认警告以继续",
@@ -132,7 +134,8 @@
     "emptyTitle": "此模式为空",
     "emptyHelp": "从添加一个节点种类（如角色、地点、组织…）开始，然后用边类型将它们连接起来。",
     "deleteConfirmTitle": "删除此组件？",
-    "deleteConfirmBody": "\"{{code}}\" 被 {{count}} 个图元素引用。删除将使其变为弃用状态 —— 数据仍可被查询。确定要删除吗？"
+    "deleteConfirmBody": "\"{{code}}\" 被 {{count}} 个图元素引用。删除将使其变为弃用状态 —— 数据仍可被查询。确定要删除吗？",
+    "deleteConfirmBody_one": "\"{{code}}\" 被 {{count}} 个图元素引用。删除将使其变为弃用状态 —— 数据仍可被查询。确定要删除吗？"
   },
   "canvas": {
     "list": "列表",
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "已是最新 — 无上游更改。",
     "updatesAvailable": "来自上游有 {{count}} 个更新可用",
+    "updatesAvailable_one": "来自上游有 {{count}} 个更新可用",
     "keepAllMine": "保留我的所有更改",
     "takeAllTheirs": "采用他们的所有更改",
     "added": "已添加",
@@ -176,7 +180,8 @@
     "removed": "上游已移除",
     "keepMine": "保留我的",
     "takeTheirs": "采用他们的",
-    "applyButton": "应用 {{count}} 项决策"
+    "applyButton": "应用 {{count}} 项决策",
+    "applyButton_one": "应用 {{count}} 项决策"
   },
   "views": {
     "name": "视图名称",

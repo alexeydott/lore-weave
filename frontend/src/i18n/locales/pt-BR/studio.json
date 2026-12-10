@@ -67,6 +67,7 @@
         "secDanger": "Perigo",
         "archiveArc": "Arquivar arco",
         "blast": "também arquiva {{count}} subarcos",
+        "blast_one": "também arquiva {{count}} subarco",
         "archivingNote": "Arquivar devolve seus capítulos para a bandeja de não planejados; restaurar os reanexa.",
         "secTemplate": "Template"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "Capítulos analisados: {{done}}/{{total}}…",
       "batchStop": "Parar",
       "batchDone": "Capítulos analisados: {{total}} · promessas abertas: {{opened}} · quitadas: {{paid}}",
-      "batchStopped": "Parado — {{done}} de {{total}} capítulos analisados.",
-      "batchFailed": "{{done}} de {{total}} capítulos analisados; {{failed}} falharam. Resultados incompletos.",
+      "batchStopped": "Parado — analisados: {{done}} de $t(common:plural.of_chapters, {'count': {{total}}}).",
+      "batchFailed": "Analisados: {{done}} de $t(common:plural.of_chapters, {'count': {{total}}}); {{failed}} com falha. Resultados incompletos.",
       "elapsedSeconds": "· {{seconds}} s"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "O Navegador de Cenas lista todas as cenas de todo o livro ao unir duas verdades: a prosa realmente escrita (do book-service) e a intenção/plano de escrita (da composição). Uma cena pode estar escrita-e-planejada (normal), planejada-mas-ainda-não-escrita, ou escrita-mas-ainda-não-descompilada em um plano — por isso, as cenas de um livro importado aparecem aqui mesmo antes de você criar um plano.",
       "noBook": "Abra um livro para navegar por suas cenas.",
       "search": "Buscar títulos e prosa…",
-      "count": "{{n}} cenas",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "Sem plano ainda — a intenção da cena (status, POV, tensão) não está disponível até que você crie um plano para este livro.",
       "intentUnavailable": "O plano da cena está temporariamente indisponível — exibindo apenas a prosa escrita.",
       "dirty": "cânone movido",
@@ -547,12 +548,15 @@
       "export": "Exportar",
       "trash": "Lixeira",
       "trash_confirm": "Mover {{count}} capítulo(s) para a lixeira?",
+      "trash_confirm_one": "Mover {{count}} capítulo para a lixeira?",
       "bulk_status_ok": "{{count}} capítulo(s) atualizados",
+      "bulk_status_ok_one": "{{count}} capítulo atualizado",
       "bulk_status_partial": "{{okCount}} atualizados, {{failCount}} falharam",
       "bulk_not_wired": "Em breve — esta ação em massa ainda não está disponível",
       "empty": "Nenhum capítulo corresponde a estes filtros",
       "client_filtered_note": "Filtros de contagem de palavras/data aplicam-se à página carregada atualmente",
       "chapter_count": "{{count}} capítulos",
+      "chapter_count_one": "{{count}} capítulo",
       "guideBody": "Uma lista classificável e filtrável de todos os capítulos do livro, com pesquisa e ações em massa (como reetiquetar ou reordenar vários capítulos de uma vez). Abra quando precisar encontrar um capítulo específico rapidamente ou fazer a mesma alteração em muitos capítulos de uma só vez."
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "alterado em outro lugar — recarregado",
     "notAnchored": "Cena ainda não ancorada no texto — use ⚓ para vincular títulos.",
     "anchored": "{{count}} cena(s) ancorada(s), {{unmatched}} não correspondentes — ⌘S para salvar.",
+    "anchored_one": "{{count}} cena ancorada, {{unmatched}} sem correspondência — ⌘S para salvar.",
     "anchorNoop": "{{count}} já ancoradas, {{unmatched}} sem um título correspondente.",
     "anchorTitle": "Vincular cenas aos seus títulos no texto",
     "add": "Adicionar cena",
@@ -836,7 +841,7 @@
       "restore": "Restaurar",
       "showArchived": "Mostrar arquivados"
     },
-    "grounded": "Baseado em {{chapters}} capítulo(s) existente(s) + {{cast}} membro(s) do elenco; {{arcs}} arco(s) existente(s) continuados.",
+    "grounded": "Baseado em $t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}}); com continuação de $t(common:plural.continued_arcs, {'count': {{arcs}}}).",
     "groundOnExisting": "Continuar este livro — basear-se no elenco, arcos e capítulos recentes existentes",
     "bootstrap": {
       "apply": "Criar no meu livro",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "Adicionado ao plano: {{slots}}. Salvo como notas: {{notes}}.",
       "askTitle": "Não está no seu documento — vale a pena decidir",
-      "dropped": "{{n}} linha(s) sugerida(s) não estavam realmente no seu documento e foram descartadas.",
+      "dropped": "Sugestões descartadas por não estarem realmente no seu documento: $t(common:plural.n_suggested_lines, {'count': {{n}}})",
       "find": "Verificar meu plano",
       "finding": "Procurando...",
       "idleHint": "Procura qualquer coisa que esteja faltando no que você já escreveu, antes de solicitar a você.",
@@ -1047,7 +1052,7 @@
     "pickModel": "Escolha um modelo para analisar com...",
     "pickChapter": "Escolha um capítulo",
     "pickChapterHint": "Escolha um capítulo acima para analisar sua qualidade.",
-    "chaptersTruncated": "mostrando os primeiros {{shown}} de {{total}} capítulos",
+    "chaptersTruncated": "mostrando os primeiros {{shown}} de $t(common:plural.of_chapters, {'count': {{total}}})",
     "canonIntro": "Aviso — contradições confirmadas com conteúdos marcados como removidos/alterados anteriormente no livro. Nada aqui é aplicado automaticamente.",
     "canonEmpty": "Nenhum problema de cânone encontrado.",
     "canonCompositionError": "Não foi possível carregar os problemas de cânone da geração — tente novamente.",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "aquela regra",
     "canonRuleFocused": "Mostrando primeiro as violações da regra de onde você veio ({{n}}): “{{rule}}”",
     "canonRuleFocusedEmpty": "A regra de onde você veio não possui violações abertas. Ela está ancorada aqui, mas nada a quebrou.",
-    "canonFocused": "Mostrando primeiro o capítulo de onde você veio ({{n}} encontro(s)).",
+    "canonFocused": "Mostrando primeiro o capítulo de onde você veio ($t(common:plural.n_findings, {'count': {{n}}})).",
     "canonFocusedEmpty": "O capítulo de onde você veio não possui achados canônicos aqui.",
     "canonUnavailable": "Não foi possível acessar o serviço de coescrita — as descobertas de cânone em tempo de geração NÃO estão incluídas abaixo.",
     "canonNoWork": "Este livro ainda não possui uma sessão de coescrita, portanto, as verificações de cânone em tempo de geração não foram executadas. Apenas os resultados de extração de conhecimento são exibidos.",
     "canonRuleFocusUnknown": "Não foi possível verificar a regra de onde você veio porque o serviço de coescrita está indisponível. Ela ainda pode estar quebrada em algum lugar — isto não é um resultado definitivo.",
-    "canonRulesCapped": "Exibindo as {{shown}} mais recentes de um total de {{total}} regras violadas.",
+    "canonRulesCapped": "Exibindo as {{shown}} mais recentes de $t(common:plural.of_broken_rules, {'count': {{total}}}).",
     "workUnavailable": "Não foi possível conectar ao serviço de coescrita, portanto, os dados de qualidade deste livro não puderam ser carregados. Podem existir problemas que não estão sendo exibidos aqui. Tente novamente em breve.",
     "hubUnavailable": "Não foi possível conectar ao serviço de coescrita, portanto, promessas, notas de críticos e cobertura da história não podem ser carregados no momento. Podem existir problemas que não estão sendo exibidos aqui.",
     "conformanceTitle": "Conformidade",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "Limpar resultados",
     "chaptersLoadError": "Não foi possível carregar a lista de capítulos.",
     "criticBatchEstimate": "Máximo estimado de chamadas ao modelo: {{calls}} para {{count}} capítulos.",
+    "criticBatchEstimate_one": "Máximo estimado de chamadas ao modelo: {{calls}} para {{count}} capítulo.",
     "criticBatchConfirm": "Confirmar análise do livro inteiro",
     "criticBatchEstimateFailed": "Não foi possível estimar esta análise. Nenhuma execução foi iniciada.",
     "criticBatchProgress": "{{completed}} concluídos, {{failed}} com falha, {{total}} no total.",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "Layout do painel",
     "hint": "Organiza seus {{count}} painéis abertos.",
+    "hint_one": "Organiza seu {{count}} painel aberto.",
     "empty": "Abra painéis para organizá-los.",
     "needPanels": "Abra pelo menos dois painéis primeiro",
     "tooNarrow": "Necessita de uma janela mais larga",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— palavras",
     "words": "{{count}} palavras",
+    "words_one": "{{count}} palavra",
     "modelPlaceholder": "sem modelo",
     "notifications": "Notificações",
     "cost24h": "Gasto, últimas 24h",
-    "proposalsPending": "{{count}} aprovação(ões) pendente(s)"
+    "proposalsPending": "{{count}} aprovação(ões) pendente(s)",
+    "proposalsPending_one": "{{count}} aprovação pendente"
   },
   "manuscript": {
     "title": "Manuscrito",
@@ -1198,9 +1207,9 @@
     "noMatch": "Nenhuma correspondência.",
     "empty": "Sem capítulos ainda.",
     "loadingMore": "Carregando mais...",
-    "count": "{{n}} capítulos",
-    "statArcs": "{{n}} arco",
-    "statActs": "{{n}} ato",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}} cap",
     "statScenes": "{{n}} cen",
     "window": "jan {{a}}–{{b}} / {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "Não foi possível carregar seus capítulos. Tente novamente em instantes.",
       "emptyLine": "Um livro em branco. Comece com uma frase — a estrutura pode vir depois.",
       "untitled": "Capítulo sem título",
-      "words": "{{n}}p",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "concluído",
         "drafting": "escrevendo",
@@ -1946,10 +1955,10 @@
     "help": "Ajuda de modelos de estrutura",
     "startTour": "Iniciar tour de modelos de estrutura",
     "useInDecompose": "Usar em Decompor →",
+    "beats": "batidas",
     "beats_one": "batida",
     "beats_other": "batidas",
     "kindPlaceholder": "genérico",
-    "beats": "batidas",
     "nameRequired": "Nome obrigatório"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "Nenhuma fonte encontrada.",
     "partial": "Não foi possível carregar algumas fontes.",
     "capped": "Exibindo {{shown}} de {{count}} fontes.",
+    "capped_one": "Exibindo {{shown}} de {{count}} fonte.",
     "showMore": "Mostrar mais",
     "limitReached": "Limite de exibição de fontes atingido.",
     "question": "Pergunte sobre estas fontes",

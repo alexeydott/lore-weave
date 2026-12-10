@@ -277,6 +277,7 @@
       "model_delete_failed": "删除模型失败"
     },
     "delete_blocked": "无法删除此模型：仍有 {{count}} 个正在运行的任务。请先停止这些任务。",
+    "delete_blocked_one": "无法删除此模型：仍有 {{count}} 个正在运行的任务。请先停止这些任务。",
     "delete_refs_none": "无引用",
     "delete_confirm": "确定要删除模型「{{name}}」吗？\n\n这些引用将被移除：{{refs}}。",
     "return_to_form": "返回原处"
@@ -471,6 +472,7 @@
       "title": "添加模型",
       "subtitle": "从 {{provider}} 的可用模型中选择",
       "count_models": "{{count}} 个模型",
+      "count_models_one": "{{count}} 个模型",
       "refresh": "刷新",
       "model": "模型",
       "search_ph": "搜索模型...",
@@ -534,7 +536,9 @@
       "delete_impact": "这些引用将被移除：{{refs}}。请再次点击“删除”进行确认。",
       "delete_impact_none": "无",
       "delete_blocked_count": "删除受阻：仍有 {{count}} 个正在运行的任务。请先停止这些任务。",
-      "verify_ok_rerank": "已对 {{count}} 个文档进行重排序 · 最高 {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "删除受阻：仍有 {{count}} 个正在运行的任务。请先停止这些任务。",
+      "verify_ok_rerank": "已对 {{count}} 个文档进行重排序 · 最高 {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "已对 {{count}} 个文档进行重排序 · 最高 {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "获取模型失败: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "默认蒸馏模型",
     "distillHint": "把「结束我的一天」对话变成每日日记。可选 —— 未设置时使用默认对话模型。请选择非推理模型：推理模型只会输出推理内容，蒸馏出的日记是空的。",
-    "propagated": "已将 {{n}} 个现有对话迁移到新默认值",
+    "propagated": "已将 $t(common:plural.n_existing_chats, {'count': {{n}}})迁移到新默认值",
     "propagate_failed": "现有对话未迁移到新默认值 —— 请手动重新固定。"
   },
   "external_services": {
     "delete_blocked": "无法移除此服务：其模型正被 {{count}} 个正在运行的任务使用。请先停止这些任务。",
+    "delete_blocked_one": "无法移除此服务：其模型正被 {{count}} 个正在运行的任务使用。请先停止这些任务。",
     "delete_refs_none": "无引用",
     "delete_confirm": "确定要移除服务“{{name}}”吗？\n\n这将移除以下模型引用：{{refs}}。"
   }

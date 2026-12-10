@@ -22,6 +22,7 @@
     "subtitle": "หนังสือและบทที่คุณเพิ่งอ่าน",
     "empty": "ยังไม่มีประวัติการอ่าน เริ่มอ่านสักบทสิ!",
     "chapters_read": "อ่านไปแล้ว {{count}} บท",
+    "chapters_read_one": "อ่านไปแล้ว {{count}} บท",
     "fully_read": "อ่านจบแล้ว {{percent}}%",
     "last_read": "อ่านล่าสุดเมื่อ {{date}}",
     "continue": "อ่านต่อ"
@@ -111,7 +112,7 @@
       "ai": "AI TTS"
     },
     "coverage": "ความครอบคลุมของเสียง",
-    "summary": "{{speakable}} บล็อกที่อ่านได้ · {{missing}} ใช้เบราว์เซอร์ TTS",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} ใช้เบราว์เซอร์ TTS",
     "generate_missing": "สร้างเสียงที่ขาดหายไป",
     "block_chars": "{{count}} บล็อก · ~{{chars}} ตัวอักษร",
     "block_chars_other": "{{count}} บล็อก · ~{{chars}} ตัวอักษร",

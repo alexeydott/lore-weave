@@ -46,13 +46,18 @@
   },
   "cancel": "İptal",
   "filedAsDrafts": "{{count}} kayıt incelemeniz için taslak olarak alındı.",
+  "filedAsDrafts_one": "{{count}} kayıt incelemeniz için taslak olarak alındı.",
   "skippedCount": "{{count}} atlandı.",
   "findingRelationships": "İlişkiler aranıyor…",
   "findRelationships": "İlişkilerini bul",
   "notSearchable": "⚠ {{count}} kayıt saklandı ama ARANAMAZ — yazar, taslak yazarken dünyanın bu bölümüne bakamayacak.",
+  "notSearchable_one": "⚠ {{count}} kayıt saklandı ama ARANAMAZ — yazar, taslak yazarken dünyanın bu bölümüne bakamayacak.",
   "unresolvedCount": "{{count}} ilişki, dünyanızda henüz olmayan bir şeyi işaret ediyor",
+  "unresolvedCount_one": "{{count}} ilişki, dünyanızda henüz olmayan bir şeyi işaret ediyor",
   "saveRelationships": "{{count}} ilişkiyi kaydet",
+  "saveRelationships_one": "{{count}} ilişkiyi kaydet",
   "done": "Tamamlandı — dünyanız kuruldu. {{count}} ilişki kaydedildi.",
+  "done_one": "Tamamlandı — dünyanız kuruldu. {{count}} ilişki kaydedildi.",
   "conflicts": {
     "includeAria": "{{key}} dahil et"
   }

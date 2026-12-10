@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Граф знаний",
-    "counts": "{{nodes}} узлов · {{edges}} связей",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "показаны {{n}} лучших — разверните узел, чтобы загрузить больше",
     "expanding": "развертывание…",
     "hint": "Прокрутка для масштабирования · перетаскивание пустого пространства для панорамирования · клик по узлу для деталей · ⊞ для развертывания",
@@ -24,7 +24,7 @@
     "loadFailed": "Не удалось загрузить граф: {{error}}",
     "empty": "Граф знаний пока пуст — создайте этот проект, чтобы изучить его сеть.",
     "emptyLens": "Нет связей, соответствующих этому режиму просмотра — попробуйте другой режим, более раннюю главу или очистите фильтр.",
-    "truncatedLens": "показаны первые {{n}} связей этого режима",
+    "truncatedLens": "показаны только первые: $t(common:plural.n_relations, {'count': {{n}}}) этого режима",
     "hintLens": "Прокрутка для масштабирования · перетаскивание для перемещения · нажмите на узел для подробностей",
     "lens": {
       "view": "Режим просмотра",
@@ -248,7 +248,7 @@
     "notIndexed": "Этот проект еще не проиндексирован для семантического поиска.",
     "notIndexedHint": "Запустите извлечение с использованием модели эмбеддингов, чтобы включить поиск по ящикам.",
     "refreshing": "Обновление…",
-    "embedCost": "Запрос обработан: {{tokens}} токенов · ${{cost}}",
+    "embedCost": "Запрос обработан: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Повторить",
     "fixConfig": "Проверьте настройки модели эмбеддингов в настройках проекта.",
     "unknownError": "Неизвестная ошибка. Пожалуйста, попробуйте еще раз.",
@@ -639,7 +639,7 @@
       "completedAt": "Завершено",
       "errorTitle": "Ошибка",
       "eta": "~осталось {{duration}}",
-      "itemsProgress": "Обработано: {{processed}} из {{total}}",
+      "itemsProgress": "Обработано: {{processed}} из $t(common:plural.of_items, {'count': {{total}}})",
       "actionFailed": "Не удалось {{label}}: {{error}}",
       "actions": {
         "pause": "Пауза",
@@ -864,12 +864,12 @@
           "body": "Расчет стоимости для данного объема..."
         },
         "ready_to_build": {
-          "hint": "Примерная стоимость: ${{low}} – ${{high}} · {{chapters}} глав, {{turns}} реплик, {{tokens}} токенов",
+          "hint": "Примерная стоимость: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "Примерно ~{{n}} сек.",
           "durationMin": "Примерно ~{{n}} мин."
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} элементов (главы + чат + глоссарий)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (главы + чат + глоссарий)",
           "elapsed": "Прошло: {{elapsed}}",
           "spent": "Потрачено: ${{spent}}",
           "spentOfBudget": "Потрачено: ${{spent}} / ${{budget}}",
@@ -890,7 +890,7 @@
           "body": "Ошибка, которую можно повторить: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} сущностей · {{facts}} фактов · {{events}} событий · {{passages}} фрагментов",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Последнее извлечение: {{date}}"
         },
         "stale": {
@@ -949,9 +949,9 @@
         "loading": "Расчет…",
         "failed": "Ошибка расчета: {{error}}",
         "cost": "Оценочная стоимость: ${{low}} – ${{high}}",
-        "items": "{{chapters}} глав · {{turns}} ходов чата · ~{{tokens}} токенов",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "Примерно ~{{seconds}} сек.",
-        "pinned": "Закрепленный контекст: +{{tokens}} токенов (всего закреплено: {{count}} во всех окнах)",
+        "pinned": "Закрепленный контекст: +$t(common:plural.n_tokens, {'count': {{tokens}}}) (всего закреплено: {{count}} во всех окнах)",
         "pinned_one": "Закрепленный контекст: +{{tokens}} токенов (всего закреплено: {{count}} во всех окнах)",
         "pinned_few": "Закрепленный контекст: +{{tokens}} токенов (всего закреплено: {{count}} во всех окнах)",
         "pinned_many": "Закрепленный контекст: +{{tokens}} токенов (всего закреплено: {{count}} во всех окнах)"
@@ -1012,7 +1012,7 @@
         "pinnedEmpty": "Ничего не закреплено.",
         "pin": "Закрепить",
         "unpin": "Открепить",
-        "budget": "+{{tokens}} токенов на окно ({{count}} закрепленных × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) на окно ({{count}} закрепленных × ~50).",
         "budget_one": "+{{tokens}} токенов на окно ({{count}} закрепленный × ~50).",
         "budget_few": "+{{tokens}} токенов на окно ({{count}} закрепленных × ~50).",
         "budget_many": "+{{tokens}} токенов на окно ({{count}} закрепленных × ~50).",
@@ -1052,7 +1052,7 @@
       "startedLabel": "Начало",
       "scopeLabel": "Область",
       "progressLabel": "Прогресс",
-      "progressValue": "{{processed}} / {{total}} объектов",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Затраты",
       "errorLabel": "Ошибка",
       "copy": "Копировать",
@@ -1125,7 +1125,7 @@
       "rebuildStep2": {
         "title": "Последний шанс — вы уверены в пересборке?",
         "description": "Нажатие кнопки «Пересобрать» запустит процесс удаления и пересборки. После запуска новой задачи отменить действие будет невозможно.",
-        "descriptionCount": "Это безвозвратно УДАЛИТ {{entities}} сущностей, {{events}} событий и {{facts}} фактов, а затем выполнит пересборку с нуля. Это действие нельзя отменить.",
+        "descriptionCount": "Это безвозвратно УДАЛИТ $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) и $t(common:plural.n_facts, {'count': {{facts}}}), а затем выполнит пересборку с нуля. Это действие нельзя отменить.",
         "typePrompt": "Введите название проекта для подтверждения"
       },
       "disable": {
@@ -1146,7 +1146,7 @@
     "saveFailed": "Ошибка сохранения",
     "version": "v{{version}}",
     "conflict": "Это био было обновлено на другом устройстве. Проверьте последние изменения и сохраните снова.",
-    "tokenEstimate": "~{{tokens}} токенов",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Сброс",
     "resetting": "Сброс…",
     "resetConfirm": "Очистить био",

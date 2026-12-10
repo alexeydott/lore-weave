@@ -24,7 +24,7 @@
   "index_drafts": "ড্রাফট ইনডেক্স করুন",
   "index_drafts_busy": "ইনডেক্স করা হচ্ছে…",
   "index_drafts_hint": "'Incl. drafts' দিয়ে খুঁজে পেতে এই বইয়ের ড্রাফট অধ্যায়গুলো ইনডেক্স করুন",
-  "index_drafts_done": "{{chapters}}টি ড্রাফট অধ্যায়ের মধ্যে {{indexed}}টি ইনডেক্স করা হয়েছে",
+  "index_drafts_done": "$t(common:plural.of_draft_chapters, {'count': {{chapters}}}) মধ্যে {{indexed}}টি ইনডেক্স করা হয়েছে",
   "index_drafts_error": "ড্রাফট ইনডেক্স করতে ব্যর্থ হয়েছে।",
   "copy": "টেক্সট কপি করুন",
   "copied": "কপি করা হয়েছে",

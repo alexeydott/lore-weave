@@ -277,6 +277,7 @@
       "model_delete_failed": "Failed to delete model"
     },
     "delete_blocked": "This model cannot be deleted: {{count}} active job(s). Stop them first.",
+    "delete_blocked_one": "This model cannot be deleted: {{count}} active job. Stop it first.",
     "delete_refs_none": "no references",
     "delete_confirm": "Delete the model \"{{name}}\"?\n\nThese references will be removed: {{refs}}.",
     "return_to_form": "Back to where you were"
@@ -471,6 +472,7 @@
       "title": "Add Model",
       "subtitle": "Select from {{provider}}'s available models",
       "count_models": "{{count}} models",
+      "count_models_one": "{{count}} model",
       "refresh": "Refresh",
       "model": "Model",
       "search_ph": "Search models...",
@@ -534,7 +536,9 @@
       "delete_impact": "These references will be removed: {{refs}}. Press Delete again to confirm.",
       "delete_impact_none": "none",
       "delete_blocked_count": "Deletion is blocked: {{count}} active job(s). Stop them first.",
-      "verify_ok_rerank": "Ranked {{count}} docs · top {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "Deletion is blocked: {{count}} active job. Stop it first.",
+      "verify_ok_rerank": "Ranked {{count}} docs · top {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "Ranked {{count}} doc · top {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Failed to fetch models: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Default distiller model",
     "distillHint": "Turns \"end my day\" chats into the daily diary. Optional — unset, it uses your chat default. Pick a NON-reasoning model: a reasoning model emits only reasoning and distills to an empty diary.",
-    "propagated": "{{n}} existing chat(s) moved to the new default",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) moved to the new default",
     "propagate_failed": "Existing chats were NOT moved to the new default — re-pin them manually."
   },
   "external_services": {
     "delete_blocked": "This service cannot be removed: its model is in use by {{count}} active job(s). Stop them first.",
+    "delete_blocked_one": "This service cannot be removed: its model is in use by {{count}} active job. Stop it first.",
     "delete_refs_none": "no references",
     "delete_confirm": "Remove the service \"{{name}}\"?\n\nThese model references will be removed: {{refs}}."
   }

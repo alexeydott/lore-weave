@@ -277,6 +277,7 @@
       "model_delete_failed": "Modell konnte nicht gelöscht werden"
     },
     "delete_blocked": "Dieses Modell kann nicht gelöscht werden: {{count}} aktive(r) Job(s). Beenden Sie diese zuerst.",
+    "delete_blocked_one": "Dieses Modell kann nicht gelöscht werden: {{count}} aktiver Job. Beenden Sie ihn zuerst.",
     "delete_refs_none": "keine Verweise",
     "delete_confirm": "Modell „{{name}}“ löschen?\n\nDiese Verweise werden entfernt: {{refs}}.",
     "return_to_form": "Zurück zu Ihrem Formular"
@@ -471,6 +472,7 @@
       "title": "Modell hinzufügen",
       "subtitle": "Wähle ein verfügbares Modell von {{provider}}",
       "count_models": "{{count}} Modelle",
+      "count_models_one": "{{count}} Modell",
       "refresh": "Aktualisieren",
       "model": "Modell",
       "search_ph": "Modelle suchen...",
@@ -534,7 +536,9 @@
       "delete_impact": "Diese Verweise werden entfernt: {{refs}}. Drücken Sie erneut auf Löschen, um zu bestätigen.",
       "delete_impact_none": "keine",
       "delete_blocked_count": "Löschen ist blockiert: {{count}} aktive(r) Job(s). Beenden Sie diese zuerst.",
-      "verify_ok_rerank": "{{count}} Dokumente sortiert · Top {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "Löschen ist blockiert: {{count}} aktiver Job. Beenden Sie ihn zuerst.",
+      "verify_ok_rerank": "{{count}} Dokumente sortiert · Top {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "{{count}} Dokument sortiert · Top {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Modelle konnten nicht abgerufen werden: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Standard-Destillermodell",
     "distillHint": "Verwandelt „Beende meinen Tag“-Chats in das tägliche Tagebuch. Optional — ohne ihn wird Ihr Standard-Chatmodell verwendet. Wählen Sie ein Modell OHNE Reasoning: ein Reasoning-Modell gibt nur Reasoning aus und destilliert ein leeres Tagebuch.",
-    "propagated": "{{n}} bestehende Chats auf die neue Voreinstellung umgestellt",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) auf die neue Voreinstellung umgestellt",
     "propagate_failed": "Bestehende Chats wurden NICHT auf die neue Voreinstellung umgestellt — bitte manuell neu anheften."
   },
   "external_services": {
     "delete_blocked": "Dieser Dienst kann nicht entfernt werden: Sein Modell wird von {{count}} aktiven Job(s) verwendet. Beenden Sie diese zuerst.",
+    "delete_blocked_one": "Dieser Dienst kann nicht entfernt werden: Sein Modell wird von {{count}} aktiven Job verwendet. Beenden Sie ihn zuerst.",
     "delete_refs_none": "keine Referenzen",
     "delete_confirm": "Dienst „{{name}}“ entfernen?\n\nDiese Modell-Referenzen werden entfernt: {{refs}}."
   }

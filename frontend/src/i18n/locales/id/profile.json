@@ -32,8 +32,10 @@
     "booksPublished": "{{count}} Buku Diterbitkan",
     "booksPublished_other": "{{count}} Buku Diterbitkan",
     "kReaders": "{{count}}K+ Pembaca",
+    "kReaders_one": "{{count}}K+ Pembaca",
     "hundredReaders": "100+ Pembaca",
     "followers": "{{count}} Pengikut",
+    "followers_one": "{{count}} Pengikut",
     "multiLangTranslator": "Penerjemah {{count}}-Bahasa",
     "fiftyChapters": "50+ Bab Diterjemahkan"
   },

@@ -22,6 +22,7 @@
     "subtitle": "你最近閱讀的書籍與章節。",
     "empty": "尚無閱讀記錄。開始閱讀章節吧！",
     "chapters_read": "已讀 {{count}} 章",
+    "chapters_read_one": "已讀 {{count}} 章",
     "fully_read": "完整閱讀 {{percent}}%",
     "last_read": "上次閱讀 {{date}}",
     "continue": "繼續"
@@ -111,7 +112,7 @@
       "ai": "AI 語音合成"
     },
     "coverage": "音訊涵蓋範圍",
-    "summary": "{{speakable}} 個可朗讀區塊 · {{missing}} 個使用瀏覽器 TTS",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} 個使用瀏覽器 TTS",
     "generate_missing": "生成缺少的音訊",
     "block_chars": "{{count}} 個區塊 · 約 {{chars}} 字元",
     "block_chars_other": "{{count}} 個區塊 · 約 {{chars}} 字元",

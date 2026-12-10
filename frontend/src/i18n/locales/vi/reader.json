@@ -22,6 +22,7 @@
     "subtitle": "Những sách và chương bạn đọc gần đây.",
     "empty": "Chưa có lịch sử đọc. Hãy bắt đầu đọc một chương!",
     "chapters_read": "đã đọc {{count}} chương",
+    "chapters_read_one": "đã đọc {{count}} chương",
     "fully_read": "đọc hết {{percent}}%",
     "last_read": "Đọc lần cuối {{date}}",
     "continue": "Tiếp tục"
@@ -111,7 +112,7 @@
       "none": "Không"
     },
     "coverage": "Độ phủ âm thanh",
-    "summary": "{{speakable}} khối đọc được · {{missing}} dùng TTS trình duyệt",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} dùng TTS trình duyệt",
     "generate_missing": "Tạo âm thanh còn thiếu",
     "block_chars": "{{count}} khối · ~{{chars}} ký tự",
     "block_chars_other": "{{count}} khối · ~{{chars}} ký tự",

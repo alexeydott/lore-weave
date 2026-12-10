@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "知识图谱",
-    "counts": "{{nodes}} 个节点 · {{edges}} 条关系",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "正在显示前 {{n}} 个 — 展开节点以加载更多",
     "expanding": "正在展开…",
     "hint": "滚动缩放 · 拖拽空白处平移 · 点击节点查看详情 · ⊞ 展开",
@@ -24,7 +24,7 @@
     "loadFailed": "图谱加载失败: {{error}}",
     "empty": "暂无知识图谱 — 构建此项目以探索其网络。",
     "emptyLens": "没有符合此视图的关系 — 请尝试其他视图、之前的章节，或清除当前视图。",
-    "truncatedLens": "正在显示此视图的前 {{n}} 条关系",
+    "truncatedLens": "正在显示此视图的前 $t(common:plural.n_relations, {'count': {{n}}})",
     "hintLens": "滚动缩放 · 拖拽平移 · 点击节点查看详情",
     "lens": {
       "view": "视图",
@@ -83,7 +83,8 @@
       "book": "书籍",
       "world": "世界观",
       "none": "—",
-      "triageNudge": "有 {{count}} 个提取的元素需要进行分拣"
+      "triageNudge": "有 {{count}} 个提取的元素需要进行分拣",
+      "triageNudge_one": "有 {{count}} 个提取的元素需要进行分拣"
     },
     "placeholder": {
       "proposals": "待处理提案将显示在此处 (C11)。",
@@ -100,6 +101,7 @@
       "top": "主要缺口",
       "topLabel": "主要缺口",
       "topMentions": "{{count}} 次提及",
+      "topMentions_one": "{{count}} 次提及",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "未发现超过此阈值的缺口。降低最小提及次数以显示更多内容，或者您的术语表覆盖得非常全面。",
     "error": "无法加载缺口报告。请重试。",
     "mentions": "{{count}} 次提及",
+    "mentions_one": "{{count}} 次提及",
     "mentionsTitle": "在全书中的提及次数",
     "itemFailed": "失败",
     "bulkPromote": {
+      "cta_zero": "提升至术语表",
       "cta_one": "将 {{count}} 项提升至术语表",
       "cta_other": "将 {{count}} 项提升至术语表",
-      "cta_zero": "提升至术语表",
       "progress": "已提升 {{done}} / {{total}}",
       "failedCount": "（{{count}} 项失败）",
       "allOk": "已将 {{count}} 项提升至术语表草稿。",
       "allFailed": "所有 {{count}} 项提升均失败。请重试。",
+      "allFailed_one": "所有 {{count}} 项提升均失败。请重试。",
       "partial": "已提升 {{ok}} 项；{{failed}} 项失败。"
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "该项目尚未建立语义搜索索引。",
     "notIndexedHint": "请运行带有嵌入模型的提取任务以启用抽屉搜索。",
     "refreshing": "正在刷新…",
-    "embedCost": "查询嵌入：{{tokens}} tokens · ${{cost}}",
+    "embedCost": "查询嵌入：$t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "重试",
     "fixConfig": "请在“设置”中检查项目的嵌入模型配置。",
     "unknownError": "未知错误。请重试。",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{total}} 个结果中有 {{count}} 个符合您的语言 ({{lang}})；其余结果将以源语言显示。",
+      "partial_one": "{{total}} 个结果中有 {{count}} 个符合您的语言 ({{lang}})；其余结果将以源语言显示。",
       "none": "未找到您的语言 ({{lang}}) 的结果；正在显示源语言结果。"
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "完成时间",
       "errorTitle": "错误",
       "eta": "预计剩余 ~{{duration}}",
-      "itemsProgress": "已处理 {{processed}} / {{total}} 个项目",
+      "itemsProgress": "已处理 {{processed}} / $t(common:plural.of_items, {'count': {{total}}})",
       "actionFailed": "无法 {{label}}：{{error}}",
       "actions": {
         "pause": "暂停",
@@ -829,12 +834,12 @@
           "body": "正在获取此范围的成本估算..."
         },
         "ready_to_build": {
-          "hint": "预计成本: ${{low}} – ${{high}} · {{chapters}} 个章节, {{turns}} 轮对话, {{tokens}} 个 Token",
+          "hint": "预计成本: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "预计耗时 ~{{n}}秒",
           "durationMin": "预计耗时 ~{{n}}分钟"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} 个项目 (章节 + 对话 + 术语表)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (章节 + 对话 + 术语表)",
           "elapsed": "已用时: {{elapsed}}",
           "spent": "已花费: ${{spent}}",
           "spentOfBudget": "已花费: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "可重试错误：{{error}}"
         },
         "complete": {
-          "stats": "{{entities}} 个实体 · {{facts}} 条事实 · {{events}} 个事件 · {{passages}} 个段落",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "最后提取时间：{{date}}"
         },
         "stale": {
-          "body": "自上次提取以来新增了 {{count}} 个章节。现在提取或忽略。"
+          "body": "自上次提取以来新增了 {{count}} 个章节。现在提取或忽略。",
+          "body_one": "自上次提取以来新增了 {{count}} 个章节。现在提取或忽略。"
         },
         "failed": {
           "body": "提取失败：{{error}}"
@@ -911,9 +917,9 @@
         "loading": "预估中…",
         "failed": "预估失败：{{error}}",
         "cost": "预估费用：${{low}} – ${{high}}",
-        "items": "{{chapters}} 个章节 · {{turns}} 次对话 · ~{{tokens}} 个 Token",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "预计耗时 ~{{seconds}}s",
-        "pinned": "固定上下文：+{{tokens}} Token (所有窗口共计 {{count}} 个固定项)"
+        "pinned": "固定上下文：+$t(common:plural.n_tokens, {'count': {{tokens}}}) (所有窗口共计 {{count}} 个固定项)"
       },
       "cancel": "取消",
       "confirm": "构建图谱",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "将术语表实体固定，以便强制将其注入到每个提取窗口中 —— 这样即使在从未提及这些实体的章节中，那些稀疏但关键的实体也能保持锚定状态。",
         "autopin": "有 {{count}} 个稀疏但影响广泛的实体值得固定。",
+        "autopin_one": "有 {{count}} 个稀疏但影响广泛的实体值得固定。",
         "autopinApply": "固定 {{count}} 个建议项",
+        "autopinApply_one": "固定 {{count}} 个建议项",
         "loading": "正在加载实体统计数据…",
         "unavailable": "无法获取实体统计数据 —— 您仍可以在下方手动固定。",
         "searchPlaceholder": "按名称搜索…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "尚未固定任何内容。",
         "pin": "固定",
         "unpin": "取消固定",
-        "budget": "每个窗口消耗 {{tokens}} 个 token ({{count}} 个已固定 × ~50)。",
+        "budget": "每个窗口消耗 $t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} 个已固定 × ~50)。",
         "noBook": "固定功能需要关联书籍。请先为该项目添加书籍。"
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "开始时间",
       "scopeLabel": "范围",
       "progressLabel": "进度",
-      "progressValue": "{{processed}} / {{total}} 项",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "已消耗成本",
       "errorLabel": "错误",
       "copy": "复制",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "最后的机会 —— 确定重建吗？",
         "description": "点击“重建”后将立即开始销毁并重建流程。一旦新任务开始运行，操作将无法撤销。",
-        "descriptionCount": "此操作将永久删除 {{entities}} 个实体、{{events}} 个事件和 {{facts}} 个事实，然后从头开始重建。此操作无法撤销。",
+        "descriptionCount": "此操作将永久删除 $t(common:plural.n_entities, {'count': {{entities}}})、$t(common:plural.n_events, {'count': {{events}}})和 $t(common:plural.n_facts, {'count': {{facts}}})，然后从头开始重建。此操作无法撤销。",
         "typePrompt": "请输入项目名称以确认"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "保存失败",
     "version": "v{{version}}",
     "conflict": "另一台设备更新了此简介。请检查最新版本并重新保存。",
-    "tokenEstimate": "~{{tokens}} token",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "重置",
     "resetting": "正在重置…",
     "resetConfirm": "清空简介",
@@ -1175,6 +1183,7 @@
       "project": "项目",
       "degraded": "降级",
       "multi": "{{count}} 个知识图谱",
+      "multi_one": "{{count}} 个知识图谱",
       "assistant_default": "工作助手"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "本会话未关联项目。AI 仅能查看您的全局个人简介。请在会话设置中关联项目，以便其访问特定书籍的记忆。",
       "degradedBody": "上一轮对话时无法连接知识服务。AI 已回退至仅参考近期消息——您的项目记忆暂时未包含在提示词中。服务恢复后，将在下一轮对话中自动恢复。",
       "manage": "管理知识",
-      "multiBody": "此对话同时基于 {{count}} 个知识图谱进行处理 —— 事实已标记其来源。"
+      "multiBody": "此对话同时基于 {{count}} 个知识图谱进行处理 —— 事实已标记其来源。",
+      "multiBody_one": "此对话同时基于 {{count}} 个知识图谱进行处理 —— 事实已标记其来源。"
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "趋同",
       "divergent": "趋异"
     },
-    "totalRuns": "总计 {{count}} 次运行"
+    "totalRuns": "总计 {{count}} 次运行",
+    "totalRuns_one": "总计 {{count}} 次运行"
   },
   "triage": {
     "loading": "正在加载分拣队列…",
     "loadFailed": "无法加载分拣队列：{{error}}",
     "empty": "暂无待分拣内容 — 所有提取的元素均符合您的模式。",
     "resolved": "已解决 {{count}} 项",
+    "resolved_one": "已解决 {{count}} 项",
     "resolveFailed": "无法解决：{{error}}",
     "handoffToGlossary": "正在打开术语表，以便在您的法典中完成此项…",
     "itemType": {

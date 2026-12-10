@@ -24,7 +24,7 @@
   "index_drafts": "Индексировать черновики",
   "index_drafts_busy": "Индексация…",
   "index_drafts_hint": "Создайте индекс черновиков этой книги, чтобы функция «Вкл. черновики» могла их находить",
-  "index_drafts_done": "Проиндексировано {{indexed}} из {{chapters}} черновиков",
+  "index_drafts_done": "Проиндексировано {{indexed}} из $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "Ошибка индексации черновиков.",
   "copy": "Копировать текст",
   "copied": "Скопировано",

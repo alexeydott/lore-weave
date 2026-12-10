@@ -81,6 +81,7 @@
       "lastScanned": "Zuletzt gescannt",
       "credentialStored": "Anmeldedaten gespeichert",
       "healthOk": "ok · {{count}} Werkzeuge · {{latency}}ms",
+      "healthOk_one": "ok · {{count}} Werkzeug · {{latency}}ms",
       "healthError": "Fehler: {{error}}",
       "unreachable": "nicht erreichbar",
       "scanning": "Scannen…",
@@ -92,6 +93,7 @@
       "label": "Supply-Chain-Scan:",
       "clean": "sauber",
       "findings": "{{count}} Fund(e)",
+      "findings_one": "{{count}} Fund",
       "tools": "Tools ({{count}})",
       "flagged": "markiert"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} Workflows",
+    "total_one": "{{count}} Workflow",
     "empty": "Noch keine Workflows vorhanden. Genehmigen Sie einen Workflow-Vorschlag, um einen hinzuzufügen.",
     "enabled": "An",
     "disabled": "Aus",

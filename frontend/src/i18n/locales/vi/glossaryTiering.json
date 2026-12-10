@@ -72,7 +72,9 @@
     "empty_kinds": "Chưa có loại nào liên kết với thể loại này.",
     "empty_attrs": "Chưa có thuộc tính nào cho loại × thể loại này.",
     "count_kinds": "{{count}} loại",
-    "count_attrs": "{{count}} thuộc tính"
+    "count_kinds_one": "{{count}} loại",
+    "count_attrs": "{{count}} thuộc tính",
+    "count_attrs_one": "{{count}} thuộc tính"
   },
   "attr": {
     "editor_title": "Thuộc tính",
@@ -116,6 +118,7 @@
     "col_attribute": "Thuộc tính",
     "empty_cell": "—",
     "conflict_note": "được định nghĩa trong {{count}} thể loại → giữ cả hai",
+    "conflict_note_one": "được định nghĩa trong {{count}} thể loại → giữ cả hai",
     "select_kind": "Chọn một loại để xem ma trận thuộc tính của nó.",
     "no_active": "Không có thể loại nào đang hoạt động. Thêm một thể loại để dựng ma trận.",
     "cell_inspector": "Ô đã chọn",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} đã ngừng ở nguồn",
     "retired_card_body": "Không có gì xảy ra với dữ liệu của bạn — bản sao của cuốn sách và các thực thể của nó được đóng băng và nguyên vẹn. Một nguồn đã ngừng không bao giờ xóa bên sử dụng.",
     "applied_toast": "Đã áp dụng {{count}} cập nhật",
+    "applied_toast_one": "Đã áp dụng {{count}} cập nhật",
     "entity_genre": "thể loại",
     "entity_kind": "loại",
     "entity_attribute": "thuộc tính"
@@ -174,11 +178,11 @@
       "failed": "Thất bại",
       "cancelled": "Đã hủy"
     },
-    "progress": "{{done}}/{{total}} lượt tìm",
     "searches": "{{count}} lượt tìm",
+    "searches_one": "{{count}} lượt tìm",
     "sources": "{{count}} nguồn",
+    "sources_one": "{{count}} nguồn",
     "est_cost": "~${{cost}}",
-    "complete_summary": "Xong — {{sources}} nguồn trên {{entities}} thực thể",
     "failed_prefix": "Thất bại",
     "action": {
       "pause": "Tạm dừng",
@@ -195,13 +199,13 @@
       "query_required": "Cần một truy vấn",
       "max_entities": "Số thực thể tối đa",
       "max_results": "Số nguồn mỗi thực thể",
-      "entities": "{{planned}} trên {{total}} thực thể",
       "cost": "Chi phí ước tính ~${{cost}}",
       "indicative": "tham khảo",
       "estimating": "Đang ước tính…",
       "starting": "Đang bắt đầu…",
       "submit": "Bắt đầu nghiên cứu",
-      "cancel": "Hủy"
+      "cancel": "Hủy",
+      "entities": "{{planned}} trên $t(common:plural.of_entities, {'count': {{total}}})"
     },
     "toast": {
       "started": "Đã bắt đầu nghiên cứu",
@@ -209,7 +213,9 @@
       "resumed": "Đã tiếp tục nghiên cứu",
       "cancelled": "Đã hủy nghiên cứu",
       "failed": "Thao tác thất bại"
-    }
+    },
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
+    "complete_summary": "Xong — $t(common:plural.n_sources, {'count': {{sources}}}) trên $t(common:plural.of_entities, {'count': {{entities}}})"
   },
   "del": {
     "genre_title": "Xóa \"{{name}}\"?",
@@ -242,13 +248,13 @@
   },
   "batch_translate": {
     "apply": "Áp dụng bản dịch",
-    "count": "{{n}} thực thể cần dịch",
     "loading": "Đang tải…",
     "none": "Không có thực thể nào chưa được dịch cho ngôn ngữ này.",
     "pick_lang": "Chọn ngôn ngữ đích để bắt đầu.",
     "result": "{{w}} đã viết · {{v}} đã giữ (đã xác minh) · {{e}} trống · {{f}} thất bại",
     "select_lang": "Chọn…",
     "target_lang": "Ngôn ngữ đích",
-    "title": "Dịch hàng loạt"
+    "title": "Dịch hàng loạt",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}}) cần dịch"
   }
 }

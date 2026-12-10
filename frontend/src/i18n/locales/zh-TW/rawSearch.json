@@ -24,7 +24,7 @@
   "index_drafts": "建立草稿索引",
   "index_drafts_busy": "建立索引中…",
   "index_drafts_hint": "為本書的草稿章節建立嵌入，讓「含草稿」能找到它們",
-  "index_drafts_done": "已為 {{chapters}} 章草稿中的 {{indexed}} 章建立索引",
+  "index_drafts_done": "已為 $t(common:plural.of_draft_chapters, {'count': {{chapters}}}) 中的 {{indexed}} 章建立索引",
   "index_drafts_error": "草稿索引建立失敗。",
   "copy": "複製",
   "copied": "已複製",

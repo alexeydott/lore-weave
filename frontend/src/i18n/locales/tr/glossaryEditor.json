@@ -30,6 +30,7 @@
     "new": "Yeni",
     "empty_list": "Henüz tür yok. Sözlük niteliklerini türe göre düzenlemek için bir tür oluşturun.",
     "kinds_count": "{{count}} tür",
+    "kinds_count_one": "{{count}} tür",
     "create_to_start": "Başlamak için bir tür oluşturun",
     "select_genre": "Bir tür seçin",
     "edit": "Düzenle",
@@ -71,6 +72,7 @@
     "empty_title": "Yapay zeka önerisi yok",
     "empty_desc": "Çıkarım işlemi sözlüğinizde olmayan varlıklar bulduğunda, incelemeniz için burada görünecektir.",
     "mentions": "{{count}} bölümde yer alıyor",
+    "mentions_one": "{{count}} bölümde yer alıyor",
     "promote": "Yükselt",
     "reject": "Reddet",
     "toast_promoted": "\"{{name}}\" yükseltildi",
@@ -85,6 +87,7 @@
     "winner_label": "Birini kalıcı olarak tutun; diğerleri takma ad olarak ona dahil edilir:",
     "score": "%{{score}} eşleşme",
     "mentions": "{{count}} bölüm",
+    "mentions_one": "{{count}} bölüm",
     "confirm": "Birleştir",
     "dismiss": "Kapat",
     "undo": "Geri Al",
@@ -122,6 +125,7 @@
     "new_kind_code_ph": "örn. fraksiyon",
     "new_kind_code_hint": "Yalnızca küçük harfler, rakamlar ve alt çizgiler. Sabit tanımlayıcı olarak kullanılır.",
     "merge_all": "\"{{code}}\" olarak gelen tüm {{count}} varlığa uygula",
+    "merge_all_one": "«{{code}}» olarak gelen {{count}} varlığa uygula",
     "merge_all_hint": "Gelecekteki çıkarımların bu kodla otomatik olarak çözümlenmesi için yeniden kullanılabilir bir takma ad oluşturur.",
     "cancel": "İptal",
     "apply": "Uygula",
@@ -131,8 +135,10 @@
     "err_code_format": "Kod yalnızca küçük harf, rakam ve alt çizgi içermelidir",
     "err_save": "Uygulanamadı",
     "toast_merged": "\"{{code}}\" içerisinden {{count}} varlık eşleştirildi",
+    "toast_merged_one": "«{{code}}» içerisinden {{count}} varlık eşleştirildi",
     "toast_reassigned": "\"{{name}}\" yeniden atandı",
-    "same_code_note": "{{count}} adet varlık «{{code}}» olarak geldi — her birini buradan çözümleyin."
+    "same_code_note": "{{count}} adet varlık «{{code}}» olarak geldi — her birini buradan çözümleyin.",
+    "same_code_note_one": "{{count}} varlık daha «{{code}}» olarak geldi — buradan çözümleyin."
   },
   "history": {
     "title": "Sürüm geçmişi",

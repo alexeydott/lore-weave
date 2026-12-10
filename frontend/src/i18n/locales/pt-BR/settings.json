@@ -277,6 +277,7 @@
       "model_delete_failed": "Falha ao excluir modelo"
     },
     "delete_blocked": "Este modelo não pode ser excluído: {{count}} trabalho(s) ativo(s). Pare-os primeiro.",
+    "delete_blocked_one": "Este modelo não pode ser excluído: {{count}} trabalho ativo. Pare-o primeiro.",
     "delete_refs_none": "nenhuma referência",
     "delete_confirm": "Excluir o modelo «{{name}}»?\n\nEstas referências serão removidas: {{refs}}.",
     "return_to_form": "Voltar para onde você estava"
@@ -471,6 +472,7 @@
       "title": "Adicionar Modelo",
       "subtitle": "Selecione entre os modelos disponíveis de {{provider}}",
       "count_models": "{{count}} modelos",
+      "count_models_one": "{{count}} modelo",
       "refresh": "Atualizar",
       "model": "Modelo",
       "search_ph": "Buscar modelos...",
@@ -534,7 +536,9 @@
       "delete_impact": "Estas referências serão removidas: {{refs}}. Pressione Excluir novamente para confirmar.",
       "delete_impact_none": "nenhuma",
       "delete_blocked_count": "A exclusão está bloqueada: {{count}} trabalho(s) ativo(s). Pare-os primeiro.",
-      "verify_ok_rerank": "Classificou {{count}} docs · top {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "A exclusão está bloqueada: {{count}} trabalho ativo. Pare-o primeiro.",
+      "verify_ok_rerank": "Classificou {{count}} docs · top {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "Classificou {{count}} doc · top {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Falha ao buscar modelos: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Modelo destilador padrão",
     "distillHint": "Transforma conversas de \"encerrar meu dia\" no diário diário. Opcional — sem ele, usa seu modelo de chat padrão. Escolha um modelo SEM raciocínio: um modelo de raciocínio emite apenas raciocínio e destila um diário vazio.",
-    "propagated": "{{n}} conversas existentes movidas para o novo padrão",
+    "propagated": "Novo padrão aplicado a $t(common:plural.n_existing_chats, {'count': {{n}}})",
     "propagate_failed": "As conversas existentes NÃO foram movidas para o novo padrão — refixe-as manualmente."
   },
   "external_services": {
     "delete_blocked": "Este serviço não pode ser removido: seu modelo está sendo usado por {{count}} trabalho(s) ativo(s). Pare-os primeiro.",
+    "delete_blocked_one": "Este serviço não pode ser removido: seu modelo está sendo usado por {{count}} trabalho ativo. Pare-o primeiro.",
     "delete_refs_none": "nenhuma referência",
     "delete_confirm": "Remover o serviço «{{name}}»?\n\nEstas referências de modelo serão removidas: {{refs}}."
   }

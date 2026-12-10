@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "{{count}} veröffentlichte Kapitel in diesem Buch. Leer lassen, um das gesamte Buch zu verarbeiten.",
+    "intro_one": "{{count}} veröffentlichtes Kapitel in diesem Buch. Leer lassen, um das gesamte Buch zu verarbeiten.",
     "from": "Von (Sortierreihenfolge)",
     "to": "Bis (Sortierreihenfolge)",
     "gating": "Übersetzungsgeschwindigkeit",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Kaltstart — schneller (übersetzen Sie jedes Kapitel, sobald dessen Wissen bereit ist)",
     "invalid": "Der Startwert muss ≤ Endwert sein.",
     "inRange": "{{count}} Kapitel ausgewählt",
+    "inRange_one": "{{count}} Kapitel ausgewählt",
     "nonekPublished": "Keine veröffentlichten Kapitel — zuerst importieren/veröffentlichen."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Laden…",
     "error": "Aufträge konnten nicht geladen werden.",
     "empty": "Noch keine Aufträge vorhanden. Erstellen Sie einen, um ein Buch in einem Batch-Verfahren zu übersetzen.",
-    "chapters": "{{count}} Kapitel"
+    "chapters": "{{count}} Kapitel",
+    "chapters_one": "{{count}} Kapitel"
   },
   "monitor": {
     "loading": "Lädt…",

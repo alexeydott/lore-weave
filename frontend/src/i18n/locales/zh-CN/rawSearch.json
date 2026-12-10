@@ -24,7 +24,7 @@
   "index_drafts": "索引草稿",
   "index_drafts_busy": "正在索引…",
   "index_drafts_hint": "对本书的草稿章节进行嵌入处理，以便“包含草稿”模式可以检索到它们",
-  "index_drafts_done": "已索引 {{indexed}} / {{chapters}} 个草稿章节",
+  "index_drafts_done": "已索引 {{indexed}} / $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "草稿索引失败。",
   "copy": "复制文本",
   "copied": "已复制",

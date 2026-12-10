@@ -81,6 +81,7 @@
       "lastScanned": "Last scanned",
       "credentialStored": "credential stored",
       "healthOk": "ok · {{count}} tools · {{latency}}ms",
+      "healthOk_one": "ok · {{count}} tool · {{latency}}ms",
       "healthError": "error: {{error}}",
       "unreachable": "unreachable",
       "scanning": "Scanning…",
@@ -92,6 +93,7 @@
       "label": "Supply-chain scan:",
       "clean": "clean",
       "findings": "{{count}} finding(s)",
+      "findings_one": "{{count}} finding",
       "tools": "Tools ({{count}})",
       "flagged": "flagged"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} workflows",
+    "total_one": "{{count}} workflow",
     "empty": "No workflows yet. Approve a workflow proposal to add one.",
     "enabled": "On",
     "disabled": "Off",

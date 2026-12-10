@@ -41,6 +41,7 @@
     "credits": "Tín dụng: {{value}}",
     "avg_per_day": "trung bình {{n}}/ngày",
     "errors": "{{count}} lỗi",
+    "errors_one": "{{count}} lỗi",
     "vs_prev_period": "so với kỳ trước",
     "no_prev_data": "— không có dữ liệu kỳ trước"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "Token theo nhà cung cấp",
     "tokens_by_purpose": "Token theo mục đích",
     "no_data": "Không có dữ liệu",
-    "calls": "{{count}} lượt gọi"
+    "calls": "{{count}} lượt gọi",
+    "calls_one": "{{count}} lượt gọi"
   },
   "chart": {
     "title": "Sử dụng token hằng ngày",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "Nhật ký yêu cầu",
     "requests_count": "{{count}} yêu cầu",
+    "requests_count_one": "{{count}} yêu cầu",
     "show": "Hiển thị",
     "search_placeholder": "Lọc trang hiện tại...",
     "search_aria": "Tìm trong nhật ký sử dụng ở trang hiện tại",

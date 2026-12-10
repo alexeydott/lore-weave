@@ -46,13 +46,18 @@
   },
   "cancel": "キャンセル",
   "filedAsDrafts": "{{count}} 件のエントリが確認用の下書きとして保存されました。",
+  "filedAsDrafts_one": "{{count}} 件のエントリが確認用の下書きとして保存されました。",
   "skippedCount": "{{count}} 件スキップ。",
   "findingRelationships": "関係性を探索中…",
   "findRelationships": "関係性を探す",
   "notSearchable": "⚠ {{count}} 件保存されましたが検索できません — 執筆中にこの部分の世界を参照できません。",
+  "notSearchable_one": "⚠ {{count}} 件保存されましたが検索できません — 執筆中にこの部分の世界を参照できません。",
   "unresolvedCount": "{{count}} 件の関係性が、まだ世界に存在しないものを指しています",
+  "unresolvedCount_one": "{{count}} 件の関係性が、まだ世界に存在しないものを指しています",
   "saveRelationships": "{{count}} 件の関係性を保存",
+  "saveRelationships_one": "{{count}} 件の関係性を保存",
   "done": "完了 — 世界の設定が済みました。{{count}} 件の関係性を保存。",
+  "done_one": "完了 — 世界の設定が済みました。{{count}} 件の関係性を保存。",
   "conflicts": {
     "includeAria": "{{key}} を含める"
   }

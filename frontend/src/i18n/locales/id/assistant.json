@@ -55,6 +55,7 @@
     "distilling": "Mengubah percakapan hari ini menjadi entri buku harian...",
     "genericError": "Terjadi kesalahan.",
     "words": "{{count}} kata",
+    "words_one": "{{count}} kata",
     "kept": "disimpan",
     "keep": "Simpan entri hari ini",
     "keptButton": "Tersimpan ✓",

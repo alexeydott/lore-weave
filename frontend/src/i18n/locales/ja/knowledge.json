@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "ナレッジグラフ",
-    "counts": "{{nodes}} ノード · {{edges}} 関係",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "上位 {{n}} 件を表示中 — ノードを展開してさらに読み込む",
     "expanding": "展開中…",
     "hint": "スクロールでズーム · 空白をドラッグでパン · ノードをクリックで詳細 · ⊞ で展開",
@@ -24,7 +24,7 @@
     "loadFailed": "グラフの読み込みに失敗しました: {{error}}",
     "empty": "まだナレッジグラフがありません — このプロジェクトをビルドしてネットワークを探索しましょう。",
     "emptyLens": "このレンズに一致する関係はありません。別のビューを試すか、前の章に戻るか、レンズをクリアしてください。",
-    "truncatedLens": "このレンズの最初の {{n}} 件の関係を表示中",
+    "truncatedLens": "このレンズの最初の$t(common:plural.n_relations, {'count': {{n}}})を表示中",
     "hintLens": "スクロールでズーム · ドラッグで移動 · ノードをクリックして詳細を表示",
     "lens": {
       "view": "ビュー",
@@ -83,7 +83,8 @@
       "book": "本",
       "world": "世界",
       "none": "—",
-      "triageNudge": "{{count}} 個の抽出要素に仕分けが必要です"
+      "triageNudge": "{{count}} 個の抽出要素に仕分けが必要です",
+      "triageNudge_one": "{{count}} 個の抽出要素に仕分けが必要です"
     },
     "placeholder": {
       "proposals": "保留中の提案はここに表示されます（C11）。",
@@ -100,6 +101,7 @@
       "top": "最多ギャップ",
       "topLabel": "最多ギャップ",
       "topMentions": "{{count}} 回言及",
+      "topMentions_one": "{{count}} 回言及",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "このしきい値以上のギャップはありません。最小言及数を下げるか、用語集が十分にカバーされています。",
     "error": "ギャップレポートを読み込めませんでした。再試行してください。",
     "mentions": "{{count}} 回言及",
+    "mentions_one": "{{count}} 回言及",
     "mentionsTitle": "本全体での言及回数",
     "itemFailed": "失敗",
     "bulkPromote": {
+      "cta_zero": "用語集に昇格",
       "cta_one": "{{count}} 件を用語集に昇格",
       "cta_other": "{{count}} 件を用語集に昇格",
-      "cta_zero": "用語集に昇格",
       "progress": "{{done}} / {{total}} 件昇格済み",
       "failedCount": "（{{count}} 件失敗）",
       "allOk": "{{count}} 件を用語集の下書きに昇格しました。",
       "allFailed": "{{count}} 件すべての昇格に失敗しました。再試行してください。",
+      "allFailed_one": "{{count}} 件すべての昇格に失敗しました。再試行してください。",
       "partial": "{{ok}} 件昇格、{{failed}} 件失敗。"
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "このプロジェクトはまだ意味的検索用にインデックス化されていません。",
     "notIndexedHint": "ドロワー検索を有効にするには、埋め込みモデルで抽出を実行してください。",
     "refreshing": "更新中…",
-    "embedCost": "クエリの埋め込み: {{tokens}} トークン · ${{cost}}",
+    "embedCost": "クエリの埋め込み: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "再試行",
     "fixConfig": "設定でプロジェクトの埋め込みモデル構成を確認してください。",
     "unknownError": "不明なエラー。もう一度お試しください。",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{total}} 件中 {{count}} 件があなたの言語（{{lang}}）です。残りはソース言語で表示しています。",
+      "partial_one": "{{total}} 件中 {{count}} 件があなたの言語（{{lang}}）です。残りはソース言語で表示しています。",
       "none": "あなたの言語（{{lang}}）の結果はありません。ソース言語で表示しています。"
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "終了日時",
       "errorTitle": "エラー",
       "eta": "残り約 {{duration}}",
-      "itemsProgress": "{{processed}} / {{total}} 件処理済み",
+      "itemsProgress": "{{processed}} / $t(common:plural.of_items, {'count': {{total}}})処理済み",
       "actionFailed": "{{label}}に失敗しました: {{error}}",
       "actions": {
         "pause": "一時停止",
@@ -829,12 +834,12 @@
           "body": "このスコープのコスト見積を取得中..."
         },
         "ready_to_build": {
-          "hint": "推定コスト: ${{low}} – ${{high}} · {{chapters}} 章、{{turns}} ターン、{{tokens}} トークン",
+          "hint": "推定コスト: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}})、$t(common:plural.n_chat_turns, {'count': {{turns}}})、$t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "約 {{n}} 秒",
           "durationMin": "約 {{n}} 分"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} 件（章・チャット・用語集）",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})（章・チャット・用語集）",
           "elapsed": "経過: {{elapsed}}",
           "spent": "使用額: ${{spent}}",
           "spentOfBudget": "使用額: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "再試行可能なエラー: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} エンティティ · {{facts}} 事実 · {{events}} イベント · {{passages}} パッセージ",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "最終抽出: {{date}}"
         },
         "stale": {
-          "body": "前回の抽出以降、{{count}} 章が追加されました。今すぐ抽出するか無視できます。"
+          "body": "前回の抽出以降、{{count}} 章が追加されました。今すぐ抽出するか無視できます。",
+          "body_one": "前回の抽出以降、{{count}} 章が追加されました。今すぐ抽出するか無視できます。"
         },
         "failed": {
           "body": "抽出に失敗しました: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "見積もり中…",
         "failed": "見積もり失敗: {{error}}",
         "cost": "推定コスト: ${{low}} – ${{high}}",
-        "items": "{{chapters}} 章 · {{turns}} チャットターン · 約 {{tokens}} トークン",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · 約$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "約 {{seconds}} 秒",
-        "pinned": "ピン留めコンテキスト: +{{tokens}} トークン (全ウィンドウで{{count}}件ピン留め)"
+        "pinned": "ピン留めコンテキスト: +$t(common:plural.n_tokens, {'count': {{tokens}}}) (全ウィンドウで{{count}}件ピン留め)"
       },
       "cancel": "キャンセル",
       "confirm": "グラフを構築",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "用語集エンティティをピン留めすると、すべての抽出ウィンドウに強制注入されます。まれだが重要なエンティティが、言及のない章でも常にアンカーされます。",
         "autopin": "出現はまばらだが範囲が広いエンティティが{{count}}件、ピン留めの価値があります。",
+        "autopin_one": "出現はまばらだが範囲が広いエンティティが{{count}}件、ピン留めの価値があります。",
         "autopinApply": "{{count}}件の提案をピン留め",
+        "autopinApply_one": "{{count}}件の提案をピン留め",
         "loading": "エンティティ統計を読み込み中…",
         "unavailable": "エンティティ統計を取得できません。下から手動でピン留めできます。",
         "searchPlaceholder": "名前で検索…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "まだピン留めされていません。",
         "pin": "ピン留め",
         "unpin": "ピン解除",
-        "budget": "ウィンドウごとに +{{tokens}} トークン ({{count}} 件ピン留め × 約50)。",
+        "budget": "ウィンドウごとに +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} 件ピン留め × 約50)。",
         "noBook": "ピン留めにはリンクされた書籍が必要です。まずこのプロジェクトに書籍を紐付けてください。"
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "開始日時",
       "scopeLabel": "スコープ",
       "progressLabel": "進捗",
-      "progressValue": "{{processed}} / {{total}} 件",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "使用コスト",
       "errorLabel": "エラー",
       "copy": "コピー",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "最終確認 — 本当に再構築しますか?",
         "description": "「再構築」を押すと削除と再構築が開始されます。新しいジョブが動き出すと取り消せません。",
-        "descriptionCount": "これにより、{{entities}} 個のエンティティ、{{events}} 個のイベント、{{facts}} 個の事実が完全に削除され、最初から再構築されます。この操作は取り消せません。",
+        "descriptionCount": "これにより、$t(common:plural.n_entities, {'count': {{entities}}})、$t(common:plural.n_events, {'count': {{events}}})、$t(common:plural.n_facts, {'count': {{facts}}})が完全に削除され、最初から再構築されます。この操作は取り消せません。",
         "typePrompt": "確認のためプロジェクト名を入力してください"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "保存に失敗しました",
     "version": "v{{version}}",
     "conflict": "別のデバイスがこのプロフィールを更新しました。最新の内容を確認してから保存し直してください。",
-    "tokenEstimate": "~{{tokens}} トークン",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "リセット",
     "resetting": "リセット中…",
     "resetConfirm": "プロフィールをクリア",
@@ -1175,6 +1183,7 @@
       "project": "プロジェクト",
       "degraded": "縮退",
       "multi": "{{count}} 個のナレッジグラフ",
+      "multi_one": "{{count}} 個のナレッジグラフ",
       "assistant_default": "ワークアシスタント"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "このセッションにはプロジェクトがリンクされていません。AI はあなたのグローバルプロフィールのみを参照します。書籍固有のメモリにアクセスさせるには、セッション設定でプロジェクトをリンクしてください。",
       "degradedBody": "前回のターンで knowledge service に到達できませんでした。AI は直近のメッセージのみを使用するフォールバックモードになり、プロジェクトメモリは一時的にプロンプトに含まれていません。サービスが復旧すれば次のターンで自動的に回復します。",
       "manage": "ナレッジを管理",
-      "multiBody": "このチャットは、同時に {{count}} 個のナレッジグラフに基づいています。事実はそのソースとともにタグ付けされます。"
+      "multiBody": "このチャットは、同時に {{count}} 個のナレッジグラフに基づいています。事実はそのソースとともにタグ付けされます。",
+      "multiBody_one": "このチャットは、同時に {{count}} 個のナレッジグラフに基づいています。事実はそのソースとともにタグ付けされます。"
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "収束",
       "divergent": "分岐"
     },
-    "totalRuns": "合計 {{count}} 件"
+    "totalRuns": "合計 {{count}} 件",
+    "totalRuns_one": "合計 {{count}} 件"
   },
   "triage": {
     "loading": "トリアージキューを読み込み中…",
     "loadFailed": "トリアージキューを読み込めませんでした: {{error}}",
     "empty": "トリアージする項目はありません — すべての抽出済み要素がスキーマに一致しました。",
     "resolved": "{{count}} 件の項目を解決しました",
+    "resolved_one": "{{count}} 件の項目を解決しました",
     "resolveFailed": "解決できませんでした: {{error}}",
     "handoffToGlossary": "コーデックスで処理を完了するために用語集を開いています…",
     "itemType": {

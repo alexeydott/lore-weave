@@ -162,8 +162,8 @@
     "promote": "提升",
     "promoting": "提升中…",
     "promoted": "已提升为正式的假设衍生版本。",
-    "promotedPartial": "已提升，但有 {{n}} 个版本未能添加。",
-    "promotedProsePartial": "已提升，但有 {{n}} 个版本的正文未能保存 — 请重新提升以重试。",
+    "promotedPartial": "已提升，但有 $t(common:plural.n_takes, {'count': {{n}}})未能添加。",
+    "promotedProsePartial": "已提升，但有 $t(common:plural.n_takes, {'count': {{n}}})的正文未能保存 — 请重新提升以重试。",
     "promoteHint": "请至少生成一个版本才能进行提升",
     "vsCanon": {
       "absoluteHint": "获取评分（无基准参考）",
@@ -215,7 +215,7 @@
     "focus": "聚焦",
     "expand": "展开",
     "collapse": "折叠",
-    "truncated": "仅显示前 {{n}} 个节点",
+    "truncated": "仅显示前 $t(common:plural.n_nodes, {'count': {{n}}})",
     "loading": "正在加载关系图谱…",
     "noProject": "尚未生成知识图谱 — 请提取本书以绘制关系图。",
     "noRelations": "该实体暂无关系。"
@@ -397,6 +397,7 @@
     "noGoal": "未设置目标",
     "streak": "连续记录",
     "streakDays": "已连续 {{count}} 天",
+    "streakDays_one": "已连续 {{count}} 天",
     "bookTotal": "书籍总计",
     "dailyGoal": "每日目标",
     "sparkTitle": "每日字数",
@@ -553,8 +554,10 @@
     "commit": "提交计划",
     "committing": "正在提交…",
     "scene_count": "{{count}} 个场景",
+    "scene_count_one": "{{count}} 个场景",
     "replace_title": "替换现有场景？",
     "replace_prompt": "{{count}} 个章节已有场景。是否用此计划替换它们？",
+    "replace_prompt_one": "{{count}} 个章节已有场景。是否用此计划替换它们？",
     "replace_confirm": "替换",
     "cancel": "取消",
     "err_no_chapters": "本书尚未创建章节 —— 请先创建章节再进行规划。",
@@ -682,7 +685,7 @@
       "au": "平行宇宙"
     },
     "chipPov": "视角 · {{id}}",
-    "chipOverrides": "{{n}} 个覆盖项",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "分歧规格",
     "specBranch": "分支",
     "specBranchStart": "从开头",
@@ -916,6 +919,7 @@
         "loadError": "无法加载模板。",
         "retry": "重试",
         "chapters": "{{count}} 章",
+        "chapters_one": "{{count}} 章",
         "chipSystem": "系统",
         "chipMine": "我的",
         "chipPublic": "公开",
@@ -935,7 +939,7 @@
         "driftGone": "源模板已失效。",
         "driftLoading": "正在加载漂移…",
         "driftClean": "无偏差 —— 实际弧线与模板一致。",
-        "driftSummary": "{{gaps}} 覆盖缺口 · {{violations}} 顺序问题 · {{folded}} 折叠位置",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "结构匹配，但节奏出现偏差（最大值 {{drift}}）。",
         "driftThreads": "情节线覆盖",
         "driftNoThreads": "模板中没有可对比的情节线。",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "将章节分组为情节弧",
-        "confirm": "自动将本书章节分组为情节弧（每组约 {{n}} 章）。可以安全地重新运行 —— 已有的情节弧将被复用。",
+        "confirm": "自动将本书章节分组为情节弧（每组约 $t(common:plural.n_chapters, {'count': {{n}}})）。可以安全地重新运行 —— 已有的情节弧将被复用。",
         "running": "正在分组……",
         "run": "分组为情节弧",
         "cancel": "取消",
         "error": "无法将章节归类为卷。",
-        "done": "已将 {{chapters}} 个章节归类为 {{arcs}} 卷。",
+        "done": "已将 $t(common:plural.n_chapters, {'count': {{chapters}}})归类为 $t(common:plural.n_arcs, {'count': {{arcs}}})。",
         "none": "暂无章节可进行分卷。"
       },
       "apply": {
         "dropMerge": "缩放对齐",
         "error": "无法生成应用预览。",
         "previewOnly": "仅预览 —— 请在书籍内打开此弧线以确认更改。",
-        "rescaled": "已重新缩放 {{from}} → {{to}} 章",
+        "rescaled": "已重新缩放 {{from}} → $t(common:plural.n_chapters, {'count': {{to}}})",
         "roster": "绑定角色（针对整个弧线执行一次）",
         "run": "预览方案",
         "running": "正在预览…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "所有弧线模板",
       "chapterCount": "{{count}} 章",
+      "chapterCount_one": "{{count}} 章",
       "empty": "此弧线尚未包含任何情节线或布局。",
       "grabbed": "已抓取 {{name}}。方向键移动，Shift+方向键调整大小，Enter 放置，Esc 释放。",
       "loadError": "无法加载此弧线时间线。",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "将此弧线落实到当前书籍中 —— 将生成章节的场景大纲及主题绑定。",
         "conflict": "部分章节已有既定计划。是否用此弧线替换它们的场景？",
-        "done": "已在 {{chapters}} 个章节中落实了 {{scenes}} 个场景。",
+        "done": "已在 $t(common:plural.in_chapters, {'count': {{chapters}}})中落实了 $t(common:plural.n_scenes, {'count': {{scenes}}})。",
         "error": "无法具象化此叙事弧线。",
         "folded": "由于章节数量缩放，{{count}} 个主题已被折叠。",
+        "folded_one": "由于章节数量缩放，{{count}} 个主题已被折叠。",
         "replace": "替换现有场景",
         "run": "具象化至本书",
         "running": "正在具象化…",
-        "unresolved": "{{count}} 个主题无法解析，已跳过。"
+        "unresolved": "{{count}} 个主题无法解析，已跳过。",
+        "unresolved_one": "{{count}} 个主题无法解析，已跳过。"
       },
       "placementDesc": "{{thread}} 线程，第 {{from}}-{{to}} 章",
       "readonly": "此叙事弧线为只读。将其添加到您的库中即可编辑时间线。",
@@ -1152,6 +1159,7 @@
       "youPay": "您的专属动机（Motif）不会自动翻译 —— 这将使用您的模型进行处理，费用由您承担。",
       "confirmWhat": "使用您的模型将此动机翻译为 {{lang}}。",
       "echoed": "{{count}} 个字段未被翻译 —— 您的模型可能无法很好地处理该语言。",
+      "echoed_one": "{{count}} 个字段未被翻译 —— 您的模型可能无法很好地处理该语言。",
       "again": "翻译另一种语言",
       "quota": "已达到消费限额。",
       "failed": "翻译失败。",
@@ -1166,7 +1174,8 @@
         "failed": "翻译失败。",
         "cancelled": "在此主题翻译前已取消 — 您未被扣费。"
       },
-      "skipped": "您选择的 {{count}} 个主题不属于您的翻译范围，因此未包含在内。"
+      "skipped": "您选择的 {{count}} 个主题不属于您的翻译范围，因此未包含在内。",
+      "skipped_one": "您选择的 {{count}} 个主题不属于您的翻译范围，因此未包含在内。"
     },
     "batch": {
       "open": "翻译…",
@@ -1175,6 +1184,7 @@
       "run": "翻译 {{count}} 个…",
       "overCap": "每次翻译任务最多处理 {{cap}} 个 motif — 请取消选择 {{over}} 个。",
       "confirmWhat": "使用您的模型将 {{count}} 个 motif 翻译为 {{lang}}。",
+      "confirmWhat_one": "使用您的模型将 {{count}} 个 motif 翻译为 {{lang}}。",
       "doneTitle": "已将 {{total}} 个中的 {{written}} 个翻译为 {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "主题模式"
     },
     "mine": {
-      "belowGate": "有 {{n}} 个候选对象低于质量门槛。",
+      "belowGate": "有 $t(common:plural.n_candidates, {'count': {{n}}})低于质量门槛。",
       "bookHint": "单本书籍很少会出现重复模式 —— 在语料库范围内搜索效果更佳。",
       "corpus": "我的全部语料库",
       "estimating": "正在估算…",
       "failed": "挖掘失败。",
       "minSupport": "最小支持度",
-      "minedN": "已挖掘 {{n}} 份草稿 — 请进行复核",
+      "minedN": "已挖掘 $t(common:plural.n_drafts, {'count': {{n}}}) — 请进行复核",
       "model": "挖掘模型",
       "noCorpus": "尚未分析语料库 — 请先提取书籍，然后再进行挖掘。",
       "noPatterns": "未发现循环模式。请尝试扩大语料库范围或降低最小支持度。",
@@ -1318,6 +1328,7 @@
       "colSpent": "已消耗",
       "colCreated": "创建时间",
       "scopeCount": "{{count}} 个章节",
+      "scopeCount_one": "{{count}} 个章节",
       "empty": "本书暂无自主创作运行记录。",
       "loading": "正在加载运行记录…",
       "error": "无法加载运行记录。"
@@ -1328,7 +1339,7 @@
       "planEmpty": "本书尚未有已批准的计划运行。",
       "planEmptyCta": "前往规划器创建 →",
       "chaptersLabel": "包含的章节 (书籍目录)",
-      "chaptersHint": "全书共 {{total}} 章 · 已选 {{selected}} 章",
+      "chaptersHint": "全书共 $t(common:plural.n_chapters, {'count': {{total}}}) · 已选 {{selected}} 章",
       "orderLabel": "运行顺序",
       "budgetLabel": "预算 (USD)",
       "levelLabel": "级别",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "先打开规划器以生成大纲 →",
       "materialize": "根据此大纲创建章节 →",
       "materializedOk": "已根据您的大纲生成 {{count}} 个章节。",
+      "materializedOk_one": "已根据您的大纲生成 {{count}} 个章节。",
       "materializing": "正在生成章节……",
       "modelEmpty": "请前往“设置 → 模型”添加聊天模型以进行草拟。",
       "modelLabel": "草拟模型"
@@ -1406,6 +1418,7 @@
         "severe": "严重"
       },
       "cascadeWarning": "{{count}} 个下游单元已草拟/接受 ({{chapters}}) — 这仅为提示；拒绝此单元并不会自动撤销它们。",
+      "cascadeWarning_one": "{{count}} 个下游单元已草拟/接受 ({{chapters}}) — 这仅为提示；拒绝此单元并不会自动撤销它们。",
       "accept": "接受",
       "reject": "拒绝",
       "alreadyReviewed": "已审核 — 当前状态为 {{status}}。",
@@ -1421,7 +1434,9 @@
       "reverting": "正在还原…",
       "partialTitle": "还原中途停止",
       "partialBody": "单元 {{index}} 还原失败 ({{error}})。在停止前已成功还原 {{count}} 个单元；运行状态保持开启（与之前状态一致），以便您重试。",
-      "successBody": "所有 {{count}} 个单元均已还原；运行已关闭。"
+      "partialBody_one": "单元 {{index}} 还原失败 ({{error}})。在停止前已成功还原 {{count}} 个单元；运行状态保持开启（与之前状态一致），以便您重试。",
+      "successBody": "所有 {{count}} 个单元均已还原；运行已关闭。",
+      "successBody_one": "所有 {{count}} 个单元均已还原；运行已关闭。"
     },
     "mission": {
       "empty": "从“运行”列表中打开一个运行，以查看其任务控制。",
@@ -1687,10 +1702,10 @@
     "branchToggle": "分支处正典状态",
     "canonState": "正典状态",
     "chapterN": "第 {{n}} 章",
-    "countGlossary": "· {{n}} 个实体",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "出现在 {{pct}}% 的章节中",
     "established": "截至目前已确立",
-    "events": "{{n}} 个时间线事件",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} 个已消失",
     "knowledgeUnavailable": "正典状态不可用 —— 知识服务未响应。",
     "loading": "正在读取正典……",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "语义级",
   "polishStats": "{{edits}} 次修改 · {{refuted}} 个因校验被舍弃",
   "polishUnplaced": "有 {{count}} 个发现无法在文中定位 —— 已在下方列出，未进行修复。",
+  "polishUnplaced_one": "有 {{count}} 个发现无法在文中定位 —— 已在下方列出，未进行修复。",
   "polishUnplacedNoQuote": "（无引用文本）",
   "qualityCriticNa": "评论功能不可用。",
   "qualityHasFix": "建议修复 ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "重新分析",
   "qualityRun": "分析质量",
   "qualityThreadsNa": "线索审计不可用。",
-  "qualityThreadsRaised": "本章提出了 {{n}} 个线索：",
+  "qualityThreadsRaised": "本章提出了 $t(common:plural.n_threads, {'count': {{n}}})：",
   "qualityThreadsResolved": "{{r}} 个已在此处得到回应",
   "qualityTitle": "质量报告",
   "resolveWorkFailed": "知识服务不可用 —— 无法完成背景知识设定。",
@@ -1852,7 +1868,7 @@
     "preview_hits": "待替换：{{n}} 处",
     "preview_clean": "没有需要修正的内容。",
     "apply_presets": "应用清理",
-    "applied": "已应用：{{n}} 处替换",
+    "applied": "已应用：$t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "没有需要修正的内容 — 文本已经很干净。",
     "backup_note": "应用前会创建还原点 — 在修订面板中点「撤销」即可还原文本。",
     "task_ph": "描述给 AI 的任务：例如删除重复词语、把术语 X 替换为 Y…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "部分报告，不代表整章评估。",
     "chapter": "已处理章节窗口：{{analyzed}} / {{total}}。",
-    "canon": "已选设定行：{{selected}} / {{total}}。",
+    "canon": "已选 $t(common:plural.n_lines, {'count': {{selected}}})：{{selected}} / {{total}}。",
     "complete": "完整：{{windows}} 个章节窗口；已处理全部 {{canon}} 条正典；综合成功。",
     "synthesisPending": "最终综合未完成。"
   },

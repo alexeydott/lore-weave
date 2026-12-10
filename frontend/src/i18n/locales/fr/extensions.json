@@ -81,6 +81,7 @@
       "lastScanned": "Dernière analyse",
       "credentialStored": "identifiant stocké",
       "healthOk": "ok · {{count}} outils · {{latency}}ms",
+      "healthOk_one": "ok · {{count}} outil · {{latency}}ms",
       "healthError": "erreur : {{error}}",
       "unreachable": "inaccessible",
       "scanning": "Analyse en cours…",
@@ -92,6 +93,7 @@
       "label": "Analyse de la chaîne d'approvisionnement :",
       "clean": "propre",
       "findings": "{{count}} résultat(s)",
+      "findings_one": "{{count}} résultat",
       "tools": "Outils ({{count}})",
       "flagged": "signalé"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} workflows",
+    "total_one": "{{count}} workflow",
     "empty": "Aucun workflow pour le moment. Approuvez une proposition de workflow pour en ajouter un.",
     "enabled": "Activé",
     "disabled": "Désactivé",

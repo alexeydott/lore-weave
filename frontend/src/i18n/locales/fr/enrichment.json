@@ -173,6 +173,7 @@
     "h0_note": "Ceci est une variante enrichie (origin=enrichment, confidence<1.0). Elle ne devient canonique que lorsque vous la promouvez.",
     "h0_banner": "Ceci est une variante enrichie — pas le canon original. Elle ne devient canonique que lorsque vous la promouvez.",
     "dimensions": "{{count}} dimensions",
+    "dimensions_one": "{{count}} dimension",
     "show_more": "+ afficher {{count}} de plus",
     "show_less": "Afficher moins",
     "content": "Lore généré",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "conf {{value}}",
-    "summary": "{{dims}} dimensions · ancré sur {{sources}} sources",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · ancré sur $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} avertissement(s)",
+    "advisory_one": "⚠ {{count}} avertissement",
     "auto_rejected": "Auto-rejeté"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Sélectionnez les modèles de génération + d'embedding ci-dessous pour enrichir.",
     "enriching": "Mise en file d'attente…",
     "enqueued": "{{count}} lacune(s) mise(s) en file d'attente pour enrichissement",
+    "enqueued_one": "{{count}} lacune mise en file d'attente pour enrichissement",
     "col": {
       "entity": "Entité",
       "kind": "Type",
@@ -298,8 +301,10 @@
     "ingest": "Ingérer le texte",
     "ingesting": "Ingestion en cours…",
     "ingested": "Ingéré — {{count}} segment(s) embeddée(s)",
+    "ingested_one": "Ingéré — {{count}} segment embeddé",
     "ingest_placeholder": "Collez le texte d'une source du domaine public / sous licence pour segmentation + embedding…",
     "chunks": "{{count}} segments",
+    "chunks_one": "{{count}} segment",
     "embedded": "embeddée ✓",
     "partial": "{{done}}/{{total}} embeddée(s)",
     "none": "Aucune source enregistrée pour le moment.",
@@ -307,14 +312,16 @@
     "recook_refused": "recook refusé (refus par défaut)",
     "default_deny": "Refus par défaut : seules les sources du domaine public / sous licence peuvent être recuites. Vous êtes responsable de la licence des sources que vous enregistrez.",
     "registered": "Source enregistrée",
-    "grounded": "Ancrée — {{count}} chapitre(s) embeddée(s)"
+    "grounded": "Ancrée — {{count}} chapitre(s) embeddée(s)",
+    "grounded_one": "Ancrée — {{count}} chapitre embeddé"
   },
   "ground": {
     "title": "Ancrage à partir des chapitres",
     "subtitle": "Choisissez des chapitres spécifiques pour les utiliser comme corpus d'ancrage — prose brute au-delà de ce que le RAG de connaissances + le canon du glossaire couvrent. Le texte est le vôtre.",
     "no_chapters": "Ce livre n'a pas encore de chapitres.",
-    "showing": "Affichage des {{shown}} premiers sur {{total}} chapitres — le chemin d'ancrage principal (RAG de connaissances) couvre déjà tous les chapitres ; ceci est pour une sélection supplémentaire délibérée.",
+    "showing": "Affichage des {{shown}} premiers sur $t(common:plural.of_chapters, {'count': {{total}}}) — le chemin d'ancrage principal (RAG de connaissances) couvre déjà tous les chapitres ; ceci est pour une sélection supplémentaire délibérée.",
     "ingest": "Ancrer {{count}} chapitre(s)",
+    "ingest_one": "Ancrer {{count}} chapitre",
     "ingesting": "Embedding en cours…"
   },
   "jobs": {

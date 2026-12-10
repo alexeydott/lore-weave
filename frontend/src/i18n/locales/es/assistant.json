@@ -55,6 +55,7 @@
     "distilling": "Convirtiendo la conversación de hoy en una entrada de diario...",
     "genericError": "Algo ha fallado.",
     "words": "{{count}} palabras",
+    "words_one": "{{count}} palabra",
     "kept": "conservadas",
     "keep": "Guardar la entrada de hoy",
     "keptButton": "Guardado ✓",

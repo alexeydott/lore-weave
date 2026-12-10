@@ -41,6 +41,7 @@
     "credits": "ক্রেডিট: {{value}}",
     "avg_per_day": "গড়ে {{n}}/দিন",
     "errors": "{{count}}টি এরর",
+    "errors_one": "{{count}}টি এরর",
     "vs_prev_period": "পূর্ববর্তী সময়ের তুলনায়",
     "no_prev_data": "— কোনো পূর্বের তথ্য নেই"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "প্রোভাইডার অনুযায়ী টোকেন",
     "tokens_by_purpose": "উদ্দেশ্য অনুযায়ী টোকেন",
     "no_data": "কোনো তথ্য নেই",
-    "calls": "{{count}}টি কল"
+    "calls": "{{count}}টি কল",
+    "calls_one": "{{count}}টি কল"
   },
   "chart": {
     "title": "দৈনিক টোকেন ব্যবহার",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "রিকুয়েস্ট লগ",
     "requests_count": "{{count}}টি রিকুয়েস্ট",
+    "requests_count_one": "{{count}}টি রিকুয়েস্ট",
     "show": "দেখুন",
     "search_placeholder": "বর্তমান পেজ ফিল্টার করুন...",
     "search_aria": "বর্তমান পেজের ব্যবহারের লগ খুঁজুন",

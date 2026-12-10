@@ -277,6 +277,7 @@
       "model_delete_failed": "Không thể xóa mô hình"
     },
     "delete_blocked": "Không thể xóa mô hình này: đang có {{count}} công việc đang chạy. Hãy dừng chúng trước.",
+    "delete_blocked_one": "Không thể xóa mô hình này: đang có {{count}} công việc đang chạy. Hãy dừng chúng trước.",
     "delete_refs_none": "không có tham chiếu nào",
     "delete_confirm": "Xóa mô hình «{{name}}»?\n\nCác tham chiếu sau sẽ bị xóa: {{refs}}.",
     "return_to_form": "Quay lại vị trí cũ"
@@ -471,6 +472,7 @@
       "title": "Thêm mô hình",
       "subtitle": "Chọn từ các mô hình có sẵn của {{provider}}",
       "count_models": "{{count}} mô hình",
+      "count_models_one": "{{count}} mô hình",
       "refresh": "Làm mới",
       "model": "Mô hình",
       "search_ph": "Tìm mô hình...",
@@ -534,7 +536,9 @@
       "delete_impact": "Các tham chiếu sau sẽ bị xóa: {{refs}}. Nhấn Xóa một lần nữa để xác nhận.",
       "delete_impact_none": "không có",
       "delete_blocked_count": "Việc xóa đang bị chặn: {{count}} công việc đang chạy. Hãy dừng chúng trước.",
-      "verify_ok_rerank": "Đã xếp hạng {{count}} tài liệu · cao nhất {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "Việc xóa đang bị chặn: {{count}} công việc đang chạy. Hãy dừng chúng trước.",
+      "verify_ok_rerank": "Đã xếp hạng {{count}} tài liệu · cao nhất {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "Đã xếp hạng {{count}} tài liệu · cao nhất {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Không thể lấy danh sách mô hình: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Mô hình chưng cất mặc định",
     "distillHint": "Biến các đoạn chat \"kết thúc ngày của tôi\" thành nhật ký hàng ngày. Tùy chọn — không đặt thì dùng mô hình chat mặc định của bạn. Chọn mô hình KHÔNG suy luận: mô hình suy luận chỉ phát ra suy luận và chưng cất ra nhật ký trống.",
-    "propagated": "Đã chuyển {{n}} đoạn chat hiện có sang mặc định mới",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) đã được chuyển sang mặc định mới",
     "propagate_failed": "Các đoạn chat hiện có KHÔNG được chuyển sang mặc định mới — hãy ghim lại thủ công."
   },
   "external_services": {
     "delete_blocked": "Không thể xóa dịch vụ này: mô hình của nó đang được sử dụng bởi {{count}} công việc đang chạy. Hãy dừng chúng trước.",
+    "delete_blocked_one": "Không thể xóa dịch vụ này: mô hình của nó đang được sử dụng bởi {{count}} công việc đang chạy. Hãy dừng chúng trước.",
     "delete_refs_none": "không có tham chiếu nào",
     "delete_confirm": "Xóa dịch vụ «{{name}}»?\n\nCác tham chiếu mô hình sau sẽ bị xóa: {{refs}}."
   }

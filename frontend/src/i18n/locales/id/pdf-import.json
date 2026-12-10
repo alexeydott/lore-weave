@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Halaman per bagian",
     "pagesPerChunkHint": "Setiap grup dengan jumlah halaman ini akan menjadi satu bab — tidak ada deteksi judul «Bab N» yang digunakan untuk impor PDF, jadi ini tetap berfungsi bahkan untuk buku referensi/teknis tanpa penanda bab.",
-    "willCreate_one": "Ini akan membuat {{count}} bab dari {{pages}} halaman.",
-    "willCreate_other": "Ini akan membuat {{count}} bab dari {{pages}} halaman.",
+    "willCreate_one": "Ini akan membuat {{count}} bab dari $t(common:plural.n_pages, {'count': {{pages}}}).",
+    "willCreate_other": "Ini akan membuat {{count}} bab dari $t(common:plural.n_pages, {'count': {{pages}}}).",
     "highChapterWarning": "Jumlah bab terlalu banyak — pertimbangkan nilai «halaman per bagian» yang lebih besar jika ini tidak disengaja. Impor akan tetap berjalan.",
     "captionImages": "Berikan keterangan gambar dengan AI",
     "captionImagesHint": "Mengekstrak grafik/gambar dan memberikan keterangan melalui model vision agar ekstraksi glosarium/KG dapat melihat konten grafik. Menggunakan kredit LLM per gambar.",

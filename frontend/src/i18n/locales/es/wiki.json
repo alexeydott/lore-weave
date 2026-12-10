@@ -102,7 +102,7 @@
       "perArticle": "Coste estimado: ~{{perArticle}} por artículo"
     },
     "started": "Generación iniciada",
-    "startedTruncated": "Generando {{selected}} de {{total}} entidades; el resto se omitió por el límite. Aumenta el límite para incluirlas.",
+    "startedTruncated": "Generando {{selected}} de $t(common:plural.of_entities, {'count': {{total}}}); el resto se omitió por el límite. Aumenta el límite para incluirlas.",
     "noEntities": "No hay entidades coincidentes para generar",
     "alreadyRunning": "Ya hay un proceso de generación en curso para este libro",
     "notIndexed": "Construye primero el grafo de conocimiento para este libro",

@@ -13,8 +13,11 @@
     "move_to_trash": "Çöp Kutusuna Taşı",
     "meta": {
       "chapters": "{{count}} bölüm",
+      "chapters_one": "{{count}} bölüm",
       "translations": "{{count}} çeviri",
-      "evidences": "{{count}} kanıt"
+      "translations_one": "{{count}} çeviri",
+      "evidences": "{{count}} kanıt",
+      "evidences_one": "{{count}} kanıt"
     },
     "scope_label": {
       "placeholder": "Belirsizliği giderin (örn. dünya/alem)...",

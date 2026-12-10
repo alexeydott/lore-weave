@@ -46,13 +46,18 @@
   },
   "cancel": "Batal",
   "filedAsDrafts": "{{count}} entri disimpan sebagai draf untuk ditinjau.",
+  "filedAsDrafts_one": "{{count}} entri disimpan sebagai draf untuk ditinjau.",
   "skippedCount": "{{count}} dilewati.",
   "findingRelationships": "Mencari relasi…",
   "findRelationships": "Temukan relasinya",
   "notSearchable": "⚠ {{count}} entri disimpan tapi TIDAK dapat dicari — penulis tidak bisa melihat bagian dunia ini saat menulis.",
+  "notSearchable_one": "⚠ {{count}} entri disimpan tapi TIDAK dapat dicari — penulis tidak bisa melihat bagian dunia ini saat menulis.",
   "unresolvedCount": "{{count}} relasi menunjuk ke sesuatu yang belum ada di dunia Anda",
+  "unresolvedCount_one": "{{count}} relasi menunjuk ke sesuatu yang belum ada di dunia Anda",
   "saveRelationships": "Simpan {{count}} relasi",
+  "saveRelationships_one": "Simpan {{count}} relasi",
   "done": "Selesai — dunia Anda siap. {{count}} relasi disimpan.",
+  "done_one": "Selesai — dunia Anda siap. {{count}} relasi disimpan.",
   "conflicts": {
     "includeAria": "Sertakan {{key}}"
   }

@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "지식 그래프",
-    "counts": "{{nodes}} 노드 · {{edges}} 관계",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "상위 {{n}}개 표시 — 노드를 확장하여 더 보기",
     "expanding": "확장 중...",
     "hint": "스크롤하여 확대/축소 · 빈 공간을 드래그하여 이동 · 노드를 클릭하여 상세 정보 보기 · ⊞를 눌러 확장",
@@ -24,7 +24,7 @@
     "loadFailed": "그래프 로드 실패: {{error}}",
     "empty": "지식 그래프가 없습니다 — 프로젝트를 구축하여 네트워크를 탐색하세요.",
     "emptyLens": "일치하는 관계가 없습니다. 다른 보기 모드나 이전 장을 시도하거나, 필터를 해제해 보세요.",
-    "truncatedLens": "이 필터의 관계 중 처음 {{n}}개만 표시 중",
+    "truncatedLens": "이 필터에서 처음 $t(common:plural.n_relations, {'count': {{n}}})만 표시 중",
     "hintLens": "스크롤하여 확대/축소 · 드래그하여 이동 · 노드를 클릭하여 상세 정보 확인",
     "lens": {
       "view": "보기",
@@ -83,7 +83,8 @@
       "book": "도서",
       "world": "월드",
       "none": "—",
-      "triageNudge": "{{count}}개의 추출된 요소에 분류 작업이 필요합니다"
+      "triageNudge": "{{count}}개의 추출된 요소에 분류 작업이 필요합니다",
+      "triageNudge_one": "{{count}}개의 추출된 요소에 분류 작업이 필요합니다"
     },
     "placeholder": {
       "proposals": "검토 대기 중인 제안이 여기에 표시됩니다 (C11).",
@@ -100,6 +101,7 @@
       "top": "최대 공백",
       "topLabel": "최대 공백",
       "topMentions": "{{count}}회 언급",
+      "topMentions_one": "{{count}}회 언급",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "이 임계값을 넘는 공백이 없습니다. 더 많은 항목을 보려면 최소 언급 횟수를 낮추거나, 용어집이 이미 잘 구성되어 있습니다.",
     "error": "공백 보고서를 불러올 수 없습니다. 다시 시도하세요.",
     "mentions": "{{count}}회 언급",
+    "mentions_one": "{{count}}회 언급",
     "mentionsTitle": "도서 전체 언급 횟수",
     "itemFailed": "실패",
     "bulkPromote": {
+      "cta_zero": "용어집으로 승인",
       "cta_one": "{{count}}개를 용어집으로 승인",
       "cta_other": "{{count}}개를 용어집으로 승인",
-      "cta_zero": "용어집으로 승인",
       "progress": "{{done}} / {{total}} 승인됨",
       "failedCount": "({{count}}개 실패)",
       "allOk": "{{count}}개를 용어집 초안으로 승인했습니다.",
       "allFailed": "모든 {{count}}개 승인에 실패했습니다. 다시 시도하세요.",
+      "allFailed_one": "모든 {{count}}개 승인에 실패했습니다. 다시 시도하세요.",
       "partial": "{{ok}}개 승인됨; {{failed}}개 실패."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "이 프로젝트는 아직 의미론적 검색을 위한 인덱싱이 완료되지 않았습니다.",
     "notIndexedHint": "Drawer 검색을 활성화하려면 임베딩 모델을 사용하여 추출을 실행하세요.",
     "refreshing": "새로고침 중…",
-    "embedCost": "쿼리 임베딩: {{tokens}} 토큰 · ${{cost}}",
+    "embedCost": "쿼리 임베딩: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "재시도",
     "fixConfig": "설정에서 프로젝트의 임베딩 모델 구성을 확인하세요.",
     "unknownError": "알 수 없는 오류가 발생했습니다. 다시 시도해 주세요.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{total}}개 중 {{count}}개의 결과가 사용자의 언어({{lang}})로 되어 있습니다. 나머지는 소스 언어로 표시됩니다.",
+      "partial_one": "{{total}}개 중 {{count}}개의 결과가 사용자의 언어({{lang}})로 되어 있습니다. 나머지는 소스 언어로 표시됩니다.",
       "none": "사용자의 언어({{lang}})로 된 결과가 없습니다. 소스 언어 결과를 표시합니다."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "완료 시간",
       "errorTitle": "오류",
       "eta": "~{{duration}} 남음",
-      "itemsProgress": "{{total}}개 중 {{processed}}개 처리됨",
+      "itemsProgress": "$t(common:plural.of_items, {'count': {{total}}}) 중 {{processed}}개 처리됨",
       "actionFailed": "{{label}} 실패: {{error}}",
       "actions": {
         "pause": "일시 중지",
@@ -829,12 +834,12 @@
           "body": "이 범위에 대한 예상 비용을 계산 중..."
         },
         "ready_to_build": {
-          "hint": "예상 비용: ${{low}} – ${{high}} · {{chapters}}개 챕터, {{turns}}개 대화 턴, {{tokens}}개 토큰",
+          "hint": "예상 비용: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "예상 소요 시간: ~{{n}}초",
           "durationMin": "예상 소요 시간: ~{{n}}분"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} 항목 (챕터 + 채팅 + 용어집)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (장 + 채팅 + 용어집)",
           "elapsed": "경과 시간: {{elapsed}}",
           "spent": "사용 금액: ${{spent}}",
           "spentOfBudget": "사용 금액: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "재시도 가능한 오류: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} 엔티티 · {{facts}} 사실 · {{events}} 이벤트 · {{passages}} 구절",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "마지막 추출: {{date}}"
         },
         "stale": {
-          "body": "마지막 추출 이후 {{count}}개의 새 챕터가 추가되었습니다. 지금 추출하거나 무시하세요."
+          "body": "마지막 추출 이후 {{count}}개의 새 챕터가 추가되었습니다. 지금 추출하거나 무시하세요.",
+          "body_one": "마지막 추출 이후 {{count}}개의 새 챕터가 추가되었습니다. 지금 추출하거나 무시하세요."
         },
         "failed": {
           "body": "추출 실패: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "견적 계산 중…",
         "failed": "견적 실패: {{error}}",
         "cost": "예상 비용: ${{low}} – ${{high}}",
-        "items": "{{chapters}} 챕터 · {{turns}} 채팅 턴 · 약 {{tokens}} 토큰",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · 약 $t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "예상 소요 시간: 약 {{seconds}}초",
-        "pinned": "고정된 컨텍스트: +{{tokens}} 토큰 (모든 창에서 {{count}}개 고정됨)"
+        "pinned": "고정된 컨텍스트: +$t(common:plural.n_tokens, {'count': {{tokens}}}) (모든 창에서 {{count}}개 고정됨)"
       },
       "cancel": "취소",
       "confirm": "그래프 빌드",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "용어집 엔티티를 고정하여 모든 추출 창에 강제로 주입합니다. 이를 통해 언급되지 않는 챕터에서도 중요도가 낮은 엔티티가 연결 상태를 유지할 수 있습니다.",
         "autopin": "고정할 가치가 있는 희소하지만 광범위한 영향력을 가진 엔티티가 {{count}}개 있습니다.",
+        "autopin_one": "고정할 가치가 있는 희소하지만 광범위한 영향력을 가진 엔티티가 {{count}}개 있습니다.",
         "autopinApply": "{{count}}개 제안 고정",
+        "autopinApply_one": "{{count}}개 제안 고정",
         "loading": "엔티티 통계 로딩 중…",
         "unavailable": "엔티티 통계를 사용할 수 없습니다. 아래에서 수동으로 고정할 수 있습니다.",
         "searchPlaceholder": "이름으로 검색…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "고정된 항목이 없습니다.",
         "pin": "고정",
         "unpin": "고정 해제",
-        "budget": "윈도우당 +{{tokens}} 토큰 (고정 항목 {{count}}개 × 약 50개).",
+        "budget": "윈도우당 +$t(common:plural.n_tokens, {'count': {{tokens}}}) (고정 항목 {{count}}개 × 약 50개).",
         "noBook": "고정하려면 연결된 도서가 필요합니다. 먼저 이 프로젝트에 도서를 첨부하세요."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "시작 시간",
       "scopeLabel": "범위",
       "progressLabel": "진행률",
-      "progressValue": "{{processed}} / {{total}} 항목",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "소모 비용",
       "errorLabel": "오류",
       "copy": "복사",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "마지막 기회입니다 — 정말 재빌드하시겠습니까?",
         "description": "지금 '재빌드'를 클릭하면 삭제 및 재빌드 작업이 시작됩니다. 새 작업이 실행되면 되돌릴 수 없습니다.",
-        "descriptionCount": "이 작업은 {{entities}}개의 엔티티, {{events}}개의 이벤트, {{facts}}개의 사실을 영구적으로 삭제한 후 처음부터 다시 구축합니다. 이 작업은 되돌릴 수 없습니다.",
+        "descriptionCount": "이 작업은 $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}), $t(common:plural.n_facts, {'count': {{facts}}})을 영구적으로 삭제한 후 처음부터 다시 구축합니다. 이 작업은 되돌릴 수 없습니다.",
         "typePrompt": "확인을 위해 프로젝트 이름을 입력하세요"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "저장 실패",
     "version": "v{{version}}",
     "conflict": "다른 기기에서 이 바이오를 업데이트했습니다. 최신 내용을 검토하고 다시 저장하세요.",
-    "tokenEstimate": "~{{tokens}} 토큰",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "초기화",
     "resetting": "초기화 중…",
     "resetConfirm": "바이오 삭제",
@@ -1175,6 +1183,7 @@
       "project": "프로젝트",
       "degraded": "저하됨",
       "multi": "{{count}}개의 지식 그래프",
+      "multi_one": "{{count}}개의 지식 그래프",
       "assistant_default": "업무 어시스턴트"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "이 세션에는 연결된 프로젝트가 없습니다. AI는 사용자의 글로벌 프로필만 참조합니다. 프로젝트의 고유 메모리를 사용하려면 세션 설정에서 프로젝트를 연결하세요.",
       "degradedBody": "지난 턴에서 지식 서비스에 연결할 수 없었습니다. AI가 최근 메시지만을 참조했습니다. 프로젝트 메모리가 일시적으로 프롬프트에 포함되지 않았습니다. 서비스가 복구되면 다음 턴에 자동으로 복구됩니다.",
       "manage": "지식 관리",
-      "multiBody": "이 채팅은 한 번에 {{count}}개의 지식 그래프를 기반으로 합니다. 모든 사실에는 출처 태그가 붙습니다."
+      "multiBody": "이 채팅은 한 번에 {{count}}개의 지식 그래프를 기반으로 합니다. 모든 사실에는 출처 태그가 붙습니다.",
+      "multiBody_one": "이 채팅은 한 번에 {{count}}개의 지식 그래프를 기반으로 합니다. 모든 사실에는 출처 태그가 붙습니다."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "수렴",
       "divergent": "발산"
     },
-    "totalRuns": "총 {{count}}회 실행"
+    "totalRuns": "총 {{count}}회 실행",
+    "totalRuns_one": "총 {{count}}회 실행"
   },
   "triage": {
     "loading": "트라이아지 대기열 로딩 중…",
     "loadFailed": "트라이아지 대기열을 불러올 수 없습니다: {{error}}",
     "empty": "검토할 항목 없음 — 추출된 모든 요소가 스키마와 일치합니다.",
     "resolved": "{{count}}개의 항목 해결됨",
+    "resolved_one": "{{count}}개의 항목 해결됨",
     "resolveFailed": "해결 실패: {{error}}",
     "handoffToGlossary": "코덱스에서 작업을 완료하기 위해 용어집을 여는 중…",
     "itemType": {

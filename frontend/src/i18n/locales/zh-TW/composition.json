@@ -162,8 +162,8 @@
     "promote": "提升",
     "promoting": "提升中…",
     "promoted": "已提升為假設異本。",
-    "promotedPartial": "已提升，但有 {{n}} 個版本無法加入。",
-    "promotedProsePartial": "已提升，但有 {{n}} 個版本的內文無法儲存——請重新提升以重試。",
+    "promotedPartial": "已提升，但有 $t(common:plural.n_takes, {'count': {{n}}}) 無法加入。",
+    "promotedProsePartial": "已提升，但有 $t(common:plural.n_takes, {'count': {{n}}}) 的內文無法儲存——請重新提升以重試。",
     "promoteHint": "請先生成至少一個版本才能提升",
     "vsCanon": {
       "absoluteHint": "取得分數（無須與正史基準進行比較）",
@@ -215,7 +215,7 @@
     "focus": "焦點",
     "expand": "展開",
     "collapse": "收合",
-    "truncated": "顯示前 {{n}} 個節點",
+    "truncated": "顯示前 $t(common:plural.n_nodes, {'count': {{n}}})",
     "loading": "載入關係圖中…",
     "noProject": "尚無知識圖譜 — 擷取本書以建立關係圖。",
     "noRelations": "此實體尚無任何關係。"
@@ -397,6 +397,7 @@
     "noGoal": "未設定目標",
     "streak": "連續天數",
     "streakDays": "連續 {{count}} 天",
+    "streakDays_one": "連續 {{count}} 天",
     "bookTotal": "書籍總計",
     "dailyGoal": "每日目標",
     "sparkTitle": "每日字數",
@@ -553,8 +554,10 @@
     "commit": "提交規劃",
     "committing": "提交中…",
     "scene_count": "{{count}} 個場景",
+    "scene_count_one": "{{count}} 個場景",
     "replace_title": "取代現有場景？",
     "replace_prompt": "{{count}} 個章節已有場景。要用此規劃取代嗎？",
+    "replace_prompt_one": "{{count}} 個章節已有場景。要用此規劃取代嗎？",
     "replace_confirm": "取代",
     "cancel": "取消",
     "err_no_chapters": "本書尚無章節——請先建立章節再規劃。",
@@ -682,7 +685,7 @@
       "au": "平行世界（AU）"
     },
     "chipPov": "視角 · {{id}}",
-    "chipOverrides": "{{n}} 項覆寫",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "分歧規格",
     "specBranch": "分支",
     "specBranchStart": "從開頭",
@@ -916,6 +919,7 @@
         "loadError": "無法載入模板。",
         "retry": "重試",
         "chapters": "{{count}} 個章節",
+        "chapters_one": "{{count}} 個章節",
         "chipSystem": "系統",
         "chipMine": "我的",
         "chipPublic": "公開",
@@ -935,7 +939,7 @@
         "driftGone": "來源模板已失效。",
         "driftLoading": "正在載入漂移…",
         "driftClean": "無偏差 — 實際弧線與模板相符。",
-        "driftSummary": "{{gaps}} 覆蓋缺口 · {{violations}} 順序問題 · {{folded}} 折疊位置",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "結構吻合，但節奏出現偏差（最大值 {{drift}}）。",
         "driftThreads": "線索覆蓋率",
         "driftNoThreads": "模板中沒有可比較的線索。",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "將章節分組為劇情弧",
-        "confirm": "自動將本書章節分組為劇情弧（每組約 {{n}} 章）。可安全重複執行 — 現有劇情弧將被重複使用。",
+        "confirm": "自動將本書章節分組為劇情弧（每組約 $t(common:plural.n_chapters, {'count': {{n}}})）。可安全重複執行 — 現有劇情弧將被重複使用。",
         "running": "分組中…",
         "run": "分組為劇情弧",
         "cancel": "取消",
         "error": "無法將章節分組為故事弧。",
-        "done": "已將 {{chapters}} 個章節分組為 {{arcs}} 個故事弧。",
+        "done": "已將 $t(common:plural.n_chapters, {'count': {{chapters}}}) 分組為 $t(common:plural.n_arcs, {'count': {{arcs}}})。",
         "none": "目前尚無章節可進行故事弧分組。"
       },
       "apply": {
         "dropMerge": "比例調整",
         "error": "無法建立套用預覽。",
         "previewOnly": "僅供預覽 — 請在書籍中開啟此弧線以進行套用。",
-        "rescaled": "章節已重新縮放 {{from}} → {{to}}",
+        "rescaled": "章節已重新縮放 {{from}} → $t(common:plural.n_chapters, {'count': {{to}}})",
         "roster": "綁定角色名單（針對整個弧線執行一次）",
         "run": "預覽計畫",
         "running": "預覽中…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "所有弧線模板",
       "chapterCount": "{{count}} 章",
+      "chapterCount_one": "{{count}} 章",
       "empty": "此弧線尚未包含任何線索或佈局。",
       "grabbed": "已抓取 {{name}}。方向鍵移動，Shift+方向鍵調整大小，Enter 放置，Esc 釋放。",
       "loadError": "無法載入此弧線時間軸。",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "將此弧線套用到目前書籍 — 將建立章節的場景大綱與主題綁定。",
         "conflict": "部分章節已有既定計畫。是否要用此弧線替換其場景？",
-        "done": "已在 {{chapters}} 個章節中套用了 {{scenes}} 個場景。",
+        "done": "已在 $t(common:plural.in_chapters, {'count': {{chapters}}}) 中套用了 $t(common:plural.n_scenes, {'count': {{scenes}}})。",
         "error": "無法實體化此敘事弧線。",
         "folded": "由於章節數量重新縮放，已摺疊 {{count}} 個主題。",
+        "folded_one": "由於章節數量重新縮放，已摺疊 {{count}} 個主題。",
         "replace": "替換現有場景",
         "run": "實體化至本書",
         "running": "實體化中…",
-        "unresolved": "有 {{count}} 個主題無法解析，已跳過。"
+        "unresolved": "有 {{count}} 個主題無法解析，已跳過。",
+        "unresolved_one": "有 {{count}} 個主題無法解析，已跳過。"
       },
       "placementDesc": "{{thread}} 線，第 {{from}}-{{to}} 章",
       "readonly": "此敘事弧線為唯讀狀態。請將其加入您的書庫以編輯時間軸。",
@@ -1152,6 +1159,7 @@
       "youPay": "您的專屬主題不會自動翻譯 — 這將使用您的模型進行，費用由您負擔。",
       "confirmWhat": "使用您的模型將此主題翻譯為 {{lang}}。",
       "echoed": "{{count}} 個欄位未被翻譯 — 您的模型可能無法良好處理此語言。",
+      "echoed_one": "{{count}} 個欄位未被翻譯 — 您的模型可能無法良好處理此語言。",
       "again": "翻譯另一種語言",
       "quota": "已達到消費限額。",
       "failed": "翻譯失敗。",
@@ -1166,7 +1174,8 @@
         "failed": "翻譯失敗。",
         "cancelled": "在此主題翻譯前已取消 — 您未被收取任何費用。"
       },
-      "skipped": "您選擇的 {{count}} 個主題不屬於您的翻譯範圍，因此未包含在內。"
+      "skipped": "您選擇的 {{count}} 個主題不屬於您的翻譯範圍，因此未包含在內。",
+      "skipped_one": "您選擇的 {{count}} 個主題不屬於您的翻譯範圍，因此未包含在內。"
     },
     "batch": {
       "open": "翻譯…",
@@ -1175,6 +1184,7 @@
       "run": "翻譯 {{count}} 個…",
       "overCap": "每次翻譯任務最多可處理 {{cap}} 個主題 — 請取消選取 {{over}} 個。",
       "confirmWhat": "使用您的模型將 {{count}} 個主題翻譯為 {{lang}}。",
+      "confirmWhat_one": "使用您的模型將 {{count}} 個主題翻譯為 {{lang}}。",
       "doneTitle": "已將 {{total}} 個主題中的 {{written}} 個翻譯為 {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "主題元素"
     },
     "mine": {
-      "belowGate": "有 {{n}} 個候選者低於品質門檻。",
+      "belowGate": "有 $t(common:plural.n_candidates, {'count': {{n}}}) 低於品質門檻。",
       "bookHint": "單本書籍很少會重複相同的模式 —— 擴大語料庫範圍能發現更多內容。",
       "corpus": "我的完整語料庫",
       "estimating": "估算中…",
       "failed": "挖掘失敗。",
       "minSupport": "最小支持度",
-      "minedN": "已挖掘 {{n}} 份草稿 — 前往審閱",
+      "minedN": "已挖掘 $t(common:plural.n_drafts, {'count': {{n}}}) — 前往審閱",
       "model": "挖掘模型",
       "noCorpus": "尚未分析任何語料庫 — 請先提取書籍，再進行挖掘。",
       "noPatterns": "未發現重複模式。請嘗試擴大語料庫範圍或降低最小支持度。",
@@ -1318,6 +1328,7 @@
       "colSpent": "花費",
       "colCreated": "建立時間",
       "scopeCount": "{{count}} 個章節",
+      "scopeCount_one": "{{count}} 個章節",
       "empty": "此書籍尚無自動撰寫運行。",
       "loading": "載入運行中…",
       "error": "無法載入運行。"
@@ -1328,7 +1339,7 @@
       "planEmpty": "此書籍尚無已核准的規劃運行。",
       "planEmptyCta": "開啟規劃工具以建立 →",
       "chaptersLabel": "要包含的章節（書籍目錄）",
-      "chaptersHint": "書中共 {{total}} 章 · 已選 {{selected}} 章",
+      "chaptersHint": "書中共 $t(common:plural.n_chapters, {'count': {{total}}}) · 已選 {{selected}} 章",
       "orderLabel": "運行順序",
       "budgetLabel": "預算（美元）",
       "levelLabel": "等級",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "先開啟大綱規劃器來編排大綱 →",
       "materialize": "根據此大綱建立章節 →",
       "materializedOk": "已根據您的計畫生成 {{count}} 個章節。",
+      "materializedOk_one": "已根據您的計畫生成 {{count}} 個章節。",
       "materializing": "正在生成章節…",
       "modelEmpty": "請至「設定」→「模型」新增對話模型以進行草擬。",
       "modelLabel": "草擬模型"
@@ -1406,6 +1418,7 @@
         "severe": "嚴重"
       },
       "cascadeWarning": "{{count}} 個下游單元已草擬/接受（{{chapters}}）— 此為僅供參考的提示；拒絕此單元並不會自動還原它們。",
+      "cascadeWarning_one": "{{count}} 個下游單元已草擬/接受（{{chapters}}）— 此為僅供參考的提示；拒絕此單元並不會自動還原它們。",
       "accept": "接受",
       "reject": "拒絕",
       "alreadyReviewed": "已審閱 — 目前狀態為 {{status}}。",
@@ -1421,7 +1434,9 @@
       "reverting": "還原中…",
       "partialTitle": "還原中途停止",
       "partialBody": "單元 {{index}} 還原失敗（{{error}}）。停止前已成功還原 {{count}} 個單元；運行維持開啟狀態（與先前相同）以便你重試。",
-      "successBody": "已還原全部 {{count}} 個單元；運行現已關閉。"
+      "partialBody_one": "單元 {{index}} 還原失敗（{{error}}）。停止前已成功還原 {{count}} 個單元；運行維持開啟狀態（與先前相同）以便你重試。",
+      "successBody": "已還原全部 {{count}} 個單元；運行現已關閉。",
+      "successBody_one": "已還原全部 {{count}} 個單元；運行現已關閉。"
     },
     "mission": {
       "empty": "從運行清單開啟一個運行以檢視其任務控制台。",
@@ -1687,10 +1702,10 @@
     "branchToggle": "分支處的正典狀態",
     "canonState": "正典狀態",
     "chapterN": "第 {{n}} 章",
-    "countGlossary": "· {{n}} 個實體",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "出現於 {{pct}}% 的章節中",
     "established": "截至目前已確立的事實",
-    "events": "{{n}} 個時間線事件",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} 個已消失",
     "knowledgeUnavailable": "無法取得正典狀態 — 知識服務未回應。",
     "loading": "正在讀取正典…",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "語義",
   "polishStats": "{{edits}} 次編輯 · {{refuted}} 個因驗證而被捨棄",
   "polishUnplaced": "有 {{count}} 個發現無法在此文本中定位 — 顯示於下方，未進行修正。",
+  "polishUnplaced_one": "有 {{count}} 個發現無法在此文本中定位 — 顯示於下方，未進行修正。",
   "polishUnplacedNoQuote": "（無引用文本）",
   "qualityCriticNa": "評論功能暫不可用。",
   "qualityHasFix": "建議修正 ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "重新分析",
   "qualityRun": "分析品質",
   "qualityThreadsNa": "無法進行伏筆審核。",
-  "qualityThreadsRaised": "本章提出了 {{n}} 個伏筆：",
+  "qualityThreadsRaised": "本章提出了 $t(common:plural.n_threads, {'count': {{n}}})：",
   "qualityThreadsResolved": "在此已兌現 {{r}} 個",
   "qualityTitle": "品質報告",
   "resolveWorkFailed": "知識服務不可用 — 無法完成背景知識設定。",
@@ -1852,7 +1868,7 @@
     "preview_hits": "待取代：{{n}} 處",
     "preview_clean": "沒有需要修正的內容。",
     "apply_presets": "套用清理",
-    "applied": "已套用：{{n}} 處取代",
+    "applied": "已套用：$t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "沒有需要修正的內容 — 文字已經很乾淨。",
     "backup_note": "套用前會建立還原點 — 在修訂面板中點「復原」即可還原文字。",
     "task_ph": "描述給 AI 的任務：例如刪除重複詞語、把術語 X 換成 Y…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "部分報告，不代表整章評估。",
     "chapter": "已處理章節視窗：{{analyzed}} / {{total}}。",
-    "canon": "已選設定行：{{selected}} / {{total}}。",
+    "canon": "已選 $t(common:plural.n_lines, {'count': {{selected}}})：{{selected}} / {{total}}。",
     "complete": "完整：{{windows}} 個章節視窗；已處理全部 {{canon}} 條正典；綜合成功。",
     "synthesisPending": "最終綜合未完成。"
   },

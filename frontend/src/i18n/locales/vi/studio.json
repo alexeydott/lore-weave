@@ -67,6 +67,7 @@
         "secDanger": "Nguy hiểm",
         "archiveArc": "Lưu trữ arc",
         "blast": "cũng lưu trữ {{count}} sub-arc",
+        "blast_one": "cũng lưu trữ {{count}} sub-arc",
         "archivingNote": "Việc lưu trữ sẽ đưa các chương của nó trở lại khay chưa lập kế hoạch; việc khôi phục sẽ gắn lại chúng.",
         "secTemplate": "Mẫu"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "Đã phân tích chương: {{done}}/{{total}}…",
       "batchStop": "Dừng",
       "batchDone": "Đã phân tích chương: {{total}} · lời hứa mở: {{opened}} · tất toán: {{paid}}",
-      "batchStopped": "Đã dừng — phân tích {{done}}/{{total}} chương.",
-      "batchFailed": "Đã phân tích {{done}}/{{total}} chương; {{failed}} chương thất bại. Kết quả chưa đầy đủ.",
+      "batchStopped": "Đã dừng — phân tích {{done}}/$t(common:plural.of_chapters, {'count': {{total}}}).",
+      "batchFailed": "Đã phân tích {{done}}/$t(common:plural.of_chapters, {'count': {{total}}}); {{failed}} chương thất bại. Kết quả chưa đầy đủ.",
       "elapsedSeconds": "· {{seconds}} giây"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "Trình duyệt cảnh liệt kê mọi cảnh trong toàn bộ cuốn sách bằng cách kết hợp hai dữ liệu: văn xuôi thực tế đã viết (từ book-service) và ý đồ/kế hoạch soạn thảo (từ composition). Một cảnh có thể ở trạng thái đã viết và đã lập kế hoạch (bình thường), đã lập kế hoạch nhưng chưa viết, hoặc đã viết nhưng chưa được phân tách thành kế hoạch — vì vậy các cảnh của một cuốn sách được nhập vào sẽ hiển thị ở đây ngay cả trước khi bạn lập kế hoạch.",
       "noBook": "Mở một cuốn sách để duyệt các cảnh của nó.",
       "search": "Tìm kiếm tiêu đề & văn xuôi…",
-      "count": "{{n}} cảnh",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "Chưa có kế hoạch — ý đồ cảnh (trạng thái, góc nhìn, sự kịch tính) sẽ không khả dụng cho đến khi bạn tạo kế hoạch cho cuốn sách này.",
       "intentUnavailable": "Kế hoạch cảnh tạm thời không khả dụng — chỉ hiển thị văn bản đã viết.",
       "dirty": "canon đã thay đổi",
@@ -547,12 +548,15 @@
       "export": "Xuất",
       "trash": "Thùng rác",
       "trash_confirm": "Chuyển {{count}} chương vào thùng rác?",
+      "trash_confirm_one": "Chuyển {{count}} chương vào thùng rác?",
       "bulk_status_ok": "Đã cập nhật {{count}} chương",
+      "bulk_status_ok_one": "Đã cập nhật {{count}} chương",
       "bulk_status_partial": "{{okCount}} thành công, {{failCount}} thất bại",
       "bulk_not_wired": "Sắp ra mắt — thao tác hàng loạt này chưa được thiết lập",
       "empty": "Không có chương nào khớp với các bộ lọc này",
       "client_filtered_note": "Bộ lọc số lượng từ/ngày tháng chỉ áp dụng cho trang hiện tại đang tải",
       "chapter_count": "{{count}} chương",
+      "chapter_count_one": "{{count}} chương",
       "guideBody": "Danh sách tất cả các chương trong sách có thể sắp xếp, lọc, tìm kiếm và thực hiện các thao tác hàng loạt (như gắn lại thẻ hoặc thay đổi thứ tự nhiều chương cùng lúc). Mở mục này khi bạn cần tìm nhanh một chương cụ thể hoặc thực hiện cùng một thay đổi trên nhiều chương cùng lúc."
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "đã thay đổi ở nơi khác — đã tải lại",
     "notAnchored": "Cảnh chưa được ghim vào văn bản — hãy dùng ⚓ để liên kết các tiêu đề.",
     "anchored": "Đã ghim {{count}} cảnh, {{unmatched}} cảnh chưa khớp — ⌘S để lưu.",
+    "anchored_one": "Đã ghim {{count}} cảnh, {{unmatched}} cảnh chưa khớp — ⌘S để lưu.",
     "anchorNoop": "{{count}} cảnh đã được ghim, {{unmatched}} cảnh không có tiêu đề khớp.",
     "anchorTitle": "Liên kết các cảnh với tiêu đề tương ứng trong văn bản",
     "add": "Thêm cảnh",
@@ -836,7 +841,7 @@
       "restore": "Khôi phục",
       "showArchived": "Hiển thị đã lưu trữ"
     },
-    "grounded": "Dựa trên {{chapters}} chương hiện có + {{cast}} thành viên dàn nhân vật; tiếp nối {{arcs}} arc hiện có.",
+    "grounded": "Dựa trên $t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}}); $t(common:plural.continued_arcs, {'count': {{arcs}}}) được tiếp nối.",
     "groundOnExisting": "Tiếp tục cuốn sách này — dựa trên dàn nhân vật, các arc và các chương gần đây hiện có",
     "bootstrap": {
       "apply": "Tạo trong sách của tôi",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "Đã thêm vào kế hoạch: {{slots}}. Đã lưu thành ghi chú: {{notes}}.",
       "askTitle": "Không có trong tài liệu — cần cân nhắc quyết định",
-      "dropped": "{{n}} dòng gợi ý thực tế không có trong tài liệu của bạn và đã bị loại bỏ.",
+      "dropped": "Đã loại bỏ những gợi ý thực tế không có trong tài liệu của bạn: $t(common:plural.n_suggested_lines, {'count': {{n}}})",
       "find": "Kiểm tra kế hoạch của tôi",
       "finding": "Đang tìm kiếm…",
       "idleHint": "Tìm kiếm bất kỳ nội dung nào còn thiếu trong những gì bạn đã viết trước khi yêu cầu bạn cung cấp.",
@@ -1047,7 +1052,7 @@
     "pickModel": "Chọn một mô hình để phân tích với…",
     "pickChapter": "Chọn một chương",
     "pickChapterHint": "Chọn một chương ở trên để phân tích chất lượng.",
-    "chaptersTruncated": "đang hiển thị {{shown}} trên tổng số {{total}} chương",
+    "chaptersTruncated": "đang hiển thị {{shown}} trên $t(common:plural.of_chapters, {'count': {{total}}})",
     "canonIntro": "Thông báo — đã xác nhận các mâu thuẫn với nội dung đã được đánh dấu là đã xóa/thay đổi trước đó trong sách. Không có thay đổi nào ở đây được áp dụng tự động.",
     "canonEmpty": "Không tìm thấy lỗi tính nhất quán.",
     "canonCompositionError": "Không thể tải các lỗi tính nhất quán từ quá trình tạo — vui lòng thử lại.",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "quy tắc đó",
     "canonRuleFocused": "Đang hiển thị các vi phạm của quy tắc bạn vừa truy cập trước ({{n}}): “{{rule}}”",
     "canonRuleFocusedEmpty": "Quy tắc bạn vừa truy cập không có vi phạm nào đang mở. Nó được neo tại đây, nhưng chưa có gì vi phạm nó.",
-    "canonFocused": "Đang hiển thị chương bạn vừa truy cập trước ({{n}} kết quả tìm thấy).",
+    "canonFocused": "Đang hiển thị chương bạn vừa truy cập trước ($t(common:plural.n_findings, {'count': {{n}}})).",
     "canonFocusedEmpty": "Chương bạn vừa truy cập không có kết quả kiểm tra quy tắc nào tại đây.",
     "canonUnavailable": "Không thể kết nối với dịch vụ cộng tác viên — các kết quả kiểm tra quy tắc trong thời gian tạo nội dung KHÔNG được bao gồm bên dưới.",
     "canonNoWork": "Cuốn sách này chưa có phiên làm việc với cộng tác viên, vì vậy các bước kiểm tra quy tắc trong thời gian tạo nội dung chưa được chạy. Chỉ hiển thị các kết quả trích xuất kiến thức.",
     "canonRuleFocusUnknown": "Không thể kiểm tra quy tắc bạn vừa sử dụng vì dịch vụ co-writer hiện không khả dụng. Có thể vẫn còn lỗi ở đâu đó — đây không phải là kết quả cuối cùng.",
-    "canonRulesCapped": "Đang hiển thị {{shown}} lỗi gần đây nhất trong tổng số {{total}} lỗi.",
+    "canonRulesCapped": "Đang hiển thị {{shown}} lỗi gần đây nhất trong tổng số $t(common:plural.of_broken_rules, {'count': {{total}}}).",
     "workUnavailable": "Không thể kết nối với dịch vụ co-writer, vì vậy dữ liệu chất lượng của cuốn sách này không thể tải được. Có thể có các vấn đề không được hiển thị ở đây. Vui lòng thử lại sau ít phút.",
     "hubUnavailable": "Không thể kết nối với dịch vụ co-writer, vì vậy các cam kết, điểm số phê bình và độ bao phủ cốt truyện không thể tải ngay lúc này. Có thể có các vấn đề không được hiển thị ở đây.",
     "conformanceTitle": "Sự tuân thủ",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "Xóa kết quả",
     "chaptersLoadError": "Không thể tải danh sách chương.",
     "criticBatchEstimate": "Số lượt gọi mô hình tối đa ước tính: {{calls}} cho {{count}} chương.",
+    "criticBatchEstimate_one": "Số lượt gọi mô hình tối đa ước tính: {{calls}} cho {{count}} chương.",
     "criticBatchConfirm": "Xác nhận phân tích toàn bộ sách",
     "criticBatchEstimateFailed": "Không thể ước tính lần phân tích này. Chưa bắt đầu chạy.",
     "criticBatchProgress": "{{completed}} hoàn tất, {{failed}} thất bại, tổng cộng {{total}}.",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "Bố cục bảng điều khiển",
     "hint": "Sắp xếp {{count}} bảng điều khiển đang mở của bạn.",
+    "hint_one": "Sắp xếp {{count}} bảng điều khiển đang mở của bạn.",
     "empty": "Mở các bảng điều khiển để sắp xếp chúng.",
     "needPanels": "Vui lòng mở ít nhất hai bảng điều khiển trước",
     "tooNarrow": "Cần cửa sổ rộng hơn",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— từ",
     "words": "{{count}} từ",
+    "words_one": "{{count}} từ",
     "modelPlaceholder": "không có mô hình",
     "notifications": "Thông báo",
     "cost24h": "Chi tiêu, 24 giờ qua",
-    "proposalsPending": "{{count}} đề xuất đang chờ phê duyệt"
+    "proposalsPending": "{{count}} đề xuất đang chờ phê duyệt",
+    "proposalsPending_one": "{{count}} đề xuất đang chờ phê duyệt"
   },
   "manuscript": {
     "title": "Bản thảo",
@@ -1198,9 +1207,9 @@
     "noMatch": "Không có kết quả phù hợp.",
     "empty": "Chưa có chương nào.",
     "loadingMore": "Đang tải thêm…",
-    "count": "{{n}} chương",
-    "statArcs": "{{n}} arc",
-    "statActs": "{{n}} bộ",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}} chương",
     "statScenes": "{{n}} cảnh",
     "window": "cửa sổ {{a}}–{{b}} / {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "Không thể tải các chương của bạn. Hãy thử lại sau giây lát.",
       "emptyLine": "Một cuốn sách trống. Hãy bắt đầu bằng một câu — cấu trúc có thể xây dựng sau.",
       "untitled": "Chương chưa đặt tên",
-      "words": "{{n}}từ",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "hoàn thành",
         "drafting": "đang soạn thảo",
@@ -1946,10 +1955,10 @@
     "help": "Trợ giúp về mẫu cấu trúc",
     "startTour": "Bắt đầu hướng dẫn về mẫu cấu trúc",
     "useInDecompose": "Sử dụng trong Phân rã →",
+    "beats": "nhịp",
     "beats_one": "nhịp",
     "beats_other": "nhịp",
     "kindPlaceholder": "chung",
-    "beats": "nhịp",
     "nameRequired": "Yêu cầu nhập tên"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "Không tìm thấy nguồn.",
     "partial": "Không thể tải một số nguồn.",
     "capped": "Đang hiển thị {{shown}} trong {{count}} nguồn.",
+    "capped_one": "Đang hiển thị {{shown}} trong {{count}} nguồn.",
     "showMore": "Xem thêm",
     "limitReached": "Đã đạt giới hạn hiển thị nguồn.",
     "question": "Hỏi về các nguồn này",

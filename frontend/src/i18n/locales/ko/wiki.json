@@ -102,7 +102,7 @@
       "perArticle": "문서당 예상 비용: ~{{perArticle}}"
     },
     "started": "생성 시작됨",
-    "startedTruncated": "{{total}}개 중 {{selected}}개의 엔티티 생성 중 — 나머지는 한도 제한으로 인해 건너뛰었습니다. 포함하려면 한도를 높이세요.",
+    "startedTruncated": "$t(common:plural.of_entities, {'count': {{total}}}) 중 {{selected}}개 생성 중 — 나머지는 한도 제한으로 인해 건너뛰었습니다. 포함하려면 한도를 높이세요.",
     "noEntities": "생성할 일치하는 엔티티가 없습니다",
     "alreadyRunning": "이 책에 대해 이미 실행 중인 생성 작업이 있습니다",
     "notIndexed": "먼저 이 책의 지식 그래프를 구축하세요",

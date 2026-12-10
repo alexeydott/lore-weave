@@ -33,6 +33,7 @@
   },
   "card": {
     "chapters": "{{count}} अध्याय",
+    "chapters_one": "{{count}} अध्याय",
     "no_language": "कोई भाषा सेट नहीं"
   },
   "detail": {
@@ -77,6 +78,7 @@
     "deleted_today": "आज हटाया गया",
     "deleted_yesterday": "कल हटाया गया",
     "deleted_days_ago": "{{count}} दिन पहले हटाया गया",
+    "deleted_days_ago_one": "{{count}} दिन पहले हटाया गया",
     "tabs": {
       "books": "पुस्तकें",
       "chapters": "अध्याय",
@@ -98,6 +100,7 @@
       "title": "क्या स्थायी रूप से हटाएं?",
       "one": "\"{{title}}\" स्थायी रूप से हटा दी जाएगी। इसे वापस नहीं लाया जा सकता।",
       "many": "{{count}} वस्तुएं स्थायी रूप से हटा दी जाएंगी। इसे वापस नहीं लाया जा सकता।",
+      "many_one": "{{count}} वस्तु स्थायी रूप से हटा दी जाएगी। इसे वापस नहीं लाया जा सकता।",
       "deleting": "हटाया जा रहा है…",
       "confirm": "स्थायी रूप से हटाएं",
       "cancel": "रद्द करें"
@@ -228,13 +231,17 @@
       "reject": "अस्वीकार करें",
       "clear": "साफ़ करें",
       "done": "{{count}} इकाइयाँ {{status}} पर सेट की गईं",
+      "done_one": "{{count}} इकाई {{status}} पर सेट की गई",
       "select_all_matching": "सभी {{count}} मिलान वाले चुनें",
       "cap_note": "चयन {{cap}} इकाइयों तक सीमित है",
       "delete": "हटाएं",
       "deleted": "{{count}} इकाइयाँ हटाई गईं",
+      "deleted_one": "{{count}} इकाई हटाई गई",
       "delete_confirm": {
         "title": "{{count}} इकाइयाँ हटाएं?",
-        "description": "{{count}} चयनित इकाइयों को रीसायकल बिन में ले जाया जाएगा।"
+        "title_one": "{{count}} इकाई हटाएं?",
+        "description": "{{count}} चयनित इकाइयों को रीसायकल बिन में ले जाया जाएगा।",
+        "description_one": "{{count}} चयनित इकाई रीसायकल बिन में ले जाई जाएगी।"
       }
     },
     "clear_filters": "सभी फ़िल्टर साफ़ करें",
@@ -271,6 +278,7 @@
       "close": "बंद करें",
       "unavailable": "जाँच उपलब्ध नहीं है",
       "issues": "{{count}} समस्या(एँ)",
+      "issues_one": "{{count}} समस्या",
       "status": {
         "ok": "स्वस्थ",
         "warning": "ध्यान देने की आवश्यकता है",
@@ -279,6 +287,7 @@
       "repair": "स्वचालित रूप से ठीक करें",
       "repairing": "अखंडता ठीक की जा रही है&",
       "repaired": "स्वचालित मरम्मत पूरी हुई: {{count}} जाँचें ठीक की गईं।",
+      "repaired_one": "स्वचालित मरम्मत पूरी हुई: {{count}} जाँच ठीक की गई।",
       "checks": {
         "active_genres": "सक्रिय शैलियाँ (genres) इस पुस्तक की होनी चाहिए।",
         "kind_genres": "Kind-to-genre लिंक इस पुस्तक की शैलियों की ओर संकेत करने चाहिए।",
@@ -540,6 +549,7 @@
     "description_help": "Entity attributes भरते समय सहायता टेक्स्ट के रूप में दिखाया जाता है।",
     "options": "विकल्प",
     "options_count": "{{count}} विकल्प",
+    "options_count_one": "{{count}} विकल्प",
     "add_option": "विकल्प जोड़ें",
     "genre_scoping": "Genre स्कोपिंग",
     "genre_scoping_hint": "खाली = सभी genres के लिए दृश्यमान",
@@ -629,9 +639,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} अध्याय चुना गया",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "{{title}} से {{count}} चयनित अध्याय इंपोर्ट करने के लिए तैयार।",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -657,9 +669,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "बनाए गए: $t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },

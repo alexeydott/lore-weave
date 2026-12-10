@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Graf pengetahuan",
-    "counts": "{{nodes}} nod · {{edges}} hubungan",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "menunjukkan {{n}} teratas — kembangkan nod untuk memuat lebih banyak",
     "expanding": "mengembangkan…",
     "hint": "Skrol untuk zum · seret ruang kosong untuk gerak · klik nod untuk butiran · ⊞ untuk kembangkan",
@@ -24,7 +24,7 @@
     "loadFailed": "Gagal memuatkan graf: {{error}}",
     "empty": "Tiada graf pengetahuan lagi — bina projek ini untuk meneroka rangkaiannya.",
     "emptyLens": "Tiada hubungan yang sepadan dengan kanta ini — cuba paparan lain atau bab sebelumnya, atau kosongkan kanta.",
-    "truncatedLens": "menunjukkan {{n}} hubungan pertama bagi kanta ini",
+    "truncatedLens": "menunjukkan $t(common:plural.n_relations, {'count': {{n}}}) pertama bagi kanta ini",
     "hintLens": "Skrol untuk zum · seret untuk gerak · klik nod untuk butiran",
     "lens": {
       "view": "Paparan",
@@ -83,7 +83,8 @@
       "book": "Buku",
       "world": "Dunia",
       "none": "—",
-      "triageNudge": "{{count}} elemen diekstrak perlu ditapis"
+      "triageNudge": "{{count}} elemen diekstrak perlu ditapis",
+      "triageNudge_one": "{{count}} elemen diekstrak perlu ditapis"
     },
     "placeholder": {
       "proposals": "Cadangan tertunda akan muncul di sini (C11).",
@@ -100,6 +101,7 @@
       "top": "Jurang teratas",
       "topLabel": "Jurang teratas",
       "topMentions": "{{count}} sebutan",
+      "topMentions_one": "{{count}} sebutan",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "Tiada jurang di atas ambang ini. Rendahkan min-sebutan untuk memaparkan lebih banyak, atau glosari anda sudah lengkap.",
     "error": "Tidak dapat memuatkan laporan jurang. Cuba lagi.",
     "mentions": "{{count}} sebutan",
+    "mentions_one": "{{count}} sebutan",
     "mentionsTitle": "Kali disebut di seluruh buku",
     "itemFailed": "Gagal",
     "bulkPromote": {
+      "cta_zero": "Promosikan ke glosari",
       "cta_one": "Promosikan {{count}} ke glosari",
       "cta_other": "Promosikan {{count}} ke glosari",
-      "cta_zero": "Promosikan ke glosari",
       "progress": "{{done}} / {{total}} dipromosikan",
       "failedCount": "({{count}} gagal)",
       "allOk": "Telah mempromosikan {{count}} ke draf glosari.",
       "allFailed": "Semua {{count}} promosi gagal. Cuba lagi.",
+      "allFailed_one": "Semua {{count}} promosi gagal. Cuba lagi.",
       "partial": "Berjaya {{ok}}; {{failed}} gagal."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "Projek ini belum diindeks untuk carian semantik.",
     "notIndexedHint": "Jalankan ekstraksi dengan model embedding untuk membolehkan carian laci.",
     "refreshing": "Segarkan…",
-    "embedCost": "Pertanyaan diembed: {{tokens}} token · ${{cost}}",
+    "embedCost": "Pertanyaan diembed: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Cuba lagi",
     "fixConfig": "Semak konfigurasi model embedding projek anda di Tetapan.",
     "unknownError": "Ralat tidak diketahui. Sila cuba lagi.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{count}} daripada {{total}} keputusan adalah dalam bahasa anda ({{lang}}); selebihnya dipaparkan dalam bahasa sumber.",
+      "partial_one": "{{count}} daripada {{total}} keputusan adalah dalam bahasa anda ({{lang}}); selebihnya dipaparkan dalam bahasa sumber.",
       "none": "Tiada keputusan dalam bahasa anda ({{lang}}); memaparkan keputusan bahasa sumber."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "Selesai",
       "errorTitle": "Ralat",
       "eta": "~{{duration}} berbaki",
-      "itemsProgress": "{{processed}} daripada {{total}} item diproses",
+      "itemsProgress": "{{processed}} daripada $t(common:plural.of_items, {'count': {{total}}}) diproses",
       "actionFailed": "Tidak dapat {{label}}: {{error}}",
       "actions": {
         "pause": "Jeda",
@@ -829,12 +834,12 @@
           "body": "Mengambil anggaran kos untuk skop ini..."
         },
         "ready_to_build": {
-          "hint": "Anggaran kos: ${{low}} – ${{high}} · {{chapters}} bab, {{turns}} pusingan sembang, {{tokens}} token",
+          "hint": "Anggaran kos: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}}s anggaran",
           "durationMin": "~{{n}} min anggaran"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} item (bab + sembang + glosari)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (bab + sembang + glosari)",
           "elapsed": "Masa berlalu: {{elapsed}}",
           "spent": "Kos digunakan: ${{spent}}",
           "spentOfBudget": "Digunakan: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "Ralat yang boleh dicuba semula: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} entiti · {{facts}} fakta · {{events}} peristiwa · {{passages}} petikan",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Terakhir diekstrak: {{date}}"
         },
         "stale": {
-          "body": "{{count}} bab baharu sejak pengekstrakan terakhir. Ekstrak sekarang atau abaikan."
+          "body": "{{count}} bab baharu sejak pengekstrakan terakhir. Ekstrak sekarang atau abaikan.",
+          "body_one": "{{count}} bab baharu sejak pengekstrakan terakhir. Ekstrak sekarang atau abaikan."
         },
         "failed": {
           "body": "Pengekstrakan gagal: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "Menganggar…",
         "failed": "Anggaran gagal: {{error}}",
         "cost": "Anggaran kos: ${{low}} – ${{high}}",
-        "items": "{{chapters}} bab · {{turns}} pusingan sembang · ~{{tokens}} token",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}}s anggaran",
-        "pinned": "Konteks terpaku: +{{tokens}} token ({{count}} terpaku merentasi semua tetingkap)"
+        "pinned": "Konteks terpaku: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} terpaku merentasi semua tetingkap)"
       },
       "cancel": "Batal",
       "confirm": "Bina graf",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "Semat entiti glosari untuk memasukkannya secara paksa ke dalam setiap tetingkap pengekstrakan — supaya entiti yang jarang muncul tetapi kritikal kekal berpaut walaupun dalam bab yang tidak pernah menyebutnya.",
         "autopin": "{{count}} entiti yang jarang tetapi mempunyai impak luas kelihatan berbaloi untuk disemat.",
+        "autopin_one": "{{count}} entiti yang jarang tetapi mempunyai impak luas kelihatan berbaloi untuk disemat.",
         "autopinApply": "Semat {{count}} cadangan",
+        "autopinApply_one": "Semat {{count}} cadangan",
         "loading": "Memuatkan statistik entiti…",
         "unavailable": "Statistik entiti tidak tersedia — anda masih boleh menyemat secara manual di bawah.",
         "searchPlaceholder": "Cari mengikut nama…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "Belum ada apa-apa yang disemat.",
         "pin": "Semat",
         "unpin": "Nyahsemat",
-        "budget": "+{{tokens}} token setiap tetingkap ({{count}} disemat × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) setiap tetingkap ({{count}} disemat × ~50).",
         "noBook": "Penyematan memerlukan buku yang dipautkan. Sambungkan buku ke projek ini terlebih dahulu."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "Bermula",
       "scopeLabel": "Skop",
       "progressLabel": "Kemajuan",
-      "progressValue": "{{processed}} / {{total}} item",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Kos yang dibelanjakan",
       "errorLabel": "Ralat",
       "copy": "Salin",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "Peluang terakhir — benar-benar bina semula?",
         "description": "Klik Bina Semula sekarang akan memulakan proses pemadaman-dan-pembinaan semula. Tiada jalan kembali setelah tugasan baharu dijalankan.",
-        "descriptionCount": "Ini akan MEMADAM secara kekal {{entities}} entiti, {{events}} peristiwa dan {{facts}} fakta, kemudian membina semula dari awal. Tindakan ini tidak boleh dibatalkan.",
+        "descriptionCount": "Ini akan MEMADAM secara kekal $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) dan $t(common:plural.n_facts, {'count': {{facts}}}), kemudian membina semula dari awal. Tindakan ini tidak boleh dibatalkan.",
         "typePrompt": "Taip nama projek untuk pengesahan"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "Simpan gagal",
     "version": "v{{version}}",
     "conflict": "Peranti lain telah mengemas kini bio ini. Semak versi terkini dan simpan semula.",
-    "tokenEstimate": "~{{tokens}} token",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Tetap semula",
     "resetting": "Menetapkan semula…",
     "resetConfirm": "Kosongkan bio",
@@ -1175,6 +1183,7 @@
       "project": "Projek",
       "degraded": "Terjejas",
       "multi": "{{count}} graf pengetahuan",
+      "multi_one": "{{count}} graf pengetahuan",
       "assistant_default": "Pembantu Kerja"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "Sesi ini tidak mempunyai projek yang dipautkan. AI hanya melihat bio global anda. Pautkan projek dalam tetapan sesi untuk memberikannya akses kepada memori khusus buku.",
       "degradedBody": "Perkhidmatan pengetahuan tidak dapat dicapai pada pusingan terakhir. AI hanya merujuk kepada mesej terkini — memori projek anda tidak disertakan dalam prompt buat sementara waktu. Akan pulih secara automatik pada pusingan seterusnya sebaik sahaja perkhidmatan kembali pulih.",
       "manage": "Urus pengetahuan",
-      "multiBody": "Sembang ini berasaskan {{count}} graf pengetahuan secara serentak — fakta ditandakan dengan sumbernya."
+      "multiBody": "Sembang ini berasaskan {{count}} graf pengetahuan secara serentak — fakta ditandakan dengan sumbernya.",
+      "multiBody_one": "Sembang ini berasaskan {{count}} graf pengetahuan secara serentak — fakta ditandakan dengan sumbernya."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "Menumpu",
       "divergent": "Mencapah"
     },
-    "totalRuns": "{{count}} larian jumlah keseluruhan"
+    "totalRuns": "{{count}} larian jumlah keseluruhan",
+    "totalRuns_one": "{{count}} larian jumlah keseluruhan"
   },
   "triage": {
     "loading": "Memuatkan barisan triaj…",
     "loadFailed": "Tidak dapat memuatkan barisan triaj: {{error}}",
     "empty": "Tiada apa untuk ditriaj — setiap elemen yang diekstrak sepadan dengan skema anda.",
     "resolved": "Menyelesaikan {{count}} item",
+    "resolved_one": "Menyelesaikan {{count}} item",
     "resolveFailed": "Tidak dapat diselesaikan: {{error}}",
     "handoffToGlossary": "Membuka glosari untuk menyelesaikannya dalam kodeks anda…",
     "itemType": {

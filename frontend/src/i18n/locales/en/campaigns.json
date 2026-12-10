@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "{{count}} published chapters in this book. Leave blank to run the whole book.",
+    "intro_one": "{{count}} published chapter in this book. Leave blank to run the whole book.",
     "from": "From (sort order)",
     "to": "To (sort order)",
     "gating": "Translation pacing",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Cold start — faster (translate each chapter as soon as its knowledge is ready)",
     "invalid": "From must be ≤ To.",
     "inRange": "{{count}} chapters selected",
+    "inRange_one": "{{count}} chapter selected",
     "nonekPublished": "No published chapters — ingest/publish first."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Loading…",
     "error": "Failed to load campaigns.",
     "empty": "No campaigns yet. Create one to batch-translate a book.",
-    "chapters": "{{count}} chapters"
+    "chapters": "{{count}} chapters",
+    "chapters_one": "{{count}} chapter"
   },
   "monitor": {
     "loading": "Loading…",

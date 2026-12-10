@@ -277,6 +277,7 @@
       "model_delete_failed": "মডেল মুছে ফেলা সম্ভব হয়নি"
     },
     "delete_blocked": "{{count}}টি সক্রিয় জব বিদ্যমান: এই মডেলটি মুছে ফেলা সম্ভব নয়। আগে সেগুলো বন্ধ করুন।",
+    "delete_blocked_one": "{{count}}টি সক্রিয় জব বিদ্যমান: এই মডেলটি মুছে ফেলা সম্ভব নয়। আগে এটিকে বন্ধ করুন।",
     "delete_refs_none": "কোনো রেফারেন্স নেই",
     "delete_confirm": "{{name}} মডেলটি কি মুছে ফেলতে চান?\n\nএই রেফারেন্সগুলো মুছে ফেলা হবে: {{refs}}।",
     "return_to_form": "যেখানে ছিলেন সেখানে ফিরে যান"
@@ -471,6 +472,7 @@
       "title": "মডেল যোগ করুন",
       "subtitle": "{{provider}}-এর উপলব্ধ মডেলগুলো থেকে নির্বাচন করুন",
       "count_models": "{{count}}টি মডেল",
+      "count_models_one": "{{count}}টি মডেল",
       "refresh": "রিফ্রেশ",
       "model": "মডেল",
       "search_ph": "মডেল খুঁজুন...",
@@ -534,7 +536,9 @@
       "delete_impact": "এই রেফারেন্সগুলো মুছে ফেলা হবে: {{refs}}। নিশ্চিত করতে আবার Delete চাপুন।",
       "delete_impact_none": "কোনোটিই নয়",
       "delete_blocked_count": "মুছে ফেলা সম্ভব নয়: {{count}}টি সক্রিয় জব চলছে। আগে সেগুলো বন্ধ করুন।",
-      "verify_ok_rerank": "{{count}}টি নথি র‍্যাঙ্ক করা হয়েছে · শীর্ষ {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "মুছে ফেলা সম্ভব নয়: {{count}}টি সক্রিয় জব চলছে। আগে এটিকে বন্ধ করুন।",
+      "verify_ok_rerank": "{{count}}টি নথি র‍্যাঙ্ক করা হয়েছে · শীর্ষ {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "{{count}}টি নথি র‍্যাঙ্ক করা হয়েছে · শীর্ষ {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "মডেল আনতে ব্যর্থ হয়েছে: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "ডিফল্ট ডিস্টিলার মডেল",
     "distillHint": "\"আমার দিন শেষ করো\" চ্যাটকে দৈনিক ডায়েরিতে রূপ দেয়। ঐচ্ছিক — সেট না করলে আপনার ডিফল্ট চ্যাট মডেল ব্যবহৃত হয়। নন-রিজনিং মডেল বেছে নিন: রিজনিং মডেল শুধু রিজনিং বের করে এবং খালি ডায়েরি তৈরি করে।",
-    "propagated": "{{n}}টি বিদ্যমান চ্যাট নতুন ডিফল্টে সরানো হয়েছে",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) নতুন ডিফল্টে সরানো হয়েছে",
     "propagate_failed": "বিদ্যমান চ্যাটগুলো নতুন ডিফল্টে সরানো হয়নি — সেগুলো ম্যানুয়ালি আবার পিন করুন।"
   },
   "external_services": {
     "delete_blocked": "এই সার্ভিসটি সরানো সম্ভব নয়: এর মডেলটি {{count}}টি সক্রিয় জব দ্বারা ব্যবহৃত হচ্ছে। আগে সেগুলো বন্ধ করুন।",
+    "delete_blocked_one": "এই সার্ভিসটি সরানো সম্ভব নয়: এর মডেলটি {{count}}টি সক্রিয় জব দ্বারা ব্যবহৃত হচ্ছে। আগে এটিকে বন্ধ করুন।",
     "delete_refs_none": "কোনো রেফারেন্স নেই",
     "delete_confirm": "«{{name}}» সার্ভিসটি কি মুছে ফেলতে চান?\n\nএই মডেল রেফারেন্সগুলো মুছে ফেলা হবে: {{refs}}।"
   }

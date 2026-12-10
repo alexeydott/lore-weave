@@ -30,6 +30,7 @@
     "new": "Nuevo",
     "empty_list": "Aún no hay géneros. Crea uno para organizar los atributos del glosario por género.",
     "kinds_count": "{{count}} tipos",
+    "kinds_count_one": "{{count}} tipo",
     "create_to_start": "Crea un género para empezar",
     "select_genre": "Selecciona un género",
     "edit": "Editar",
@@ -71,6 +72,7 @@
     "empty_title": "Sin sugerencias de IA",
     "empty_desc": "Cuando la extracción encuentre entidades que no estén en tu glosario, aparecerán aquí para su revisión.",
     "mentions": "aparece en {{count}} capítulos",
+    "mentions_one": "aparece en {{count}} capítulo",
     "promote": "Promover",
     "reject": "Rechazar",
     "toast_promoted": "Promovido \"{{name}}\"",
@@ -85,6 +87,7 @@
     "winner_label": "Mantén uno como principal; el resto se integrará como alias:",
     "score": "{{score}}% de coincidencia",
     "mentions": "{{count}} capítulos",
+    "mentions_one": "{{count}} capítulo",
     "confirm": "Fusionar",
     "dismiss": "Descartar",
     "undo": "Deshacer",
@@ -122,6 +125,7 @@
     "new_kind_code_ph": "ej. faccion",
     "new_kind_code_hint": "Solo letras minúsculas, dígitos y guiones bajos. Se usa como identificador estable.",
     "merge_all": "Aplicar a las {{count}} entidades que llegaron como \"{{code}}\"",
+    "merge_all_one": "Aplicar a {{count}} entidad que llegó como «{{code}}»",
     "merge_all_hint": "Crea un alias reutilizable para que las futuras extracciones con este código se resuelvan automáticamente.",
     "cancel": "Cancelar",
     "apply": "Aplicar",
@@ -131,8 +135,10 @@
     "err_code_format": "El código solo debe contener letras minúsculas, dígitos y guiones bajos",
     "err_save": "Error al aplicar",
     "toast_merged": "Se mapearon {{count}} entidades de \"{{code}}\"",
+    "toast_merged_one": "Se mapeó {{count}} entidad de «{{code}}»",
     "toast_reassigned": "Se reasignó \"{{name}}\"",
-    "same_code_note": "Llegaron {{count}} entidades más como «{{code}}»; resuélvelas aquí."
+    "same_code_note": "Llegaron {{count}} entidades más como «{{code}}»; resuélvelas aquí.",
+    "same_code_note_one": "Llegó {{count}} entidad más como «{{code}}»; resuélvela aquí."
   },
   "history": {
     "title": "Historial de versiones",

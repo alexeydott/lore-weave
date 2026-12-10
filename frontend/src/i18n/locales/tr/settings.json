@@ -277,6 +277,7 @@
       "model_delete_failed": "Model silinemedi"
     },
     "delete_blocked": "Bu model silinemez: {{count}} aktif iş var. Önce bunları durdurun.",
+    "delete_blocked_one": "Bu model silinemez: {{count}} aktif iş var. Önce onu durdurun.",
     "delete_refs_none": "referans yok",
     "delete_confirm": "«{{name}}» modeli silinsin mi?\n\nŞu referanslar kaldırılacak: {{refs}}.",
     "return_to_form": "Kaldığınız yere dönün"
@@ -471,6 +472,7 @@
       "title": "Model Ekle",
       "subtitle": "{{provider}} tarafından sunulan modellerden seçin",
       "count_models": "{{count}} model",
+      "count_models_one": "{{count}} model",
       "refresh": "Yenile",
       "model": "Model",
       "search_ph": "Modelleri ara...",
@@ -534,7 +536,9 @@
       "delete_impact": "Şu referanslar kaldırılacak: {{refs}}. Onaylamak için tekrar Sil'e basın.",
       "delete_impact_none": "hiçbiri",
       "delete_blocked_count": "Silme işlemi engellendi: {{count}} aktif iş var. Önce bunları durdurun.",
-      "verify_ok_rerank": "{{count}} doküman sıralandı · en yüksek {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "Silme işlemi engellendi: {{count}} aktif iş var. Önce onu durdurun.",
+      "verify_ok_rerank": "{{count}} doküman sıralandı · en yüksek {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "{{count}} doküman sıralandı · en yüksek {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Modeller alınamadı: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Varsayılan damıtıcı model",
     "distillHint": "\"Günümü bitir\" sohbetlerini günlüğe dönüştürür. İsteğe bağlı — ayarlanmazsa varsayılan sohbet modeliniz kullanılır. AKIL YÜRÜTME olmayan bir model seçin: akıl yürütme modeli yalnızca akıl yürütme çıkarır ve boş bir günlük damıtır.",
-    "propagated": "{{n}} mevcut sohbet yeni varsayılana taşındı",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) yeni varsayılana taşındı",
     "propagate_failed": "Mevcut sohbetler yeni varsayılana TAŞINMADI — bunları elle yeniden sabitleyin."
   },
   "external_services": {
     "delete_blocked": "Bu servis kaldırılamaz: modeli {{count}} aktif iş tarafından kullanılıyor. Önce bunları durdurun.",
+    "delete_blocked_one": "Bu servis kaldırılamaz: modeli {{count}} aktif iş tarafından kullanılıyor. Önce onu durdurun.",
     "delete_refs_none": "hiçbir referans yok",
     "delete_confirm": "«{{name}}» servisi kaldırılsın mı?\n\nŞu model referansları kaldırılacak: {{refs}}."
   }

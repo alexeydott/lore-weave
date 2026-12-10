@@ -30,6 +30,7 @@
     "new": "Novo",
     "empty_list": "Nenhum gênero ainda. Crie um para organizar os atributos do glossário por gênero.",
     "kinds_count": "{{count}} tipos",
+    "kinds_count_one": "{{count}} tipo",
     "create_to_start": "Crie um gênero para começar",
     "select_genre": "Selecionar um gênero",
     "edit": "Editar",
@@ -71,6 +72,7 @@
     "empty_title": "Sem sugestões de IA",
     "empty_desc": "Quando a extração encontrar entidades que ainda não estão no seu glossário, elas aparecerão aqui para revisão.",
     "mentions": "aparece em {{count}} capítulos",
+    "mentions_one": "aparece em {{count}} capítulo",
     "promote": "Promover",
     "reject": "Rejeitar",
     "toast_promoted": "Promovido \"{{name}}\"",
@@ -85,6 +87,7 @@
     "winner_label": "Mantenha um como canônico; os outros serão incorporados como apelidos:",
     "score": "{{score}}% de correspondência",
     "mentions": "{{count}} capítulos",
+    "mentions_one": "{{count}} capítulo",
     "confirm": "Fundir",
     "dismiss": "Descartar",
     "undo": "Desfazer",
@@ -122,6 +125,7 @@
     "new_kind_code_ph": "ex. faccao",
     "new_kind_code_hint": "Apenas letras minúsculas, dígitos e sublinhados. Usado como o identificador estável.",
     "merge_all": "Aplicar a todas as {{count}} entidades que chegaram como \"{{code}}\"",
+    "merge_all_one": "Aplicar à {{count}} entidade que chegou como «{{code}}»",
     "merge_all_hint": "Cria um apelido reutilizável para que futuras extrações com este código sejam resolvidas automaticamente.",
     "cancel": "Cancelar",
     "apply": "Aplicar",
@@ -131,8 +135,10 @@
     "err_code_format": "O código deve conter apenas letras minúsculas, dígitos e sublinhados",
     "err_save": "Falha ao aplicar",
     "toast_merged": "Mapeadas {{count}} entidades de \"{{code}}\"",
+    "toast_merged_one": "Mapeada {{count}} entidade de «{{code}}»",
     "toast_reassigned": "Reatribuído \"{{name}}\"",
-    "same_code_note": "{{count}} entidades adicionais chegaram como «{{code}}» — resolva cada uma aqui."
+    "same_code_note": "{{count}} entidades adicionais chegaram como «{{code}}» — resolva cada uma aqui.",
+    "same_code_note_one": "{{count}} entidade adicional chegou como «{{code}}» — resolva-a aqui."
   },
   "history": {
     "title": "Histórico de versões",

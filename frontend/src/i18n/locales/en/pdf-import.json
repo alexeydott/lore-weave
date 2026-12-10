@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Pages per chunk",
     "pagesPerChunkHint": "Each group of this many pages becomes one chapter — no 'Chapter N' heading detection is used for PDF imports, so this works even for reference/technical books with no chapter markers.",
-    "willCreate_one": "This will create {{count}} chapter from {{pages}} page.",
-    "willCreate_other": "This will create {{count}} chapters from {{pages}} pages.",
+    "willCreate_one": "This will create {{count}} chapter from $t(common:plural.n_pages, {'count': {{pages}}}).",
+    "willCreate_other": "This will create {{count}} chapters from $t(common:plural.n_pages, {'count': {{pages}}}).",
     "highChapterWarning": "That's a lot of chapters — consider a larger 'pages per chunk' value if this wasn't intentional. The import will still run.",
     "captionImages": "Caption images with AI",
     "captionImagesHint": "Extracts charts/images and captions them via a vision model so glossary/KG extraction can see chart content. Uses LLM credits per image.",

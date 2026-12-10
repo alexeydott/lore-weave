@@ -22,6 +22,7 @@
     "subtitle": "Buku dan bab yang baru dibaca.",
     "empty": "Tiada sejarah pembacaan lagi. Mula membaca bab!",
     "chapters_read": "{{count}} bab telah dibaca",
+    "chapters_read_one": "{{count}} bab telah dibaca",
     "fully_read": "{{percent}}% dibaca sepenuhnya",
     "last_read": "Terakhir dibaca {{date}}",
     "continue": "Sambung"
@@ -111,7 +112,7 @@
       "none": "Tiada"
     },
     "coverage": "Liputan Audio",
-    "summary": "{{speakable}} blok boleh dibaca · {{missing}} menggunakan TTS pelayar",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} menggunakan TTS pelayar",
     "generate_missing": "Jana Audio yang Hilang",
     "block_chars": "{{count}} blok · ~{{chars}} aksara",
     "block_chars_other": "{{count}} blok · ~{{chars}} aksara",

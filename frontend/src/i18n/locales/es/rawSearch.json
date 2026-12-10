@@ -24,7 +24,7 @@
   "index_drafts": "Indexar borradores",
   "index_drafts_busy": "Indexando…",
   "index_drafts_hint": "Incrusta los borradores de este libro para que «Incl. borradores» pueda encontrarlos",
-  "index_drafts_done": "Se indexaron {{indexed}} de {{chapters}} capítulos de borradores",
+  "index_drafts_done": "Indexados: {{indexed}} de $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "Error al indexar los borradores.",
   "copy": "Copiar texto",
   "copied": "Copiado",

@@ -34,8 +34,10 @@
     "blockedTitle": "El glosario no contiene los tipos requeridos",
     "blockedHelp": "Añade primero estos tipos de nodo en el glosario y luego vuelve a intentar la adopción.",
     "blockedButton": "Añade {{count}} tipo(s) en el glosario primero",
+    "blockedButton_one": "Añade {{count}} tipo en el glosario primero",
     "lossTitle": "Volver a adoptar descartará tus personalizaciones",
     "lossHelp": "Volver a adoptar reemplaza el esquema actual del proyecto. {{count}} personalización(es) se perderán o se sobrescribirán y no podrán recuperarse.",
+    "lossHelp_one": "Volver a adoptar reemplaza el esquema actual del proyecto. {{count}} personalización se perderá o se sobrescribirá y no podrá recuperarse.",
     "lossProceed": "Entendido, proceder",
     "lossAcknowledged": "Entendido",
     "lossBlockedButton": "Confirma la advertencia para continuar",
@@ -132,6 +134,7 @@
     "emptyHelp": "Comienza añadiendo un tipo de nodo (un personaje, un lugar, una organización…), luego conéctalos con un tipo de arista.",
     "deleteConfirmTitle": "¿Eliminar este componente?",
     "deleteConfirmBody": "«{{code}}» es referenciado por {{count}} elemento(s) del grafo. Eliminarlo lo marcará como obsoleto; los datos seguirán siendo consultables. ¿Eliminar de todos modos?",
+    "deleteConfirmBody_one": "«{{code}}» es referenciado por {{count}} elemento del grafo. Eliminarlo lo marcará como obsoleto; los datos seguirán siendo consultables. ¿Eliminar de todos modos?",
     "temporalField": "temporal (valid_from + provenance)"
   },
   "canvas": {
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Actualizado — no hay cambios en el origen.",
     "updatesAvailable": "{{count}} actualizaciones disponibles desde el origen",
+    "updatesAvailable_one": "{{count}} actualización disponible desde el origen",
     "keepAllMine": "Mantener todo lo mío",
     "takeAllTheirs": "Aceptar todo lo de ellos",
     "added": "AÑADIDO",
@@ -176,7 +180,8 @@
     "removed": "ELIMINADO EN EL ORIGEN",
     "keepMine": "Mantener lo mío",
     "takeTheirs": "Aceptar lo de ellos",
-    "applyButton": "Aplicar {{count}} decisiones"
+    "applyButton": "Aplicar {{count}} decisiones",
+    "applyButton_one": "Aplicar {{count}} decisión"
   },
   "views": {
     "name": "Nombre de la vista",

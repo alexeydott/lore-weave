@@ -55,6 +55,7 @@
     "distilling": "오늘의 대화를 일기 형식으로 정리하는 중…",
     "genericError": "오류가 발생했습니다.",
     "words": "{{count}} 단어",
+    "words_one": "{{count}} 단어",
     "kept": "저장됨",
     "keep": "오늘의 기록 저장",
     "keptButton": "저장됨 ✓",

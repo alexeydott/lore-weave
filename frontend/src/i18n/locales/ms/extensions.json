@@ -81,6 +81,7 @@
       "lastScanned": "Kali terakhir diimbas",
       "credentialStored": "kredential disimpan",
       "healthOk": "ok · {{count}} alat · {{latency}}ms",
+      "healthOk_one": "ok · {{count}} alat · {{latency}}ms",
       "healthError": "ralat: {{error}}",
       "unreachable": "tidak dapat dicapai",
       "scanning": "Mengimbas…",
@@ -92,6 +93,7 @@
       "label": "Imbasan rantaian bekalan:",
       "clean": "bersih",
       "findings": "{{count}} penemuan",
+      "findings_one": "{{count}} penemuan",
       "tools": "Alatan ({{count}})",
       "flagged": "ditandakan"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} aliran kerja",
+    "total_one": "{{count}} aliran kerja",
     "empty": "Tiada aliran kerja lagi. Luluskan cadangan aliran kerja untuk menambahkannya.",
     "enabled": "Aktif",
     "disabled": "Nyahaktif",

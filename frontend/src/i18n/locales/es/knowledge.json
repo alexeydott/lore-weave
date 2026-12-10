@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Grafo de conocimiento",
-    "counts": "{{nodes}} nodos · {{edges}} relaciones",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "mostrando los {{n}} principales — expande un nodo para cargar más",
     "expanding": "expandiendo…",
     "hint": "Desliza para hacer zoom · arrastra espacio vacío para mover · haz clic en un nodo para ver detalles · ⊞ para expandir",
@@ -24,7 +24,7 @@
     "loadFailed": "Error al cargar el grafo: {{error}}",
     "empty": "Aún no hay grafo de conocimiento — construye este proyecto para explorar su red.",
     "emptyLens": "Ninguna relación coincide con este filtro; prueba con otra vista, un capítulo anterior o limpia el filtro.",
-    "truncatedLens": "mostrando las primeras {{n}} relaciones de este filtro",
+    "truncatedLens": "mostrando las primeras $t(common:plural.n_relations, {'count': {{n}}}) de este filtro",
     "hintLens": "Desliza para acercar · arrastra para mover · haz clic en un nodo para ver detalles",
     "lens": {
       "view": "Vista",
@@ -83,7 +83,8 @@
       "book": "Libro",
       "world": "Mundo",
       "none": "—",
-      "triageNudge": "{{count}} elemento(s) extraído(s) requiere triaje"
+      "triageNudge": "{{count}} elemento(s) extraído(s) requiere triaje",
+      "triageNudge_one": "{{count}} elemento extraído requiere triaje"
     },
     "placeholder": {
       "proposals": "Las propuestas pendientes aparecen aquí (C11).",
@@ -100,6 +101,7 @@
       "top": "Brecha principal",
       "topLabel": "Brecha principal",
       "topMentions": "{{count}} menciones",
+      "topMentions_one": "{{count}} mención",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "No hay brechas por encima de este umbral. Baja el mínimo de menciones para ver más, o tu glosario está bien cubierto.",
     "error": "No se pudo cargar el informe de brechas. Inténtalo de nuevo.",
     "mentions": "{{count}} menciones",
+    "mentions_one": "{{count}} mención",
     "mentionsTitle": "Veces mencionado en el libro",
     "itemFailed": "Error",
     "bulkPromote": {
+      "cta_zero": "Promover al glosario",
       "cta_one": "Promover {{count}} al glosario",
       "cta_other": "Promover {{count}} al glosario",
-      "cta_zero": "Promover al glosario",
       "progress": "{{done}} / {{total}} promovidos",
       "failedCount": "({{count}} fallidos)",
       "allOk": "Se promovieron {{count}} borradores al glosario.",
       "allFailed": "Todas las {{count}} promociones fallaron. Inténtalo de nuevo.",
+      "allFailed_one": "La {{count}} promoción falló. Inténtalo de nuevo.",
       "partial": "Promovidos {{ok}}; {{failed}} fallidos."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "Este proyecto aún no está indexado para búsqueda semántica.",
     "notIndexedHint": "Ejecuta la extracción con un modelo de embedding para habilitar la búsqueda en cajones.",
     "refreshing": "Actualizando…",
-    "embedCost": "Consulta con embedding: {{tokens}} tokens · ${{cost}}",
+    "embedCost": "Consulta con embedding: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Reintentar",
     "fixConfig": "Revisa la configuración del modelo de embedding de tu proyecto en Ajustes.",
     "unknownError": "Error desconocido. Por favor, inténtalo de nuevo.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{count}} de {{total}} resultados están en tu idioma ({{lang}}); el resto se muestra en el idioma original.",
+      "partial_one": "{{count}} de {{total}} resultados está en tu idioma ({{lang}}); el resto se muestra en el idioma original.",
       "none": "No hay resultados en tu idioma ({{lang}}); mostrando resultados en el idioma original."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "Completada",
       "errorTitle": "Error",
       "eta": "~{{duration}} restantes",
-      "itemsProgress": "{{processed}} de {{total}} elementos procesados",
+      "itemsProgress": "Progreso: {{processed}} de $t(common:plural.of_items, {'count': {{total}}}).",
       "actionFailed": "No se pudo {{label}}: {{error}}",
       "actions": {
         "pause": "Pausar",
@@ -829,12 +834,12 @@
           "body": "Obteniendo estimación de coste para este alcance..."
         },
         "ready_to_build": {
-          "hint": "Coste estimado: ${{low}} – ${{high}} · {{chapters}} capítulos, {{turns}} turnos de chat, {{tokens}} tokens",
+          "hint": "Coste estimado: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}}s estimados",
           "durationMin": "~{{n}} min estimados"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} elementos (capítulos + chat + glosario)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (capítulos + chat + glosario)",
           "elapsed": "Transcurrido: {{elapsed}}",
           "spent": "Gastado: ${{spent}}",
           "spentOfBudget": "Gastado: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "Error reintentable: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} entidades · {{facts}} hechos · {{events}} eventos · {{passages}} pasajes",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Última extracción: {{date}}"
         },
         "stale": {
-          "body": "{{count}} capítulos nuevos desde la última extracción. Extráelos ahora o ignóralos."
+          "body": "{{count}} capítulos nuevos desde la última extracción. Extráelos ahora o ignóralos.",
+          "body_one": "{{count}} capítulo nuevo desde la última extracción. Extráelo ahora o ignóralo."
         },
         "failed": {
           "body": "Error en la extracción: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "Estimando…",
         "failed": "Error en la estimación: {{error}}",
         "cost": "Coste estimado: ${{low}} – ${{high}}",
-        "items": "{{chapters}} capítulos · {{turns}} turnos de chat · ~{{tokens}} tokens",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}}s estimados",
-        "pinned": "Contexto fijado: +{{tokens}} tokens ({{count}} fijados en todas las ventanas)"
+        "pinned": "Contexto fijado: +$t(common:plural.n_tokens, {'count': {{tokens}}}) (total fijado en todas las ventanas: {{count}})."
       },
       "cancel": "Cancelar",
       "confirm": "Construir grafo",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "Fija entidades del glosario para inyectarlas forzosamente en cada ventana de extracción; así, las entidades escasas pero críticas permanecen ancladas incluso en capítulos donde nunca se mencionan.",
         "autopin": "{{count}} entidades escasas pero de gran alcance parecen valer la pena ser fijadas.",
+        "autopin_one": "{{count}} entidad escasa pero de gran alcance parece valer la pena ser fijada.",
         "autopinApply": "Fijar {{count}} sugerencias",
+        "autopinApply_one": "Fijar {{count}} sugerencia",
         "loading": "Cargando estadísticas de entidades…",
         "unavailable": "Estadísticas de entidades no disponibles; aún puedes fijarlas manualmente abajo.",
         "searchPlaceholder": "Buscar por nombre…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "Aún no hay nada anclado.",
         "pin": "Anclar",
         "unpin": "Desanclar",
-        "budget": "+{{tokens}} tokens por ventana ({{count}} anclados × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) por ventana (total fijado: {{count}} × ~50).",
         "noBook": "Para anclar se requiere un libro vinculado. Primero adjunta un libro a este proyecto."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "Iniciado",
       "scopeLabel": "Alcance",
       "progressLabel": "Progreso",
-      "progressValue": "{{processed}} / {{total}} elementos",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Costo gastado",
       "errorLabel": "Error",
       "copy": "Copiar",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "Última oportunidad: ¿reconstruir de verdad?",
         "description": "Hacer clic en Reconstruir ahora iniciará la destrucción y reconstrucción. No hay vuelta atrás una vez que la nueva tarea esté en ejecución.",
-        "descriptionCount": "Esto ELIMINARÁ permanentemente {{entities}} entidades, {{events}} eventos y {{facts}} hechos, y luego reconstruirá todo desde cero. Esta acción no se puede deshacer.",
+        "descriptionCount": "Esto ELIMINARÁ permanentemente $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) y $t(common:plural.n_facts, {'count': {{facts}}}), y luego reconstruirá todo desde cero. Esta acción no se puede deshacer.",
         "typePrompt": "Escriba el nombre del proyecto para confirmar"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "Error al guardar",
     "version": "v{{version}}",
     "conflict": "Otro dispositivo ha actualizado esta bio. Revisa la versión más reciente y guarda de nuevo.",
-    "tokenEstimate": "~{{tokens}} tokens",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Restablecer",
     "resetting": "Restableciendo…",
     "resetConfirm": "Borrar bio",
@@ -1175,6 +1183,7 @@
       "project": "Proyecto",
       "degraded": "Degradado",
       "multi": "{{count}} grafos de conocimiento",
+      "multi_one": "{{count}} grafo de conocimiento",
       "assistant_default": "Asistente de trabajo"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "Esta sesión no tiene ningún proyecto vinculado. La IA solo ve tu biografía global. Vincula un proyecto en la configuración de la sesión para darle acceso a la memoria específica del libro.",
       "degradedBody": "El servicio de conocimiento no estuvo disponible en el último turno. La IA solo utilizó los mensajes recientes; la memoria de tu proyecto no está temporalmente en el prompt. Se recuperará automáticamente en el próximo turno cuando el servicio vuelva a estar disponible.",
       "manage": "Gestionar conocimiento",
-      "multiBody": "Este chat se basa en {{count}} grafos de conocimiento a la vez; los hechos están etiquetados con su fuente."
+      "multiBody": "Este chat se basa en {{count}} grafos de conocimiento a la vez; los hechos están etiquetados con su fuente.",
+      "multiBody_one": "Este chat se basa en {{count}} grafo de conocimiento a la vez; los hechos están etiquetados con su fuente."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "Convergente",
       "divergent": "Divergente"
     },
-    "totalRuns": "{{count}} ejecuciones en total"
+    "totalRuns": "{{count}} ejecuciones en total",
+    "totalRuns_one": "{{count}} ejecución en total"
   },
   "triage": {
     "loading": "Cargando cola de triaje…",
     "loadFailed": "No se pudo cargar la cola de triaje: {{error}}",
     "empty": "No hay nada que triar: todos los elementos extraídos coinciden con su esquema.",
     "resolved": "Se resolvieron {{count}} elemento(s)",
+    "resolved_one": "Se resolvió {{count}} elemento",
     "resolveFailed": "No se pudo resolver: {{error}}",
     "handoffToGlossary": "Abriendo glosario para finalizar esto en su códice…",
     "itemType": {

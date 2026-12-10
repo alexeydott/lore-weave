@@ -32,8 +32,10 @@
     "booksPublished": "{{count}}টি বই প্রকাশিত",
     "booksPublished_other": "{{count}}টি বই প্রকাশিত",
     "kReaders": "{{count}}K+ পাঠক",
+    "kReaders_one": "{{count}}K+ পাঠক",
     "hundredReaders": "১০০+ পাঠক",
     "followers": "{{count}} জন অনুসারী",
+    "followers_one": "{{count}} জন অনুসারী",
     "multiLangTranslator": "{{count}}-ভাষার অনুবাদক",
     "fiftyChapters": "৫০+ অধ্যায় অনূদিত"
   },

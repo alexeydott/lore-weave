@@ -277,6 +277,7 @@
       "model_delete_failed": "刪除模型失敗"
     },
     "delete_blocked": "此模型無法刪除：尚有 {{count}} 個執行中的工作。請先停止這些工作。",
+    "delete_blocked_one": "此模型無法刪除：尚有 {{count}} 個執行中的工作。請先停止這些工作。",
     "delete_refs_none": "無引用",
     "delete_confirm": "確定要刪除模型「{{name}}」嗎？\n\n這將移除以下引用：{{refs}}。",
     "return_to_form": "返回原處"
@@ -471,6 +472,7 @@
       "title": "新增模型",
       "subtitle": "從 {{provider}} 的可用模型中選擇",
       "count_models": "{{count}} 個模型",
+      "count_models_one": "{{count}} 個模型",
       "refresh": "重新整理",
       "model": "模型",
       "search_ph": "搜尋模型...",
@@ -534,7 +536,9 @@
       "delete_impact": "這將移除以下引用：{{refs}}。請再次點擊「刪除」以確認。",
       "delete_impact_none": "無",
       "delete_blocked_count": "無法刪除：目前有 {{count}} 個執行中的工作。請先停止這些工作。",
-      "verify_ok_rerank": "已對 {{count}} 份文件進行排序 · 前 {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "無法刪除：目前有 {{count}} 個執行中的工作。請先停止這些工作。",
+      "verify_ok_rerank": "已對 {{count}} 份文件進行排序 · 前 {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "已對 {{count}} 份文件進行排序 · 前 {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "取得模型失敗：{{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "預設蒸餾模型",
     "distillHint": "把「結束我的一天」對話變成每日日記。選用 —— 未設定時使用預設對話模型。請選擇非推理模型：推理模型只會輸出推理內容，蒸餾出的日記是空的。",
-    "propagated": "已將 {{n}} 個現有對話遷移到新預設值",
+    "propagated": "已將 $t(common:plural.n_existing_chats, {'count': {{n}}}) 遷移到新預設值",
     "propagate_failed": "現有對話未遷移到新預設值 —— 請手動重新釘選。"
   },
   "external_services": {
     "delete_blocked": "無法移除此服務：其模型正由 {{count}} 個執行中的工作使用中。請先停止這些工作。",
+    "delete_blocked_one": "無法移除此服務：其模型正由 {{count}} 個執行中的工作使用中。請先停止這些工作。",
     "delete_refs_none": "無引用",
     "delete_confirm": "確定要移除服務「{{name}}」嗎？\n\n這將會移除以下模型引用：{{refs}}。"
   }

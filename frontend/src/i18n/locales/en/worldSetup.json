@@ -46,13 +46,18 @@
   },
   "cancel": "Cancel",
   "filedAsDrafts": "{{count}} entries filed as drafts for your review.",
+  "filedAsDrafts_one": "{{count}} entry filed as a draft for your review.",
   "skippedCount": "{{count}} skipped.",
   "findingRelationships": "Finding relationships…",
   "findRelationships": "Find their relationships",
   "notSearchable": "⚠ {{count}} entries saved but NOT searchable — the writer cannot look this part of your world up while drafting.",
+  "notSearchable_one": "⚠ {{count}} entry saved but NOT searchable — the writer cannot look this part of your world up while drafting.",
   "unresolvedCount": "{{count}} relationships point at something not in your world yet",
+  "unresolvedCount_one": "{{count}} relationship points at something not in your world yet",
   "saveRelationships": "Save {{count}} relationships",
+  "saveRelationships_one": "Save {{count}} relationship",
   "done": "Done — your world is set up. {{count}} relationships saved.",
+  "done_one": "Done — your world is set up. {{count}} relationship saved.",
   "conflicts": {
     "includeAria": "Include {{key}}"
   }

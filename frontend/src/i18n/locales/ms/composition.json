@@ -162,8 +162,8 @@
     "promote": "Promosikan",
     "promoting": "Mempromosikan…",
     "promoted": "Telah dipromosikan sebagai derivatif what-if.",
-    "promotedPartial": "Telah dipromosikan, tetapi {{n}} cubaan tidak dapat ditambah.",
-    "promotedProsePartial": "Telah dipromosikan, tetapi prosa {{n}} cubaan tidak dapat disimpan — promosikan semula untuk cuba lagi.",
+    "promotedPartial": "Telah dipromosikan, tetapi $t(common:plural.n_takes, {'count': {{n}}}) tidak dapat ditambah.",
+    "promotedProsePartial": "Telah dipromosikan, tetapi prosa $t(common:plural.n_takes, {'count': {{n}}}) tidak dapat disimpan — promosikan semula untuk cuba lagi.",
     "promoteHint": "Jana sekurang-kurangnya satu cubaan untuk mempromosikan",
     "vsCanon": {
       "absoluteHint": "Ambil skor (tiada garis dasar kanon untuk dibandingkan)",
@@ -215,7 +215,7 @@
     "focus": "Fokus",
     "expand": "Kembangkan",
     "collapse": "Rangkum",
-    "truncated": "menunjukkan {{n}} nod pertama",
+    "truncated": "menunjukkan $t(common:plural.n_nodes, {'count': {{n}}}) pertama",
     "loading": "Memuat peta hubungan...",
     "noProject": "Tiada graf pengetahuan lagi — ekstrak buku ini untuk memetakan hubungan.",
     "noRelations": "Entiti ini belum mempunyai sebarang hubungan."
@@ -397,6 +397,7 @@
     "noGoal": "tiada matlamat ditetapkan",
     "streak": "Rentetan",
     "streakDays": "{{count}} hari berturut-turut",
+    "streakDays_one": "{{count}} hari berturut-turut",
     "bookTotal": "Jumlah keseluruhan buku",
     "dailyGoal": "Matlamat harian",
     "sparkTitle": "Perkataan sehari",
@@ -553,8 +554,10 @@
     "commit": "Sahkan pelan",
     "committing": "Mengesahkan…",
     "scene_count": "{{count}} babak",
+    "scene_count_one": "{{count}} babak",
     "replace_title": "Gantikan babak sedia ada?",
     "replace_prompt": "{{count}} babak sudah mempunyai babak. Gantikannya dengan pelan ini?",
+    "replace_prompt_one": "{{count}} babak sudah mempunyai babak. Gantikannya dengan pelan ini?",
     "replace_confirm": "Ganti",
     "cancel": "Batal",
     "err_no_chapters": "Buku ini belum mempunyai babak — cipta babak sebelum merancang.",
@@ -682,7 +685,7 @@
       "au": "Alam semesta alternatif"
     },
     "chipPov": "POV · {{id}}",
-    "chipOverrides": "{{n}} pertindihan",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "Spesifikasi percabangan",
     "specBranch": "Cabang",
     "specBranchStart": "dari permulaan",
@@ -916,6 +919,7 @@
         "loadError": "Tidak dapat memuatkan templat.",
         "retry": "Cuba Lagi",
         "chapters": "{{count}} bab",
+        "chapters_one": "{{count}} bab",
         "chipSystem": "Sistem",
         "chipMine": "Milik Saya",
         "chipPublic": "Awam",
@@ -935,7 +939,7 @@
         "driftGone": "Templat sumber tidak lagi tersedia.",
         "driftLoading": "Memuatkan drift…",
         "driftClean": "Tiada hanyutan — lengkok yang dihasilkan sepadan dengan templatnya.",
-        "driftSummary": "jurang liputan {{gaps}} · isu turutan {{violations}} · penempatan terlipat {{folded}}",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "Struktur sepadan, tetapi rentak berubah (maksimum {{drift}}).",
         "driftThreads": "Liputan benang",
         "driftNoThreads": "Templat tidak mempunyai benang untuk dibandingkan.",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "Kumpulkan bab ke dalam lengkok cerita",
-        "confirm": "Kumpulkan bab buku ini secara automatik ke dalam lengkok cerita (~{{n}} bab setiap satu). Selamat untuk dijalankan semula — lengkok sedia ada akan digunakan semula.",
+        "confirm": "Kumpulkan bab buku ini secara automatik ke dalam arka cerita (~$t(common:plural.n_chapters, {'count': {{n}}}) setiap satu). Selamat untuk dijalankan semula — arka sedia ada akan digunakan semula.",
         "running": "Mengumpulkan…",
         "run": "Kumpulkan ke dalam lengkok cerita",
         "cancel": "Batal",
         "error": "Tidak dapat mengumpulkan bab ke dalam arka.",
-        "done": "Mengumpulkan {{chapters}} bab ke dalam {{arcs}} arka.",
+        "done": "Mengumpulkan $t(common:plural.n_chapters, {'count': {{chapters}}}) ke dalam $t(common:plural.n_arcs, {'count': {{arcs}}}).",
         "none": "Tiada bab untuk dikumpulkan ke dalam arka lagi."
       },
       "apply": {
         "dropMerge": "Penyelarasan skala",
         "error": "Tidak dapat membina pratonton aplikasi.",
         "previewOnly": "Pratonton sahaja — buka arc ini di dalam buku untuk menetapkannya.",
-        "rescaled": "Skala semula {{from}} → {{to}} 章",
+        "rescaled": "Skala semula {{from}} → $t(common:plural.n_chapters, {'count': {{to}}})",
         "roster": "Ikat barisan pelakon (sekali untuk keseluruhan arc)",
         "run": "Pratonton pelan",
         "running": "Sedang pratonton…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "Semua templat ark",
       "chapterCount": "{{count}} bab",
+      "chapterCount_one": "{{count}} bab",
       "empty": "Ark ini belum mempunyai benang atau penempatan.",
       "grabbed": "Diambil {{name}}. Kekunci anak panah untuk bergerak, Shift+Anak Panah untuk saizkan, Enter untuk letak, Esc untuk lepaskan.",
       "loadError": "Tidak dapat memuatkan garis masa ark ini.",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "Sahkan ark ini pada buku semasa — mencipta rangka adegan bab + ikatan motif.",
         "conflict": "Beberapa bab sudah mempunyai rancangan. Gantikan adegan mereka dengan ark ini?",
-        "done": "Telah mengesahkan {{scenes}} adegan merentasi {{chapters}} bab.",
+        "done": "Telah mengesahkan $t(common:plural.n_scenes, {'count': {{scenes}}}) merentasi $t(common:plural.in_chapters, {'count': {{chapters}}}).",
         "error": "Tidak dapat menterjemah ark ini.",
         "folded": "{{count}} motif telah dilipat melalui penskalaan jumlah bab.",
+        "folded_one": "{{count}} motif telah dilipat melalui penskalaan jumlah bab.",
         "replace": "Gantikan adegan sedia ada",
         "run": "Terjemah ke buku ini",
         "running": "Sedang menterjemah…",
-        "unresolved": "{{count}} motif tidak dapat diselesaikan dan telah dilangkau."
+        "unresolved": "{{count}} motif tidak dapat diselesaikan dan telah dilangkau.",
+        "unresolved_one": "{{count}} motif tidak dapat diselesaikan dan telah dilangkau."
       },
       "placementDesc": "benang {{thread}}, bab {{from}}-{{to}}",
       "readonly": "Ark ini hanya boleh dibaca. Ambil ke dalam perpustakaan anda untuk menyunting garis masa.",
@@ -1152,6 +1159,7 @@
       "youPay": "Motif anda sendiri tidak akan diterjemahkan secara automatik — ini dijalankan menggunakan model anda, atas kos anda sendiri.",
       "confirmWhat": "Terjemahkan motif ini ke {{lang}} menggunakan model anda.",
       "echoed": "{{count}} medan tidak diterjemahkan — model anda mungkin tidak mengendalikan bahasa ini dengan baik.",
+      "echoed_one": "{{count}} medan tidak diterjemahkan — model anda mungkin tidak mengendalikan bahasa ini dengan baik.",
       "again": "Terjemah bahasa lain",
       "quota": "Had perbelanjaan telah dicapai.",
       "failed": "Terjemahan gagal.",
@@ -1166,7 +1174,8 @@
         "failed": "Terjemahan gagal.",
         "cancelled": "Dibatalkan sebelum motif ini diterjemahkan — anda tidak dikenakan sebarang caj."
       },
-      "skipped": "{{count}} daripada motif yang anda pilih bukan milik anda untuk diterjemahkan dan tidak disertakan."
+      "skipped": "{{count}} daripada motif yang anda pilih bukan milik anda untuk diterjemahkan dan tidak disertakan.",
+      "skipped_one": "{{count}} daripada motif yang anda pilih bukan milik anda untuk diterjemahkan dan tidak disertakan."
     },
     "batch": {
       "open": "Terjemah…",
@@ -1175,6 +1184,7 @@
       "run": "Terjemah {{count}}…",
       "overCap": "Maksimum {{cap}} motif bagi setiap tugasan terjemahan — nyahpilih {{over}}.",
       "confirmWhat": "Terjemah {{count}} motif ke {{lang}} menggunakan model anda.",
+      "confirmWhat_one": "Terjemah {{count}} motif ke {{lang}} menggunakan model anda.",
       "doneTitle": "{{written}} daripada {{total}} diterjemah ke {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "Motif"
     },
     "mine": {
-      "belowGate": "{{n}} calon ditahan di bawah ambang kualiti.",
+      "belowGate": "$t(common:plural.n_candidates, {'count': {{n}}}) ditahan di bawah ambang kualiti.",
       "bookHint": "Satu buku jarang mengulangi corak — skop korpus akan menemui lebih banyak.",
       "corpus": "Keseluruhan korpus saya",
       "estimating": "Menganggarkan...",
       "failed": "Perlombongan gagal.",
       "minSupport": "Sokongan min",
-      "minedN": "{{n}} draf dilombong — semak draf tersebut",
+      "minedN": "$t(common:plural.n_drafts, {'count': {{n}}}) dilombong — semak draf tersebut",
       "model": "Model perlombongan",
       "noCorpus": "Tiada korpus dianalisis lagi — ekstrak buku terlebih dahulu, kemudian lombong.",
       "noPatterns": "Tiada corak berulang ditemui. Cuba skop korpus atau sokongan min yang lebih rendah.",
@@ -1318,6 +1328,7 @@
       "colSpent": "Digunakan",
       "colCreated": "Dicipta",
       "scopeCount": "{{count}} bab",
+      "scopeCount_one": "{{count}} bab",
       "empty": "Tiada larian penulisan autonomi lagi untuk buku ini.",
       "loading": "Memuatkan larian…",
       "error": "Tidak dapat memuatkan larian."
@@ -1328,7 +1339,7 @@
       "planEmpty": "Tiada larian pelan yang diluluskan untuk buku ini.",
       "planEmptyCta": "Buka Perancang untuk mencipta satu →",
       "chaptersLabel": "Bab untuk disertakan (TOC buku)",
-      "chaptersHint": "{{total}} bab dalam buku · {{selected}} dipilih",
+      "chaptersHint": "$t(common:plural.n_chapters, {'count': {{total}}}) dalam buku · {{selected}} dipilih",
       "orderLabel": "Urutan larian",
       "budgetLabel": "Bajet (USD)",
       "levelLabel": "Tahap",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "Buka Perancang untuk menyusun pelan terlebih dahulu →",
       "materialize": "Cipta bab daripada pelan ini →",
       "materializedOk": "Berjaya mencipta {{count}} bab daripada pelan anda.",
+      "materializedOk_one": "Berjaya mencipta {{count}} bab daripada pelan anda.",
       "materializing": "Mencipta bab…",
       "modelEmpty": "Tambah model sembang di Tetapan → Model untuk mula merangka.",
       "modelLabel": "Model rangka"
@@ -1406,6 +1418,7 @@
         "severe": "serius"
       },
       "cascadeWarning": "{{count}} unit hiliran telah didraf/diterima ({{chapters}}) — ini hanyalah nasihat; menolak unit ini TIDAK akan membatalkan mereka secara automatik.",
+      "cascadeWarning_one": "{{count}} unit hiliran telah didraf/diterima ({{chapters}}) — ini hanyalah nasihat; menolak unit ini TIDAK akan membatalkan mereka secara automatik.",
       "accept": "Terima",
       "reject": "Tolak",
       "alreadyReviewed": "Sudah disemak — kini {{status}}.",
@@ -1421,7 +1434,9 @@
       "reverting": "Mengembalikan semula…",
       "partialTitle": "Pemulihan terhenti di tengah jalan",
       "partialBody": "Unit {{index}} gagal dipulihkan ({{error}}). {{count}} unit berjaya dipulihkan sebelum proses terhenti; sesi ini dibiarkan terbuka (sama seperti keadaan asal) supaya anda boleh mencuba semula.",
-      "successBody": "Kesemua {{count}} unit telah dipulihkan; sesi kini telah ditutup."
+      "partialBody_one": "Unit {{index}} gagal dipulihkan ({{error}}). {{count}} unit berjaya dipulihkan sebelum proses terhenti; sesi ini dibiarkan terbuka (sama seperti keadaan asal) supaya anda boleh mencuba semula.",
+      "successBody": "Kesemua {{count}} unit telah dipulihkan; sesi kini telah ditutup.",
+      "successBody_one": "Kesemua {{count}} unit telah dipulihkan; sesi kini telah ditutup."
     },
     "mission": {
       "empty": "Buka sesi daripada senarai Runs untuk melihat kawalan misi.",
@@ -1687,10 +1702,10 @@
     "branchToggle": "Kanon pada cabang",
     "canonState": "Keadaan kanon",
     "chapterN": "bab {{n}}",
-    "countGlossary": "· {{n}} entiti",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "muncul dalam {{pct}}% bab",
     "established": "Telah ditetapkan setakat ini",
-    "events": "{{n}} peristiwa garis masa",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} telah hilang",
     "knowledgeUnavailable": "Keadaan kanon tidak tersedia — perkhidmatan pengetahuan tidak memberi maklum balas.",
     "loading": "Membaca kanon...",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "semantik",
   "polishStats": "{{edits}} suntingan · {{refuted}} dibuang oleh pengesahan",
   "polishUnplaced": "{{count}} penemuan tidak dapat dikesan dalam teks ini — dipaparkan di bawah, tidak dibaiki.",
+  "polishUnplaced_one": "{{count}} penemuan tidak dapat dikesan dalam teks ini — dipaparkan di bawah, tidak dibaiki.",
   "polishUnplacedNoQuote": "(tiada teks petikan)",
   "qualityCriticNa": "Kritikan tidak tersedia.",
   "qualityHasFix": "cadangan pembaikan ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "Analisis semula",
   "qualityRun": "Analisis kualiti",
   "qualityThreadsNa": "Audit plot tidak tersedia.",
-  "qualityThreadsRaised": "{{n}} plot dibangkitkan dalam bab ini:",
+  "qualityThreadsRaised": "$t(common:plural.n_threads, {'count': {{n}}}) dibangkitkan dalam bab ini:",
   "qualityThreadsResolved": "{{r}} selesai di sini",
   "qualityTitle": "Laporan kualiti",
   "resolveWorkFailed": "Perkhidmatan pengetahuan tidak tersedia — tidak dapat menyiapkan penyediaan asas.",
@@ -1852,7 +1868,7 @@
     "preview_hits": "Penggantian yang perlu dibuat: {{n}}",
     "preview_clean": "Tiada apa yang perlu dibaiki.",
     "apply_presets": "Laksanakan pembersihan",
-    "applied": "Dilaksanakan: {{n}} penggantian",
+    "applied": "Dilaksanakan: $t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "Tiada apa yang perlu dibaiki — teks sudah bersih.",
     "backup_note": "Titik pemulihan dirakam sebelum pelaksanaan — Buat asal dalam panel semakan mengembalikan teks.",
     "task_ph": "Huraikan tugasan untuk AI: cth. buang perkataan berulang, ganti istilah X dengan Y…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "Laporan separa — bukan penilaian seluruh bab.",
     "chapter": "Tetingkap diproses: {{analyzed}} daripada {{total}}.",
-    "canon": "Baris kanon dipilih: {{selected}} daripada {{total}}.",
+    "canon": "$t(common:plural.n_lines, {'count': {{selected}}}) kanon dipilih: {{selected}} daripada {{total}}.",
     "complete": "Lengkap: {{windows}} tetingkap bab; semua {{canon}} entri kanon diproses; sintesis berjaya.",
     "synthesisPending": "Sintesis akhir belum selesai."
   },

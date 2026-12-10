@@ -41,6 +41,7 @@
     "credits": "Crédits : {{value}}",
     "avg_per_day": "moy {{n}}/jour",
     "errors": "{{count}} erreurs",
+    "errors_one": "{{count}} erreur",
     "vs_prev_period": "vs période précédente",
     "no_prev_data": "— aucune donnée précédente"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "Tokens par fournisseur",
     "tokens_by_purpose": "Tokens par usage",
     "no_data": "Aucune donnée",
-    "calls": "{{count}} appels"
+    "calls": "{{count}} appels",
+    "calls_one": "{{count}} appel"
   },
   "chart": {
     "title": "Consommation quotidienne de tokens",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "Journal des requêtes",
     "requests_count": "{{count}} requêtes",
+    "requests_count_one": "{{count}} requête",
     "show": "Afficher",
     "search_placeholder": "Filtrer la page actuelle...",
     "search_aria": "Rechercher dans les journaux d'utilisation de la page actuelle",

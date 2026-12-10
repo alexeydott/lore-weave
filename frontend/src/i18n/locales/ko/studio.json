@@ -67,6 +67,7 @@
         "secDanger": "위험",
         "archiveArc": "아크 보관",
         "blast": "{{count}}개의 하위 아크도 함께 보관됩니다",
+        "blast_one": "{{count}}개의 하위 아크도 함께 보관됩니다",
         "archivingNote": "보관하면 해당 장들은 계획되지 않은 트레이로 이동하며, 복원하면 다시 연결됩니다.",
         "secTemplate": "템플릿"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "분석된 챕터: {{done}}/{{total}}…",
       "batchStop": "중지",
       "batchDone": "분석한 챕터: {{total}} · 열린 프로미스: {{opened}} · 완료: {{paid}}",
-      "batchStopped": "중지됨 — {{total}}개 중 {{done}}개 챕터 분석.",
-      "batchFailed": "{{total}}개 장 중 {{done}}개 분석, {{failed}}개 실패. 결과가 불완전합니다.",
+      "batchStopped": "중지됨 — $t(common:plural.of_chapters, {'count': {{total}}}) 중 {{done}}개 분석.",
+      "batchFailed": "$t(common:plural.of_chapters, {'count': {{total}}}) 중 {{done}}개 분석, {{failed}}개 실패. 결과가 불완전합니다.",
       "elapsedSeconds": "· {{seconds}} 초"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "장면 브라우저는 실제로 작성된 산문(book-service 제공)과 작성된 의도/플랜(composition 제공)이라는 두 가지 사실을 결합하여 책 전체의 모든 장면을 나열합니다. 장면은 '작성 및 플랜 완료(일반)', '플랜은 완료되었으나 아직 작성되지 않음', 또는 '작성은 완료되었으나 아직 플랜으로 분해되지 않음' 상태일 수 있습니다. 따라서 가져온 책의 장면은 플랜을 만들기 전이라도 여기에 표시됩니다.",
       "noBook": "책을 열어 장면을 살펴보세요.",
       "search": "제목 및 산문 검색…",
-      "count": "{{n}}개 장면",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "아직 플랜이 없습니다 — 이 책에 대한 플랜을 만들기 전까지는 장면의 의도(상태, 시점, 긴장도)를 확인할 수 없습니다.",
       "intentUnavailable": "장면 계획을 일시적으로 사용할 수 없습니다. 작성된 본문만 표시합니다.",
       "dirty": "설정 변경됨",
@@ -547,12 +548,15 @@
       "export": "내보내기",
       "trash": "휴지통",
       "trash_confirm": "{{count}}개의 장을 휴지통으로 이동하시겠습니까?",
+      "trash_confirm_one": "{{count}}개의 장을 휴지통으로 이동하시겠습니까?",
       "bulk_status_ok": "{{count}}개의 장이 업데이트되었습니다",
+      "bulk_status_ok_one": "{{count}}개의 장이 업데이트되었습니다",
       "bulk_status_partial": "{{okCount}}개 완료, {{failCount}}개 실패",
       "bulk_not_wired": "준비 중 — 이 일괄 작업은 아직 연결되지 않았습니다",
       "empty": "필터와 일치하는 장이 없습니다",
       "client_filtered_note": "단어 수/날짜 필터는 현재 로드된 페이지에만 적용됩니다",
       "chapter_count": "{{count}}개 장",
+      "chapter_count_one": "{{count}}개 장",
       "guideBody": "책에 포함된 모든 장을 정렬하거나 필터링할 수 있는 목록입니다. 검색 및 일괄 작업(여러 장의 태그를 한꺼번에 변경하거나 순서를 재배치하는 기능 등)을 지원합니다. 특정 장을 빠르게 찾거나 여러 장에 걸쳐 동일한 변경 사항을 한꺼번에 적용해야 할 때 사용하세요."
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "다른 곳에서 변경됨 — 다시 불러옴",
     "notAnchored": "텍스트에 장면이 아직 고정되지 않음 — ⚓을 사용하여 제목을 연결하세요.",
     "anchored": "{{count}}개의 장면이 고정됨, {{unmatched}}개 일치하는 제목 없음 — ⌘S를 눌러 저장하세요.",
+    "anchored_one": "{{count}}개의 장면이 고정됨, {{unmatched}}개 일치하는 제목 없음 — ⌘S를 눌러 저장하세요.",
     "anchorNoop": "{{count}}개는 이미 고정됨, {{unmatched}}개는 일치하는 제목이 없음.",
     "anchorTitle": "장면을 텍스트의 제목에 연결",
     "add": "장면 추가",
@@ -836,7 +841,7 @@
       "restore": "복원",
       "showArchived": "보관된 항목 표시"
     },
-    "grounded": "{{chapters}}개의 기존 장 + {{cast}}명의 등장인물을 기반으로 함; {{arcs}}개의 기존 아크가 이어짐.",
+    "grounded": "$t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}})을 기반으로 함; $t(common:plural.continued_arcs, {'count': {{arcs}}})가 이어짐.",
     "groundOnExisting": "이 책 계속하기 — 기존 등장인물, 아크 및 최근 장을 기반으로 함",
     "bootstrap": {
       "apply": "내 책에 생성",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "계획에 추가됨: {{slots}}. 메모로 기록됨: {{notes}}.",
       "askTitle": "문서에 없음 — 결정이 필요함",
-      "dropped": "{{n}}개의 제안된 문장이 실제 문서에 포함되어 있지 않아 삭제되었습니다.",
+      "dropped": "$t(common:plural.n_suggested_lines, {'count': {{n}}})이 실제 문서에 포함되어 있지 않아 삭제되었습니다.",
       "find": "내 계획 확인하기",
       "finding": "찾는 중…",
       "idleHint": "사용자에게 요청하기 전에 이미 작성된 내용 중 누락된 것이 있는지 확인합니다.",
@@ -1047,7 +1052,7 @@
     "pickModel": "분석할 모델 선택…",
     "pickChapter": "장 선택",
     "pickChapterHint": "분석할 장을 위에서 선택하세요.",
-    "chaptersTruncated": "{{total}}개 중 처음 {{shown}}개의 장 표시 중",
+    "chaptersTruncated": "$t(common:plural.of_chapters, {'count': {{total}}}) 중 처음 {{shown}}개 표시 중",
     "canonIntro": "주의 사항 — 이전에 삭제 또는 변경된 내용과 일치하지 않는 설정 오류가 확인되었습니다. 여기의 내용은 자동으로 적용되지 않습니다.",
     "canonEmpty": "발견된 설정 오류가 없습니다.",
     "canonCompositionError": "생성 단계에서 설정 오류를 불러올 수 없습니다. 다시 시도하세요.",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "해당 규칙",
     "canonRuleFocused": "이전 규칙의 위반 사항을 먼저 표시합니다 ({{n}}건): “{{rule}}”",
     "canonRuleFocusedEmpty": "이전 규칙에 대해 열려 있는 위반 사항이 없습니다. 이 규칙이 여기에 고정되어 있지만, 위반된 사항은 없습니다.",
-    "canonFocused": "이전 장을 먼저 표시합니다 ({{n}}개의 결과 발견).",
+    "canonFocused": "이전 장을 먼저 표시합니다 ($t(common:plural.n_findings, {'count': {{n}}})).",
     "canonFocusedEmpty": "이전 장에서 발견된 설정 위반 사항이 없습니다.",
     "canonUnavailable": "공동 집필 서비스를 호출할 수 없습니다 — 생성 시점의 설정 위반 사항은 아래에 포함되지 않습니다.",
     "canonNoWork": "이 책은 아직 공동 집필 세션이 없으므로 생성 시점의 설정 검사를 실행하지 않았습니다. 지식 추출 결과만 표시됩니다.",
     "canonRuleFocusUnknown": "공동 집필 서비스를 사용할 수 없어 이전 규칙을 확인할 수 없습니다. 규칙이 여전히 위반되었을 수 있으나, 이는 분석 결과가 아닙니다.",
-    "canonRulesCapped": "{{total}}개의 위반 규칙 중 최근 {{shown}}개를 표시합니다.",
+    "canonRulesCapped": "$t(common:plural.of_broken_rules, {'count': {{total}}}) 중 최근 {{shown}}개를 표시합니다.",
     "workUnavailable": "공동 집필 서비스에 접속할 수 없어 이 책의 품질 데이터를 불러올 수 없습니다. 여기에 표시되지 않은 문제가 있을 수 있습니다. 잠시 후 다시 시도하세요.",
     "hubUnavailable": "공동 집필 서비스에 접속할 수 없어 약속 사항, 비평 점수 및 스토리 커버리지를 불러올 수 없습니다. 여기에 표시되지 않은 문제가 있을 수 있습니다.",
     "conformanceTitle": "일치 여부",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "결과 지우기",
     "chaptersLoadError": "장 목록을 불러올 수 없습니다.",
     "criticBatchEstimate": "예상 최대 모델 호출 수: {{count}}개 장에 걸쳐 {{calls}}회.",
+    "criticBatchEstimate_one": "예상 최대 모델 호출 수: {{count}}개 장에 걸쳐 {{calls}}회.",
     "criticBatchConfirm": "책 전체 분석 확인",
     "criticBatchEstimateFailed": "이 분석을 추산하지 못했습니다. 실행은 시작되지 않았습니다.",
     "criticBatchProgress": "완료 {{completed}}개, 실패 {{failed}}개, 총 {{total}}개.",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "패널 레이아웃",
     "hint": "열려 있는 {{count}}개의 패널을 배치합니다.",
+    "hint_one": "열려 있는 {{count}}개의 패널을 배치합니다.",
     "empty": "패널을 배치하려면 패널을 먼저 여세요.",
     "needPanels": "최소 두 개의 패널을 먼저 여세요",
     "tooNarrow": "창 너비가 너무 좁습니다",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— 단어",
     "words": "{{count}} 단어",
+    "words_one": "{{count}} 단어",
     "modelPlaceholder": "모델 없음",
     "notifications": "알림",
     "cost24h": "지난 24시간 사용량",
-    "proposalsPending": "승인 대기 중인 제안 {{count}}건"
+    "proposalsPending": "승인 대기 중인 제안 {{count}}건",
+    "proposalsPending_one": "승인 대기 중인 제안 {{count}}건"
   },
   "manuscript": {
     "title": "원고",
@@ -1198,9 +1207,9 @@
     "noMatch": "일치하는 결과가 없습니다.",
     "empty": "아직 장이 없습니다.",
     "loadingMore": "추가 로딩 중…",
-    "count": "{{n}}개 장",
-    "statArcs": "{{n}}개 arc",
-    "statActs": "{{n}}부",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}}장",
     "statScenes": "{{n}} 장면",
     "window": "{{a}}–{{b}} / {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "장을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
       "emptyLine": "빈 책입니다. 문장 하나로 시작해 보세요. 구조는 나중에 잡을 수 있습니다.",
       "untitled": "제목 없는 장",
-      "words": "{{n}}단어",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "완료",
         "drafting": "초안 작성 중",
@@ -1946,10 +1955,10 @@
     "help": "구조 템플릿 도움말",
     "startTour": "구조 템플릿 투어 시작",
     "useInDecompose": "분해에서 사용하기 →",
+    "beats": "비트",
     "beats_one": "비트",
     "beats_other": "비트",
     "kindPlaceholder": "일반",
-    "beats": "비트",
     "nameRequired": "이름이 필요합니다"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "출처를 찾을 수 없습니다.",
     "partial": "일부 출처를 불러오지 못했습니다.",
     "capped": "출처 {{count}}개 중 {{shown}}개 표시 중.",
+    "capped_one": "출처 {{count}}개 중 {{shown}}개 표시 중.",
     "showMore": "더 보기",
     "limitReached": "출처 표시 한도에 도달했습니다.",
     "question": "이 출처에 대해 질문하기",

@@ -21,6 +21,7 @@
     "subtitle": "최근에 읽은 책과 장 목록입니다.",
     "empty": "읽기 기록이 없습니다. 읽기를 시작해 보세요!",
     "chapters_read": "{{count}}개 장 읽음",
+    "chapters_read_one": "{{count}}개 장 읽음",
     "fully_read": "{{percent}}% 완료",
     "last_read": "마지막 읽은 날짜: {{date}}",
     "continue": "계속 읽기"
@@ -110,7 +111,7 @@
       "ai": "AI TTS"
     },
     "coverage": "오디오 범위",
-    "summary": "{{speakable}}개 블록 읽기 가능 · {{missing}}개 브라우저 TTS 사용",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}}개 브라우저 TTS 사용",
     "generate_missing": "누락된 오디오 생성",
     "block_chars": "{{count}}개 블록 · 약 {{chars}}자",
     "block_chars_other": "{{count}}개 블록 · 약 {{chars}}자",

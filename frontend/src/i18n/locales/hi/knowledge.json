@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "नॉलेज ग्राफ",
-    "counts": "{{nodes}} नोड्स · {{edges}} संबंध",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "शीर्ष {{n}} दिखा रहा है — अधिक लोड करने के लिए नोड का विस्तार करें",
     "expanding": "विस्तार किया जा रहा है…",
     "hint": "ज़ूम करने के लिए स्क्रॉल करें · पैन करने के लिए खाली स्थान को खींचें · विवरण के लिए नोड पर क्लिक करें · विस्तार के लिए ⊞",
@@ -24,7 +24,7 @@
     "loadFailed": "ग्राफ लोड करने में विफल: {{error}}",
     "empty": "अभी तक कोई नॉलेज ग्राफ नहीं है — इसके नेटवर्क को देखने के लिए इस प्रोजेक्ट को बनाएं।",
     "emptyLens": "इस लेंस से कोई संबंध मेल नहीं खाता — कोई अन्य दृश्य या पिछला अध्याय आज़माएँ, या लेंस साफ़ करें।",
-    "truncatedLens": "इस लेंस के पहले {{n}} संबंध दिखा रहा है",
+    "truncatedLens": "इस लेंस के पहले $t(common:plural.n_relations, {'count': {{n}}}) दिखा रहा है",
     "hintLens": "ज़ूम करने के लिए स्क्रॉल करें · पैन करने के लिए ड्रैग करें · विवरण के लिए नोड पर क्लिक करें",
     "lens": {
       "view": "दृश्य",
@@ -83,7 +83,8 @@
       "book": "पुस्तक",
       "world": "विश्व",
       "none": "—",
-      "triageNudge": "{{count}} निकाले गए तत्व(तत्वों) को समीक्षा की आवश्यकता है"
+      "triageNudge": "{{count}} निकाले गए तत्व(तत्वों) को समीक्षा की आवश्यकता है",
+      "triageNudge_one": "{{count}} निकाला गया तत्व समीक्षा की आवश्यकता रखता है"
     },
     "placeholder": {
       "proposals": "लंबित प्रस्ताव यहाँ दिखाई देंगे (C11)।",
@@ -100,6 +101,7 @@
       "top": "शीर्ष अंतराल",
       "topLabel": "शीर्ष अंतराल",
       "topMentions": "{{count}} उल्लेख",
+      "topMentions_one": "{{count}} उल्लेख",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "इस सीमा से ऊपर कोई गैप नहीं मिला। अधिक परिणाम देखने के लिए न्यूनतम उल्लेख कम करें, या आपकी शब्दावली पूरी तरह से कवर की गई है।",
     "error": "गैप रिपोर्ट लोड नहीं हो सकी। पुनः प्रयास करें।",
     "mentions": "{{count}} उल्लेख",
+    "mentions_one": "{{count}} उल्लेख",
     "mentionsTitle": "पूरी किताब में उल्लेख की संख्या",
     "itemFailed": "विफल",
     "bulkPromote": {
+      "cta_zero": "शब्दावली (glossary) में जोड़ें",
       "cta_one": "{{count}} को शब्दावली में जोड़ें",
       "cta_other": "शब्दावली (glossary) में {{count}} जोड़ें",
-      "cta_zero": "शब्दावली (glossary) में जोड़ें",
       "progress": "{{done}} / {{total}} प्रमोट किए गए",
       "failedCount": "({{count}} विफल)",
       "allOk": "{{count}} को शब्दावली (glossary) ड्राफ्ट में जोड़ा गया।",
       "allFailed": "सभी {{count}} प्रमोट करने के प्रयास विफल रहे। फिर से प्रयास करें।",
+      "allFailed_one": "सभी {{count}} प्रमोट करने का प्रयास विफल रहा। फिर से प्रयास करें।",
       "partial": "{{ok}} प्रमोट हुए; {{failed}} विफल रहे।"
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "इस प्रोजेक्ट को अभी सिमेंटिक खोज के लिए इंडेक्स नहीं किया गया है।",
     "notIndexedHint": "ड्रॉअर खोज सक्षम करने के लिए एम्बेडिंग मॉडल के साथ एक्सट्रैक्शन चलाएं।",
     "refreshing": "रिफ्रेश हो रहा है…",
-    "embedCost": "एम्बेडेड क्वेरी: {{tokens}} टोकन · ${{cost}}",
+    "embedCost": "एम्बेडेड क्वेरी: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "पुनः प्रयास करें",
     "fixConfig": "सेटिंग्स में अपने प्रोजेक्ट के एम्बेडिंग मॉडल कॉन्फ़िगरेशन की जाँच करें।",
     "unknownError": "अज्ञात त्रुटि। कृपया पुनः प्रयास करें।",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{total}} में से {{count}} परिणाम आपकी भाषा ({{lang}}) में हैं; बाकी मूल भाषा में दिखाए गए हैं।",
+      "partial_one": "{{total}} में से {{count}} परिणाम आपकी भाषा ({{lang}}) में है; बाकी मूल भाषा में दिखाए गए हैं।",
       "none": "आपकी भाषा ({{lang}}) में कोई परिणाम नहीं मिला; मूल भाषा के परिणाम दिखाए जा रहे हैं।"
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "पूरा हुआ",
       "errorTitle": "त्रुटि",
       "eta": "~{{duration}} शेष",
-      "itemsProgress": "{{total}} में से {{processed}} आइटम संसाधित",
+      "itemsProgress": "$t(common:plural.of_items, {'count': {{total}}}) में से {{processed}} संसाधित",
       "actionFailed": "{{label}} नहीं कर सके: {{error}}",
       "actions": {
         "pause": "रोकें",
@@ -829,12 +834,12 @@
           "body": "इस कार्यक्षेत्र के लिए लागत का अनुमान लगाया जा रहा है..."
         },
         "ready_to_build": {
-          "hint": "अनुमानित लागत: ${{low}} – ${{high}} · {{chapters}} अध्याय, {{turns}} चैट टर्न, {{tokens}} टोकन",
+          "hint": "अनुमानित लागत: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}}s का अनुमानित समय",
           "durationMin": "~{{n}} मिनट का अनुमानित समय"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} आइटम (अध्याय + चैट + शब्दावली)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (अध्याय + चैट + शब्दावली)",
           "elapsed": "बीता हुआ समय: {{elapsed}}",
           "spent": "खर्च: ${{spent}}",
           "spentOfBudget": "खर्च: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "पुनः प्रयास करने योग्य त्रुटि: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} इकाइयाँ · {{facts}} तथ्य · {{events}} घटनाएँ · {{passages}} अंश",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "अंतिम निष्कर्षण: {{date}}"
         },
         "stale": {
-          "body": "पिछले निष्कर्षण के बाद से {{count}} नए अध्याय। उन्हें अभी निकालें या अनदेखा करें।"
+          "body": "पिछले निष्कर्षण के बाद से {{count}} नए अध्याय। उन्हें अभी निकालें या अनदेखा करें।",
+          "body_one": "पिछले निष्कर्षण के बाद से {{count}} नया अध्याय। उसे अभी निकालें या अनदेखा करें।"
         },
         "failed": {
           "body": "निष्कर्षण विफल रहा: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "अनुमान लगाया जा रहा है…",
         "failed": "अनुमान विफल रहा: {{error}}",
         "cost": "अनुमानित लागत: ${{low}} – ${{high}}",
-        "items": "{{chapters}} अध्याय · {{turns}} चैट टर्न · ~{{tokens}} टोकन",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}}s का अनुमानित समय",
-        "pinned": "पिन किया गया संदर्भ: +{{tokens}} टोकन (सभी विंडो में {{count}} पिन किए गए)"
+        "pinned": "पिन किया गया संदर्भ: +$t(common:plural.n_tokens, {'count': {{tokens}}}) (सभी विंडो में {{count}} पिन किए गए)"
       },
       "cancel": "रद्द करें",
       "confirm": "ग्राफ बनाएँ",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "शब्दावली संस्थाओं को पिन करें ताकि उन्हें प्रत्येक निष्कर्षण विंडो में बलपूर्वक इंजेक्ट किया जा सके — ताकि कम दिखने वाली लेकिन महत्वपूर्ण संस्थाएँ उन अध्यायों में भी बनी रहें जहाँ उनका उल्लेख नहीं किया गया है।",
         "autopin": "{{count}} कम दिखने वाली लेकिन व्यापक प्रभाव वाली संस्थाएँ पिन करने योग्य लगती हैं।",
+        "autopin_one": "{{count}} कम दिखने वाली लेकिन व्यापक प्रभाव वाली संस्था पिन करने योग्य लगती है।",
         "autopinApply": "{{count}} सुझावों को पिन करें",
+        "autopinApply_one": "{{count}} सुझाव को पिन करें",
         "loading": "संस्था आँकड़े लोड हो रहे हैं…",
         "unavailable": "संस्था आँकड़े उपलब्ध नहीं हैं — आप नीचे मैन्युअल रूप से पिन कर सकते हैं।",
         "searchPlaceholder": "नाम से खोजें…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "अभी तक कुछ भी पिन नहीं किया गया है।",
         "pin": "पिन करें",
         "unpin": "अनपिन करें",
-        "budget": "प्रति विंडो +{{tokens}} टोकन ({{count}} पिन किए गए × ~50)।",
+        "budget": "प्रति विंडो +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} पिन किए गए × ~50)।",
         "noBook": "पिन करने के लिए एक लिंक की गई पुस्तक की आवश्यकता है। पहले इस प्रोजेक्ट से एक पुस्तक जोड़ें।"
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "शुरू हुआ",
       "scopeLabel": "स्कोप",
       "progressLabel": "प्रगति",
-      "progressValue": "{{processed}} / {{total}} आइटम",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "खर्च हुई लागत",
       "errorLabel": "त्रुटि",
       "copy": "कॉपी करें",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "आखरी मौका — क्या आप वाकई फिर से बनाना चाहते हैं?",
         "description": "अभी 'Rebuild' पर क्लिक करने से डेटा हटाने और फिर से बनाने की प्रक्रिया शुरू हो जाएगी। एक बार नया काम शुरू होने के बाद इसे वापस नहीं लिया जा सकता।",
-        "descriptionCount": "यह स्थायी रूप से {{entities}} संस्थाओं, {{events}} घटनाओं और {{facts}} तथ्यों को मिटा (DELETE) देगा, और फिर शून्य से पुनर्गठित करेगा। इसे पूर्ववत नहीं किया जा सकता।",
+        "descriptionCount": "यह स्थायी रूप से मिटा (DELETE) देगा: $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) और $t(common:plural.n_facts, {'count': {{facts}}}), फिर शून्य से पुनर्गठित करेगा। इसे पूर्ववत नहीं किया जा सकता।",
         "typePrompt": "पुष्टि करने के लिए प्रोजेक्ट का नाम टाइप करें"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "सहेजने में विफल",
     "version": "v{{version}}",
     "conflict": "इस बायो को किसी अन्य डिवाइस से अपडेट किया गया है। नवीनतम संस्करण की समीक्षा करें और फिर से सहेजें।",
-    "tokenEstimate": "~{{tokens}} टोकन",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "रीसेट करें",
     "resetting": "रीसेट किया जा रहा है…",
     "resetConfirm": "बायो साफ़ करें",
@@ -1175,6 +1183,7 @@
       "project": "प्रोजेक्ट",
       "degraded": "क्षतिग्रस्त",
       "multi": "{{count}} नॉलेज ग्राफ",
+      "multi_one": "{{count}} नॉलेज ग्राफ",
       "assistant_default": "कार्य सहायक"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "इस सत्र से कोई प्रोजेक्ट नहीं जुड़ा है। AI केवल आपके ग्लोबल बायो को देखता है। पुस्तक-विशिष्ट मेमोरी तक पहुँच देने के लिए सत्र सेटिंग्स में एक प्रोजेक्ट लिंक करें।",
       "degradedBody": "पिछले टर्न में नॉलेज सर्विस उपलब्ध नहीं थी। AI केवल हालिया संदेशों तक सीमित रहा — आपकी प्रोजेक्ट मेमोरी अस्थायी रूप से प्रॉम्प्ट में शामिल नहीं है। सर्विस वापस आने पर अगले टर्न में यह अपने आप ठीक हो जाएगा।",
       "manage": "नॉलेज प्रबंधित करें",
-      "multiBody": "यह चैट एक साथ {{count}} नॉलेज ग्राफ पर आधारित है — तथ्यों को उनके स्रोत के साथ टैग किया गया है।"
+      "multiBody": "यह चैट एक साथ {{count}} नॉलेज ग्राफ पर आधारित है — तथ्यों को उनके स्रोत के साथ टैग किया गया है।",
+      "multiBody_one": "यह चैट एक साथ {{count}} नॉलेज ग्राफ पर आधारित है — तथ्यों को उनके स्रोत के साथ टैग किया गया है।"
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "अभिसारी (Convergent)",
       "divergent": "अपसारी (Divergent)"
     },
-    "totalRuns": "कुल {{count}} रन"
+    "totalRuns": "कुल {{count}} रन",
+    "totalRuns_one": "कुल {{count}} रन"
   },
   "triage": {
     "loading": "ट्राइएज कतार लोड हो रही है…",
     "loadFailed": "ट्राइएज कतार लोड नहीं हो सकी: {{error}}",
     "empty": "ट्राइएज के लिए कुछ नहीं है — निकाला गया प्रत्येक तत्व आपके स्कीमा से मेल खाता है।",
     "resolved": "{{count}} आइटम हल किए गए",
+    "resolved_one": "{{count}} आइटम हल किया गया",
     "resolveFailed": "हल नहीं कर सके: {{error}}",
     "handoffToGlossary": "इसे अपने कोडेक्स में पूरा करने के लिए शब्दावली (glossary) खोल रहे हैं…",
     "itemType": {

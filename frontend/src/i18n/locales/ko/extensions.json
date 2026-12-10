@@ -81,6 +81,7 @@
       "lastScanned": "마지막 스캔",
       "credentialStored": "자격 증명 저장됨",
       "healthOk": "정상 · {{count}}개 도구 · {{latency}}ms",
+      "healthOk_one": "정상 · {{count}}개 도구 · {{latency}}ms",
       "healthError": "오류: {{error}}",
       "unreachable": "연결할 수 없음",
       "scanning": "스캔 중…",
@@ -92,6 +93,7 @@
       "label": "공급망 스캔:",
       "clean": "정상",
       "findings": "{{count}}개의 결과 발견",
+      "findings_one": "{{count}}개의 결과 발견",
       "tools": "도구 ({{count}})",
       "flagged": "위험 감지됨"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}}개의 워크플로",
+    "total_one": "{{count}}개의 워크플로",
     "empty": "아직 워크플로가 없습니다. 워크플로 제안을 승인하여 추가하세요.",
     "enabled": "사용 중",
     "disabled": "사용 안 함",

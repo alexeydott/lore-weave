@@ -162,8 +162,8 @@
     "promote": "昇格",
     "promoting": "昇格中…",
     "promoted": "もしもの異版に昇格しました。",
-    "promotedPartial": "昇格しましたが、{{n}} 件のテイクを追加できませんでした。",
-    "promotedProsePartial": "昇格しましたが、{{n}} 件のテイクの本文を保存できませんでした。再昇格で再試行してください。",
+    "promotedPartial": "昇格しましたが、$t(common:plural.n_takes, {'count': {{n}}})を追加できませんでした。",
+    "promotedProsePartial": "昇格しましたが、$t(common:plural.n_takes, {'count': {{n}}})の本文を保存できませんでした。再昇格で再試行してください。",
     "promoteHint": "昇格するにはテイクを1つ以上生成してください",
     "vsCanon": {
       "absoluteHint": "スコアを取得（比較対象となる原作の基準なし）",
@@ -215,7 +215,7 @@
     "focus": "フォーカス",
     "expand": "展開",
     "collapse": "折りたたむ",
-    "truncated": "最初の{{n}}ノードを表示中",
+    "truncated": "最初の$t(common:plural.n_nodes, {'count': {{n}}})を表示中",
     "loading": "関係マップを読み込み中…",
     "noProject": "ナレッジグラフがまだありません — この本を抽出して関係をマップしてください。",
     "noRelations": "このエンティティにはまだ関係がありません。"
@@ -397,6 +397,7 @@
     "noGoal": "目標未設定",
     "streak": "連続記録",
     "streakDays": "{{count}}日連続",
+    "streakDays_one": "{{count}}日連続",
     "bookTotal": "作品合計",
     "dailyGoal": "1日の目標",
     "sparkTitle": "1日の語数",
@@ -553,8 +554,10 @@
     "commit": "プランを確定",
     "committing": "確定中…",
     "scene_count": "{{count}} シーン",
+    "scene_count_one": "{{count}} シーン",
     "replace_title": "既存のシーンを置き換えますか？",
     "replace_prompt": "{{count}} 章に既にシーンがあります。このプランで置き換えますか？",
+    "replace_prompt_one": "{{count}} 章に既にシーンがあります。このプランで置き換えますか？",
     "replace_confirm": "置き換える",
     "cancel": "キャンセル",
     "err_no_chapters": "この本にはまだ章がありません — 計画の前に章を作成してください。",
@@ -682,7 +685,7 @@
       "au": "もしもの世界（AU）"
     },
     "chipPov": "視点 · {{id}}",
-    "chipOverrides": "{{n}} 件の上書き",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "分岐仕様",
     "specBranch": "分岐",
     "specBranchStart": "最初から",
@@ -916,6 +919,7 @@
         "loadError": "テンプレートを読み込めませんでした。",
         "retry": "再試行",
         "chapters": "{{count}} 章",
+        "chapters_one": "{{count}} 章",
         "chipSystem": "システム",
         "chipMine": "マイ",
         "chipPublic": "公開",
@@ -935,7 +939,7 @@
         "driftGone": "ソーステンプレートが利用できなくなっています。",
         "driftLoading": "ドリフトを読み込み中…",
         "driftClean": "ドリフトなし — 実績値はテンプレートと一致しています。",
-        "driftSummary": "{{gaps}} のカバー範囲の乖離 · {{violations}} の順序の問題 · {{folded}} の折り返し配置",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "構成は一致していますが、ペースにズレが生じました（最大 {{drift}}）。",
         "driftThreads": "スレッドのカバー範囲",
         "driftNoThreads": "比較対象となるスレッドがテンプレートにありません。",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "チャプターをアークにグループ化",
-        "confirm": "この本のチャプターをアークに自動的にグループ化します（1アークあたり約{{n}}チャプター）。再実行しても問題ありません。既存のアークは再利用されます。",
+        "confirm": "この本の章をアークに自動的にグループ化します（1アークあたり約$t(common:plural.n_chapters, {'count': {{n}}})）。再実行しても問題ありません。既存のアークは再利用されます。",
         "running": "グループ化中…",
         "run": "アークにグループ化",
         "cancel": "キャンセル",
         "error": "チャプターをアークにグループ化できませんでした。",
-        "done": "{{chapters}}個のチャプターを{{arcs}}個のアークにグループ化しました。",
+        "done": "$t(common:plural.n_chapters, {'count': {{chapters}}})を$t(common:plural.n_arcs, {'count': {{arcs}}})にグループ化しました。",
         "none": "アークにグループ化するチャプターがまだありません。"
       },
       "apply": {
         "dropMerge": "スケール調整",
         "error": "プレビューの生成に失敗しました。",
         "previewOnly": "プレビューのみ — 確定するには本の中でこのアークを開いてください。",
-        "rescaled": "{{from}}章から{{to}}章へスケール変更",
+        "rescaled": "{{from}}章から$t(common:plural.n_chapters, {'count': {{to}}})へスケール変更",
         "roster": "キャストを紐付け（アーク全体に対して一度のみ実行）",
         "run": "プランをプレビュー",
         "running": "プレビュー中…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "すべてのアークテンプレート",
       "chapterCount": "{{count}} 章",
+      "chapterCount_one": "{{count}} 章",
       "empty": "このアークには、まだスレッドや配置がありません。",
       "grabbed": "{{name}} を取得しました。矢印キーで移動、Shift+矢印キーでサイズ変更、Enterで配置、Escで解除。",
       "loadError": "このアークのタイムラインを読み込めませんでした。",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "このアークを現在の本に確定します。章のシーンアウトラインとモチーフの紐付けが作成されます。",
         "conflict": "一部の章には既に構成案があります。これらのシーンをこのアークで置き換えますか？",
-        "done": "{{chapters}} 章にわたって {{scenes}} シーンを確定しました。",
+        "done": "$t(common:plural.in_chapters, {'count': {{chapters}}})にわたって、$t(common:plural.n_scenes, {'count': {{scenes}}})を確定しました。",
         "error": "このアークを具現化できませんでした。",
         "folded": "章の再スケールにより、{{count}}個のモチーフが折りたたまれました。",
+        "folded_one": "章の再スケールにより、{{count}}個のモチーフが折りたたまれました。",
         "replace": "既存のシーンを置換する",
         "run": "この本に具現化する",
         "running": "具現化中…",
-        "unresolved": "{{count}}個のモチーフを解決できなかったため、スキップされました。"
+        "unresolved": "{{count}}個のモチーフを解決できなかったため、スキップされました。",
+        "unresolved_one": "{{count}}個のモチーフを解決できなかったため、スキップされました。"
       },
       "placementDesc": "{{thread}}スレッド、第{{from}}〜{{to}}章",
       "readonly": "このアークは読み取り専用です。タイムラインを編集するには、ライブラリに採用してください。",
@@ -1152,6 +1159,7 @@
       "youPay": "独自のモチーフは自動翻訳されません。お客様のモデルを使用するため、費用は自己負担となります。",
       "confirmWhat": "使用中のモデルを使用して、このモチーフを {{lang}} に翻訳します。",
       "echoed": "{{count}} 個のフィールドが未翻訳のままです。お使いのモデルでは、この言語の処理が適切に行えなかった可能性があります。",
+      "echoed_one": "{{count}} 個のフィールドが未翻訳のままです。お使いのモデルでは、この言語の処理が適切に行えなかった可能性があります。",
       "again": "別の言語を翻訳する",
       "quota": "利用制限に達しました。",
       "failed": "翻訳に失敗しました。",
@@ -1166,7 +1174,8 @@
         "failed": "翻訳に失敗しました。",
         "cancelled": "このモチーフが翻訳される前にキャンセルされました。料金は発生していません。"
       },
-      "skipped": "選択されたモチーフのうち {{count}} 個は翻訳対象外のため、含まれていません。"
+      "skipped": "選択されたモチーフのうち {{count}} 個は翻訳対象外のため、含まれていません。",
+      "skipped_one": "選択されたモチーフのうち {{count}} 個は翻訳対象外のため、含まれていません。"
     },
     "batch": {
       "open": "翻訳する…",
@@ -1175,6 +1184,7 @@
       "run": "{{count}} 個を翻訳…",
       "overCap": "1回の翻訳ジョブにつき最大 {{cap}} 個までです。{{over}} 個の選択を解除してください。",
       "confirmWhat": "使用中のモデルを使用して、{{count}} 個のモチーフを {{lang}} に翻訳します。",
+      "confirmWhat_one": "使用中のモデルを使用して、{{count}} 個のモチーフを {{lang}} に翻訳します。",
       "doneTitle": "{{total}} 個中 {{written}} 個を {{lang}} に翻訳済み"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "モチーフ"
     },
     "mine": {
-      "belowGate": "品質ゲートを下回る候補が {{n}} 件あります。",
+      "belowGate": "$t(common:plural.n_candidates, {'count': {{n}}})が品質ゲートを下回っています。",
       "bookHint": "単一の書籍でパターンが繰り返されることは稀です。コーパス全体を対象にするとより多く発見できます。",
       "corpus": "全コーパス",
       "estimating": "解析中…",
       "failed": "マイニングに失敗しました。",
       "minSupport": "最小サポート",
-      "minedN": "{{n}} 件のドラフトを抽出しました — 確認してください",
+      "minedN": "$t(common:plural.n_drafts, {'count': {{n}}})を抽出しました — 確認してください",
       "model": "マイニングモデル",
       "noCorpus": "解析済みのコーパスがありません — まず書籍を抽出してからマイニングを行ってください。",
       "noPatterns": "繰り返されるパターンは見つかりませんでした。コーパスの範囲を広げるか、最小サポートの値を下げてみてください。",
@@ -1318,6 +1328,7 @@
       "colSpent": "消費額",
       "colCreated": "作成日時",
       "scopeCount": "{{count}} 章",
+      "scopeCount_one": "{{count}} 章",
       "empty": "この本にはまだ自律執筆の実行がありません。",
       "loading": "実行を読み込み中…",
       "error": "実行を読み込めませんでした。"
@@ -1328,7 +1339,7 @@
       "planEmpty": "この本にはまだ承認済みのプラン実行がありません。",
       "planEmptyCta": "プランナーを開いて作成 →",
       "chaptersLabel": "対象に含める章（本の目次）",
-      "chaptersHint": "本には{{total}}章 · {{selected}}章を選択中",
+      "chaptersHint": "本には$t(common:plural.n_chapters, {'count': {{total}}}) · {{selected}}章を選択中",
       "orderLabel": "実行順序",
       "budgetLabel": "予算（USD）",
       "levelLabel": "レベル",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "まずプランを作成するためにプランナーを開く →",
       "materialize": "このプランから章を作成する →",
       "materializedOk": "プランから{{count}}個の章を作成しました。",
+      "materializedOk_one": "プランから{{count}}個の章を作成しました。",
       "materializing": "章を作成中…",
       "modelEmpty": "下書きを作成するには、設定 → モデル からチャットモデルを追加してください。",
       "modelLabel": "下書き用モデル"
@@ -1406,6 +1418,7 @@
         "severe": "重大"
       },
       "cascadeWarning": "後続の{{count}}件のユニットがすでに下書き／承認済みです（{{chapters}}）— これは参考情報のみで、このユニットを却下しても自動的には取り消されません。",
+      "cascadeWarning_one": "後続の{{count}}件のユニットがすでに下書き／承認済みです（{{chapters}}）— これは参考情報のみで、このユニットを却下しても自動的には取り消されません。",
       "accept": "承認",
       "reject": "却下",
       "alreadyReviewed": "レビュー済み — 現在の状態：{{status}}。",
@@ -1421,7 +1434,9 @@
       "reverting": "取り消し中…",
       "partialTitle": "取り消しが途中で停止しました",
       "partialBody": "ユニット{{index}}の復元に失敗しました（{{error}}）。停止前に{{count}}件のユニットが正常に取り消されました。実行は開いたままです（停止前と同じ状態）ので、再試行できます。",
-      "successBody": "{{count}}件すべてのユニットを取り消しました。実行は終了しました。"
+      "partialBody_one": "ユニット{{index}}の復元に失敗しました（{{error}}）。停止前に{{count}}件のユニットが正常に取り消されました。実行は開いたままです（停止前と同じ状態）ので、再試行できます。",
+      "successBody": "{{count}}件すべてのユニットを取り消しました。実行は終了しました。",
+      "successBody_one": "{{count}}件すべてのユニットを取り消しました。実行は終了しました。"
     },
     "mission": {
       "empty": "実行一覧から実行を開くと、そのミッションコントロールが表示されます。",
@@ -1687,10 +1702,10 @@
     "branchToggle": "分岐時点の正史",
     "canonState": "正史の状態",
     "chapterN": "第 {{n}} 章",
-    "countGlossary": "・{{n}} 個のエンティティ",
+    "countGlossary": "・$t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "全 {{pct}}% の章に登場",
     "established": "現時点までに確定済み",
-    "events": "{{n}} 件のタイムラインイベント",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} 件が消失",
     "knowledgeUnavailable": "正史の状態を取得できません — ナレッジサービスが応答しませんでした。",
     "loading": "正史を読み込み中…",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "セマンティック",
   "polishStats": "{{edits}} 回の編集 · 検証により {{refuted}} 件を削除",
   "polishUnplaced": "このテキスト内に見つからない箇所が {{count}} 件あります — 以下に未修正の状態で表示されます。",
+  "polishUnplaced_one": "このテキスト内に見つからない箇所が {{count}} 件あります — 以下に未修正の状態で表示されます。",
   "polishUnplacedNoQuote": "（引用テキストなし）",
   "qualityCriticNa": "クリティックを利用できません。",
   "qualityHasFix": "修正案が提示されています ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "再分析",
   "qualityRun": "品質を分析",
   "qualityThreadsNa": "スレッドの監査は利用できません。",
-  "qualityThreadsRaised": "この章で提起された伏線: {{n}}件",
+  "qualityThreadsRaised": "この章で提起された$t(common:plural.n_threads, {'count': {{n}}}):",
   "qualityThreadsResolved": "{{r}}件がここで回収されました",
   "qualityTitle": "品質レポート",
   "resolveWorkFailed": "ナレッジサービスが利用できません — グラウンディングの設定を完了できませんでした。",
@@ -1852,7 +1868,7 @@
     "preview_hits": "置換件数: {{n}}",
     "preview_clean": "修正する箇所はありません。",
     "apply_presets": "クリーンアップを適用",
-    "applied": "適用: {{n}} 件の置換",
+    "applied": "適用: $t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "修正する箇所はありません — テキストはすでにきれいです。",
     "backup_note": "適用前に復元ポイントを取得します — リビジョンパネルの「元に戻す」でテキストを戻せます。",
     "task_ph": "AIへのタスクを記述してください: 例: 重複した単語の削除、用語XをYに置換…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "部分レポート — 章全体の評価ではありません。",
     "chapter": "処理した章ウィンドウ：{{analyzed}} / {{total}}。",
-    "canon": "選択した設定行：{{total}}中{{selected}}。",
+    "canon": "$t(common:plural.n_lines, {'count': {{selected}}})を選択：{{total}}中{{selected}}。",
     "complete": "完全：章ウィンドウ {{windows}} 件、全 {{canon}} 件の設定を処理、統合に成功。",
     "synthesisPending": "最終統合が未完了です。"
   },

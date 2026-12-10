@@ -102,7 +102,7 @@
       "perArticle": "预估成本：每篇文章约 {{perArticle}}"
     },
     "started": "生成已开始",
-    "startedTruncated": "正在生成 {{selected}} / {{total}} 个实体 —— 其余部分因达到限额被跳过。提高限额以包含它们。",
+    "startedTruncated": "正在生成 {{selected}} / $t(common:plural.of_entities, {'count': {{total}}}) —— 其余部分因达到限额被跳过。提高限额以包含它们。",
     "noEntities": "没有符合条件的实体可供生成",
     "alreadyRunning": "本书已有正在运行的生成任务",
     "notIndexed": "请先为本书构建知识图谱",

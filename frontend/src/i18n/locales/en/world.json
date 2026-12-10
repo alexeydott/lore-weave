@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} books",
+    "books_one": "{{count}} book",
     "delete": "Delete world",
     "delete_blocked": "Move its {{count}} book(s) out of this world first",
+    "delete_blocked_one": "Move its {{count}} book out of this world first",
     "delete_title": "Delete this world?",
     "delete_description": "Deleting \"{{name}}\" cannot be undone. Its lore, maps and timeline go with it.",
     "delete_hint": "A world with books cannot be deleted — move them out first.",
@@ -51,8 +53,9 @@
     "title": "World graph",
     "subtitle": "A read-only view of how your world’s lore connects.",
     "rollupSubtitle": "A read-only roll-up of every member book’s canon graph, rendered together as per-book islands.",
-    "counts": "{{nodes}} nodes · {{edges}} relations",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "rolled up from {{count}} book(s)",
+    "sources_one": "rolled up from {{count}} book",
     "truncated": "showing the top {{n}} — a large book can crowd a smaller one",
     "hint": "Scroll to zoom · drag empty space to pan · click a node for detail",
     "loading": "Loading world graph…",
@@ -63,7 +66,9 @@
     "title": "World timeline",
     "subtitle": "A read-only roll-up of every member book’s canon timeline, in narrative order.",
     "counts": "{{count}} events",
+    "counts_one": "{{count}} event",
     "sources": "across {{count}} book(s)",
+    "sources_one": "across {{count}} book",
     "truncated": "showing the first {{n}}",
     "chapterLabel": "Chapter",
     "loading": "Loading world timeline…",
@@ -123,7 +128,8 @@
     "save": "Save",
     "unbind": "Unbind",
     "uploadImage": "Upload base image",
-    "vertexCapNotice": "{{count}} vertices — reshape disabled above {{max}} for performance."
+    "vertexCapNotice": "{{count}} vertices — reshape disabled above {{max}} for performance.",
+    "vertexCapNotice_one": "{{count}} vertex — reshape disabled above {{max}} for performance."
   },
   "maps": {
     "empty": "No maps yet. Ask the assistant to “make a map of this world” to create one.",

@@ -34,8 +34,10 @@
     "blockedTitle": "Sözlük gerekli türleri içermiyor",
     "blockedHelp": "Önce sözlüğe bu düğüm türlerini ekleyin, ardından tekrar deneyin.",
     "blockedButton": "Önce sözlüğe {{count}} tür ekle",
+    "blockedButton_one": "Önce sözlüğe {{count}} tür ekle",
     "lossTitle": "Yeniden benimseme yapmak özelleştirmelerinizi silecektir",
     "lossHelp": "Yeniden benimseme, projenin mevcut şemasını değiştirir. {{count}} özelleştirme silinecek veya üzerine yazılacaktır ve geri getirilemez.",
+    "lossHelp_one": "Yeniden benimseme, projenin mevcut şemasını değiştirir. {{count}} özelleştirme silinecek veya üzerine yazılacak ve geri getirilemez.",
     "lossProceed": "Anladım, devam et",
     "lossAcknowledged": "Anlaşıldı",
     "lossBlockedButton": "Devam etmek için uyarıyı onaylayın",
@@ -132,7 +134,8 @@
     "emptyTitle": "Bu şema boş",
     "emptyHelp": "Bir düğüm türü (bir karakter, bir yer, bir organizasyon...) ekleyerek başlayın, ardından onları bir kenar türü ile birbirine bağlayın.",
     "deleteConfirmTitle": "Bu bileşeni sil?",
-    "deleteConfirmBody": "\"{{code}}\" {{count}} grafik öğesi tarafından referans alınıyor. Silmek onu kullanımdan kaldırır — veriler sorgulanabilir kalmaya devam eder. Yine de silinsin mi?"
+    "deleteConfirmBody": "\"{{code}}\" {{count}} grafik öğesi tarafından referans alınıyor. Silmek onu kullanımdan kaldırır — veriler sorgulanabilir kalmaya devam eder. Yine de silinsin mi?",
+    "deleteConfirmBody_one": "«{{code}}», {{count}} grafik öğesi tarafından referans alınıyor. Silmek onu kullanımdan kaldırır — veriler sorgulanabilir kalmaya devam eder. Yine de silinsin mi?"
   },
   "canvas": {
     "list": "Liste",
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Güncel — kaynakta değişiklik yok.",
     "updatesAvailable": "Kaynakta {{count}} güncelleme mevcut",
+    "updatesAvailable_one": "Kaynakta {{count}} güncelleme mevcut",
     "keepAllMine": "Tüm benimkileri koru",
     "takeAllTheirs": "Tüm onlarınkini al",
     "added": "EKLENDİ",
@@ -176,7 +180,8 @@
     "removed": "KAYNAKTA KALDIRILDI",
     "keepMine": "Benimkileri koru",
     "takeTheirs": "Onlarınkini al",
-    "applyButton": "{{count}} kararı uygula"
+    "applyButton": "{{count}} kararı uygula",
+    "applyButton_one": "{{count}} kararı uygula"
   },
   "views": {
     "name": "Görünüm adı",

@@ -55,6 +55,7 @@
     "distilling": "Turning today’s conversation into a diary entry…",
     "genericError": "Something went wrong.",
     "words": "{{count}} words",
+    "words_one": "{{count}} word",
     "kept": "kept",
     "keep": "Keep today’s entry",
     "keptButton": "Kept ✓",

@@ -50,7 +50,7 @@
     "words_one": "{{count, number}} слово",
     "words_few": "{{count, number}} слова",
     "words_many": "{{count, number}} слов",
-    "showing_chapters": "Показано {{from}}–{{to}} из {{total}} глав",
+    "showing_chapters": "Показано {{from}}–{{to}} из $t(common:plural.of_chapters, {'count': {{total}}})",
     "stat_chapters": "Главы",
     "stat_languages": "Языки",
     "stat_original": "Оригинал",

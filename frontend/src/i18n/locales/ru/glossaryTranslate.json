@@ -50,7 +50,7 @@
     "title": "Перевод глоссария",
     "processing": "Обработка сущности {{current}} из {{total}}...",
     "entityProgress": "Прогресс сущности",
-    "entitiesCount": "{{completed}} / {{total}} сущностей",
+    "entitiesCount": "{{completed}} / $t(common:plural.n_entities, {'count': {{total}}})",
     "failedCount": "{{count}} ошибок",
     "failedCount_one": "{{count}} ошибка",
     "failedCount_few": "{{count}} ошибки",

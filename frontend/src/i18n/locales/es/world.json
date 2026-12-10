@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} libros",
+    "books_one": "{{count}} libro",
     "delete": "Eliminar mundo",
     "delete_blocked": "Saca primero sus {{count}} libro(s) de este mundo",
+    "delete_blocked_one": "Saca primero su {{count}} libro de este mundo",
     "delete_title": "¿Eliminar este mundo?",
     "delete_description": "Eliminar \"{{name}}\" no se puede deshacer. Su lore, mapas y cronología se van con él.",
     "delete_hint": "Un mundo con libros no se puede eliminar: sácalos primero.",
@@ -51,8 +53,9 @@
     "title": "Grafo del mundo",
     "subtitle": "Una vista de solo lectura de cómo se conecta el lore de tu mundo.",
     "rollupSubtitle": "Un resumen de solo lectura del grafo canónico de cada libro, renderizado como islas individuales por libro.",
-    "counts": "{{nodes}} nodos · {{edges}} relaciones",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "resumido de {{count}} libro(s)",
+    "sources_one": "resumido de {{count}} libro",
     "truncated": "mostrando los {{n}} principales — un libro extenso puede saturar a uno más pequeño",
     "hint": "Desliza para zoom · arrastra espacio vacío para moverte · haz clic en un nodo para ver detalles",
     "loading": "Cargando grafo del mundo…",
@@ -63,7 +66,9 @@
     "title": "Línea temporal del mundo",
     "subtitle": "Un resumen de solo lectura de la cronología canónica de cada libro de miembros, en orden narrativo.",
     "counts": "{{count}} eventos",
+    "counts_one": "{{count}} evento",
     "sources": "en {{count}} libro(s)",
+    "sources_one": "en {{count}} libro",
     "truncated": "mostrando los primeros {{n}}",
     "chapterLabel": "Capítulo",
     "loading": "Cargando línea temporal del mundo…",
@@ -123,7 +128,8 @@
     "save": "Guardar",
     "unbind": "Desvincular",
     "uploadImage": "Subir imagen base",
-    "vertexCapNotice": "{{count}} vértices: la remodelación está desactivada por encima de {{max}} por rendimiento."
+    "vertexCapNotice": "{{count}} vértices: la remodelación está desactivada por encima de {{max}} por rendimiento.",
+    "vertexCapNotice_one": "{{count}} vértice: la remodelación está desactivada por encima de {{max}} por rendimiento."
   },
   "maps": {
     "empty": "Aún no hay mapas. Pide al asistente que «cree un mapa de este mundo» para crear uno.",

@@ -57,7 +57,7 @@
     "title": "Граф мира",
     "subtitle": "Визуализация связей лора вашего мира (только для чтения).",
     "rollupSubtitle": "Сводная визуализация канонических графов всех книг, отображаемая отдельными островами для каждой книги.",
-    "counts": "{{nodes}} узлов · {{edges}} связей",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "собрано из {{count}} книг(ы)",
     "sources_one": "собрано из {{count}} книги",
     "sources_few": "собрано из {{count}} книг",

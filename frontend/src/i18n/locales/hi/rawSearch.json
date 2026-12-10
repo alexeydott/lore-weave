@@ -24,7 +24,7 @@
   "index_drafts": "ड्राफ्ट इंडेक्स करें",
   "index_drafts_busy": "इंडेक्स हो रहा है…",
   "index_drafts_hint": "'Incl. drafts' के माध्यम से खोजने के लिए इस पुस्तक के ड्राफ्ट अध्यायों को एम्बेड करें",
-  "index_drafts_done": "{{chapters}} में से {{indexed}} ड्राफ्ट अध्याय इंडेक्स किए गए",
+  "index_drafts_done": "$t(common:plural.of_draft_chapters, {'count': {{chapters}}}) में से {{indexed}} इंडेक्स किए गए",
   "index_drafts_error": "ड्राफ्ट इंडेक्सिंग विफल रही।",
   "copy": "टेक्स्ट कॉपी करें",
   "copied": "कॉपी किया गया",

@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} 本書",
+    "books_one": "{{count}} 本書",
     "delete": "刪除世界",
     "delete_blocked": "請先將 {{count}} 本書移出這個世界",
+    "delete_blocked_one": "請先將 {{count}} 本書移出這個世界",
     "delete_title": "刪除這個世界？",
     "delete_description": "刪除「{{name}}」無法復原，其設定、地圖與時間線也會一併消失。",
     "delete_hint": "含有書籍的世界無法刪除，請先移出。",
@@ -51,8 +53,9 @@
     "title": "世界圖譜",
     "subtitle": "以唯讀方式檢視世界設定之間的連結。",
     "rollupSubtitle": "以唯讀方式將每本成員書籍的正典圖譜匯整呈現，按各書分島顯示。",
-    "counts": "{{nodes}} 個節點 · {{edges}} 條關係",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "匯整自 {{count}} 本書",
+    "sources_one": "匯整自 {{count}} 本書",
     "truncated": "顯示前 {{n}} 個 — 大型書籍可能擠壓較小的書籍",
     "hint": "滾動縮放 · 拖曳空白處平移 · 點選節點查看詳情",
     "loading": "正在載入世界圖譜…",
@@ -63,7 +66,9 @@
     "title": "世界時間軸",
     "subtitle": "以敘事順序將每本成員書籍的正典時間軸匯整呈現的唯讀檢視。",
     "counts": "{{count}} 個事件",
+    "counts_one": "{{count}} 個事件",
     "sources": "橫跨 {{count}} 本書",
+    "sources_one": "橫跨 {{count}} 本書",
     "truncated": "顯示前 {{n}} 個",
     "chapterLabel": "章節",
     "loading": "正在載入世界時間軸…",
@@ -123,7 +128,8 @@
     "save": "儲存",
     "unbind": "解除綁定",
     "uploadImage": "上傳底圖",
-    "vertexCapNotice": "{{count}} 個頂點 — 為確保效能，超過 {{max}} 個頂點時將禁用重塑功能。"
+    "vertexCapNotice": "{{count}} 個頂點 — 為確保效能，超過 {{max}} 個頂點時將禁用重塑功能。",
+    "vertexCapNotice_one": "{{count}} 個頂點 — 為確保效能，超過 {{max}} 個頂點時將禁用重塑功能。"
   },
   "maps": {
     "empty": "目前尚無地圖。您可以要求助手「製作這個世界的地圖」來建立新地圖。",

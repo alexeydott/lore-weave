@@ -173,6 +173,7 @@
     "h0_note": "这是一个增强变体 (origin=enrichment, confidence<1.0)。只有在您将其“提升”后，它才会成为正典。",
     "h0_banner": "这是一个增强变体 —— 非原始正典。只有在您将其“提升”后，它才会成为正典。",
     "dimensions": "{{count}} 个维度",
+    "dimensions_one": "{{count}} 个维度",
     "show_more": "+ 显示更多 {{count}} 个",
     "show_less": "显示较少",
     "content": "生成的设定",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "置信度 {{value}}",
-    "summary": "{{dims}} 个维度 · 基于 {{sources}} 个来源",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · 基于 $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} 个警示标记",
+    "advisory_one": "⚠ {{count}} 个警示标记",
     "auto_rejected": "已自动拒绝"
   },
   "proposals": {
@@ -248,6 +250,7 @@
     "enrich_one_hint": "在下方选择生成模型 + 嵌入模型进行增强。",
     "enriching": "正在排队…",
     "enqueued": "已将 {{count}} 个缺口加入增强队列",
+    "enqueued_one": "已将 {{count}} 个缺口加入增强队列",
     "col": {
       "entity": "实体",
       "kind": "类型",
@@ -298,8 +301,10 @@
     "ingest": "摄取文本",
     "ingesting": "正在摄取…",
     "ingested": "已摄取 — 已嵌入 {{count}} 个分块",
+    "ingested_one": "已摄取 — 已嵌入 {{count}} 个分块",
     "ingest_placeholder": "粘贴公有领域/已授权的来源文本以进行分块 + 嵌入…",
     "chunks": "{{count}} 个分块",
+    "chunks_one": "{{count}} 个分块",
     "embedded": "已嵌入 ✓",
     "partial": "已嵌入 {{done}}/{{total}}",
     "none": "尚未注册任何来源。",
@@ -307,14 +312,16 @@
     "recook_refused": "重构被拒绝 (默认拒绝)",
     "default_deny": "默认拒绝：仅允许对公有领域/已授权来源进行重构。您需对所注册来源的许可负责。",
     "registered": "来源已注册",
-    "grounded": "已溯源 — 已嵌入 {{count}} 个章节"
+    "grounded": "已溯源 — 已嵌入 {{count}} 个章节",
+    "grounded_one": "已溯源 — 已嵌入 {{count}} 个章节"
   },
   "ground": {
     "title": "基于章节溯源",
     "subtitle": "选择特定章节作为溯源语料库进行嵌入 —— 即超出知识 RAG + 术语正典范围的原始散文。文本内容由您提供。",
     "no_chapters": "本书尚未包含章节。",
-    "showing": "正在显示第 {{shown}} / {{total}} 章 —— 主要溯源路径 (知识 RAG) 已覆盖所有章节；此操作用于有意的额外选择。",
+    "showing": "正在显示第 {{shown}} / $t(common:plural.of_chapters, {'count': {{total}}}) —— 主要溯源路径 (知识 RAG) 已覆盖所有章节；此操作用于有意的额外选择。",
     "ingest": "溯源 {{count}} 个章节",
+    "ingest_one": "溯源 {{count}} 个章节",
     "ingesting": "正在嵌入…"
   },
   "jobs": {

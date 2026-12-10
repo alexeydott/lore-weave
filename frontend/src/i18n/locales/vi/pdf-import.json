@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Số trang mỗi phần",
     "pagesPerChunkHint": "Mỗi nhóm gồm số trang này sẽ trở thành một chương — việc nhập PDF không sử dụng tính năng tự động nhận diện tiêu đề «Chương N», vì vậy thiết lập này vẫn hiệu quả ngay cả với sách tham khảo/kỹ thuật không có dấu mốc chương.",
-    "willCreate_one": "Thao tác này sẽ tạo ra {{count}} chương từ {{pages}} trang.",
-    "willCreate_other": "Thao tác này sẽ tạo ra {{count}} chương từ {{pages}} trang.",
+    "willCreate_one": "Thao tác này sẽ tạo ra {{count}} chương từ $t(common:plural.n_pages, {'count': {{pages}}}).",
+    "willCreate_other": "Thao tác này sẽ tạo ra {{count}} chương từ $t(common:plural.n_pages, {'count': {{pages}}}).",
     "highChapterWarning": "Số lượng chương quá lớn — hãy cân nhắc tăng giá trị «số trang mỗi phần» nếu đây không phải là ý muốn của bạn. Quá trình nhập vẫn sẽ tiếp tục diễn ra.",
     "captionImages": "Chú thích hình ảnh bằng AI",
     "captionImagesHint": "Trích xuất biểu đồ/hình ảnh và chú thích chúng thông qua mô hình thị giác để việc trích xuất thuật ngữ/đồ thị tri thức có thể hiểu được nội dung biểu đồ. Sử dụng tín dụng LLM cho mỗi hình ảnh.",

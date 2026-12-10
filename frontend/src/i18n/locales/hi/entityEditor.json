@@ -13,8 +13,11 @@
     "move_to_trash": "ट्रैश में ले जाएं",
     "meta": {
       "chapters": "{{count}} अध्याय",
+      "chapters_one": "{{count}} अध्याय",
       "translations": "{{count}} अनुवाद",
-      "evidences": "{{count}} प्रमाण"
+      "translations_one": "{{count}} अनुवाद",
+      "evidences": "{{count}} प्रमाण",
+      "evidences_one": "{{count}} प्रमाण"
     },
     "scope_label": {
       "placeholder": "स्पष्टीकरण दें (जैसे: दुनिया/लोक)...",

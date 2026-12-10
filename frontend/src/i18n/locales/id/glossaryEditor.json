@@ -30,6 +30,7 @@
     "new": "Baru",
     "empty_list": "Belum ada genre. Buatlah satu untuk mengorganisir atribut glosarium berdasarkan genre.",
     "kinds_count": "{{count}} jenis",
+    "kinds_count_one": "{{count}} jenis",
     "create_to_start": "Buat genre untuk memulai",
     "select_genre": "Pilih genre",
     "edit": "Edit",
@@ -71,6 +72,7 @@
     "empty_title": "Tidak ada saran AI",
     "empty_desc": "Saat ekstraksi menemukan entitas yang belum ada di glosarium, mereka akan muncul di sini untuk ditinjau.",
     "mentions": "muncul di {{count}} bab",
+    "mentions_one": "muncul di {{count}} bab",
     "promote": "Promosikan",
     "reject": "Tolak",
     "toast_promoted": "Mempromosikan \"{{name}}\"",
@@ -85,6 +87,7 @@
     "winner_label": "Simpan satu sebagai nama utama; sisanya akan digabung sebagai alias:",
     "score": "Kecocokan {{score}}%",
     "mentions": "{{count}} bab",
+    "mentions_one": "{{count}} bab",
     "confirm": "Gabungkan",
     "dismiss": "Abaikan",
     "undo": "Urungkan",
@@ -122,6 +125,7 @@
     "new_kind_code_ph": "mis. faksi",
     "new_kind_code_hint": "Hanya huruf kecil, angka, dan garis bawah. Digunakan sebagai pengenal tetap.",
     "merge_all": "Terapkan ke semua {{count}} entitas yang datang sebagai \"{{code}}\"",
+    "merge_all_one": "Terapkan ke semua {{count}} entitas yang datang sebagai \"{{code}}\"",
     "merge_all_hint": "Membuat alias yang dapat digunakan kembali sehingga ekstraksi di masa mendatang dengan kode ini akan terselesaikan secara otomatis.",
     "cancel": "Batal",
     "apply": "Terapkan",
@@ -131,8 +135,10 @@
     "err_code_format": "Kode harus berupa huruf kecil, angka, dan garis bawah saja",
     "err_save": "Gagal menerapkan",
     "toast_merged": "Memetakan {{count}} entitas dari \"{{code}}\"",
+    "toast_merged_one": "Memetakan {{count}} entitas dari \"{{code}}\"",
     "toast_reassigned": "Menugaskan ulang \"{{name}}\"",
-    "same_code_note": "{{count}} entitas lagi tiba sebagai «{{code}}» — selesaikan setiap entitas di sini."
+    "same_code_note": "{{count}} entitas lagi tiba sebagai «{{code}}» — selesaikan setiap entitas di sini.",
+    "same_code_note_one": "{{count}} entitas lagi tiba sebagai «{{code}}» — selesaikan setiap entitas di sini."
   },
   "history": {
     "title": "Riwayat versi",

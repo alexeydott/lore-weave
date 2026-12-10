@@ -55,6 +55,7 @@
     "distilling": "Đang chuyển đổi cuộc trò chuyện hôm nay thành một nhật ký...",
     "genericError": "Đã có lỗi xảy ra.",
     "words": "{{count}} từ",
+    "words_one": "{{count}} từ",
     "kept": "đã lưu",
     "keep": "Lưu ghi chú hôm nay",
     "keptButton": "Đã lưu ✓",

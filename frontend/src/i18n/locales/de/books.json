@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} Kapitel",
+    "chapters_one": "{{count}} Kapitel",
     "no_language": "Keine Sprache festgelegt"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Heute gelöscht",
     "deleted_yesterday": "Gestern gelöscht",
     "deleted_days_ago": "Vor {{count}} Tagen gelöscht",
+    "deleted_days_ago_one": "Vor {{count}} Tag gelöscht",
     "tabs": {
       "books": "Bücher",
       "chapters": "Kapitel",
@@ -131,6 +133,7 @@
       "title": "Endgültig löschen?",
       "one": "„{{title}}“ wird endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.",
       "many": "{{count}} Elemente werden endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.",
+      "many_one": "{{count}} Element wird endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.",
       "deleting": "Löschen…",
       "confirm": "Endgültig löschen",
       "cancel": "Abbrechen"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} Kapitel ausgewählt",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Bereit zum Import von {{count}} ausgewählten Kapiteln aus {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) erstellt · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Ablehnen",
       "clear": "Leeren",
       "done": "{{count}} Entitäten auf {{status}} gesetzt",
+      "done_one": "{{count}} Entität auf {{status}} gesetzt",
       "select_all_matching": "Alle {{count}} passenden auswählen",
       "cap_note": "Auswahl begrenzt auf {{cap}} Entitäten",
       "delete": "Löschen",
       "deleted": "{{count}} Entitäten gelöscht",
+      "deleted_one": "{{count}} Entität gelöscht",
       "delete_confirm": {
         "title": "{{count}} Entitäten löschen?",
-        "description": "{{count}} ausgewählte Entitäten werden in den Papierkorb verschoben."
+        "title_one": "{{count}} Entität löschen?",
+        "description": "{{count}} ausgewählte Entitäten werden in den Papierkorb verschoben.",
+        "description_one": "{{count}} ausgewählte Entität wird in den Papierkorb verschoben."
       }
     },
     "clear_filters": "Alle Filter löschen",
@@ -373,6 +382,7 @@
       "close": "Schließen",
       "unavailable": "Prüfung nicht verfügbar",
       "issues": "{{count}} Problem(e)",
+      "issues_one": "{{count}} Problem",
       "status": {
         "ok": "Fehlerfrei",
         "warning": "Handlungsbedarf",
@@ -381,6 +391,7 @@
       "repair": "Automatisch reparieren",
       "repairing": "Integrität wird repariert&",
       "repaired": "Automatische Reparatur abgeschlossen: {{count}} Prüfungen korrigiert.",
+      "repaired_one": "Automatische Reparatur abgeschlossen: {{count}} Prüfung korrigiert.",
       "checks": {
         "active_genres": "Aktive Genres müssen zu diesem Buch gehören.",
         "kind_genres": "Verknüpfungen zwischen Typ und Genre müssen auf Genres in diesem Buch verweisen.",
@@ -643,6 +654,7 @@
     "description_help": "Wird als Hilfetext angezeigt, wenn Entitätsattribute ausgefüllt werden.",
     "options": "Optionen",
     "options_count": "{{count}} Optionen",
+    "options_count_one": "{{count}} Option",
     "add_option": "Option hinzufügen",
     "genre_scoping": "Genre-Abgrenzung",
     "genre_scoping_hint": "Leer = für alle Genres sichtbar",

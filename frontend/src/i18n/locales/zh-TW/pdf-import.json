@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "每章節頁數",
     "pagesPerChunkHint": "每隔此數量的頁面將組成一個章節 — PDF 匯入時不會偵測「第 N 章」標題，因此即使是沒有章節標記的參考書或技術書籍也適用。",
-    "willCreate_one": "這將從 {{pages}} 頁中建立 {{count}} 個章節。",
-    "willCreate_other": "這將從 {{pages}} 頁中建立 {{count}} 個章節。",
+    "willCreate_one": "這將從 $t(common:plural.n_pages, {'count': {{pages}}}) 中建立 {{count}} 個章節。",
+    "willCreate_other": "這將從 $t(common:plural.n_pages, {'count': {{pages}}}) 中建立 {{count}} 個章節。",
     "highChapterWarning": "章節數量過多 — 如果這不是您的本意，請考慮增加「每章節頁數」的值。匯入程序仍會繼續執行。",
     "captionImages": "使用 AI 為圖片生成說明",
     "captionImagesHint": "擷取圖表/圖片並透過視覺模型生成說明，以便詞彙表/知識圖譜擷取功能可以讀取圖表內容。每張圖片將消耗 LLM 額度。",

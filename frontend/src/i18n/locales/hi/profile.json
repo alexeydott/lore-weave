@@ -32,8 +32,10 @@
     "booksPublished": "{{count}} किताब प्रकाशित",
     "booksPublished_other": "{{count}} किताबें प्रकाशित",
     "kReaders": "{{count}}K+ पाठक",
+    "kReaders_one": "{{count}}K+ पाठक",
     "hundredReaders": "100+ पाठक",
     "followers": "{{count}} फ़ॉलोअर्स",
+    "followers_one": "{{count}} फ़ॉलोअर",
     "multiLangTranslator": "{{count}}-भाषा अनुवादक",
     "fiftyChapters": "50+ अध्याय अनुवादित"
   },

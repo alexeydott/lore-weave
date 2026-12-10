@@ -81,6 +81,7 @@
       "lastScanned": "上次掃描時間",
       "credentialStored": "憑證已儲存",
       "healthOk": "正常 · {{count}} 個工具 · {{latency}}ms",
+      "healthOk_one": "正常 · {{count}} 個工具 · {{latency}}ms",
       "healthError": "錯誤：{{error}}",
       "unreachable": "無法連線",
       "scanning": "正在掃描…",
@@ -92,6 +93,7 @@
       "label": "供應鏈掃描：",
       "clean": "安全",
       "findings": "{{count}} 個發現",
+      "findings_one": "{{count}} 個發現",
       "tools": "工具 ({{count}})",
       "flagged": "已標記"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} 個工作流",
+    "total_one": "{{count}} 個工作流",
     "empty": "目前尚無工作流。請核准工作流提案以新增工作流。",
     "enabled": "開啟",
     "disabled": "關閉",

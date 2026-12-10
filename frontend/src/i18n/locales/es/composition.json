@@ -162,8 +162,8 @@
     "promote": "Promover",
     "promoting": "Promoviendo…",
     "promoted": "Promovido a un derivado de what-if.",
-    "promotedPartial": "Promovido, pero no se pudieron añadir {{n}} tomas.",
-    "promotedProsePartial": "Promocionado, pero la prosa de {{n}} toma(s) no pudo guardarse; vuelve a promocionar para reintentar.",
+    "promotedPartial": "Promovido, pero no se pudo añadir: $t(common:plural.n_takes, {'count': {{n}}}).",
+    "promotedProsePartial": "Promocionado, pero la prosa de $t(common:plural.n_takes, {'count': {{n}}}) no pudo guardarse; vuelve a promocionar para reintentar.",
     "promoteHint": "Genera al menos una toma para promocionar",
     "vsCanon": {
       "absoluteHint": "Puntuación absoluta (sin línea base de canon para comparar)",
@@ -215,7 +215,7 @@
     "focus": "Enfoque",
     "expand": "Expandir",
     "collapse": "Contraer",
-    "truncated": "mostrando los primeros {{n}} nodos",
+    "truncated": "mostrando los primeros $t(common:plural.n_nodes, {'count': {{n}}})",
     "loading": "Cargando mapa de relaciones…",
     "noProject": "Aún no hay un grafo de conocimiento; extrae este libro para mapear las relaciones.",
     "noRelations": "Esta entidad aún no tiene relaciones."
@@ -397,6 +397,7 @@
     "noGoal": "sin meta establecida",
     "streak": "Racha",
     "streakDays": "{{count}} días seguidos",
+    "streakDays_one": "{{count}} día seguido",
     "bookTotal": "Total del libro",
     "dailyGoal": "Meta diaria",
     "sparkTitle": "Palabras por día",
@@ -553,8 +554,10 @@
     "commit": "Confirmar plan",
     "committing": "Confirmando…",
     "scene_count": "{{count}} escenas",
+    "scene_count_one": "{{count}} escena",
     "replace_title": "¿Reemplazar escenas existentes?",
     "replace_prompt": "{{count}} capítulo(s) ya tiene escenas. ¿Reemplazarlas con este plan?",
+    "replace_prompt_one": "{{count}} capítulo ya tiene escenas. ¿Reemplazarlas con este plan?",
     "replace_confirm": "Reemplazar",
     "cancel": "Cancelar",
     "err_no_chapters": "Este libro aún no tiene capítulos; crea capítulos antes de planificar.",
@@ -682,7 +685,7 @@
       "au": "Universo alternativo"
     },
     "chipPov": "POV · {{id}}",
-    "chipOverrides": "{{n}} anulación(es)",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "Especificación de divergencia",
     "specBranch": "Rama",
     "specBranchStart": "desde el inicio",
@@ -916,6 +919,7 @@
         "loadError": "No se pudieron cargar las plantillas.",
         "retry": "Reintentar",
         "chapters": "{{count}} capítulos",
+        "chapters_one": "{{count}} capítulo",
         "chipSystem": "Sistema",
         "chipMine": "Mío",
         "chipPublic": "Público",
@@ -935,7 +939,7 @@
         "driftGone": "La plantilla de origen ya no está disponible.",
         "driftLoading": "Cargando deriva…",
         "driftClean": "Sin desviación: el arco realizado coincide con su plantilla.",
-        "driftSummary": "Brecha de cobertura: {{gaps}} · Problemas de orden: {{violations}} · Colocaciones plegadas: {{folded}}",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "La estructura coincide, pero el ritmo se desvió (máx. {{drift}}).",
         "driftThreads": "Cobertura de hilos",
         "driftNoThreads": "La plantilla no tiene hilos para comparar.",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "Agrupar capítulos en arcos",
-        "confirm": "Agrupar automáticamente los capítulos de este libro en arcos (aprox. {{n}} capítulos cada uno). Es seguro volver a ejecutarlo: los arcos existentes se reutilizan.",
+        "confirm": "Agrupar automáticamente los capítulos de este libro en arcos (aprox. $t(common:plural.n_chapters, {'count': {{n}}}) cada uno). Es seguro volver a ejecutarlo: los arcos existentes se reutilizan.",
         "running": "Agrupando…",
         "run": "Agrupar en arcos",
         "cancel": "Cancelar",
         "error": "No se pudieron agrupar los capítulos en arcos.",
-        "done": "Se agruparon {{chapters}} capítulos en {{arcs}} arcos.",
+        "done": "Agrupación completada: $t(common:plural.n_chapters, {'count': {{chapters}}}) en $t(common:plural.n_arcs, {'count': {{arcs}}}).",
         "none": "Aún no hay capítulos para agrupar en arcos."
       },
       "apply": {
         "dropMerge": "Reconciliación de escala",
         "error": "No se pudo generar la vista previa de la aplicación.",
         "previewOnly": "Solo vista previa: abre este arco dentro de un libro para confirmarlo.",
-        "rescaled": "Escala reajustada de {{from}} a {{to}} capítulos",
+        "rescaled": "Escala reajustada de {{from}} a $t(common:plural.n_chapters, {'count': {{to}}})",
         "roster": "Vincular al elenco (una vez para todo el arco)",
         "run": "Vista previa del plan",
         "running": "Previsualizando…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "Todas las plantillas de arco",
       "chapterCount": "{{count}} capítulos",
+      "chapterCount_one": "{{count}} capítulo",
       "empty": "Este arco aún no tiene hilos ni ubicaciones.",
       "grabbed": "Arrastrado: {{name}}. Flechas para mover, Shift+Flechas para cambiar tamaño, Enter para soltar, Esc para liberar.",
       "loadError": "No se pudo cargar la línea de tiempo de este arco.",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "Consolidar este arco en el libro actual: creará el esquema de escenas de los capítulos + las vinculaciones de motif.",
         "conflict": "Algunos capítulos ya tienen un plan. ¿Reemplazar sus escenas con este arco?",
-        "done": "Se consolidaron {{scenes}} escenas en {{chapters}} capítulos.",
+        "done": "Consolidación completada: $t(common:plural.n_scenes, {'count': {{scenes}}}) en $t(common:plural.in_chapters, {'count': {{chapters}}}).",
         "error": "No se pudo materializar este arco.",
         "folded": "Se han plegado {{count}} motivo(s) mediante el reescalado de recuento de capítulos.",
+        "folded_one": "Se ha plegado {{count}} motivo mediante el reescalado de recuento de capítulos.",
         "replace": "Reemplazar escenas existentes",
         "run": "Materializar en este libro",
         "running": "Materializando…",
-        "unresolved": "No se pudieron resolver {{count}} motivo(s) y se han omitido."
+        "unresolved": "No se pudieron resolver {{count}} motivo(s) y se han omitido.",
+        "unresolved_one": "No se pudo resolver {{count}} motivo y se ha omitido."
       },
       "placementDesc": "Hilo {{thread}}, capítulos {{from}}-{{to}}",
       "readonly": "Este arco es de solo lectura. Adóptalo en tu biblioteca para editar la línea temporal.",
@@ -1152,6 +1159,7 @@
       "youPay": "Tus propios motivos nunca se traducen automáticamente; esto se ejecuta con tu modelo y a tu cargo.",
       "confirmWhat": "Traducir este motivo a {{lang}} usando tu modelo.",
       "echoed": "Se han devuelto {{count}} campo(s) sin traducir; es posible que tu modelo no gestione bien este idioma.",
+      "echoed_one": "Se ha devuelto {{count}} campo sin traducir; es posible que tu modelo no gestione bien este idioma.",
       "again": "Traducir a otro idioma",
       "quota": "Límite de gasto alcanzado.",
       "failed": "Error en la traducción.",
@@ -1166,7 +1174,8 @@
         "failed": "Error en la traducción.",
         "cancelled": "Cancelado antes de que este motivo fuera traducido; no se te ha cobrado por ello."
       },
-      "skipped": "{{count}} de los motivos que elegiste no te pertenecen para traducir y no se han incluido."
+      "skipped": "{{count}} de los motivos que elegiste no te pertenecen para traducir y no se han incluido.",
+      "skipped_one": "{{count}} de los motivos que elegiste no te pertenece para traducir y no se ha incluido."
     },
     "batch": {
       "open": "Traducir…",
@@ -1175,6 +1184,7 @@
       "run": "Traducir {{count}}…",
       "overCap": "Máximo {{cap}} motivos por tarea de traducción; deselecciona {{over}}.",
       "confirmWhat": "Traducir {{count}} motivo(s) a {{lang}} usando tu modelo.",
+      "confirmWhat_one": "Traducir {{count}} motivo a {{lang}} usando tu modelo.",
       "doneTitle": "{{written}} de {{total}} traducidos a {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "Motivos"
     },
     "mine": {
-      "belowGate": "{{n}} candidato(s) retenido(s) por debajo del umbral de calidad.",
+      "belowGate": "$t(common:plural.n_candidates, {'count': {{n}}}) en espera por debajo del umbral de calidad.",
       "bookHint": "Un solo libro rara vez repite un patrón; el alcance del corpus encuentra más.",
       "corpus": "Todo mi corpus",
       "estimating": "Estimando…",
       "failed": "Error en la minería.",
       "minSupport": "Soporte mín.",
-      "minedN": "{{n}} borrador(es) extraído(s) — revísalos",
+      "minedN": "Hemos extraído $t(common:plural.n_drafts, {'count': {{n}}}) — revísalos.",
       "model": "Modelo de minería",
       "noCorpus": "Aún no hay un corpus analizado; primero extrae un libro y luego realiza la minería.",
       "noPatterns": "No se encontraron patrones recurrentes. Prueba con el alcance del corpus o un soporte mín. más bajo.",
@@ -1318,6 +1328,7 @@
       "colSpent": "Gastado",
       "colCreated": "Creado",
       "scopeCount": "{{count}} capítulos",
+      "scopeCount_one": "{{count}} capítulo",
       "empty": "Aún no hay ejecuciones de redacción autónoma para este libro.",
       "loading": "Cargando ejecuciones…",
       "error": "No se pudieron cargar las ejecuciones."
@@ -1328,7 +1339,7 @@
       "planEmpty": "Aún no hay ejecuciones de planes aprobados para este libro.",
       "planEmptyCta": "Abrir el Planificador para crear uno →",
       "chaptersLabel": "Capítulos a incluir (TOC del libro)",
-      "chaptersHint": "{{total}} capítulos en el libro · {{selected}} seleccionados",
+      "chaptersHint": "$t(common:plural.n_chapters, {'count': {{total}}}) en el libro · Seleccionados: {{selected}}",
       "orderLabel": "Orden de ejecución",
       "budgetLabel": "Presupuesto (USD)",
       "levelLabel": "Nivel",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "Abrir el Planificador para compilar un plan primero →",
       "materialize": "Crear capítulos a partir de este plan →",
       "materializedOk": "Se han creado {{count}} capítulos a partir de tu plan.",
+      "materializedOk_one": "Se ha creado {{count}} capítulo a partir de tu plan.",
       "materializing": "Creando capítulos…",
       "modelEmpty": "Añade un modelo de chat en Ajustes → Modelos para redactar.",
       "modelLabel": "Modelo de redacción"
@@ -1406,6 +1418,7 @@
         "severe": "grave"
       },
       "cascadeWarning": "{{count}} unidad(s) dependiente(s) ya redactada(s)/aceptada(s) ({{chapters}}) — esto es solo informativo; rechazar esta unidad NO las revierte automáticamente.",
+      "cascadeWarning_one": "{{count}} unidad dependiente ya redactada/aceptada ({{chapters}}) — esto es solo informativo; rechazar esta unidad NO la revierte automáticamente.",
       "accept": "Aceptar",
       "reject": "Rechazar",
       "alreadyReviewed": "Ya revisado — actualmente está {{status}}.",
@@ -1421,7 +1434,9 @@
       "reverting": "Revirtiendo…",
       "partialTitle": "Reversión parcial interrumpida",
       "partialBody": "La unidad {{index}} no se pudo restaurar ({{error}}). Se revirtieron {{count}} unidad(s) con éxito antes de la interrupción; la ejecución permanece abierta (mismo estado que antes) para que puedas reintentarlo.",
-      "successBody": "Se revirtieron las {{count}} unidad(s); la ejecución se ha cerrado."
+      "partialBody_one": "La unidad {{index}} no se pudo restaurar ({{error}}). Se revirtió {{count}} unidad con éxito antes de la interrupción; la ejecución permanece abierta (mismo estado que antes) para que puedas reintentarlo.",
+      "successBody": "Se revirtieron las {{count}} unidad(s); la ejecución se ha cerrado.",
+      "successBody_one": "Se revirtió {{count}} unidad; la ejecución se ha cerrado."
     },
     "mission": {
       "empty": "Abre una ejecución desde la lista de ejecuciones para ver su control de misión.",
@@ -1687,10 +1702,10 @@
     "branchToggle": "Canon en la rama",
     "canonState": "Estado del canon",
     "chapterN": "capítulo {{n}}",
-    "countGlossary": "· {{n}} entidades",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "aparece en el {{pct}}% de los capítulos",
     "established": "Establecido hasta ahora",
-    "events": "{{n}} eventos en la línea temporal",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} eliminados",
     "knowledgeUnavailable": "Estado del canon no disponible: el servicio de conocimiento no ha respondido.",
     "loading": "Leyendo canon...",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "semántico",
   "polishStats": "{{edits}} ediciones · {{refuted}} descartadas por verificación",
   "polishUnplaced": "No se han podido localizar {{count}} hallazgo(s) en este texto; se muestran a continuación sin corregir.",
+  "polishUnplaced_one": "No se ha podido localizar {{count}} hallazgo en este texto; se muestra a continuación sin corregir.",
   "polishUnplacedNoQuote": "(sin texto entrecomillado)",
   "qualityCriticNa": "Crítico no disponible.",
   "qualityHasFix": "corrección propuesta ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "Volver a analizar",
   "qualityRun": "Analizar calidad",
   "qualityThreadsNa": "Auditoría de hilos no disponible.",
-  "qualityThreadsRaised": "Se han planteado {{n}} hilo(s) en este capítulo:",
+  "qualityThreadsRaised": "Este capítulo plantea $t(common:plural.n_threads, {'count': {{n}}}):",
   "qualityThreadsResolved": "{{r}} se resolvieron aquí",
   "qualityTitle": "Informe de calidad",
   "resolveWorkFailed": "Servicio de conocimiento no disponible: no se pudo completar la configuración de la base de conocimientos.",
@@ -1852,7 +1868,7 @@
     "preview_hits": "Reemplazos a realizar: {{n}}",
     "preview_clean": "Nada que corregir.",
     "apply_presets": "Aplicar limpieza",
-    "applied": "Aplicados: {{n}} reemplazo(s)",
+    "applied": "Aplicados: $t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "Nada que corregir: el texto ya está limpio.",
     "backup_note": "Antes de aplicar se crea un punto de restauración; «Deshacer» en el panel de revisiones revierte el texto.",
     "task_ph": "Describe la tarea para la IA: p. ej., eliminar palabras duplicadas, reemplazar el término X por Y…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "Informe parcial: no evalúa todo el capítulo.",
     "chapter": "Ventanas procesadas: {{analyzed}} de {{total}}.",
-    "canon": "Líneas del canon seleccionadas: {{selected}} de {{total}}.",
+    "canon": "Canon seleccionado: $t(common:plural.n_lines, {'count': {{selected}}}) — {{selected}} de {{total}}.",
     "complete": "Completo: {{windows}} ventanas; las {{canon}} entradas del canon procesadas; síntesis correcta.",
     "synthesisPending": "Síntesis final incompleta."
   },

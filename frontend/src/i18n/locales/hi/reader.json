@@ -22,6 +22,7 @@
     "subtitle": "आपकी हाल ही में पढ़ी गई पुस्तकें और अध्याय।",
     "empty": "अभी तक कोई इतिहास नहीं। पढ़ना शुरू करें!",
     "chapters_read": "{{count}} अध्याय पढ़े गए",
+    "chapters_read_one": "{{count}} अध्याय पढ़ा गया",
     "fully_read": "{{percent}}% पूरी तरह पढ़ा गया",
     "last_read": "पिछली बार पढ़ा गया {{date}}",
     "continue": "जारी रखें"
@@ -111,7 +112,7 @@
       "ai": "AI TTS"
     },
     "coverage": "ऑडियो कवरेज",
-    "summary": "{{speakable}} बोलने योग्य ब्लॉक · {{missing}} ब्राउज़र TTS का उपयोग करके",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} ब्राउज़र TTS का उपयोग करके",
     "generate_missing": "लापता ऑडियो जेनरेट करें",
     "block_chars": "{{count}} ब्लॉक · ~{{chars}} अक्षर",
     "block_chars_other": "{{count}} ब्लॉक · ~{{chars}} अक्षर",

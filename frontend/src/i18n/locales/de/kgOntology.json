@@ -34,8 +34,10 @@
     "blockedTitle": "Glossar enthält fehlende Arten",
     "blockedHelp": "Fügen Sie zuerst diese Knotentypen im Glossar hinzu und führen Sie die Übernahme dann erneut aus.",
     "blockedButton": "{{count}} Art(en) zuerst im Glossar hinzufügen",
+    "blockedButton_one": "{{count}} Art zuerst im Glossar hinzufügen",
     "lossTitle": "Durch erneutes Übernehmen werden Ihre Anpassungen verworfen",
     "lossHelp": "Das erneute Übernehmen ersetzt das aktuelle Schema des Projekts. {{count}} Anpassung(en) werden gelöscht oder überschrieben und können nicht wiederhergestellt werden.",
+    "lossHelp_one": "Das erneute Übernehmen ersetzt das aktuelle Schema des Projekts. {{count}} Anpassung wird gelöscht oder überschrieben und kann nicht wiederhergestellt werden.",
     "lossProceed": "Ich verstehe, fortfahren",
     "lossAcknowledged": "Bestätigt",
     "lossBlockedButton": "Warnung bestätigen, um fortzufahren",
@@ -132,6 +134,7 @@
     "emptyHelp": "Beginnen Sie, indem Sie eine Knoten-Art hinzufügen (einen Charakter, einen Ort, eine Organisation…), und verbinden Sie diese dann mit einem Kanten-Typ.",
     "deleteConfirmTitle": "Diese Komponente löschen?",
     "deleteConfirmBody": "\"{{code}}\" wird von {{count}} Graph-Element(en) referenziert. Das Löschen markiert es als veraltet — die Daten bleiben abfragbar. Trotzdem löschen?",
+    "deleteConfirmBody_one": "„{{code}}“ wird von {{count}} Graph-Element referenziert. Das Löschen markiert es als veraltet — die Daten bleiben abfragbar. Trotzdem löschen?",
     "temporalField": "zeitlich (valid_from + provenance)"
   },
   "canvas": {
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Aktuell — keine Änderungen von der Quelle.",
     "updatesAvailable": "{{count}} Updates von der Quelle verfügbar",
+    "updatesAvailable_one": "{{count}} Update von der Quelle verfügbar",
     "keepAllMine": "Alle meine behalten",
     "takeAllTheirs": "Alle von ihnen übernehmen",
     "added": "HINZUGEFÜGT",
@@ -176,7 +180,8 @@
     "removed": "QUELLE ENTFERNT",
     "keepMine": "Meine behalten",
     "takeTheirs": "Ihre übernehmen",
-    "applyButton": "{{count}} Entscheidungen anwenden"
+    "applyButton": "{{count}} Entscheidungen anwenden",
+    "applyButton_one": "{{count}} Entscheidung anwenden"
   },
   "views": {
     "name": "Ansichtsname",

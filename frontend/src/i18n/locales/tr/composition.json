@@ -162,8 +162,8 @@
     "promote": "Yükselt",
     "promoting": "Yükseltiliyor…",
     "promoted": "Bir 'ya şöyle olsaydı' türevine dönüştürüldü.",
-    "promotedPartial": "Yükseltildi, ancak {{n}} versiyon eklenemedi.",
-    "promotedProsePartial": "Yükseltildi, ancak {{n}} versiyonun metni kaydedilemedi — tekrar denemek için yeniden yükseltin.",
+    "promotedPartial": "Yükseltildi, ancak $t(common:plural.n_takes, {'count': {{n}}}) eklenemedi.",
+    "promotedProsePartial": "Yükseltildi, ancak $t(common:plural.n_takes, {'count': {{n}}}) için metin kaydedilemedi — tekrar denemek için yeniden yükseltin.",
     "promoteHint": "Yükseltmek için en az bir versiyon oluşturun",
     "vsCanon": {
       "absoluteHint": "Puanları al (karşılaştırma için kanon temeli yok)",
@@ -215,7 +215,7 @@
     "focus": "Odak",
     "expand": "Genişlet",
     "collapse": "Daralt",
-    "truncated": "ilk {{n}} düğüm gösteriliyor",
+    "truncated": "ilk $t(common:plural.n_nodes, {'count': {{n}}}) gösteriliyor",
     "loading": "İlişki haritası yükleniyor…",
     "noProject": "Henüz bilgi grafiği yok — ilişkileri haritalamak için bu kitabı çıkarın.",
     "noRelations": "Bu varlığın henüz bir ilişkisi yok."
@@ -397,6 +397,7 @@
     "noGoal": "hedef belirlenmedi",
     "streak": "Seri",
     "streakDays": "üst üste {{count}} gün",
+    "streakDays_one": "üst üste {{count}} gün",
     "bookTotal": "Kitap toplamı",
     "dailyGoal": "Günlük hedef",
     "sparkTitle": "Günlük kelime sayısı",
@@ -553,8 +554,10 @@
     "commit": "Planı onayla",
     "committing": "Onaylanıyor…",
     "scene_count": "{{count}} sahne",
+    "scene_count_one": "{{count}} sahne",
     "replace_title": "Mevcut sahneler değiştirilsin mi?",
     "replace_prompt": "{{count}} bölümün zaten sahneleri var. Bunlar bu planla değiştirilsin mi?",
+    "replace_prompt_one": "{{count}} bölümün zaten sahneleri var. Bu bölüm bu planla değiştirilsin mi?",
     "replace_confirm": "Değiştir",
     "cancel": "İptal",
     "err_no_chapters": "Bu kitabın henüz bölümü yok — planlama yapmadan önce bölümler oluşturun.",
@@ -682,7 +685,7 @@
       "au": "Alternatif evren"
     },
     "chipPov": "POV · {{id}}",
-    "chipOverrides": "{{n}} geçersiz kılma(lar)",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "Sapma spesifikasyonu",
     "specBranch": "Dal",
     "specBranchStart": "baştan",
@@ -916,6 +919,7 @@
         "loadError": "Şablonlar yüklenemedi.",
         "retry": "Tekrar Dene",
         "chapters": "{{count}} bölüm",
+        "chapters_one": "{{count}} bölüm",
         "chipSystem": "Sistem",
         "chipMine": "Madem",
         "chipPublic": "Genel",
@@ -935,7 +939,7 @@
         "driftGone": "Kaynak şablon artık mevcut değil.",
         "driftLoading": "Sürüklenme yükleniyor…",
         "driftClean": "Sapma yok — gerçekleşen ark şablonla eşleşiyor.",
-        "driftSummary": "{{gaps}} kapsama boşluğu · {{violations}} sıralama sorunu · {{folded}} katlanmış yerleşim",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "Yapı eşleşiyor ancak tempo sapma gösterdi (maks. {{drift}}).",
         "driftThreads": "İplik kapsamı",
         "driftNoThreads": "Şablonun karşılaştırılacak ipliği yok.",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "Bölümleri arklar halinde gruplandır",
-        "confirm": "Bu kitabın bölümlerini otomatik olarak arklar halinde gruplandır (~her biri {{n}} bölüm). Yeniden çalıştırmak güvenlidir; mevcut arklar tekrar kullanılır.",
+        "confirm": "Bu kitabın bölümlerini otomatik olarak arklar halinde gruplandır (her biri ~$t(common:plural.n_chapters, {'count': {{n}}})). Yeniden çalıştırmak güvenlidir; mevcut arklar tekrar kullanılır.",
         "running": "Gruplandırılıyor…",
         "run": "Arklar halinde gruplandır",
         "cancel": "İptal et",
         "error": "Bölümler arklar halinde gruplandırılamadı.",
-        "done": "{{chapters}} bölüm {{arcs}} ark olarak gruplandırıldı.",
+        "done": "$t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_arcs, {'count': {{arcs}}}) olarak gruplandırıldı.",
         "none": "Henüz arklar için gruplandırılacak bölüm yok."
       },
       "apply": {
         "dropMerge": "Ölçek uyumlulaştırma",
         "error": "Uygulama önizlemesi oluşturulamadı.",
         "previewOnly": "Sadece önizleme — Değişiklikleri onaylamak için bu arkı bir kitabın içinde açın.",
-        "rescaled": "{{from}} → {{to}} bölüme yeniden ölçeklendi",
+        "rescaled": "{{from}} → $t(common:plural.n_chapters, {'count': {{to}}}) olarak yeniden ölçeklendi",
         "roster": "Kadroyu bağla (tüm ark için bir kez)",
         "run": "Planı önizle",
         "running": "Önizleniyor…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "Tüm ark şablonları",
       "chapterCount": "{{count}} bölüm",
+      "chapterCount_one": "{{count}} bölüm",
       "empty": "Bu ark henüz hiçbir olay örgüsü veya yerleşim içermiyor.",
       "grabbed": "{{name}} yakalandı. Ok tuşları hareket ettirir, Shift+Ok tuşları yeniden boyutlandırır, Enter bırakır, Esc serbest bırakır.",
       "loadError": "Bu ark zaman çizelgesi yüklenemedi.",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "Bu arku mevcut kitaba işle — bölümlerin sahne taslağını ve motif bağlantılarını oluşturur.",
         "conflict": "Bazı bölümlerin zaten bir planı var. Sahnelerini bu ark ile değiştirelim mi?",
-        "done": "{{chapters}} bölüm boyunca {{scenes}} sahne işlendi.",
+        "done": "$t(common:plural.in_chapters, {'count': {{chapters}}}) boyunca $t(common:plural.n_scenes, {'count': {{scenes}}}) işlendi.",
         "error": "Bu ark somutlaştırılamadı.",
         "folded": "Bölüm sayısı yeniden ölçeklendirmesiyle {{count}} motif katlandı.",
+        "folded_one": "Bölüm sayısı yeniden ölçeklendirmesiyle {{count}} motif katlandı.",
         "replace": "Mevcut sahneleri değiştir",
         "run": "Bu kitaba somutlaştır",
         "running": "Somutlaştırılıyor…",
-        "unresolved": "{{count}} motif çözümlenemedi ve atlandı."
+        "unresolved": "{{count}} motif çözümlenemedi ve atlandı.",
+        "unresolved_one": "{{count}} motif çözümlenemedi ve atlandı."
       },
       "placementDesc": "{{thread}} teması, {{from}}-{{to}} arası bölümler",
       "readonly": "Bu ark salt okunurdur. Zaman çizelgesini düzenlemek için kütüphanenize dahil edin.",
@@ -1152,6 +1159,7 @@
       "youPay": "Kendi motifleriniz asla otomatik olarak çevrilmez; bu işlem sizin modeliniz üzerinden, sizin maliyetinizle gerçekleştirilir.",
       "confirmWhat": "Bu motifi kendi modelinizi kullanarak {{lang}} diline çevirin.",
       "echoed": "{{count}} alan çevrilmeden geri döndü — modeliniz bu dili tam olarak desteklemiyor olabilir.",
+      "echoed_one": "{{count}} alan çevrilmeden geri döndü — modeliniz bu dili tam olarak desteklemiyor olabilir.",
       "again": "Başka bir dile çevir",
       "quota": "Harcama limitine ulaşıldı.",
       "failed": "Çeviri başarısız oldu.",
@@ -1166,7 +1174,8 @@
         "failed": "Çeviri başarısız oldu.",
         "cancelled": "Bu motif çevrilmeden önce iptal edildi — sizden herhangi bir ücret alınmadı."
       },
-      "skipped": "Seçtiğiniz motiflerden {{count}} tanesi çeviri yetkiniz dahilinde değil ve dahil edilmedi."
+      "skipped": "Seçtiğiniz motiflerden {{count}} tanesi çeviri yetkiniz dahilinde değil ve dahil edilmedi.",
+      "skipped_one": "Seçtiğiniz motiflerden {{count}} tanesi çeviri yetkiniz dahilinde değil ve dahil edilmedi."
     },
     "batch": {
       "open": "Çevir…",
@@ -1175,6 +1184,7 @@
       "run": "{{count}} öğe çevrilsin…",
       "overCap": "Çeviri görevi başına en fazla {{cap}} motif — {{over}} öğenin seçimini kaldırın.",
       "confirmWhat": "Kendi modelinizi kullanarak {{count}} motif {{lang}} diline çevrilsin.",
+      "confirmWhat_one": "Kendi modelinizi kullanarak {{count}} motif {{lang}} diline çevrilsin.",
       "doneTitle": "{{total}} öğeden {{written}} tanesi {{lang}} diline çevrildi"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "Motifler"
     },
     "mine": {
-      "belowGate": "Kalite eşiğinin altında {{n}} aday tutuldu.",
+      "belowGate": "Kalite eşiğinin altında $t(common:plural.n_candidates, {'count': {{n}}}) tutuldu.",
       "bookHint": "Tek bir kitap nadiren bir örüntüyü tekrarlar — derlem kapsamı daha fazlasını bulur.",
       "corpus": "Tüm derlemim",
       "estimating": "Tahmin ediliyor…",
       "failed": "Madencilik başarısız oldu.",
       "minSupport": "Min. destek",
-      "minedN": "{{n}} taslak çıkarıldı — bunları inceleyin",
+      "minedN": "$t(common:plural.n_drafts, {'count': {{n}}}) çıkarıldı — bunları inceleyin",
       "model": "Madencilik modeli",
       "noCorpus": "Henüz analiz edilmiş bir derlem yok — önce bir kitap çıkarın, sonra madencilik yapın.",
       "noPatterns": "Tekrarlanan örüntü bulunamadı. Derlem kapsamını veya daha düşük bir min. desteği deneyin.",
@@ -1318,6 +1328,7 @@
       "colSpent": "Harcanan",
       "colCreated": "Oluşturulma",
       "scopeCount": "{{count}} bölüm",
+      "scopeCount_one": "{{count}} bölüm",
       "empty": "Bu kitap için henüz otonom bir yazım çalıştırması yok.",
       "loading": "Çalıştırmalar yükleniyor…",
       "error": "Çalıştırmalar yüklenemedi."
@@ -1328,7 +1339,7 @@
       "planEmpty": "Bu kitap için henüz onaylanmış bir plan çalıştırması yok.",
       "planEmptyCta": "Bir plan oluşturmak için Planlayıcı'yı açın →",
       "chaptersLabel": "Dahil edilecek bölümler (kitap içindekiler)",
-      "chaptersHint": "Kitapta {{total}} bölüm · {{selected}} seçildi",
+      "chaptersHint": "Kitapta $t(common:plural.n_chapters, {'count': {{total}}}) · {{selected}} seçildi",
       "orderLabel": "Çalıştırma sırası",
       "budgetLabel": "Bütçe (USD)",
       "levelLabel": "Seviye",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "Önce bir plan derlemek için Planlayıcı'yı açın →",
       "materialize": "Bu plandan bölümler oluştur →",
       "materializedOk": "Planınızdan {{count}}章 oluşturuldu.",
+      "materializedOk_one": "Planınızdan {{count}} bölüm oluşturuldu.",
       "materializing": "Bölümler oluşturuluyor…",
       "modelEmpty": "Taslak oluşturmak için Ayarlar → Modeller kısmından bir sohbet modeli ekleyin.",
       "modelLabel": "Taslak oluşturma modeli"
@@ -1406,6 +1418,7 @@
         "severe": "ciddi"
       },
       "cascadeWarning": "{{count}} sonraki ünite zaten taslaklandı/kabul edildi ({{chapters}}) — bu sadece bilgilendirme amaçlıdır; bu üniteyi reddetmek onları OTOMATİK OLARAK geri almaz.",
+      "cascadeWarning_one": "{{count}} sonraki ünite zaten taslaklandı/kabul edildi ({{chapters}}) — bu sadece bilgilendirme amaçlıdır; bu üniteyi reddetmek onu OTOMATİK OLARAK geri almaz.",
       "accept": "Kabul Et",
       "reject": "Reddet",
       "alreadyReviewed": "Zaten incelendi — şu anki durumu: {{status}}.",
@@ -1421,7 +1434,9 @@
       "reverting": "Geri alınıyor…",
       "partialTitle": "Geri alma işlemi yarıda kesildi",
       "partialBody": "{{index}} numaralı birim geri yüklenemedi ({{error}}). Durdurulmadan önce {{count}} birim başarıyla geri alındı; tekrar deneyebilmeniz için işlem açık bırakıldı (önceki durumla aynı).",
-      "successBody": "Tüm {{count}} birim geri alındı; işlem artık kapatıldı."
+      "partialBody_one": "{{index}} numaralı birim geri yüklenemedi ({{error}}). Durdurulmadan önce {{count}} birim başarıyla geri alındı; tekrar deneyebilmeniz için işlem açık bırakıldı (önceki durumla aynı).",
+      "successBody": "Tüm {{count}} birim geri alındı; işlem artık kapatıldı.",
+      "successBody_one": "Tüm {{count}} birim geri alındı; işlem artık kapatıldı."
     },
     "mission": {
       "empty": "Görev kontrolünü görmek için Çalıştırmalar listesinden bir çalıştırma açın.",
@@ -1687,10 +1702,10 @@
     "branchToggle": "Kırılmadaki kanon",
     "canonState": "Kanon durumu",
     "chapterN": "{{n}}.章",
-    "countGlossary": "· {{n}} varlık",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "bölümlerin %{{pct}}'inde yer alıyor",
     "established": "Şu ana kadar belirlendi",
-    "events": "{{n}} zaman çizelgesi olayı",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} silindi",
     "knowledgeUnavailable": "Kanon durumu kullanılamıyor — bilgi servisi yanıt vermedi.",
     "loading": "Kanon okunuyor…",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "anlamsal",
   "polishStats": "{{edits}} düzenleme · doğrulama ile {{refuted}} adet düşürüldü",
   "polishUnplaced": "Bu metinde {{count}} bulgu konumlandırılamadı — aşağıda, düzeltilmemiş olarak gösteriliyor.",
+  "polishUnplaced_one": "Bu metinde {{count}} bulgu konumlandırılamadı — aşağıda, düzeltilmemiş olarak gösteriliyor.",
   "polishUnplacedNoQuote": "(alıntı metin yok)",
   "qualityCriticNa": "Eleştirmen kullanılamıyor.",
   "qualityHasFix": "önerilen düzeltme ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "Yeniden analiz et",
   "qualityRun": "Kaliteyi analiz et",
   "qualityThreadsNa": "Olay örgüsü denetimi kullanılamıyor.",
-  "qualityThreadsRaised": "Bu bölümde {{n}} olay örgüsü başlatıldı:",
+  "qualityThreadsRaised": "Bu bölümde $t(common:plural.n_threads, {'count': {{n}}}) başlatıldı:",
   "qualityThreadsResolved": "{{r}} burada sonuçlandı",
   "qualityTitle": "Kalite raporu",
   "resolveWorkFailed": "Bilgi servisine ulaşılamıyor — temellendirme kurulumu tamamlanamadı.",
@@ -1852,7 +1868,7 @@
     "preview_hits": "Yapılacak değişiklikler: {{n}}",
     "preview_clean": "Düzeltilecek bir şey yok.",
     "apply_presets": "Temizliği uygula",
-    "applied": "Uygulandı: {{n}} değişiklik",
+    "applied": "Uygulandı: $t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "Düzeltilecek bir şey yok — metin zaten temiz.",
     "backup_note": "Uygulamadan önce bir geri yükleme noktası alınır — revizyon panelindeki Geri Al metni eski haline getirir.",
     "task_ph": "YZ için görevi tanımlayın: örn. yinelenen kelimeleri kaldır, X terimini Y ile değiştir…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "Kısmi rapor — tüm bölümün değerlendirmesi değildir.",
     "chapter": "İşlenen pencereler: {{analyzed}} / {{total}}.",
-    "canon": "Seçilen kanon satırları: {{selected}} / {{total}}.",
+    "canon": "Kanon $t(common:plural.n_lines, {'count': {{selected}}}) seçildi: {{selected}} / {{total}}.",
     "complete": "Tamamlandı: {{windows}} bölüm penceresi; tüm {{canon}} kanon kaydı işlendi; sentez başarılı.",
     "synthesisPending": "Son sentez tamamlanmadı."
   },

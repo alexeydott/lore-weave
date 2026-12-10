@@ -13,8 +13,11 @@
     "move_to_trash": "移至回收站",
     "meta": {
       "chapters": "{{count}} 个章节",
+      "chapters_one": "{{count}} 个章节",
       "translations": "{{count}} 条翻译",
-      "evidences": "{{count}} 条证据"
+      "translations_one": "{{count}} 条翻译",
+      "evidences": "{{count}} 条证据",
+      "evidences_one": "{{count}} 条证据"
     },
     "scope_label": {
       "placeholder": "消除歧义（例如：世界/领域）...",

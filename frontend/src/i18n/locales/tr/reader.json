@@ -22,6 +22,7 @@
     "subtitle": "Son okuduğunuz kitaplar ve bölümler.",
     "empty": "Henüz okuma geçmişi yok. Bir bölüm okumaya başlayın!",
     "chapters_read": "{{count}} bölüm okundu",
+    "chapters_read_one": "{{count}} bölüm okundu",
     "fully_read": "%{{percent}} tamamlandı",
     "last_read": "Son okuma: {{date}}",
     "continue": "Devam et"
@@ -111,7 +112,7 @@
       "none": "Yok"
     },
     "coverage": "Ses Kapsamı",
-    "summary": "{{speakable}} seslendirilebilir blok · {{missing}} tarayıcı TTS kullanıyor",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} tarayıcı TTS kullanıyor",
     "generate_missing": "Eksik Sesleri Oluştur",
     "block_chars": "{{count}} blok · ~{{chars}} karakter",
     "block_chars_other": "{{count}} blok · ~{{chars}} karakter",

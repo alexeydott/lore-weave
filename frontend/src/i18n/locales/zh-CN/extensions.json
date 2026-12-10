@@ -81,6 +81,7 @@
       "lastScanned": "最后扫描时间",
       "credentialStored": "凭据已存储",
       "healthOk": "正常 · {{count}} 个工具 · {{latency}}ms",
+      "healthOk_one": "正常 · {{count}} 个工具 · {{latency}}ms",
       "healthError": "错误：{{error}}",
       "unreachable": "无法连接",
       "scanning": "正在扫描…",
@@ -92,6 +93,7 @@
       "label": "供应链扫描：",
       "clean": "安全",
       "findings": "{{count}} 个发现",
+      "findings_one": "{{count}} 个发现",
       "tools": "工具 ({{count}})",
       "flagged": "已标记"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} 个工作流",
+    "total_one": "{{count}} 个工作流",
     "empty": "暂无工作流。请批准工作流提案以添加新工作流。",
     "enabled": "已启用",
     "disabled": "已禁用",

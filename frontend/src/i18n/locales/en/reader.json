@@ -22,6 +22,7 @@
     "subtitle": "Your recently read books and chapters.",
     "empty": "No reading history yet. Start reading a chapter!",
     "chapters_read": "{{count}} chapters read",
+    "chapters_read_one": "{{count}} chapter read",
     "fully_read": "{{percent}}% fully read",
     "last_read": "Last read {{date}}",
     "continue": "Continue"
@@ -111,7 +112,7 @@
       "none": "None"
     },
     "coverage": "Audio Coverage",
-    "summary": "{{speakable}} speakable blocks · {{missing}} using browser TTS",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} using browser TTS",
     "generate_missing": "Generate Missing Audio",
     "block_chars": "{{count}} block · ~{{chars}} characters",
     "block_chars_other": "{{count}} blocks · ~{{chars}} characters",

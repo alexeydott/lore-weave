@@ -114,7 +114,7 @@
       "ai": "ИИ-озвучка"
     },
     "coverage": "Охват аудио",
-    "summary": "{{speakable}} доступных блоков · {{missing}} через браузерный TTS",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} через браузерный TTS",
     "generate_missing": "Сгенерировать недостающее аудио",
     "block_chars": "{{count}} блок · ~{{chars}} симв.",
     "block_chars_one": "{{count}} блок · ~{{chars}} симв.",

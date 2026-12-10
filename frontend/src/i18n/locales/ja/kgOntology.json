@@ -34,8 +34,10 @@
     "blockedTitle": "用語集に必須の種別が不足しています",
     "blockedHelp": "まず用語集にこれらのノード種別を追加してから、再採用してください。",
     "blockedButton": "用語集に{{count}}件の種別を先に追加",
+    "blockedButton_one": "用語集に{{count}}件の種別を先に追加",
     "lossTitle": "再採用するとカスタマイズが破棄されます",
     "lossHelp": "再採用するとプロジェクトの現在のスキーマが置き換えられます。{{count}}件のカスタマイズが削除または上書きされ、復元できません。",
+    "lossHelp_one": "再採用するとプロジェクトの現在のスキーマが置き換えられます。{{count}}件のカスタマイズが削除または上書きされ、復元できません。",
     "lossProceed": "理解しました、続行",
     "lossAcknowledged": "確認済み",
     "lossBlockedButton": "続行するには警告を確認してください",
@@ -132,7 +134,8 @@
     "emptyTitle": "このスキーマは空です",
     "emptyHelp": "まずノード種別（キャラクター・場所・組織など）を追加し、エッジ種別でつなげましょう。",
     "deleteConfirmTitle": "このコンポーネントを削除しますか？",
-    "deleteConfirmBody": "「{{code}}」は {{count}} 件のグラフ要素から参照されています。削除すると非推奨になります（データは引き続き参照可能）。削除しますか？"
+    "deleteConfirmBody": "「{{code}}」は {{count}} 件のグラフ要素から参照されています。削除すると非推奨になります（データは引き続き参照可能）。削除しますか？",
+    "deleteConfirmBody_one": "「{{code}}」は {{count}} 件のグラフ要素から参照されています。削除すると非推奨になります（データは引き続き参照可能）。削除しますか？"
   },
   "canvas": {
     "list": "リスト",
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "最新です — 上流の変更はありません。",
     "updatesAvailable": "上流から {{count}} 件の更新があります",
+    "updatesAvailable_one": "上流から {{count}} 件の更新があります",
     "keepAllMine": "すべて自分のものを保持",
     "takeAllTheirs": "すべて相手のものを採用",
     "added": "追加",
@@ -176,7 +180,8 @@
     "removed": "上流で削除",
     "keepMine": "自分のものを保持",
     "takeTheirs": "相手のものを採用",
-    "applyButton": "{{count}} 件の決定を適用"
+    "applyButton": "{{count}} 件の決定を適用",
+    "applyButton_one": "{{count}} 件の決定を適用"
   },
   "views": {
     "name": "ビュー名",

@@ -8,6 +8,7 @@
   "no_content": "No hay contenido para traducir",
   "translation_failed": "Error en la traducción",
   "translated_blocks": "{{count}} bloques traducidos",
+  "translated_blocks_one": "{{count}} bloque traducido",
   "text_translation_received": "Traducción de texto recibida — se recomienda el modo de bloques",
   "breadcrumb": {
     "workspace": "Espacio de trabajo",
@@ -63,7 +64,7 @@
   "no_original": "Sin fuente original — este capítulo se creó directamente en el editor (no se importó ningún archivo).",
   "title_placeholder": "Título del capítulo",
   "chars": "{{n}} caracteres",
-  "words": "{{n}} palabras",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} párrafo",
   "paragraphs_other": "{{count}} párrafos",
   "save_note_placeholder": "Nota de guardado (opcional) — ej. \"se añadió escena flashback\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "El borrador ha cambiado desde que lo abriste; recarga antes de publicar.",
     "empty_toast": "Este capítulo no tiene contenido para publicar; escribe algo primero.",
     "save_first": "Guarda antes de publicar",
-    "gate_pending": "{{pending}} de {{total}} escenas aún no terminadas",
+    "gate_pending": "{{pending}} de $t(common:plural.of_scenes, {'count': {{total}}}) aún sin terminar.",
     "gate_no_scenes": "Crea y completa al menos una escena para publicar",
     "gate_canon_blocked": "una contradicción de canon no resuelta en {{count}} escena(s)",
+    "gate_canon_blocked_one": "una contradicción de canon no resuelta en {{count}} escena",
     "gate_unchecked": "Canon no verificado en {{count}} escena(s)",
+    "gate_unchecked_one": "Canon no verificado en {{count}} escena",
     "gate_unchecked_hint": "Estas escenas tienen personajes por verificar pero no tienen una posición de lectura resuelta, por lo que el canon no se pudo verificar. Se permite la publicación; revísalas si puedes."
   },
   "knowledge": {

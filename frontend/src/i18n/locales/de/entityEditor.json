@@ -13,8 +13,11 @@
     "move_to_trash": "In den Papierkorb verschieben",
     "meta": {
       "chapters": "{{count}} Kapitel",
+      "chapters_one": "{{count}} Kapitel",
       "translations": "{{count}} Übersetzungen",
-      "evidences": "{{count}} Belege"
+      "translations_one": "{{count}} Übersetzung",
+      "evidences": "{{count}} Belege",
+      "evidences_one": "{{count}} Beleg"
     },
     "scope_label": {
       "placeholder": "Eindeutigkeit schaffen (z. B. Welt/Reich)...",

@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} chương",
+    "chapters_one": "{{count}} chương",
     "no_language": "Chưa đặt ngôn ngữ"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Đã xóa hôm nay",
     "deleted_yesterday": "Đã xóa hôm qua",
     "deleted_days_ago": "Đã xóa {{count}} ngày trước",
+    "deleted_days_ago_one": "Đã xóa {{count}} ngày trước",
     "tabs": {
       "books": "Sách",
       "chapters": "Chương",
@@ -131,6 +133,7 @@
       "title": "Xóa vĩnh viễn?",
       "one": "\"{{title}}\" sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
       "many": "{{count}} mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+      "many_one": "{{count}} mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
       "deleting": "Đang xóa…",
       "confirm": "Xóa vĩnh viễn",
       "cancel": "Hủy"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,7 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -258,7 +261,9 @@
       "confirm": "confirm",
       "progress": "progress",
       "report": "report"
-    }
+    },
+    "reportSummary": "Đã tạo $t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_warnings, {'count': {{warnings}}})",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})"
   },
   "glossary": {
     "header": "Thuật ngữ & Tri thức",
@@ -330,13 +335,17 @@
       "reject": "Từ chối",
       "clear": "Bỏ chọn",
       "done": "Đã đặt {{count}} thực thể sang {{status}}",
+      "done_one": "Đã đặt {{count}} thực thể sang {{status}}",
       "select_all_matching": "Chọn tất cả {{count}} mục khớp",
       "cap_note": "Chỉ chọn tối đa {{cap}} thực thể",
       "delete": "Xóa",
       "deleted": "Đã xóa {{count}} thực thể",
+      "deleted_one": "Đã xóa {{count}} thực thể",
       "delete_confirm": {
         "title": "Xóa {{count}} thực thể?",
-        "description": "{{count}} thực thể đã chọn sẽ được chuyển vào thùng rác."
+        "title_one": "Xóa {{count}} thực thể?",
+        "description": "{{count}} thực thể đã chọn sẽ được chuyển vào thùng rác.",
+        "description_one": "{{count}} thực thể đã chọn sẽ được chuyển vào thùng rác."
       }
     },
     "clear_filters": "Xóa tất cả bộ lọc",
@@ -373,6 +382,7 @@
       "close": "Đóng",
       "unavailable": "Kiểm tra không khả dụng",
       "issues": "{{count}} lỗi",
+      "issues_one": "{{count}} lỗi",
       "status": {
         "ok": "Ổn định",
         "warning": "Cần lưu ý",
@@ -381,6 +391,7 @@
       "repair": "Sửa tự động",
       "repairing": "Đang sửa lỗi toàn vẹn&",
       "repaired": "Đã hoàn tất sửa lỗi tự động: đã sửa {{count}} lỗi kiểm tra.",
+      "repaired_one": "Đã hoàn tất sửa lỗi tự động: đã sửa {{count}} lỗi kiểm tra.",
       "checks": {
         "active_genres": "Các thể loại đang hoạt động phải thuộc về cuốn sách này.",
         "kind_genres": "Liên kết từ loại đến thể loại phải trỏ đến các thể loại trong cuốn sách này.",
@@ -643,6 +654,7 @@
     "description_help": "Hiển thị làm văn bản trợ giúp khi điền thuộc tính thực thể.",
     "options": "Lựa chọn",
     "options_count": "{{count}} lựa chọn",
+    "options_count_one": "{{count}} lựa chọn",
     "add_option": "Thêm lựa chọn",
     "genre_scoping": "Phạm vi thể loại",
     "genre_scoping_hint": "Trống = hiển thị cho mọi thể loại",

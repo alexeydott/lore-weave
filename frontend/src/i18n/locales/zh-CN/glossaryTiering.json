@@ -72,7 +72,9 @@
     "empty_kinds": "该流派尚未关联任何类型。",
     "empty_attrs": "该类型 × 流派尚未设置任何属性。",
     "count_kinds": "{{count}} 个类型",
-    "count_attrs": "{{count}} 个属性"
+    "count_kinds_one": "{{count}} 个类型",
+    "count_attrs": "{{count}} 个属性",
+    "count_attrs_one": "{{count}} 个属性"
   },
   "attr": {
     "editor_title": "属性",
@@ -116,6 +118,7 @@
     "col_attribute": "属性",
     "empty_cell": "—",
     "conflict_note": "定义于 {{count}} 个流派中 → 两者均保留",
+    "conflict_note_one": "定义于 {{count}} 个流派中 → 两者均保留",
     "select_kind": "选择一个类型以查看其属性矩阵。",
     "no_active": "没有活跃流派。添加一个以构建矩阵。",
     "cell_inspector": "已选单元格",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} 已在上游废弃",
     "retired_card_body": "您的数据未受影响 —— 您书籍的副本及其实体已冻结并保持原样。废弃的源永远不会删除消费者。",
     "applied_toast": "已应用 {{count}} 项更新",
+    "applied_toast_one": "已应用 {{count}} 项更新",
     "entity_genre": "流派",
     "entity_kind": "类型",
     "entity_attribute": "属性"
@@ -174,11 +178,13 @@
       "failed": "失败",
       "cancelled": "已取消"
     },
-    "progress": "{{done}}/{{total}} 次搜索",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} 次搜索",
+    "searches_one": "{{count}} 次搜索",
     "sources": "{{count}} 个来源",
+    "sources_one": "{{count}} 个来源",
     "est_cost": "~${{cost}}",
-    "complete_summary": "完成 —— {{sources}} 个来源，涵盖 {{entities}} 个实体",
+    "complete_summary": "完成 —— $t(common:plural.n_sources, {'count': {{sources}}})，涵盖 $t(common:plural.of_entities, {'count': {{entities}}})",
     "failed_prefix": "失败",
     "action": {
       "pause": "暂停",
@@ -195,7 +201,7 @@
       "query_required": "必须输入查询语句",
       "max_entities": "最大实体数",
       "max_results": "每个实体的来源数",
-      "entities": "已计划 {{total}} 个实体中的 {{planned}} 个",
+      "entities": "已计划 $t(common:plural.of_entities, {'count': {{total}}})中的 {{planned}} 个",
       "cost": "预计费用 ~${{cost}}",
       "indicative": "参考值",
       "estimating": "正在估算…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "应用翻译",
-    "count": "待翻译项目：{{n}} 个",
+    "count": "待翻译：$t(common:plural.n_entities, {'count': {{n}}})",
     "loading": "正在加载…",
     "none": "该语言暂无待翻译项目。",
     "pick_lang": "请选择目标语言以开始。",

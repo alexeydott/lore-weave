@@ -22,6 +22,7 @@
     "subtitle": "Tus libros y capítulos leídos recientemente.",
     "empty": "Aún no hay historial de lectura. ¡Empieza a leer un capítulo!",
     "chapters_read": "{{count}} capítulos leídos",
+    "chapters_read_one": "{{count}} capítulo leído",
     "fully_read": "{{percent}} % completado",
     "last_read": "Última lectura: {{date}}",
     "continue": "Continuar"
@@ -111,7 +112,7 @@
       "none": "Ninguno"
     },
     "coverage": "Cobertura de audio",
-    "summary": "{{speakable}} bloques legibles · {{missing}} usando TTS del navegador",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} usando TTS del navegador",
     "generate_missing": "Generar audio faltante",
     "block_chars": "{{count}} bloque · ~{{chars}} caracteres",
     "block_chars_other": "{{count}} bloques · ~{{chars}} caracteres",

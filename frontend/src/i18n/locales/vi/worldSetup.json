@@ -46,13 +46,18 @@
   },
   "cancel": "Hủy",
   "filedAsDrafts": "Đã ghi {{count}} mục thành bản nháp để bạn duyệt.",
+  "filedAsDrafts_one": "Đã ghi {{count}} mục thành bản nháp để bạn duyệt.",
   "skippedCount": "Đã bỏ qua {{count}}.",
   "findingRelationships": "Đang tìm quan hệ…",
   "findRelationships": "Tìm quan hệ của chúng",
   "notSearchable": "⚠ {{count}} mục đã lưu nhưng KHÔNG thể tra cứu — người viết không thể xem phần thế giới này khi viết bài.",
+  "notSearchable_one": "⚠ {{count}} mục đã lưu nhưng KHÔNG thể tra cứu — người viết không thể xem phần thế giới này khi viết bài.",
   "unresolvedCount": "{{count}} quan hệ trỏ tới thứ chưa có trong thế giới của bạn",
+  "unresolvedCount_one": "{{count}} quan hệ trỏ tới thứ chưa có trong thế giới của bạn",
   "saveRelationships": "Lưu {{count}} quan hệ",
+  "saveRelationships_one": "Lưu {{count}} quan hệ",
   "done": "Xong — thế giới của bạn đã được thiết lập. Đã lưu {{count}} quan hệ.",
+  "done_one": "Xong — thế giới của bạn đã được thiết lập. Đã lưu {{count}} quan hệ.",
   "conflicts": {
     "includeAria": "Bao gồm {{key}}"
   }

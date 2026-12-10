@@ -13,8 +13,11 @@
     "move_to_trash": "Placer dans la corbeille",
     "meta": {
       "chapters": "{{count}} chapitres",
+      "chapters_one": "{{count}} chapitre",
       "translations": "{{count}} traductions",
-      "evidences": "{{count}} preuves"
+      "translations_one": "{{count}} traduction",
+      "evidences": "{{count}} preuves",
+      "evidences_one": "{{count}} preuve"
     },
     "scope_label": {
       "placeholder": "Désambiguïser (ex. : monde/royaume)...",

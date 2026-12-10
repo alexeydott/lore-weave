@@ -81,6 +81,7 @@
       "lastScanned": "最終スキャン",
       "credentialStored": "資格情報が保存されています",
       "healthOk": "正常 · {{count}} 個のツール · {{latency}}ms",
+      "healthOk_one": "正常 · {{count}} 個のツール · {{latency}}ms",
       "healthError": "エラー: {{error}}",
       "unreachable": "到達不能",
       "scanning": "スキャン中…",
@@ -92,6 +93,7 @@
       "label": "サプライチェーンスキャン:",
       "clean": "クリーン",
       "findings": "{{count}} 件の検出",
+      "findings_one": "{{count}} 件の検出",
       "tools": "ツール ({{count}})",
       "flagged": "フラグ付き"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} 件のワークフロー",
+    "total_one": "{{count}} 件のワークフロー",
     "empty": "ワークフローはまだありません。ワークフローの提案を承認して追加してください。",
     "enabled": "オン",
     "disabled": "オフ",

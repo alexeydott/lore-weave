@@ -13,8 +13,11 @@
     "move_to_trash": "Move to Trash",
     "meta": {
       "chapters": "{{count}} chapters",
+      "chapters_one": "{{count}} chapter",
       "translations": "{{count}} translations",
-      "evidences": "{{count}} evidences"
+      "translations_one": "{{count}} translation",
+      "evidences": "{{count}} evidences",
+      "evidences_one": "{{count}} evidence"
     },
     "scope_label": {
       "placeholder": "Disambiguate (e.g. world/realm)...",

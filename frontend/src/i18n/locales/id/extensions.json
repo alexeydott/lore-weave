@@ -81,6 +81,7 @@
       "lastScanned": "Terakhir dipindai",
       "credentialStored": "kredensial tersimpan",
       "healthOk": "oke · {{count}} alat · {{latency}}ms",
+      "healthOk_one": "oke · {{count}} alat · {{latency}}ms",
       "healthError": "error: {{error}}",
       "unreachable": "tidak dapat dijangkau",
       "scanning": "Memindai…",
@@ -92,6 +93,7 @@
       "label": "Pemindaian rantai pasokan:",
       "clean": "bersih",
       "findings": "{{count}} temuan",
+      "findings_one": "{{count}} temuan",
       "tools": "Alat ({{count}})",
       "flagged": "ditandai"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} alur kerja",
+    "total_one": "{{count}} alur kerja",
     "empty": "Belum ada alur kerja. Setujui proposal alur kerja untuk menambahkannya.",
     "enabled": "Aktif",
     "disabled": "Nonaktif",

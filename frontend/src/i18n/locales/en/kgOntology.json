@@ -34,8 +34,10 @@
     "blockedTitle": "Glossary is missing required kinds",
     "blockedHelp": "Add these node-kinds in the glossary first, then re-adopt.",
     "blockedButton": "Add {{count}} kind(s) in glossary first",
+    "blockedButton_one": "Add {{count}} kind in glossary first",
     "lossTitle": "Re-adopting will discard your customizations",
     "lossHelp": "Re-adopting replaces the project's current schema. {{count}} customization(s) will be dropped or overwritten and cannot be recovered.",
+    "lossHelp_one": "Re-adopting replaces the project's current schema. {{count}} customization will be dropped or overwritten and cannot be recovered.",
     "lossProceed": "I understand, proceed",
     "lossAcknowledged": "Acknowledged",
     "lossBlockedButton": "Acknowledge the warning to continue",
@@ -132,7 +134,8 @@
     "emptyTitle": "This schema is empty",
     "emptyHelp": "Start by adding a node kind (a character, a place, an organization…), then connect them with an edge type.",
     "deleteConfirmTitle": "Delete this component?",
-    "deleteConfirmBody": "\"{{code}}\" is referenced by {{count}} graph element(s). Deleting deprecates it — the data stays queryable. Delete anyway?"
+    "deleteConfirmBody": "\"{{code}}\" is referenced by {{count}} graph element(s). Deleting deprecates it — the data stays queryable. Delete anyway?",
+    "deleteConfirmBody_one": "\"{{code}}\" is referenced by {{count}} graph element. Deleting deprecates it — the data stays queryable. Delete anyway?"
   },
   "canvas": {
     "list": "List",
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Up to date — no upstream changes.",
     "updatesAvailable": "{{count}} updates available from upstream",
+    "updatesAvailable_one": "{{count}} update available from upstream",
     "keepAllMine": "Keep all mine",
     "takeAllTheirs": "Take all theirs",
     "added": "ADDED",
@@ -176,7 +180,8 @@
     "removed": "REMOVED UPSTREAM",
     "keepMine": "Keep mine",
     "takeTheirs": "Take theirs",
-    "applyButton": "Apply {{count}} decisions"
+    "applyButton": "Apply {{count}} decisions",
+    "applyButton_one": "Apply {{count}} decision"
   },
   "views": {
     "name": "View name",

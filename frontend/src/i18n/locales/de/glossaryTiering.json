@@ -72,7 +72,9 @@
     "empty_kinds": "Noch keine Arten mit diesem Genre verknüpft.",
     "empty_attrs": "Noch keine Attribute für diese Art × Genre.",
     "count_kinds": "{{count}} Arten",
-    "count_attrs": "{{count}} Attr."
+    "count_kinds_one": "{{count}} Art",
+    "count_attrs": "{{count}} Attr.",
+    "count_attrs_one": "{{count}} Attr."
   },
   "attr": {
     "editor_title": "Attribut",
@@ -116,6 +118,7 @@
     "col_attribute": "Attribut",
     "empty_cell": "—",
     "conflict_note": "definiert in {{count}} Genres → beide behalten",
+    "conflict_note_one": "definiert in {{count}} Genre → beide behalten",
     "select_kind": "Wähle eine Art, um ihre Attributmatrix anzuzeigen.",
     "no_active": "Keine aktiven Genres. Füge eines hinzu, um die Matrix zu erstellen.",
     "cell_inspector": "Ausgewählte Zelle",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} wurde upstream eingestellt",
     "retired_card_body": "An Ihren Daten wurde nichts geändert – die Kopie Ihres Buches und seine Entitäten sind eingefroren und unversehrt. Eine eingestellte Quelle löscht niemals einen Konsumenten.",
     "applied_toast": "{{count}} Update(s) angewendet",
+    "applied_toast_one": "{{count}} Update angewendet",
     "entity_genre": "Genre",
     "entity_kind": "Art",
     "entity_attribute": "Attribut"
@@ -174,11 +178,13 @@
       "failed": "Fehlgeschlagen",
       "cancelled": "Abgebrochen"
     },
-    "progress": "{{done}}/{{total}} Suchen",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} Suchen",
+    "searches_one": "{{count}} Suche",
     "sources": "{{count}} Quellen",
+    "sources_one": "{{count}} Quelle",
     "est_cost": "~${{cost}}",
-    "complete_summary": "Fertig – {{sources}} Quellen für {{entities}} Entitäten",
+    "complete_summary": "Fertig – $t(common:plural.n_sources, {'count': {{sources}}}) für $t(common:plural.of_entities, {'count': {{entities}}})",
     "failed_prefix": "Fehlgeschlagen",
     "action": {
       "pause": "Pause",
@@ -195,7 +201,7 @@
       "query_required": "Eine Abfrage ist erforderlich",
       "max_entities": "Max. Entitäten",
       "max_results": "Quellen pro Entität",
-      "entities": "{{planned}} von {{total}} Entitäten",
+      "entities": "{{planned}} von $t(common:plural.of_entities, {'count': {{total}}})",
       "cost": "Geschätzte Kosten ~${{cost}}",
       "indicative": "indikativ",
       "estimating": "Wird geschätzt…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "Übersetzungen anwenden",
-    "count": "{{n}} zu übersetzende Einheiten",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}}) zu übersetzen",
     "loading": "Laden…",
     "none": "Keine unübersetzten Einheiten für diese Sprache.",
     "pick_lang": "Wählen Sie eine Zielsprache, um zu beginnen.",

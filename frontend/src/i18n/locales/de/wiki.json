@@ -102,7 +102,7 @@
       "perArticle": "Geschätzte Kosten: ~{{perArticle}} pro Artikel"
     },
     "started": "Generierung gestartet",
-    "startedTruncated": "Generiere {{selected}} von {{total}} Entitäten – der Rest wurde aufgrund des Limits übersprungen. Erhöhe das Limit, um sie einzuschließen.",
+    "startedTruncated": "Generiere {{selected}} von $t(common:plural.of_entities, {'count': {{total}}}) – der Rest wurde aufgrund des Limits übersprungen. Erhöhe das Limit, um sie einzuschließen.",
     "noEntities": "Keine passenden Entitäten zum Generieren gefunden",
     "alreadyRunning": "Ein Generierungsvorgang läuft bereits für dieses Buch",
     "notIndexed": "Erstelle zuerst den Wissensgraph für dieses Buch",

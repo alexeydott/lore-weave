@@ -41,6 +41,7 @@
     "credits": "クレジット: {{value}}",
     "avg_per_day": "平均 {{n}}/日",
     "errors": "{{count}} 件のエラー",
+    "errors_one": "{{count}} 件のエラー",
     "vs_prev_period": "前期比",
     "no_prev_data": "— 前期のデータなし"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "プロバイダー別トークン",
     "tokens_by_purpose": "目的別トークン",
     "no_data": "データなし",
-    "calls": "{{count}} 回"
+    "calls": "{{count}} 回",
+    "calls_one": "{{count}} 回"
   },
   "chart": {
     "title": "日次トークン使用量",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "リクエストログ",
     "requests_count": "{{count}} 件のリクエスト",
+    "requests_count_one": "{{count}} 件のリクエスト",
     "show": "表示",
     "search_placeholder": "現在のページを絞り込み...",
     "search_aria": "現在のページの使用ログを検索",

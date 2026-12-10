@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} capítulos",
+    "chapters_one": "{{count}} capítulo",
     "no_language": "Sem idioma definido"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Excluído hoje",
     "deleted_yesterday": "Excluído ontem",
     "deleted_days_ago": "Excluído há {{count}} dias",
+    "deleted_days_ago_one": "Excluído há {{count}} dia",
     "tabs": {
       "books": "Livros",
       "chapters": "Capítulos",
@@ -131,6 +133,7 @@
       "title": "Excluir permanentemente?",
       "one": "\"{{title}}\" será excluído permanentemente. Isso não pode ser desfeito.",
       "many": "{{count}} itens serão excluídos permanentemente. Isso não pode ser desfeito.",
+      "many_one": "{{count}} item será excluído permanentemente. Isso não pode ser desfeito.",
       "deleting": "Excluindo...",
       "confirm": "Excluir Permanentemente",
       "cancel": "Cancelar"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} capítulo selecionado",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Pronto para importar {{count}} capítulo selecionado de {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "Criados: $t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Rejeitar",
       "clear": "Limpar",
       "done": "{{count}} entidades definidas como {{status}}",
+      "done_one": "{{count}} entidade definida como {{status}}",
       "select_all_matching": "Selecionar todos os {{count}} correspondentes",
       "cap_note": "Seleção limitada a {{cap}} entidades",
       "delete": "Excluir",
       "deleted": "{{count}} entidades excluídas",
+      "deleted_one": "{{count}} entidade excluída",
       "delete_confirm": {
         "title": "Excluir {{count}} entidades?",
-        "description": "{{count}} entidades selecionadas serão movidas para a lixeira."
+        "title_one": "Excluir {{count}} entidade?",
+        "description": "{{count}} entidades selecionadas serão movidas para a lixeira.",
+        "description_one": "{{count}} entidade selecionada será movida para a lixeira."
       }
     },
     "clear_filters": "Limpar todos os filtros",
@@ -373,6 +382,7 @@
       "close": "Fechar",
       "unavailable": "verificação indisponível",
       "issues": "{{count}} problema(s)",
+      "issues_one": "{{count}} problema",
       "status": {
         "ok": "Saudável",
         "warning": "Requer atenção",
@@ -381,6 +391,7 @@
       "repair": "Corrigir automaticamente",
       "repairing": "Corrigindo integridade&",
       "repaired": "Reparo automático concluído: {{count}} verificações corrigidas.",
+      "repaired_one": "Reparo automático concluído: {{count}} verificação corrigida.",
       "checks": {
         "active_genres": "Os gêneros ativos devem pertencer a este livro.",
         "kind_genres": "Os links de tipo para gênero devem apontar para gêneros deste livro.",
@@ -643,6 +654,7 @@
     "description_help": "Exibido como texto de ajuda ao preencher atributos de entidade.",
     "options": "Opções",
     "options_count": "{{count}} opções",
+    "options_count_one": "{{count}} opção",
     "add_option": "Adicionar Opção",
     "genre_scoping": "Escopo de Gênero",
     "genre_scoping_hint": "Vazio = visível para todos os gêneros",

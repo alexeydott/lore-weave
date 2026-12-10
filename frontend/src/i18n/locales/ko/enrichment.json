@@ -173,6 +173,7 @@
     "h0_note": "이것은 확장된 변형입니다 (origin=enrichment, confidence<1.0). 사용자가 승인할 때만 정식 설정(canon)이 됩니다.",
     "h0_banner": "이것은 확장된 변형이며 원본 설정(canon)이 아닙니다. 사용자가 승인할 때만 정식 설정(canon)이 됩니다.",
     "dimensions": "{{count}}개 차원",
+    "dimensions_one": "{{count}}개 차원",
     "show_more": "+ {{count}}개 더 보기",
     "show_less": "간략히 보기",
     "content": "생성된 설정",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "신뢰도 {{value}}",
-    "summary": "{{dims}}개 차원 · {{sources}}개 출처 기반",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · $t(common:plural.on_sources, {'count': {{sources}}}) 기반",
     "advisory": "⚠ {{count}}개의 주의 사항",
+    "advisory_one": "⚠ {{count}}개의 주의 사항",
     "auto_rejected": "자동 거절됨"
   },
   "proposals": {
@@ -248,6 +250,7 @@
     "enrich_one_hint": "아래에서 생성 및 임베딩 모델을 선택하여 확장을 진행하세요.",
     "enriching": "대기 중…",
     "enqueued": "{{count}}개의 공백이 확장 대기 중입니다.",
+    "enqueued_one": "{{count}}개의 공백이 확장 대기 중입니다.",
     "col": {
       "entity": "엔티티",
       "kind": "유형",
@@ -298,8 +301,10 @@
     "ingest": "텍스트 가져오기",
     "ingesting": "가져오는 중…",
     "ingested": "가져오기 완료 — {{count}}개의 청크 임베딩됨",
+    "ingested_one": "가져오기 완료 — {{count}}개의 청크 임베딩됨",
     "ingest_placeholder": "퍼블릭 도메인 또는 라이선스 보유 소스 텍스트를 붙여넣어 청크 및 임베딩을 수행하세요…",
     "chunks": "{{count}}개 청크",
+    "chunks_one": "{{count}}개 청크",
     "embedded": "임베딩 완료 ✓",
     "partial": "{{done}}/{{total}}개 임베딩됨",
     "none": "등록된 출처가 없습니다.",
@@ -307,14 +312,16 @@
     "recook_refused": "재구성 거부됨 (기본 거부)",
     "default_deny": "기본 거부: 퍼블릭 도메인 또는 라이선스 보유 소스만 재구성이 가능합니다. 등록하는 소스의 라이선스에 대한 책임은 사용자에게 있습니다.",
     "registered": "출처 등록됨",
-    "grounded": "근거 확보됨 — {{count}}개 챕터 임베딩됨"
+    "grounded": "근거 확보됨 — {{count}}개 챕터 임베딩됨",
+    "grounded_one": "근거 확보됨 — {{count}}개 챕터 임베딩됨"
   },
   "ground": {
     "title": "챕터로부터 근거 확보",
     "subtitle": "지식 RAG + 용어 사전 설정을 넘어선 원문 산문을 근거 코퍼스로 임베딩할 특정 챕터를 선택하세요. 텍스트는 귀하의 소유입니다.",
     "no_chapters": "이 책에는 아직 챕터가 없습니다.",
-    "showing": "{{total}}개 챕터 중 처음 {{shown}}개 표시 — 기본 근거 경로(지식 RAG)가 모든 챕터를 이미 포함하고 있습니다. 이 기능은 의도적인 추가 선택을 위한 것입니다.",
+    "showing": "$t(common:plural.of_chapters, {'count': {{total}}}) 중 처음 {{shown}}개 표시 — 기본 근거 경로(지식 RAG)가 모든 장을 이미 포함하고 있습니다. 이 기능은 의도적인 추가 선택을 위한 것입니다.",
     "ingest": "{{count}}개 챕터 근거 확보",
+    "ingest_one": "{{count}}개 챕터 근거 확보",
     "ingesting": "임베딩 중…"
   },
   "jobs": {

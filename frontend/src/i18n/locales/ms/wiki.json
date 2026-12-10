@@ -102,7 +102,7 @@
       "perArticle": "Anggaran kos: ~{{perArticle}} setiap artikel"
     },
     "started": "Penjanaan bermula",
-    "startedTruncated": "Menjana {{selected}} daripada {{total}} entiti — selebihnya dilangkau kerana had. Tingkatkan had untuk menyertakan mereka.",
+    "startedTruncated": "Menjana {{selected}} daripada $t(common:plural.of_entities, {'count': {{total}}}) — selebihnya dilangkau kerana had. Tingkatkan had untuk menyertakan mereka.",
     "noEntities": "Tiada entiti sepadan untuk dijana",
     "alreadyRunning": "Tugasan penjanaan sedang berjalan untuk buku ini",
     "notIndexed": "Bina graf pengetahuan untuk buku ini terlebih dahulu",

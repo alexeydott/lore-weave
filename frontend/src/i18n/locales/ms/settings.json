@@ -277,6 +277,7 @@
       "model_delete_failed": "Gagal memadam model"
     },
     "delete_blocked": "Model ini tidak boleh dipadamkan: {{count}} kerja aktif sedang berjalan. Hentikan kerja tersebut terlebih dahulu.",
+    "delete_blocked_one": "Model ini tidak boleh dipadamkan: {{count}} kerja aktif sedang berjalan. Hentikan kerja tersebut terlebih dahulu.",
     "delete_refs_none": "tiada rujukan",
     "delete_confirm": "Padamkan model «{{name}}»?\n\nRujukan ini akan dibuang: {{refs}}.",
     "return_to_form": "Kembali ke halaman sebelumnya"
@@ -471,6 +472,7 @@
       "title": "Tambah Model",
       "subtitle": "Pilih daripada model yang tersedia bagi {{provider}}",
       "count_models": "{{count}} model",
+      "count_models_one": "{{count}} model",
       "refresh": "Segarkan",
       "model": "Model",
       "search_ph": "Cari model...",
@@ -534,7 +536,9 @@
       "delete_impact": "Rujukan ini akan dibuang: {{refs}}. Tekan Padam sekali lagi untuk mengesahkan.",
       "delete_impact_none": "tiada",
       "delete_blocked_count": "Pemadaman disekat: {{count}} kerja aktif sedang berjalan. Hentikan kerja tersebut terlebih dahulu.",
-      "verify_ok_rerank": "Disusun semula {{count}} dokumen · teratas {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "Pemadaman disekat: {{count}} kerja aktif sedang berjalan. Hentikan kerja tersebut terlebih dahulu.",
+      "verify_ok_rerank": "Disusun semula {{count}} dokumen · teratas {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "Disusun semula {{count}} dokumen · teratas {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Gagal mengambil model: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Model penyuling lalai",
     "distillHint": "Menukar sembang \"tamatkan hari saya\" kepada diari harian. Pilihan — tanpa ia, model sembang lalai anda digunakan. Pilih model BUKAN penaakulan: model penaakulan hanya mengeluarkan penaakulan dan menyuling diari kosong.",
-    "propagated": "{{n}} sembang sedia ada dipindahkan ke lalai baharu",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) dipindahkan ke lalai baharu",
     "propagate_failed": "Sembang sedia ada TIDAK dipindahkan ke lalai baharu — semat semula secara manual."
   },
   "external_services": {
     "delete_blocked": "Perkhidmatan ini tidak boleh dibuang: modelnya sedang digunakan oleh {{count}} kerja aktif. Hentikan kerja tersebut terlebih dahulu.",
+    "delete_blocked_one": "Perkhidmatan ini tidak boleh dibuang: modelnya sedang digunakan oleh {{count}} kerja aktif. Hentikan kerja tersebut terlebih dahulu.",
     "delete_refs_none": "tiada rujukan",
     "delete_confirm": "Buang perkhidmatan «{{name}}»?\n\nRujukan model ini akan dibuang: {{refs}}."
   }

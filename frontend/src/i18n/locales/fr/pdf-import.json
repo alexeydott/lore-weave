@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Pages par segment",
     "pagesPerChunkHint": "Chaque groupe de ce nombre de pages devient un chapitre — aucune détection de titre « Chapitre N » n'est utilisée pour les imports PDF, cela fonctionne donc même pour les livres de référence/techniques sans marqueurs de chapitres.",
-    "willCreate_one": "Cela créera {{count}} chapitre à partir de {{pages}} page.",
-    "willCreate_other": "Cela créera {{count}} chapitres à partir de {{pages}} pages.",
+    "willCreate_one": "Cela créera {{count}} chapitre à partir de $t(common:plural.n_pages, {'count': {{pages}}}).",
+    "willCreate_other": "Cela créera {{count}} chapitres à partir de $t(common:plural.n_pages, {'count': {{pages}}}).",
     "highChapterWarning": "Cela représente beaucoup de chapitres — envisagez une valeur « pages par segment » plus élevée s'il ne s'agit pas d'un choix délibéré. L'importation s'effectuera tout de même.",
     "captionImages": "Légender les images avec l'IA",
     "captionImagesHint": "Extrait les graphiques/images et les légende via un modèle de vision afin que l'extraction du glossaire/KG puisse analyser le contenu des graphiques. Utilise des crédits LLM par image.",

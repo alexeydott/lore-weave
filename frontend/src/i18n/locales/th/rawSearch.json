@@ -24,7 +24,7 @@
   "index_drafts": "ทำดัชนีฉบับร่าง",
   "index_drafts_busy": "กำลังทำดัชนี...",
   "index_drafts_hint": "ฝังบทร่างของหนังสือเล่มนี้เพื่อให้ 'รวมฉบับร่าง' สามารถค้นหาเจอได้",
-  "index_drafts_done": "ทำดัชนีฉบับร่างแล้ว {{indexed}} จาก {{chapters}} บท",
+  "index_drafts_done": "ทำดัชนีแล้ว {{indexed}} จาก $t(common:plural.of_draft_chapters, {'count': {{chapters}}})",
   "index_drafts_error": "การทำดัชนีฉบับร่างล้มเหลว",
   "copy": "คัดลอกข้อความ",
   "copied": "คัดลอกแล้ว",

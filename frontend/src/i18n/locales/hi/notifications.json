@@ -15,6 +15,7 @@
   "notif": {
     "translation": {
       "completed": "अनुवाद पूरा हुआ — \"{{book}}\" के {{count}} अध्याय",
+      "completed_one": "अनुवाद पूरा हुआ — «{{book}}» का {{count}} अध्याय",
       "partial": "अनुवाद आंशिक रूप से पूरा हुआ — {{done}} सफल, {{failed}} विफल",
       "failed": "अनुवाद विफल रहा — \"{{book}}\""
     },

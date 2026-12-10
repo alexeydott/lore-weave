@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} kitap",
+    "books_one": "{{count}} kitap",
     "delete": "Dünyayı sil",
     "delete_blocked": "Önce {{count}} kitabı bu dünyadan çıkarın",
+    "delete_blocked_one": "Önce {{count}} kitabı bu dünyadan çıkarın",
     "delete_title": "Bu dünya silinsin mi?",
     "delete_description": "\"{{name}}\" silinirse geri alınamaz. Lore, haritalar ve zaman çizelgesi de gider.",
     "delete_hint": "Kitap içeren bir dünya silinemez — önce kitapları çıkarın.",
@@ -51,8 +53,9 @@
     "title": "Dünya grafiği",
     "subtitle": "Dünya kurgunuzun nasıl bağlandığını gösteren salt okunur bir görünüm.",
     "rollupSubtitle": "Her bir kitabın kanonik grafiğinin, kitap bazlı adalar olarak birlikte sunulan salt okunur bir özeti.",
-    "counts": "{{nodes}} düğüm · {{edges}} ilişki",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "{{count}} kitaptan derlendi",
+    "sources_one": "{{count}} kitaptan derlendi",
     "truncated": "en üstteki {{n}} gösteriliyor — büyük bir kitap, daha küçük bir olanı kalabalıklaştırabilir",
     "hint": "Yakınlaştırmak için kaydırın · hareket ettirmek için boş alanı sürükleyin · detay için bir düğüme tıklayın",
     "loading": "Dünya grafiği yükleniyor…",
@@ -63,7 +66,9 @@
     "title": "Dünya zaman çizelgesi",
     "subtitle": "Her bir kitabın kanonik zaman çizelgesinin anlatı sırasına göre sunulan salt okunur bir özeti.",
     "counts": "{{count}} olay",
+    "counts_one": "{{count}} olay",
     "sources": "{{count}} kitap boyunca",
+    "sources_one": "{{count}} kitap boyunca",
     "truncated": "ilk {{n}} gösteriliyor",
     "chapterLabel": "Bölüm",
     "loading": "Dünya zaman çizelgesi yükleniyor…",
@@ -123,7 +128,8 @@
     "save": "Kaydet",
     "unbind": "Bağlantıyı Kes",
     "uploadImage": "Temel görseli yükle",
-    "vertexCapNotice": "{{count}} köşe noktası — performans için {{max}} değerinin üzerindekilerde yeniden şekillendirme devre dışı."
+    "vertexCapNotice": "{{count}} köşe noktası — performans için {{max}} değerinin üzerindekilerde yeniden şekillendirme devre dışı.",
+    "vertexCapNotice_one": "{{count}} köşe noktası — performans için {{max}} değerinin üzerindekilerde yeniden şekillendirme devre dışı."
   },
   "maps": {
     "empty": "Henüz harita yok. Bir tane oluşturmak için asistana «bu dünyanın haritasını yap» de.",

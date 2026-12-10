@@ -24,7 +24,7 @@
   "index_drafts": "Indexer les brouillons",
   "index_drafts_busy": "Indexation…",
   "index_drafts_hint": "Intégrez les chapitres de brouillon de ce livre pour que l'option « Incl. brouillons » puisse les trouver",
-  "index_drafts_done": "Indexation de {{indexed}} sur {{chapters}} chapitres de brouillon terminée",
+  "index_drafts_done": "Indexation de {{indexed}} sur $t(common:plural.of_draft_chapters, {'count': {{chapters}}}) terminée",
   "index_drafts_error": "L'indexation des brouillons a échoué.",
   "copy": "Copier le texte",
   "copied": "Copié",

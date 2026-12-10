@@ -13,8 +13,11 @@
     "move_to_trash": "Mover a la papelera",
     "meta": {
       "chapters": "{{count}} capítulos",
+      "chapters_one": "{{count}} capítulo",
       "translations": "{{count}} traducciones",
-      "evidences": "{{count}} evidencias"
+      "translations_one": "{{count}} traducción",
+      "evidences": "{{count}} evidencias",
+      "evidences_one": "{{count}} evidencia"
     },
     "scope_label": {
       "placeholder": "Desambiguar (p. ej. mundo/reino)...",

@@ -102,7 +102,7 @@
       "perArticle": "Estimated cost: ~{{perArticle}} per article"
     },
     "started": "Generation started",
-    "startedTruncated": "Generating {{selected}} of {{total}} entities — the rest were skipped by the limit. Raise the limit to include them.",
+    "startedTruncated": "Generating {{selected}} of $t(common:plural.of_entities, {'count': {{total}}}) — the rest were skipped by the limit. Raise the limit to include them.",
     "noEntities": "No matching entities to generate",
     "alreadyRunning": "A generation job is already running for this book",
     "notIndexed": "Build the knowledge graph for this book first",

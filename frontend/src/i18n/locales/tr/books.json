@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} bölüm",
+    "chapters_one": "{{count}} bölüm",
     "no_language": "Dil ayarlanmadı"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Bugün silindi",
     "deleted_yesterday": "Dün silindi",
     "deleted_days_ago": "{{count}} gün önce silindi",
+    "deleted_days_ago_one": "{{count}} gün önce silindi",
     "tabs": {
       "books": "Kitaplar",
       "chapters": "Bölümler",
@@ -131,6 +133,7 @@
       "title": "Kalıcı olarak silinsin mi?",
       "one": "\"{{title}}\" kalıcı olarak silinecek. Bu işlem geri alınamaz.",
       "many": "{{count}} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+      "many_one": "{{count}} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.",
       "deleting": "Siliniyor…",
       "confirm": "Kalıcı Olarak Sil",
       "cancel": "İptal"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} bölüm seçildi",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "{{title}} kitabından {{count}} seçilmiş bölüm içe aktarılmaya hazır.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) oluşturuldu · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Reddet",
       "clear": "Temizle",
       "done": "{{count}} varlık {{status}} olarak ayarlandı",
+      "done_one": "{{count}} varlık {{status}} olarak ayarlandı",
       "select_all_matching": "Eşleşen {{count}} öğenin tamamını seç",
       "cap_note": "Seçim {{cap}} varlık ile sınırlandırılmıştır",
       "delete": "Sil",
       "deleted": "{{count}} varlık silindi",
+      "deleted_one": "{{count}} varlık silindi",
       "delete_confirm": {
         "title": "{{count}} varlık silinsin mi?",
-        "description": "Seçilen {{count}} varlık geri dönüşüm kutusuna taşınacak."
+        "title_one": "{{count}} varlık silinsin mi?",
+        "description": "Seçilen {{count}} varlık geri dönüşüm kutusuna taşınacak.",
+        "description_one": "Seçilen {{count}} varlık geri dönüşüm kutusuna taşınacak."
       }
     },
     "clear_filters": "Tüm filtreleri temizle",
@@ -373,6 +382,7 @@
       "close": "Kapat",
       "unavailable": "Kontrol kullanılamıyor",
       "issues": "{{count}} sorun",
+      "issues_one": "{{count}} sorun",
       "status": {
         "ok": "Sorunsuz",
         "warning": "Dikkat gerekiyor",
@@ -381,6 +391,7 @@
       "repair": "Otomatik düzelt",
       "repairing": "Bütünlük düzeltiliyor&",
       "repaired": "Otomatik düzeltme tamamlandı: {{count}} kontrol düzeltildi.",
+      "repaired_one": "Otomatik düzeltme tamamlandı: {{count}} kontrol düzeltildi.",
       "checks": {
         "active_genres": "Aktif türler bu kitaba ait olmalıdır.",
         "kind_genres": "Tür-tür bağlantıları bu kitaptaki türlere işaret etmelidir.",
@@ -643,6 +654,7 @@
     "description_help": "Varlık öznitelikleri doldurulurken yardım metni olarak gösterilir.",
     "options": "Seçenekler",
     "options_count": "{{count}} seçenek",
+    "options_count_one": "{{count}} seçenek",
     "add_option": "Seçenek Ekle",
     "genre_scoping": "Tür Kapsamı",
     "genre_scoping_hint": "Boş = tüm türler için görünür",

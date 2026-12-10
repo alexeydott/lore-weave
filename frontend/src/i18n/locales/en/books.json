@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} chapters",
+    "chapters_one": "{{count}} chapter",
     "no_language": "No language set"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Deleted today",
     "deleted_yesterday": "Deleted yesterday",
     "deleted_days_ago": "Deleted {{count}} days ago",
+    "deleted_days_ago_one": "Deleted {{count}} day ago",
     "tabs": {
       "books": "Books",
       "chapters": "Chapters",
@@ -131,6 +133,7 @@
       "title": "Delete permanently?",
       "one": "\"{{title}}\" will be permanently deleted. This cannot be undone.",
       "many": "{{count}} items will be permanently deleted. This cannot be undone.",
+      "many_one": "{{count}} item will be permanently deleted. This cannot be undone.",
       "deleting": "Deleting…",
       "confirm": "Delete Permanently",
       "cancel": "Cancel"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapter selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapter from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) created · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Reject",
       "clear": "Clear",
       "done": "{{count}} entities set to {{status}}",
+      "done_one": "{{count}} entity set to {{status}}",
       "select_all_matching": "Select all {{count}} matching",
       "cap_note": "Selection capped at {{cap}} entities",
       "delete": "Delete",
       "deleted": "{{count}} entities deleted",
+      "deleted_one": "{{count}} entity deleted",
       "delete_confirm": {
         "title": "Delete {{count}} entities?",
-        "description": "{{count}} selected entities will be moved to the recycle bin."
+        "title_one": "Delete {{count}} entity?",
+        "description": "{{count}} selected entities will be moved to the recycle bin.",
+        "description_one": "{{count}} selected entity will be moved to the recycle bin."
       }
     },
     "clear_filters": "Clear all filters",
@@ -373,6 +382,7 @@
       "close": "Close",
       "unavailable": "check unavailable",
       "issues": "{{count}} issue(s)",
+      "issues_one": "{{count}} issue",
       "status": {
         "ok": "Healthy",
         "warning": "Needs attention",
@@ -381,6 +391,7 @@
       "repair": "Fix automatically",
       "repairing": "Fixing integrity&",
       "repaired": "Automatic repair completed: {{count}} checks fixed.",
+      "repaired_one": "Automatic repair completed: {{count}} check fixed.",
       "checks": {
         "active_genres": "Active genres must belong to this book.",
         "kind_genres": "Kind-to-genre links must point to genres in this book.",
@@ -643,6 +654,7 @@
     "description_help": "Shown as help text when filling in entity attributes.",
     "options": "Options",
     "options_count": "{{count}} options",
+    "options_count_one": "{{count}} option",
     "add_option": "Add Option",
     "genre_scoping": "Genre Scoping",
     "genre_scoping_hint": "Empty = visible for all genres",

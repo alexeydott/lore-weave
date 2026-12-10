@@ -173,6 +173,7 @@
     "h0_note": "Ini adalah varian yang diperkaya (origin=enrichment, confidence<1.0). Menjadi kanon hanya jika Anda mempromosikannya.",
     "h0_banner": "Ini adalah varian yang diperkaya — bukan kanon asli. Menjadi kanon hanya jika Anda mempromosikannya.",
     "dimensions": "{{count}} dimensi",
+    "dimensions_one": "{{count}} dimensi",
     "show_more": "+ tampilkan {{count}} lagi",
     "show_less": "Tampilkan lebih sedikit",
     "content": "Lore yang dihasilkan",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "conf {{value}}",
-    "summary": "{{dims}} dimensi · berbasis pada {{sources}} sumber",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · berbasis pada $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} bendera peringatan",
+    "advisory_one": "⚠ {{count}} bendera peringatan",
     "auto_rejected": "Ditolak otomatis"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Pilih model generasi + embedding di bawah untuk memperkaya.",
     "enriching": "Antrean…",
     "enqueued": "{{count}} celah telah dimasukkan ke antrean pengayaan",
+    "enqueued_one": "{{count}} celah telah dimasukkan ke antrean pengayaan",
     "col": {
       "entity": "Entitas",
       "kind": "Jenis",
@@ -298,8 +301,10 @@
     "ingest": "Impor teks",
     "ingesting": "Mengimpor…",
     "ingested": "Tersimpan — {{count}} fragmen tersemat",
+    "ingested_one": "Tersimpan — {{count}} fragmen tersemat",
     "ingest_placeholder": "Tempel teks sumber domain publik / berlisensi untuk pemotongan + penyematan…",
     "chunks": "{{count}} fragmen",
+    "chunks_one": "{{count}} fragmen",
     "embedded": "tersemat ✓",
     "partial": "{{done}}/{{total}} tersemat",
     "none": "Belum ada sumber yang terdaftar.",
@@ -307,14 +312,16 @@
     "recook_refused": "recook ditolak (default-deny)",
     "default_deny": "Default-deny: hanya sumber domain publik / berlisensi yang boleh disusun ulang. Anda bertanggung jawab atas lisensi sumber yang Anda daftarkan.",
     "registered": "Sumber terdaftar",
-    "grounded": "Terground — {{count}} bab tersemat"
+    "grounded": "Terground — {{count}} bab tersemat",
+    "grounded_one": "Terground — {{count}} bab tersemat"
   },
   "ground": {
     "title": "Grounding dari bab",
     "subtitle": "Pilih bab tertentu untuk disematkan sebagai korpus grounding — prosa mentah di luar apa yang dicakup oleh RAG pengetahuan + kanon glosarium. Teks ini adalah milik Anda sendiri.",
     "no_chapters": "Buku ini belum memiliki bab.",
-    "showing": "Menampilkan {{shown}} dari {{total}} bab — jalur grounding utama (RAG pengetahuan) sudah mencakup semua bab; ini untuk pemilihan ekstra yang disengaja.",
+    "showing": "Menampilkan {{shown}} dari $t(common:plural.of_chapters, {'count': {{total}}}) — jalur grounding utama (RAG pengetahuan) sudah mencakup semua bab; ini untuk pemilihan ekstra yang disengaja.",
     "ingest": "Ground {{count}} bab",
+    "ingest_one": "Ground {{count}} bab",
     "ingesting": "Menyematkan…"
   },
   "jobs": {

@@ -8,6 +8,7 @@
   "no_content": "Keine Inhalte zum Übersetzen",
   "translation_failed": "Übersetzung fehlgeschlagen",
   "translated_blocks": "{{count}} Blöcke übersetzt",
+  "translated_blocks_one": "{{count}} Block übersetzt",
   "text_translation_received": "Textübersetzung empfangen — Block-Modus empfohlen",
   "breadcrumb": {
     "workspace": "Workspace",
@@ -63,7 +64,7 @@
   "no_original": "Keine Originalquelle — dieses Kapitel wurde direkt im Editor erstellt (keine Datei importiert).",
   "title_placeholder": "Kapitel-Titel",
   "chars": "{{n}} Zeichen",
-  "words": "{{n}} Wörter",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} Absatz",
   "paragraphs_other": "{{count}} Absätze",
   "save_note_placeholder": "Notiz speichern (optional) — z. B. „Rückblende hinzugefügt\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "Entwurf wurde seit dem Öffnen geändert — bitte vor dem Veröffentlichen neu laden.",
     "empty_toast": "Dieses Kapitel enthält keine Inhalte zum Veröffentlichen — schreiben Sie zuerst etwas.",
     "save_first": "Vor dem Veröffentlichen speichern",
-    "gate_pending": "{{pending}} von {{total}} Szenen noch nicht fertig",
+    "gate_pending": "{{pending}} von $t(common:plural.of_scenes, {'count': {{total}}}) noch nicht fertig",
     "gate_no_scenes": "Erstellen und vervollständigen Sie mindestens eine Szene, um zu veröffentlichen",
     "gate_canon_blocked": "ein ungelöster Kanon-Widerspruch in {{count}} Szene(n)",
+    "gate_canon_blocked_one": "ein ungelöster Kanon-Widerspruch in {{count}} Szene",
     "gate_unchecked": "Kanon in {{count}} Szene(n) nicht verifiziert",
+    "gate_unchecked_one": "Kanon in {{count}} Szene nicht verifiziert",
     "gate_unchecked_hint": "Diese Szenen enthalten Charaktere, die überprüft werden müssen, haben aber keine feste Lesereihenfolge, daher wurde der Kanon nicht verifiziert. Das Veröffentlichen ist erlaubt – überprüfe sie bei Bedarf."
   },
   "knowledge": {

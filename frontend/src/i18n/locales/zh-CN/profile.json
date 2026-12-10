@@ -32,8 +32,10 @@
     "booksPublished": "{{count}} 本已发布",
     "booksPublished_other": "{{count}} 本已发布",
     "kReaders": "{{count}}K+ 读者",
+    "kReaders_one": "{{count}}K+ 读者",
     "hundredReaders": "100+ 读者",
     "followers": "{{count}} 位粉丝",
+    "followers_one": "{{count}} 位粉丝",
     "multiLangTranslator": "{{count}} 语种翻译家",
     "fiftyChapters": "已翻译 50+ 章节"
   },

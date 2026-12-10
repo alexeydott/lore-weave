@@ -173,6 +173,7 @@
     "h0_note": "Dies ist eine angereicherte Variante (origin=enrichment, confidence<1.0). Sie wird erst zum Kanon, wenn du sie beförderst.",
     "h0_banner": "Dies ist eine angereicherte Variante – nicht der ursprüngliche Kanon. Sie wird erst zum Kanon, wenn du sie beförderst.",
     "dimensions": "{{count}} Dimensionen",
+    "dimensions_one": "{{count}} Dimension",
     "show_more": "+ {{count}} weitere anzeigen",
     "show_less": "Weniger anzeigen",
     "content": "Generierte Lore",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "conf {{value}}",
-    "summary": "{{dims}} Dimensionen · basiert auf {{sources}} Quellen",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · basiert auf $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} Warnhinweis(e)",
+    "advisory_one": "⚠ {{count}} Warnhinweis",
     "auto_rejected": "Automatisch abgelehnt"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Wähle unten Generierungs- und Embedding-Modelle zur Anreicherung aus.",
     "enriching": "Wird in Warteschlange gestellt…",
     "enqueued": "{{count}} Lücke(n) zur Anreicherung in Warteschlange gestellt",
+    "enqueued_one": "{{count}} Lücke zur Anreicherung in Warteschlange gestellt",
     "col": {
       "entity": "Entität",
       "kind": "Art",
@@ -298,8 +301,10 @@
     "ingest": "Text einlesen",
     "ingesting": "Wird eingelesen…",
     "ingested": "Eingelesen — {{count}} Chunk(s) eingebettet",
+    "ingested_one": "Eingelesen — {{count}} Chunk eingebettet",
     "ingest_placeholder": "Füge Text aus Gemeinfreiheit / lizenzierten Quellen zum Chunking + Einbetten ein…",
     "chunks": "{{count}} Chunks",
+    "chunks_one": "{{count}} Chunk",
     "embedded": "eingebettet ✓",
     "partial": "{{done}}/{{total}} eingebettet",
     "none": "Noch keine Quellen registriert.",
@@ -307,14 +312,16 @@
     "recook_refused": "recook abgelehnt (Default-Deny)",
     "default_deny": "Standardmäßig abgelehnt: Nur gemeinfreie / lizenzierte Quellen dürfen für Recook verwendet werden. Du bist für die Lizenz der von dir registrierten Quellen verantwortlich.",
     "registered": "Quelle registriert",
-    "grounded": "Grounded — {{count}} Kapitel(e) eingebettet"
+    "grounded": "Grounded — {{count}} Kapitel(e) eingebettet",
+    "grounded_one": "Grounded — {{count}} Kapitel eingebettet"
   },
   "ground": {
     "title": "Grounding aus Kapiteln",
     "subtitle": "Wähle spezifische Kapitel aus, um sie als Grounding-Korpus einzubetten – Rohprosa über das hinaus, was Knowledge RAG + Glossar-Kanon abdecken. Der Text ist dein eigener.",
     "no_chapters": "Dieses Buch hat noch keine Kapitel.",
-    "showing": "Zeige die ersten {{shown}} von {{total}} Kapiteln — der primäre Grounding-Pfad (Knowledge RAG) deckt bereits alle Kapitel ab; dies ist für eine gezielte Zusatzauswahl.",
+    "showing": "Zeige die ersten {{shown}} von $t(common:plural.of_chapters, {'count': {{total}}}) — der primäre Grounding-Pfad (Knowledge RAG) deckt bereits alle Kapitel ab; dies ist für eine gezielte Zusatzauswahl.",
     "ingest": "{{count}} Kapitel(e) grounden",
+    "ingest_one": "{{count}} Kapitel grounden",
     "ingesting": "Einbetten…"
   },
   "jobs": {

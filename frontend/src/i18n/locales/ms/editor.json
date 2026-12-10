@@ -8,6 +8,7 @@
   "no_content": "Tiada kandungan untuk diterjemah",
   "translation_failed": "Terjemahan gagal",
   "translated_blocks": "{{count}} blok diterjemah",
+  "translated_blocks_one": "{{count}} blok diterjemah",
   "text_translation_received": "Terjemahan teks diterima — mod blok disyorkan",
   "breadcrumb": {
     "workspace": "Ruang Kerja",
@@ -63,7 +64,7 @@
   "no_original": "Tiada sumber asal — bab ini dicipta terus dalam editor (tiada fail diimport).",
   "title_placeholder": "Tajuk bab",
   "chars": "{{n}} aksara",
-  "words": "{{n}} perkataan",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} perenggan",
   "paragraphs_other": "{{count}} perenggan",
   "save_note_placeholder": "Nota simpanan (pilihan) — cth. \"tambah bab imbas kembali\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "Draf telah berubah sejak anda membukanya — muat semula sebelum menerbit.",
     "empty_toast": "Bab ini tidak mempunyai kandungan untuk diterbitkan — tulis sesuatu terlebih dahulu.",
     "save_first": "Simpan sebelum menerbit",
-    "gate_pending": "{{pending}} daripada {{total}} bab belum selesai",
+    "gate_pending": "{{pending}} daripada $t(common:plural.of_scenes, {'count': {{total}}}) belum selesai",
     "gate_no_scenes": "Cipta dan lengkapkan sekurang-kurangnya satu bab untuk menerbit",
     "gate_canon_blocked": "percanggahan kanon yang belum selesai dalam {{count}} bab",
+    "gate_canon_blocked_one": "percanggahan kanon yang belum selesai dalam {{count}} bab",
     "gate_unchecked": "Kanun tidak disahkan dalam {{count}} babak",
+    "gate_unchecked_one": "Kanun tidak disahkan dalam {{count}} babak",
     "gate_unchecked_hint": "Babak-babak ini mempunyai watak untuk disemak tetapi tiada kedudukan urutan pembacaan yang ditetapkan, jadi kanun tidak disahkan. Penerbitan dibenarkan — semak jika anda mahu."
   },
   "knowledge": {

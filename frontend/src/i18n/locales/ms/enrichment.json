@@ -173,6 +173,7 @@
     "h0_note": "Ini adalah varian diperkaya (origin=enrichment, confidence<1.0). Ia hanya menjadi kanon apabila anda mempromosikannya.",
     "h0_banner": "Ini adalah varian diperkaya — bukan kanon asal. Ia hanya menjadi kanon apabila anda mempromosikannya.",
     "dimensions": "{{count}} dimensi",
+    "dimensions_one": "{{count}} dimensi",
     "show_more": "+ tunjuk {{count}} lagi",
     "show_less": "Tunjuk kurang",
     "content": "Lore yang dijana",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "conf {{value}}",
-    "summary": "{{dims}} dimensi · berteraskan {{sources}} sumber",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · berteraskan $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} tanda amaran",
+    "advisory_one": "⚠ {{count}} tanda amaran",
     "auto_rejected": "Ditolak secara automatik"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Pilih model penjanaan + pembenaman di bawah untuk memperkayakan.",
     "enriching": "Memasukkan dalam giliran…",
     "enqueued": "Memasukkan {{count}} jurang ke dalam giliran pengayaan",
+    "enqueued_one": "Memasukkan {{count}} jurang ke dalam giliran pengayaan",
     "col": {
       "entity": "Entiti",
       "kind": "Jenis",
@@ -298,8 +301,10 @@
     "ingest": "Masukkan teks",
     "ingesting": "Memasukkan…",
     "ingested": "Dimasukkan — {{count}} bahagian telah dibenamkan",
+    "ingested_one": "Dimasukkan — {{count}} bahagian telah dibenamkan",
     "ingest_placeholder": "Tampal teks sumber domain awam / berlesen untuk pemecahan + pembenaman…",
     "chunks": "{{count}} bahagian",
+    "chunks_one": "{{count}} bahagian",
     "embedded": "dibenamkan ✓",
     "partial": "{{done}}/{{total}} dibenamkan",
     "none": "Tiada sumber didaftarkan lagi.",
@@ -307,14 +312,16 @@
     "recook_refused": "masak-semula ditolak (tolak-lalai)",
     "default_deny": "Tolak-lalai: hanya sumber domain awam / berlesen boleh dimasak semula. Anda bertanggungjawab atas lesen sumber yang anda daftar.",
     "registered": "Sumber didaftarkan",
-    "grounded": "Dibumikan — {{count}} bab telah dibenamkan"
+    "grounded": "Dibumikan — {{count}} bab telah dibenamkan",
+    "grounded_one": "Dibumikan — {{count}} bab telah dibenamkan"
   },
   "ground": {
     "title": "Pembumian daripada bab",
     "subtitle": "Pilih bab khusus untuk dibenamkan sebagai korpus pembumian — prosa mentah di luar apa yang dicakupi oleh RAG pengetahuan + kanon glosari. Teks ini adalah milik anda sendiri.",
     "no_chapters": "Buku ini belum mempunyai bab.",
-    "showing": "Menunjukkan {{shown}} daripada {{total}} bab — laluan pembumian utama (RAG pengetahuan) sudah merangkumi semua bab; ini adalah untuk pemilihan tambahan secara sengaja.",
+    "showing": "Menunjukkan {{shown}} daripada $t(common:plural.of_chapters, {'count': {{total}}}) — laluan pembumian utama (RAG pengetahuan) sudah merangkumi semua bab; ini adalah untuk pemilihan tambahan secara sengaja.",
     "ingest": "Bumikan {{count}} bab",
+    "ingest_one": "Bumikan {{count}} bab",
     "ingesting": "Membenamkan…"
   },
   "jobs": {

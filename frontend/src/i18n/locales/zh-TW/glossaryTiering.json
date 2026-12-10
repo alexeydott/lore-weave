@@ -72,7 +72,9 @@
     "empty_kinds": "尚未有種類連結到此類型。",
     "empty_attrs": "此種類 × 類型尚未有屬性。",
     "count_kinds": "{{count}} 個種類",
-    "count_attrs": "{{count}} 個屬性"
+    "count_kinds_one": "{{count}} 個種類",
+    "count_attrs": "{{count}} 個屬性",
+    "count_attrs_one": "{{count}} 個屬性"
   },
   "attr": {
     "editor_title": "屬性",
@@ -116,6 +118,7 @@
     "col_attribute": "屬性",
     "empty_cell": "—",
     "conflict_note": "定義於 {{count}} 個類型 → 兩者皆保留",
+    "conflict_note_one": "定義於 {{count}} 個類型 → 兩者皆保留",
     "select_kind": "選擇一個種類以檢視其屬性矩陣。",
     "no_active": "沒有啟用的類型。新增一個以建立矩陣。",
     "cell_inspector": "所選儲存格",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} 已在上游停用",
     "retired_card_body": "你的資料毫髮無傷 — 你這本書的副本及其實體都已凍結且完整。停用的來源永遠不會刪除使用方。",
     "applied_toast": "已套用 {{count}} 項更新",
+    "applied_toast_one": "已套用 {{count}} 項更新",
     "entity_genre": "類型",
     "entity_kind": "種類",
     "entity_attribute": "屬性"
@@ -174,11 +178,13 @@
       "failed": "失敗",
       "cancelled": "已取消"
     },
-    "progress": "{{done}}/{{total}} 次搜尋",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} 次搜尋",
+    "searches_one": "{{count}} 次搜尋",
     "sources": "{{count}} 個來源",
+    "sources_one": "{{count}} 個來源",
     "est_cost": "~${{cost}}",
-    "complete_summary": "完成 — 在 {{entities}} 個實體上取得 {{sources}} 個來源",
+    "complete_summary": "完成 — 在 $t(common:plural.of_entities, {'count': {{entities}}}) 上取得 $t(common:plural.n_sources, {'count': {{sources}}})",
     "failed_prefix": "失敗",
     "action": {
       "pause": "暫停",
@@ -195,7 +201,7 @@
       "query_required": "需要一個查詢",
       "max_entities": "最多實體數",
       "max_results": "每個的來源數",
-      "entities": "{{total}} 個實體中的 {{planned}} 個",
+      "entities": "$t(common:plural.of_entities, {'count': {{total}}}) 中的 {{planned}} 個",
       "cost": "預估成本 ~${{cost}}",
       "indicative": "概估",
       "estimating": "估算中…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "套用翻譯",
-    "count": "待翻譯項目：{{n}} 個",
+    "count": "待翻譯 $t(common:plural.n_entities, {'count': {{n}}})",
     "loading": "載入中…",
     "none": "此語言目前沒有待翻譯項目。",
     "pick_lang": "請選擇目標語言以開始。",

@@ -41,6 +41,7 @@
     "credits": "क्रेडिट्स: {{value}}",
     "avg_per_day": "औसत {{n}}/दिन",
     "errors": "{{count}} त्रुटियाँ",
+    "errors_one": "{{count}} त्रुटि",
     "vs_prev_period": "पिछली अवधि की तुलना में",
     "no_prev_data": "— कोई पिछला डेटा नहीं"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "प्रदाता के अनुसार टोकन",
     "tokens_by_purpose": "उद्देश्य के अनुसार टोकन",
     "no_data": "कोई डेटा नहीं",
-    "calls": "{{count}} कॉल"
+    "calls": "{{count}} कॉल",
+    "calls_one": "{{count}} कॉल"
   },
   "chart": {
     "title": "दैनिक टोकन उपयोग",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "अनुरोध लॉग",
     "requests_count": "{{count}} अनुरोध",
+    "requests_count_one": "{{count}} अनुरोध",
     "show": "दिखाएँ",
     "search_placeholder": "वर्तमान पृष्ठ फ़िल्टर करें...",
     "search_aria": "वर्तमान पृष्ठ पर उपयोग लॉग खोजें",

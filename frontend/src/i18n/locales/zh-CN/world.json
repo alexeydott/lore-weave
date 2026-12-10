@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} 本书籍",
+    "books_one": "{{count}} 本书籍",
     "delete": "删除世界",
     "delete_blocked": "请先将 {{count}} 本书移出该世界",
+    "delete_blocked_one": "请先将 {{count}} 本书移出该世界",
     "delete_title": "删除这个世界？",
     "delete_description": "删除“{{name}}”无法撤销，其设定、地图和时间线也会一并消失。",
     "delete_hint": "含有书籍的世界无法删除，请先移出。",
@@ -51,8 +53,9 @@
     "title": "世界关系图",
     "subtitle": "以只读视图展示世界设定的关联方式。",
     "rollupSubtitle": "所有成员书籍正史图谱的只读汇总，按书籍独立呈现。",
-    "counts": "{{nodes}} 个节点 · {{edges}} 条关系",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "汇总自 {{count}} 本书籍",
+    "sources_one": "汇总自 {{count}} 本书籍",
     "truncated": "显示前 {{n}} 项 —— 大部头书籍可能会挤占小书籍的显示空间",
     "hint": "滚动缩放 · 拖动空白处平移 · 点击节点查看详情",
     "loading": "正在加载世界关系图…",
@@ -63,7 +66,9 @@
     "title": "世界时间线",
     "subtitle": "所有成员书籍正史时间线的只读汇总，按叙事顺序排列。",
     "counts": "{{count}} 个事件",
+    "counts_one": "{{count}} 个事件",
     "sources": "跨越 {{count}} 本书籍",
+    "sources_one": "跨越 {{count}} 本书籍",
     "truncated": "显示前 {{n}} 项",
     "chapterLabel": "章节",
     "loading": "正在加载世界时间线…",
@@ -123,7 +128,8 @@
     "save": "保存",
     "unbind": "解绑",
     "uploadImage": "上传底图",
-    "vertexCapNotice": "{{count}} 个顶点 — 为保证性能，超过 {{max}} 个顶点时将禁用重塑功能。"
+    "vertexCapNotice": "{{count}} 个顶点 — 为保证性能，超过 {{max}} 个顶点时将禁用重塑功能。",
+    "vertexCapNotice_one": "{{count}} 个顶点 — 为保证性能，超过 {{max}} 个顶点时将禁用重塑功能。"
   },
   "maps": {
     "empty": "暂无地图。可以尝试对助手说“制作这个世界的地图”来创建一张。",

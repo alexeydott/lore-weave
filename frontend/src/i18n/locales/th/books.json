@@ -33,6 +33,7 @@
   },
   "card": {
     "chapters": "{{count}} บท",
+    "chapters_one": "{{count}} บท",
     "no_language": "ไม่ได้ตั้งค่าภาษา"
   },
   "detail": {
@@ -77,6 +78,7 @@
     "deleted_today": "ลบวันนี้",
     "deleted_yesterday": "ลบเมื่อวานนี้",
     "deleted_days_ago": "ลบไปเมื่อ {{count}} วันที่แล้ว",
+    "deleted_days_ago_one": "ลบไปเมื่อ {{count}} วันที่แล้ว",
     "tabs": {
       "books": "หนังสือ",
       "chapters": "บท",
@@ -98,6 +100,7 @@
       "title": "ลบถาวรหรือไม่?",
       "one": "\"{{title}}\" จะถูกลบอย่างถาวร การกระทำนี้ไม่สามารถยกเลิกได้",
       "many": "{{count}} รายการจะถูกลบอย่างถาวร การกระทำนี้ไม่สามารถยกเลิกได้",
+      "many_one": "{{count}} รายการจะถูกลบอย่างถาวร การกระทำนี้ไม่สามารถยกเลิกได้",
       "deleting": "กำลังลบ…",
       "confirm": "ลบถาวร",
       "cancel": "ยกเลิก"
@@ -228,13 +231,17 @@
       "reject": "ปฏิเสธ",
       "clear": "ล้างค่า",
       "done": "ตั้งค่า {{count}} เอนทิตีเป็น {{status}} แล้ว",
+      "done_one": "ตั้งค่า {{count}} เอนทิตีเป็น {{status}} แล้ว",
       "select_all_matching": "เลือกทั้งหมด {{count}} รายการที่ตรงกัน",
       "cap_note": "จำกัดการเลือกสูงสุด {{cap}} เอนทิตี",
       "delete": "ลบ",
       "deleted": "ลบ {{count}} เอนทิตีแล้ว",
+      "deleted_one": "ลบ {{count}} เอนทิตีแล้ว",
       "delete_confirm": {
         "title": "ลบ {{count}} เอนทิตีหรือไม่?",
-        "description": "เอนทิตีที่เลือก {{count}} รายการจะถูกย้ายไปยังถังขยะ"
+        "title_one": "ลบ {{count}} เอนทิตีหรือไม่?",
+        "description": "เอนทิตีที่เลือก {{count}} รายการจะถูกย้ายไปยังถังขยะ",
+        "description_one": "เอนทิตีที่เลือก {{count}} รายการจะถูกย้ายไปยังถังขยะ"
       }
     },
     "clear_filters": "ล้างตัวกรองทั้งหมด",
@@ -271,6 +278,7 @@
       "close": "ปิด",
       "unavailable": "ไม่สามารถตรวจสอบได้",
       "issues": "{{count}} ปัญหา",
+      "issues_one": "{{count}} ปัญหา",
       "status": {
         "ok": "สมบูรณ์",
         "warning": "ต้องได้รับการแก้ไข",
@@ -279,6 +287,7 @@
       "repair": "แก้ไขอัตโนมัติ",
       "repairing": "กำลังแก้ไขความสมบูรณ์&",
       "repaired": "การแก้ไขอัตโนมัติเสร็จสมบูรณ์: แก้ไขแล้ว {{count}} จุด",
+      "repaired_one": "การแก้ไขอัตโนมัติเสร็จสมบูรณ์: แก้ไขแล้ว {{count}} จุด",
       "checks": {
         "active_genres": "แนวเรื่องที่ใช้งานอยู่ต้องเป็นแนวเรื่องของหนังสือเล่มนี้",
         "kind_genres": "การเชื่อมโยงประเภทไปยังแนวเรื่องต้องชี้ไปยังแนวเรื่องในหนังสือเล่มนี้",
@@ -540,6 +549,7 @@
     "description_help": "แสดงเป็นข้อความช่วยเหลือเมื่อกรอกข้อมูล Attribute ของ Entity",
     "options": "ตัวเลือก",
     "options_count": "{{count}} ตัวเลือก",
+    "options_count_one": "{{count}} ตัวเลือก",
     "add_option": "เพิ่มตัวเลือก",
     "genre_scoping": "การกำหนดขอบเขตแนวเรื่อง",
     "genre_scoping_hint": "ว่างไว้ = แสดงให้ทุกแนวเรื่อง",
@@ -629,9 +639,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -657,9 +669,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "สร้าง $t(common:plural.n_chapters, {'count': {{chapters}}}) แล้ว · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },

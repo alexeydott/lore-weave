@@ -22,6 +22,7 @@
     "subtitle": "您最近阅读的书籍和章节。",
     "empty": "暂无阅读历史。开始阅读一个章节吧！",
     "chapters_read": "已读 {{count}} 个章节",
+    "chapters_read_one": "已读 {{count}} 个章节",
     "fully_read": "已读完 {{percent}}%",
     "last_read": "上次阅读时间 {{date}}",
     "continue": "继续阅读"
@@ -111,7 +112,7 @@
       "ai": "AI 语音合成"
     },
     "coverage": "音频覆盖范围",
-    "summary": "{{speakable}} 个可朗读区块 · {{missing}} 个使用浏览器 TTS",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} 个使用浏览器 TTS",
     "generate_missing": "生成缺失音频",
     "block_chars": "{{count}} 个区块 · ~{{chars}} 字符",
     "block_chars_other": "{{count}} 个区块 · ~{{chars}} 字符",

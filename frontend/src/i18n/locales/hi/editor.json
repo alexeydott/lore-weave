@@ -8,6 +8,7 @@
   "no_content": "अनुवाद के लिए कोई सामग्री नहीं",
   "translation_failed": "अनुवाद विफल रहा",
   "translated_blocks": "{{count}} ब्लॉक अनुवादित किए गए",
+  "translated_blocks_one": "{{count}} ब्लॉक अनुवादित किया गया",
   "text_translation_received": "टेक्स्ट अनुवाद प्राप्त हुआ — ब्लॉक मोड की अनुशंसा की जाती है",
   "breadcrumb": {
     "workspace": "वर्कस्पेस",
@@ -63,7 +64,7 @@
   "no_original": "कोई मूल स्रोत नहीं — यह अध्याय सीधे संपादक में बनाया गया था (कोई फ़ाइल आयात नहीं की गई थी)।",
   "title_placeholder": "अध्याय का शीर्षक",
   "chars": "{{n}} वर्ण",
-  "words": "{{n}} शब्द",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} पैराग्राफ",
   "paragraphs_other": "{{count}} पैराग्राफ",
   "save_note_placeholder": "नोट सहेजें (वैकल्पिक) — जैसे \"फ्लैशबैक दृश्य जोड़ा गया\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "आपके खोलने के बाद से ड्राफ्ट बदल गया है — पब्लिश करने से पहले रीलोड करें।",
     "empty_toast": "इस अध्याय में पब्लिश करने के लिए कोई सामग्री नहीं है — पहले कुछ लिखें।",
     "save_first": "पब्लिश करने से पहले सेव करें",
-    "gate_pending": "{{total}} में से {{pending}} दृश्य अभी तक पूरे नहीं हुए",
+    "gate_pending": "$t(common:plural.of_scenes, {'count': {{total}}}) में से {{pending}} अभी तक बाकी",
     "gate_no_scenes": "पब्लिश करने के लिए कम से कम एक दृश्य बनाएं और पूरा करें",
     "gate_canon_blocked": "{{count}} दृश्य(यों) में एक अनसुलझा कैनन विरोधाभास है",
+    "gate_canon_blocked_one": "{{count}} दृश्य में एक अनसुलझा कैनन विरोधाभास है",
     "gate_unchecked": "{{count}} दृश्य(यों) में कैनन (Canon) असत्यापित है",
+    "gate_unchecked_one": "{{count}} दृश्य में कैनन (Canon) असत्यापित है",
     "gate_unchecked_hint": "इन दृश्यों में जाँचने के लिए पात्र तो हैं लेकिन पढ़ने के क्रम की स्थिति (reading-order position) तय नहीं है, इसलिए कैनन सत्यापित नहीं किया जा सका। पब्लिश करना संभव है — यदि संभव हो तो इनकी समीक्षा करें।"
   },
   "knowledge": {

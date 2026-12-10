@@ -32,8 +32,10 @@
     "booksPublished": "{{count}} Kitap Yayınlandı",
     "booksPublished_other": "{{count}} Kitap Yayınlandı",
     "kReaders": "{{count}}K+ Okuyucu",
+    "kReaders_one": "{{count}}K+ Okuyucu",
     "hundredReaders": "100+ Okuyucu",
     "followers": "{{count}} Takipçi",
+    "followers_one": "{{count}} Takipçi",
     "multiLangTranslator": "{{count}}-Dilli Çevirmen",
     "fiftyChapters": "50+ Bölüm Çevrildi"
   },

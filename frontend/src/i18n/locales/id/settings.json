@@ -277,6 +277,7 @@
       "model_delete_failed": "Gagal menghapus model"
     },
     "delete_blocked": "Model ini tidak dapat dihapus: {{count}} pekerjaan aktif. Hentikan pekerjaan tersebut terlebih dahulu.",
+    "delete_blocked_one": "Model ini tidak dapat dihapus: {{count}} pekerjaan aktif. Hentikan pekerjaan tersebut terlebih dahulu.",
     "delete_refs_none": "tidak ada referensi",
     "delete_confirm": "Hapus model «{{name}}»?\n\nReferensi berikut akan dihapus: {{refs}}.",
     "return_to_form": "Kembali ke posisi sebelumnya"
@@ -471,6 +472,7 @@
       "title": "Tambah Model",
       "subtitle": "Pilih dari model yang tersedia di {{provider}}",
       "count_models": "{{count}} model",
+      "count_models_one": "{{count}} model",
       "refresh": "Segarkan",
       "model": "Model",
       "search_ph": "Cari model...",
@@ -534,7 +536,9 @@
       "delete_impact": "Referensi berikut akan dihapus: {{refs}}. Tekan Hapus lagi untuk mengonfirmasi.",
       "delete_impact_none": "tidak ada",
       "delete_blocked_count": "Penghapusan diblokir: {{count}} pekerjaan aktif. Hentikan pekerjaan tersebut terlebih dahulu.",
-      "verify_ok_rerank": "Peringkat {{count}} dokumen · teratas {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "Penghapusan diblokir: {{count}} pekerjaan aktif. Hentikan pekerjaan tersebut terlebih dahulu.",
+      "verify_ok_rerank": "Peringkat {{count}} dokumen · teratas {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "Peringkat {{count}} dokumen · teratas {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Gagal mengambil model: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Model penyuling bawaan",
     "distillHint": "Mengubah obrolan \"akhari hariku\" menjadi diary harian. Opsional — tanpa ini, memakai model obrolan bawaan Anda. Pilih model TANPA reasoning: model reasoning hanya mengeluarkan reasoning dan menyuling diary kosong.",
-    "propagated": "{{n}} obrolan yang ada dipindahkan ke bawaan baru",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}}) dipindahkan ke bawaan baru",
     "propagate_failed": "Obrolan yang ada TIDAK dipindahkan ke bawaan baru — sematkan ulang secara manual."
   },
   "external_services": {
     "delete_blocked": "Layanan ini tidak dapat dihapus: modelnya sedang digunakan oleh {{count}} pekerjaan aktif. Hentikan pekerjaan tersebut terlebih dahulu.",
+    "delete_blocked_one": "Layanan ini tidak dapat dihapus: modelnya sedang digunakan oleh {{count}} pekerjaan aktif. Hentikan pekerjaan tersebut terlebih dahulu.",
     "delete_refs_none": "tidak ada referensi",
     "delete_confirm": "Hapus layanan «{{name}}»?\n\nReferensi model berikut akan dihapus: {{refs}}."
   }

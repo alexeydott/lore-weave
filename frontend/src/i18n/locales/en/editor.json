@@ -8,6 +8,7 @@
   "no_content": "No content to translate",
   "translation_failed": "Translation failed",
   "translated_blocks": "Translated {{count}} blocks",
+  "translated_blocks_one": "Translated {{count}} block",
   "text_translation_received": "Text translation received — block mode recommended",
   "breadcrumb": {
     "workspace": "Workspace",
@@ -63,7 +64,7 @@
   "no_original": "No original source — this chapter was created directly in the editor (no file was imported).",
   "title_placeholder": "Chapter title",
   "chars": "{{n}} chars",
-  "words": "{{n}} words",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} paragraph",
   "paragraphs_other": "{{count}} paragraphs",
   "save_note_placeholder": "Save note (optional) — e.g. \"added flashback scene\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "Draft changed since you opened it — reload before publishing.",
     "empty_toast": "This chapter has no content to publish — write something first.",
     "save_first": "Save before publishing",
-    "gate_pending": "{{pending}} of {{total}} scenes not yet done",
+    "gate_pending": "{{pending}} of $t(common:plural.of_scenes, {'count': {{total}}}) not yet done",
     "gate_no_scenes": "Create and complete at least one scene to publish",
     "gate_canon_blocked": "an unresolved canon contradiction in {{count}} scene(s)",
+    "gate_canon_blocked_one": "an unresolved canon contradiction in {{count}} scene",
     "gate_unchecked": "Canon unverified in {{count}} scene(s)",
+    "gate_unchecked_one": "Canon unverified in {{count}} scene",
     "gate_unchecked_hint": "These scenes have characters to check but no resolved reading-order position, so canon was not verified. Publishing is allowed — review them if you can."
   },
   "knowledge": {

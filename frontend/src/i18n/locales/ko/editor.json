@@ -8,6 +8,7 @@
   "no_content": "번역할 내용이 없습니다",
   "translation_failed": "번역 실패",
   "translated_blocks": "{{count}}개 블록 번역됨",
+  "translated_blocks_one": "{{count}}개 블록 번역됨",
   "text_translation_received": "텍스트 번역 수신됨 — 블록 모드 권장",
   "breadcrumb": {
     "workspace": "워크스페이스",
@@ -63,7 +64,7 @@
   "no_original": "원본 소스 없음 — 이 챕터는 에디터에서 직접 작성되었습니다 (파일을 가져오지 않음).",
   "title_placeholder": "챕터 제목",
   "chars": "{{n}}자",
-  "words": "{{n}}단어",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}}문단",
   "paragraphs_other": "{{count}}문단",
   "save_note_placeholder": "저장 메모 (선택 사항) — 예: \"회상 장면 추가\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "파일을 여는 동안 초안이 변경되었습니다 — 발행하기 전에 다시 불러오세요.",
     "empty_toast": "이 챕터에는 발행할 내용이 없습니다 — 먼저 내용을 작성하세요.",
     "save_first": "발행하기 전에 저장하세요",
-    "gate_pending": "{{total}}개 장면 중 {{pending}}개 장면이 아직 완료되지 않음",
+    "gate_pending": "$t(common:plural.of_scenes, {'count': {{total}}}) 중 {{pending}}개가 아직 완료되지 않음",
     "gate_no_scenes": "발행하려면 최소 하나 이상의 장면을 생성하고 완료하세요",
     "gate_canon_blocked": "{{count}}개의 장면에서 해결되지 않은 설정 충돌이 있습니다",
+    "gate_canon_blocked_one": "{{count}}개의 장면에서 해결되지 않은 설정 충돌이 있습니다",
     "gate_unchecked": "{{count}}개의 장면에서 캐논(Canon)이 확인되지 않음",
+    "gate_unchecked_one": "{{count}}개의 장면에서 캐논(Canon)이 확인되지 않음",
     "gate_unchecked_hint": "이 장면들은 확인해야 할 캐릭터는 있으나 확정된 읽기 순서 위치가 없어 캐논 검증이 완료되지 않았습니다. 게시할 수 있지만, 가능하다면 검토해 주세요."
   },
   "knowledge": {

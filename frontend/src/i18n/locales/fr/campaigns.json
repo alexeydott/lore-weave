@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "{{count}} chapitres publiés dans ce livre. Laissez vide pour traiter tout le livre.",
+    "intro_one": "{{count}} chapitre publié dans ce livre. Laissez vide pour traiter tout le livre.",
     "from": "De (ordre de tri)",
     "to": "À (ordre de tri)",
     "gating": "Rythme de traduction",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Démarrage à froid — plus rapide (traduire chaque chapitre dès que ses connaissances sont prêtes)",
     "invalid": "La valeur de départ doit être ≤ à la valeur d'arrivée.",
     "inRange": "{{count}} chapitres sélectionnés",
+    "inRange_one": "{{count}} chapitre sélectionné",
     "nonekPublished": "Aucun chapitre publié — importez ou publiez d'abord."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Chargement…",
     "error": "Échec du chargement des Tâches.",
     "empty": "Aucune Tâche pour le moment. Créez-en une pour traduire un livre par lots.",
-    "chapters": "{{count}} chapitres"
+    "chapters": "{{count}} chapitres",
+    "chapters_one": "{{count}} chapitre"
   },
   "monitor": {
     "loading": "Chargement…",

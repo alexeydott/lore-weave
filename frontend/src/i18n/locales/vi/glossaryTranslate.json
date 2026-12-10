@@ -50,7 +50,6 @@
     "title": "Đang dịch thuật ngữ",
     "processing": "Đang xử lý thực thể {{current}} / {{total}}...",
     "entityProgress": "Tiến độ thực thể",
-    "entitiesCount": "{{completed}} / {{total}} thực thể",
     "failedCount": "{{count}} lỗi",
     "attrsTranslated": "Thuộc tính đã dịch",
     "attrsSkipped": "Thuộc tính bỏ qua",
@@ -60,7 +59,8 @@
     "cancelConfirm": "Hủy job dịch? Thực thể đã xử lý vẫn giữ bản dịch.",
     "cancelRequested": "Đã yêu cầu hủy",
     "noEntities": "Không có thực thể nào cần dịch cho ngôn ngữ này.",
-    "pollFailed": "Không lấy được tiến độ dịch — dịch vụ có thể không khả dụng. Đang thử lại…"
+    "pollFailed": "Không lấy được tiến độ dịch — dịch vụ có thể không khả dụng. Đang thử lại…",
+    "entitiesCount": "{{completed}} / $t(common:plural.n_entities, {'count': {{total}}})"
   },
   "results": {
     "title": "Dịch hoàn tất",
@@ -69,11 +69,13 @@
     "titleFailed": "Dịch thất bại",
     "titleCancelled": "Đã hủy dịch",
     "duration": "{{count}} thực thể trong {{duration}}",
+    "duration_one": "{{count}} thực thể trong {{duration}}",
     "attrsTranslated": "Đã dịch",
     "attrsSkipped": "Bỏ qua",
     "entitiesDone": "Thực thể xong",
     "entitiesFailed": "Lỗi",
     "partialFailure": "{{count}} thực thể lỗi",
+    "partialFailure_one": "{{count}} thực thể lỗi",
     "tokenUsage": "Token đã dùng",
     "estimated": "Ước tính: {{tokens}}",
     "noEntities": "Mọi thuộc tính đã có bản dịch ở ngôn ngữ này, hoặc không có văn bản nguồn.",

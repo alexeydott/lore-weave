@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Seiten pro Abschnitt",
     "pagesPerChunkHint": "Jede Gruppe dieser Anzahl an Seiten wird zu einem Kapitel – bei PDF-Importen wird keine automatische Erkennung von „Kapitel N“-Überschriften verwendet, daher funktioniert dies auch bei Fach- oder Sachbüchern ohne Kapitelmarkierungen.",
-    "willCreate_one": "Dies wird {{count}} Kapitel aus {{pages}} Seiten erstellen.",
-    "willCreate_other": "Dies wird {{count}} Kapitel aus {{pages}} Seiten erstellen.",
+    "willCreate_one": "Dies wird {{count}} Kapitel aus $t(common:plural.n_pages, {'count': {{pages}}}) erstellen.",
+    "willCreate_other": "Dies wird {{count}} Kapitel aus $t(common:plural.n_pages, {'count': {{pages}}}) erstellen.",
     "highChapterWarning": "Das sind sehr viele Kapitel – falls dies nicht beabsichtigt war, wählen Sie einen größeren Wert für „Seiten pro Abschnitt“. Der Import wird dennoch durchgeführt.",
     "captionImages": "Bilder mit KI beschriften",
     "captionImagesHint": "Extrahiert Diagramme/Bilder und beschriftet diese über ein Vision-Modell, damit die Glossar-/KG-Extraktion den Inhalt der Diagramme erfassen kann. Verbraucht LLM-Credits pro Bild.",

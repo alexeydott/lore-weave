@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Knowledge graph",
-    "counts": "{{nodes}} nodes · {{edges}} relations",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "showing the top {{n}} — expand a node to load more",
     "expanding": "expanding…",
     "hint": "Scroll to zoom · drag empty space to pan · click a node for detail · ⊞ to expand",
@@ -24,7 +24,7 @@
     "loadFailed": "Failed to load graph: {{error}}",
     "empty": "No knowledge graph yet — build this project to explore its network.",
     "emptyLens": "No relations match this lens — try another view or an earlier chapter, or clear the lens.",
-    "truncatedLens": "showing the first {{n}} relations of this lens",
+    "truncatedLens": "showing the first $t(common:plural.n_relations, {'count': {{n}}}) of this lens",
     "hintLens": "Scroll to zoom · drag to pan · click a node for detail",
     "lens": {
       "view": "View",
@@ -83,7 +83,8 @@
       "book": "Book",
       "world": "World",
       "none": "—",
-      "triageNudge": "{{count}} extracted element(s) need triage"
+      "triageNudge": "{{count}} extracted element(s) need triage",
+      "triageNudge_one": "{{count}} extracted element needs triage"
     },
     "placeholder": {
       "proposals": "Pending proposals land here (C11).",
@@ -100,6 +101,7 @@
       "top": "Top gap",
       "topLabel": "Top gap",
       "topMentions": "{{count}} mentions",
+      "topMentions_one": "{{count}} mention",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "No gaps above this threshold. Lower the min-mentions to surface more, or your glossary is well covered.",
     "error": "Couldn't load the gap report. Try again.",
     "mentions": "{{count}} mentions",
+    "mentions_one": "{{count}} mention",
     "mentionsTitle": "Times mentioned across the book",
     "itemFailed": "Failed",
     "bulkPromote": {
+      "cta_zero": "Promote to glossary",
       "cta_one": "Promote {{count}} to glossary",
       "cta_other": "Promote {{count}} to glossary",
-      "cta_zero": "Promote to glossary",
       "progress": "{{done}} / {{total}} promoted",
       "failedCount": "({{count}} failed)",
       "allOk": "Promoted {{count}} to glossary drafts.",
       "allFailed": "All {{count}} promotions failed. Try again.",
+      "allFailed_one": "All {{count}} promotion failed. Try again.",
       "partial": "Promoted {{ok}}; {{failed}} failed."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "This project isn't indexed for semantic search yet.",
     "notIndexedHint": "Run extraction with an embedding model to enable drawer search.",
     "refreshing": "Refreshing…",
-    "embedCost": "Query embedded: {{tokens}} tokens · ${{cost}}",
+    "embedCost": "Query embedded: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Retry",
     "fixConfig": "Check your project's embedding model configuration in Settings.",
     "unknownError": "Unknown error. Please try again.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{count}} of {{total}} results are in your language ({{lang}}); the rest are shown in the source language.",
+      "partial_one": "{{count}} of {{total}} results is in your language ({{lang}}); the rest are shown in the source language.",
       "none": "No results in your language ({{lang}}); showing source-language results."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "Completed",
       "errorTitle": "Error",
       "eta": "~{{duration}} remaining",
-      "itemsProgress": "{{processed}} of {{total}} items processed",
+      "itemsProgress": "{{processed}} of $t(common:plural.of_items, {'count': {{total}}}) processed",
       "actionFailed": "Couldn't {{label}}: {{error}}",
       "actions": {
         "pause": "Pause",
@@ -829,12 +834,12 @@
           "body": "Fetching a cost estimate for this scope..."
         },
         "ready_to_build": {
-          "hint": "Estimated cost: ${{low}} – ${{high}} · {{chapters}} chapters, {{turns}} chat turns, {{tokens}} tokens",
+          "hint": "Estimated cost: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}}s estimated",
           "durationMin": "~{{n}} min estimated"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} items (chapters + chat + glossary)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (chapters + chat + glossary)",
           "elapsed": "Elapsed: {{elapsed}}",
           "spent": "Spent: ${{spent}}",
           "spentOfBudget": "Spent: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "Retryable error: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} entities · {{facts}} facts · {{events}} events · {{passages}} passages",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Last extracted: {{date}}"
         },
         "stale": {
-          "body": "{{count}} new chapters since last extraction. Extract them now or ignore."
+          "body": "{{count}} new chapters since last extraction. Extract them now or ignore.",
+          "body_one": "{{count}} new chapter since last extraction. Extract it now or ignore."
         },
         "failed": {
           "body": "Extraction failed: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "Estimating…",
         "failed": "Estimate failed: {{error}}",
         "cost": "Estimated cost: ${{low}} – ${{high}}",
-        "items": "{{chapters}} chapters · {{turns}} chat turns · ~{{tokens}} tokens",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}}s estimated",
-        "pinned": "Pinned context: +{{tokens}} tokens ({{count}} pinned across all windows)"
+        "pinned": "Pinned context: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} pinned across all windows)"
       },
       "cancel": "Cancel",
       "confirm": "Build graph",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "Pin glossary entities to force-inject them into every extraction window — so sparse-but-critical entities stay anchored even in chapters that never mention them.",
         "autopin": "{{count}} sparse-but-long-reaching entities look worth pinning.",
+        "autopin_one": "{{count}} sparse-but-long-reaching entity looks worth pinning.",
         "autopinApply": "Pin {{count}} suggestions",
+        "autopinApply_one": "Pin {{count}} suggestion",
         "loading": "Loading entity stats…",
         "unavailable": "Entity stats unavailable — you can still pin manually below.",
         "searchPlaceholder": "Search by name…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "Nothing pinned yet.",
         "pin": "Pin",
         "unpin": "Unpin",
-        "budget": "+{{tokens}} tokens per window ({{count}} pinned × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) per window ({{count}} pinned × ~50).",
         "noBook": "Pinning needs a linked book. Attach a book to this project first."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "Started",
       "scopeLabel": "Scope",
       "progressLabel": "Progress",
-      "progressValue": "{{processed}} / {{total}} items",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Cost spent",
       "errorLabel": "Error",
       "copy": "Copy",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "Last chance — really rebuild?",
         "description": "Clicking Rebuild now starts the destruction-and-rebuild. There's no undo once the new job is running.",
-        "descriptionCount": "This permanently DELETES {{entities}} entities, {{events}} events and {{facts}} facts, then rebuilds from scratch. This cannot be undone.",
+        "descriptionCount": "This permanently DELETES $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) and $t(common:plural.n_facts, {'count': {{facts}}}), then rebuilds from scratch. This cannot be undone.",
         "typePrompt": "Type the project name to confirm"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "Save failed",
     "version": "v{{version}}",
     "conflict": "Another device updated this bio. Review the latest and save again.",
-    "tokenEstimate": "~{{tokens}} tokens",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Reset",
     "resetting": "Resetting…",
     "resetConfirm": "Clear bio",
@@ -1175,6 +1183,7 @@
       "project": "Project",
       "degraded": "Degraded",
       "multi": "{{count}} knowledge graphs",
+      "multi_one": "{{count}} knowledge graph",
       "assistant_default": "Work Assistant"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "This session has no project linked. The AI sees only your global bio. Link a project in session settings to give it access to book-specific memory.",
       "degradedBody": "Knowledge service was unreachable on the last turn. The AI fell back to recent messages only — your project memory is temporarily not in the prompt. Will recover automatically on the next turn once the service is back.",
       "manage": "Manage knowledge",
-      "multiBody": "This chat is grounded on {{count}} knowledge graphs at once — facts are tagged with their source."
+      "multiBody": "This chat is grounded on {{count}} knowledge graphs at once — facts are tagged with their source.",
+      "multiBody_one": "This chat is grounded on {{count}} knowledge graph at once — facts are tagged with their source."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "Convergent",
       "divergent": "Divergent"
     },
-    "totalRuns": "{{count}} runs total"
+    "totalRuns": "{{count}} runs total",
+    "totalRuns_one": "{{count}} run total"
   },
   "triage": {
     "loading": "Loading triage queue…",
     "loadFailed": "Could not load the triage queue: {{error}}",
     "empty": "Nothing to triage — every extracted element matched your schema.",
     "resolved": "Resolved {{count}} item(s)",
+    "resolved_one": "Resolved {{count}} item",
     "resolveFailed": "Could not resolve: {{error}}",
     "handoffToGlossary": "Opening glossary to finish this in your codex…",
     "itemType": {

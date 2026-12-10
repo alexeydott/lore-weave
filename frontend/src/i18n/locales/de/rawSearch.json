@@ -24,7 +24,7 @@
   "index_drafts": "Entwürfe indizieren",
   "index_drafts_busy": "Indizierung läuft…",
   "index_drafts_hint": "Verarbeite die Entwurfskapitel dieses Buches, damit sie bei „Inkl. Entwürfe“ gefunden werden können",
-  "index_drafts_done": "{{indexed}} von {{chapters}} Entwurfskapiteln indiziert",
+  "index_drafts_done": "{{indexed}} von $t(common:plural.of_draft_chapters, {'count': {{chapters}}}) indiziert",
   "index_drafts_error": "Indizierung der Entwürfe fehlgeschlagen.",
   "copy": "Text kopieren",
   "copied": "Kopiert",

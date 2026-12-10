@@ -102,7 +102,7 @@
       "perArticle": "Tahmini maliyet: Madde başına ~{{perArticle}}"
     },
     "started": "Oluşturma başlatıldı",
-    "startedTruncated": "{{total}} varlıktan {{selected}} tanesi oluşturuluyor — geri kalanı limit nedeniyle atlandı. Dahil etmek için limiti artırın.",
+    "startedTruncated": "$t(common:plural.of_entities, {'count': {{total}}}) {{selected}} tanesi oluşturuluyor — geri kalanı limit nedeniyle atlandı. Dahil etmek için limiti artırın.",
     "noEntities": "Oluşturulacak eşleşen varlık yok",
     "alreadyRunning": "Bu kitap için zaten çalışan bir oluşturma işlemi var",
     "notIndexed": "Önce bu kitap için bilgi grafiğini oluşturun",

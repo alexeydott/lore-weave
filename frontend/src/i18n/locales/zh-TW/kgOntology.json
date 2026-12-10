@@ -34,8 +34,10 @@
     "blockedTitle": "詞彙表缺少必要的種類",
     "blockedHelp": "請先在詞彙表中新增這些節點種類，然後再重新採用。",
     "blockedButton": "請先在詞彙表新增 {{count}} 個種類",
+    "blockedButton_one": "請先在詞彙表新增 {{count}} 個種類",
     "lossTitle": "重新採用將會捨棄您的自訂內容",
     "lossHelp": "重新採用會取代專案目前的結構。{{count}} 項自訂內容將被捨棄或覆寫，且無法復原。",
+    "lossHelp_one": "重新採用會取代專案目前的結構。{{count}} 項自訂內容將被捨棄或覆寫，且無法復原。",
     "lossProceed": "我了解，繼續",
     "lossAcknowledged": "已確認",
     "lossBlockedButton": "請確認警告以繼續",
@@ -132,7 +134,8 @@
     "emptyTitle": "此綱要是空的",
     "emptyHelp": "先新增節點種類（角色、地點、組織…），再用關係類型把它們連起來。",
     "deleteConfirmTitle": "刪除此元件？",
-    "deleteConfirmBody": "「{{code}}」被 {{count}} 個圖譜元素引用。刪除會將其標記為棄用——資料仍可查詢。仍要刪除？"
+    "deleteConfirmBody": "「{{code}}」被 {{count}} 個圖譜元素引用。刪除會將其標記為棄用——資料仍可查詢。仍要刪除？",
+    "deleteConfirmBody_one": "「{{code}}」被 {{count}} 個圖譜元素引用。刪除會將其標記為棄用——資料仍可查詢。仍要刪除？"
   },
   "canvas": {
     "list": "清單",
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "已是最新——上游沒有變更。",
     "updatesAvailable": "上游有 {{count}} 項更新",
+    "updatesAvailable_one": "上游有 {{count}} 項更新",
     "keepAllMine": "全部保留我的",
     "takeAllTheirs": "全部採用對方的",
     "added": "新增",
@@ -176,7 +180,8 @@
     "removed": "上游已移除",
     "keepMine": "保留我的",
     "takeTheirs": "採用對方的",
-    "applyButton": "套用 {{count}} 項決定"
+    "applyButton": "套用 {{count}} 項決定",
+    "applyButton_one": "套用 {{count}} 項決定"
   },
   "views": {
     "name": "視圖名稱",

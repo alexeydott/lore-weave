@@ -34,8 +34,10 @@
     "blockedTitle": "Glosarium kekurangan jenis yang diperlukan",
     "blockedHelp": "Tambahkan jenis-node ini di glosarium terlebih dahulu, lalu adopsi ulang.",
     "blockedButton": "Tambahkan {{count}} jenis di glosarium terlebih dahulu",
+    "blockedButton_one": "Tambahkan {{count}} jenis di glosarium terlebih dahulu",
     "lossTitle": "Mengadopsi ulang akan menghapus kustomisasi Anda",
     "lossHelp": "Mengadopsi ulang akan mengganti skema proyek saat ini. {{count}} kustomisasi akan dihapus atau ditimpa dan tidak dapat dipulihkan.",
+    "lossHelp_one": "Mengadopsi ulang akan mengganti skema proyek saat ini. {{count}} kustomisasi akan dihapus atau ditimpa dan tidak dapat dipulihkan.",
     "lossProceed": "Saya mengerti, lanjutkan",
     "lossAcknowledged": "Dimengerti",
     "lossBlockedButton": "Konfirmasi peringatan untuk melanjutkan",
@@ -132,6 +134,7 @@
     "emptyHelp": "Mulai dengan menambahkan jenis node (karakter, tempat, organisasi…), lalu hubungkan mereka dengan tipe edge.",
     "deleteConfirmTitle": "Hapus komponen ini?",
     "deleteConfirmBody": "\"{{code}}\" direferensikan oleh {{count}} elemen graf. Menghapus akan membuatnya usang — data tetap dapat dicari. Tetap hapus?",
+    "deleteConfirmBody_one": "\"{{code}}\" direferensikan oleh {{count}} elemen graf. Menghapus akan membuatnya usang — data tetap dapat dicari. Tetap hapus?",
     "temporalField": "temporal (valid_from + provenance)"
   },
   "canvas": {
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Mutakhir — tidak ada perubahan upstream.",
     "updatesAvailable": "{{count}} pembaruan tersedia dari upstream",
+    "updatesAvailable_one": "{{count}} pembaruan tersedia dari upstream",
     "keepAllMine": "Simpan semua milik saya",
     "takeAllTheirs": "Ambil semua milik mereka",
     "added": "DITAMBAH",
@@ -176,7 +180,8 @@
     "removed": "DIHAPUS DARI UPSTREAM",
     "keepMine": "Simpan milik saya",
     "takeTheirs": "Ambil milik mereka",
-    "applyButton": "Terapkan {{count}} keputusan"
+    "applyButton": "Terapkan {{count}} keputusan",
+    "applyButton_one": "Terapkan {{count}} keputusan"
   },
   "views": {
     "name": "Nama tampilan",

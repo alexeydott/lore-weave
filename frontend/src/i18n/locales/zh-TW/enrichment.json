@@ -173,6 +173,7 @@
     "h0_note": "這是增補的異本（origin=enrichment, confidence<1.0）。唯有你晉升後才成為正典。",
     "h0_banner": "這是增補的異本 — 並非原始正典。唯有你晉升後才成為正典。",
     "dimensions": "{{count}} 個維度",
+    "dimensions_one": "{{count}} 個維度",
     "show_more": "+ 再顯示 {{count}} 個",
     "show_less": "收合",
     "content": "已生成設定",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "信賴 {{value}}",
-    "summary": "{{dims}} 個維度 · 依據 {{sources}} 個來源",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · 依據 $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} 個建議旗標",
+    "advisory_one": "⚠ {{count}} 個建議旗標",
     "auto_rejected": "自動拒絕"
   },
   "proposals": {
@@ -247,6 +249,7 @@
     "enrich_one_hint": "於下方選擇生成＋嵌入模型以增補。",
     "enriching": "排入佇列中…",
     "enqueued": "已將 {{count}} 個缺口排入增補佇列",
+    "enqueued_one": "已將 {{count}} 個缺口排入增補佇列",
     "col": {
       "entity": "實體",
       "kind": "類型",
@@ -298,8 +301,10 @@
     "ingest": "匯入文字",
     "ingesting": "匯入中…",
     "ingested": "已匯入 — 已嵌入 {{count}} 個區塊",
+    "ingested_one": "已匯入 — 已嵌入 {{count}} 個區塊",
     "ingest_placeholder": "貼上公共領域／已授權的來源文字以分塊＋嵌入…",
     "chunks": "{{count}} 個區塊",
+    "chunks_one": "{{count}} 個區塊",
     "embedded": "已嵌入 ✓",
     "partial": "{{done}}/{{total}} 已嵌入",
     "none": "尚未登錄任何來源。",
@@ -307,14 +312,16 @@
     "recook_refused": "拒絕再製（預設拒絕）",
     "default_deny": "預設拒絕：僅公共領域／已授權的來源可再製。你需為自己登錄的來源授權負責。",
     "registered": "已登錄來源",
-    "grounded": "已建立基礎 — 已嵌入 {{count}} 個章節"
+    "grounded": "已建立基礎 — 已嵌入 {{count}} 個章節",
+    "grounded_one": "已建立基礎 — 已嵌入 {{count}} 個章節"
   },
   "ground": {
     "title": "以章節建立基礎",
     "subtitle": "挑選特定章節嵌入為基礎語料 — 超出知識 RAG＋詞彙表正典所提供的原始文句。文字為你自有。",
     "no_chapters": "本書尚無章節。",
-    "showing": "顯示 {{total}} 個章節中的前 {{shown}} 個 — 主要的基礎路徑（知識 RAG）已涵蓋所有章節；此處供刻意的額外挑選。",
+    "showing": "顯示 $t(common:plural.of_chapters, {'count': {{total}}}) 中的前 {{shown}} 章 — 主要的基礎路徑（知識 RAG）已涵蓋所有章節；此處供刻意的額外挑選。",
     "ingest": "建立 {{count}} 個章節",
+    "ingest_one": "建立 {{count}} 個章節",
     "ingesting": "嵌入中…"
   },
   "jobs": {

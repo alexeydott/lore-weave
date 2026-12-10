@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Bilgi grafiği",
-    "counts": "{{nodes}} düğüm · {{edges}} ilişki",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "en üstteki {{n}} gösteriliyor — daha fazlasını yüklemek için bir düğümü genişletin",
     "expanding": "genişletiliyor…",
     "hint": "Yakınlaştırmak için kaydırın · hareket ettirmek için boş alandan sürükleyin · ayrıntılar için bir düğüme tıklayın · genişletmek için ⊞",
@@ -24,7 +24,7 @@
     "loadFailed": "Grafik yüklenemedi: {{error}}",
     "empty": "Henüz bir bilgi grafiği yok — ağını keşfetmek için bu projeyi oluşturun.",
     "emptyLens": "Bu lens ile eşleşen ilişki bulunamadı — başka bir görünüm deneyin, daha önceki bir bölüme gidin veya lensi temizleyin.",
-    "truncatedLens": "bu lensin ilk {{n}} ilişkisi gösteriliyor",
+    "truncatedLens": "bu lens için ilk $t(common:plural.n_relations, {'count': {{n}}}) gösteriliyor",
     "hintLens": "Yakınlaştırmak için kaydırın · hareket ettirmek için sürükleyin · detaylar için bir düğüme tıklayın",
     "lens": {
       "view": "Görünüm",
@@ -83,7 +83,8 @@
       "book": "Kitap",
       "world": "Dünya",
       "none": "—",
-      "triageNudge": "{{count}} çıkarılan öğenin tasnif edilmesi gerekiyor"
+      "triageNudge": "{{count}} çıkarılan öğenin tasnif edilmesi gerekiyor",
+      "triageNudge_one": "{{count}} çıkarılan öğenin tasnif edilmesi gerekiyor"
     },
     "placeholder": {
       "proposals": "Bekleyen öneriler buraya düşer (C11).",
@@ -100,6 +101,7 @@
       "top": "En büyük boşluk",
       "topLabel": "En büyük boşluk",
       "topMentions": "{{count}} geçiş",
+      "topMentions_one": "{{count}} geçiş",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "Bu eşiğin üzerinde boşluk yok. Daha fazlasını görmek için min. geçiş sayısını düşürün veya sözlüğünüz zaten kapsamlı.",
     "error": "Boşluk raporu yüklenemedi. Tekrar deneyin.",
     "mentions": "{{count}} geçiş",
+    "mentions_one": "{{count}} geçiş",
     "mentionsTitle": "Kitap genelinde geçiş sayısı",
     "itemFailed": "Başarısız",
     "bulkPromote": {
+      "cta_zero": "Sözlüğe ekle",
       "cta_one": "{{count}} tanesini sözlüğe ekle",
       "cta_other": "{{count}} tanesini sözlüğe ekle",
-      "cta_zero": "Sözlüğe ekle",
       "progress": "{{done}} / {{total}} eklendi",
       "failedCount": "({{count}} başarısız)",
       "allOk": "{{count}} tanesi sözlük taslaklarına eklendi.",
       "allFailed": "Tüm {{count}} ekleme işlemi başarısız oldu. Tekrar deneyin.",
+      "allFailed_one": "Tüm {{count}} ekleme işlemi başarısız oldu. Tekrar deneyin.",
       "partial": "{{ok}} eklendi; {{failed}} başarısız."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "Bu proje henüz semantik arama için dizinlenmedi.",
     "notIndexedHint": "Çekmece aramasını etkinleştirmek için bir embedding modeli ile çıkarma işlemini çalıştırın.",
     "refreshing": "Yenileniyor…",
-    "embedCost": "Sorgu gömüldü: {{tokens}} token · ${{cost}}",
+    "embedCost": "Sorgu gömüldü: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Tekrar dene",
     "fixConfig": "Ayarlar'dan projenizin embedding modeli yapılandırmasını kontrol edin.",
     "unknownError": "Bilinmeyen hata. Lütfen tekrar deneyin.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{total}} sonucun {{count}} tanesi sizin dilinizde ({{lang}}); geri kalanı kaynak dilde gösteriliyor.",
+      "partial_one": "{{total}} sonucun {{count}} tanesi sizin dilinizde ({{lang}}); geri kalanı kaynak dilde gösteriliyor.",
       "none": "Sizin dilinizde ({{lang}}) sonuç bulunamadı; kaynak dildeki sonuçlar gösteriliyor."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "Bitiş",
       "errorTitle": "Hata",
       "eta": "~{{duration}} kaldı",
-      "itemsProgress": "{{total}} öğeden {{processed}} öğesi işlendi",
+      "itemsProgress": "$t(common:plural.of_items, {'count': {{total}}}) {{processed}} tanesi işlendi",
       "actionFailed": "{{label}} işlemi yapılamadı: {{error}}",
       "actions": {
         "pause": "Duraklat",
@@ -829,12 +834,12 @@
           "body": "Bu kapsam için maliyet tahmini alınıyor..."
         },
         "ready_to_build": {
-          "hint": "Tahmini maliyet: ${{low}} – ${{high}} · {{chapters}} bölüm, {{turns}} sohbet turu, {{tokens}} token",
+          "hint": "Tahmini maliyet: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}}s tahmini",
           "durationMin": "~{{n}} dk tahmini"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} öğe (bölümler + sohbet + sözlük)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (bölümler + sohbet + sözlük)",
           "elapsed": "Geçen süre: {{elapsed}}",
           "spent": "Harcanan: ${{spent}}",
           "spentOfBudget": "Harcanan: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "Tekrar denenebilir hata: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} varlık · {{facts}} gerçek · {{events}} olay · {{passages}} pasaj",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Son çıkarma: {{date}}"
         },
         "stale": {
-          "body": "Son çıkarmadan bu yana {{count}} yeni bölüm var. Şimdi çıkarın veya görmezden gelin."
+          "body": "Son çıkarmadan bu yana {{count}} yeni bölüm var. Şimdi çıkarın veya görmezden gelin.",
+          "body_one": "Son çıkarmadan bu yana {{count}} yeni bölüm var. Şimdi çıkarın veya görmezden gelin."
         },
         "failed": {
           "body": "Çıkarma başarısız oldu: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "Tahmin ediliyor…",
         "failed": "Tahmin başarısız oldu: {{error}}",
         "cost": "Tahmini maliyet: ${{low}} – ${{high}}",
-        "items": "{{chapters}} bölüm · {{turns}} sohbet turu · ~{{tokens}} token",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}}s tahmini",
-        "pinned": "Sabitlenmiş bağlam: +{{tokens}} token (tüm pencerelerde {{count}} sabitlenmiş)"
+        "pinned": "Sabitlenmiş bağlam: +$t(common:plural.n_tokens, {'count': {{tokens}}}) (tüm pencerelerde {{count}} sabitlenmiş)"
       },
       "cancel": "İptal",
       "confirm": "Grafik oluştur",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "Sözlük varlıklarını, her çıkarma penceresine zorunlu olarak dahil edilmeleri için sabitleyin — böylece az rastlanan ancak kritik varlıklar, kendilerinden hiç bahsedilmeyen bölümlerde bile sabit kalır.",
         "autopin": "{{count}} az rastlanan ancak geniş kapsamlı varlık sabitlemeye değer görünüyor.",
+        "autopin_one": "{{count}} az rastlanan ancak geniş kapsamlı varlık sabitlemeye değer görünüyor.",
         "autopinApply": "{{count}} öneriyi sabitle",
+        "autopinApply_one": "{{count}} öneriyi sabitle",
         "loading": "Varlık istatistikleri yükleniyor…",
         "unavailable": "Varlık istatistikleri kullanılamıyor — aşağıdan manuel olarak hala sabitleyebilirsiniz.",
         "searchPlaceholder": "İsimle ara…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "Henüz sabitlenen bir öğe yok.",
         "pin": "Sabitle",
         "unpin": "Sabitlemeyi kaldır",
-        "budget": "Pencere başına +{{tokens}} token ({{count}} sabitlenmiş × ~50).",
+        "budget": "Pencere başına +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} sabitlenmiş × ~50).",
         "noBook": "Sabitleme işlemi için bir kitabın bağlı olması gerekir. Lütfen önce bu projeye bir kitap ekleyin."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "Başlangıç",
       "scopeLabel": "Kapsam",
       "progressLabel": "İlerleme",
-      "progressValue": "{{processed}} / {{total}} öğe",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Harcanan maliyet",
       "errorLabel": "Hata",
       "copy": "Kopyala",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "Son şans — gerçekten yeniden oluşturulsun mu?",
         "description": "Şu an Yeniden Oluştur'a tıklamak, yıkma ve yeniden oluşturma sürecini başlatır. Yeni işlem çalışmaya başladıktan sonra geri dönüş yoktur.",
-        "descriptionCount": "Bu işlem {{entities}} varlığı, {{events}} olayı ve {{facts}} bilgiyi kalıcı olarak SİLER ve ardından her şeyi sıfırdan yeniden oluşturur. Bu işlem geri alınamaz.",
+        "descriptionCount": "Bu işlemle $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) ve $t(common:plural.n_facts, {'count': {{facts}}}) kalıcı olarak SİLİNİR, ardından her şey sıfırdan yeniden oluşturulur. Bu işlem geri alınamaz.",
         "typePrompt": "Onaylamak için proje adını yazın"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "Kaydetme başarısız oldu",
     "version": "v{{version}}",
     "conflict": "Bu biyografiyi başka bir cihaz güncelledi. En son sürümü inceleyin ve tekrar kaydedin.",
-    "tokenEstimate": "~{{tokens}} token",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Sıfırla",
     "resetting": "Sıfırlanıyor…",
     "resetConfirm": "Biyografiyi temizle",
@@ -1175,6 +1183,7 @@
       "project": "Proje",
       "degraded": "Kısıtlı",
       "multi": "{{count}} bilgi grafiği",
+      "multi_one": "{{count}} bilgi grafiği",
       "assistant_default": "İş Asistanı"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "Bu oturuma bağlı bir proje yok. Yapay zeka yalnızca genel biyografinizi görür. Kitaba özel belleğe erişim sağlamak için oturum ayarlarından bir proje bağlayın.",
       "degradedBody": "Son adımda bilgi servisine ulaşılamadı. Yapay zeka yalnızca son mesajlara geri döndü — proje belleğiniz geçici olarak istemciye dahil edilmedi. Servis geri geldiğinde bir sonraki adımda otomatik olarak düzelecektir.",
       "manage": "Bilgiyi yönet",
-      "multiBody": "Bu sohbet aynı anda {{count}} bilgi grafiğine dayanmaktadır — gerçekler kaynaklarıyla etiketlenmiştir."
+      "multiBody": "Bu sohbet aynı anda {{count}} bilgi grafiğine dayanmaktadır — gerçekler kaynaklarıyla etiketlenmiştir.",
+      "multiBody_one": "Bu sohbet aynı anda {{count}} bilgi grafiğine dayanmaktadır — gerçekler kaynaklarıyla etiketlenmiştir."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "Yakınsak",
       "divergent": "Iraksak"
     },
-    "totalRuns": "Toplam {{count}} çalışma"
+    "totalRuns": "Toplam {{count}} çalışma",
+    "totalRuns_one": "Toplam {{count}} çalışma"
   },
   "triage": {
     "loading": "Triage kuyruğu yükleniyor…",
     "loadFailed": "Triage kuyruğu yüklenemedi: {{error}}",
     "empty": "Triage edilecek bir şey yok — çıkarılan tüm öğeler şemanızla eşleşti.",
     "resolved": "{{count}} öğe çözümlendi",
+    "resolved_one": "{{count}} öğe çözümlendi",
     "resolveFailed": "Çözümlenemedi: {{error}}",
     "handoffToGlossary": "Bunu sözlüğünüzde tamamlamak için sözlük açılıyor…",
     "itemType": {

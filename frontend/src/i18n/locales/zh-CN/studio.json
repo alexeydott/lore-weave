@@ -67,6 +67,7 @@
         "secDanger": "危险",
         "archiveArc": "归档弧线",
         "blast": "同时归档 {{count}} 个子弧线",
+        "blast_one": "同时归档 {{count}} 个子弧线",
         "archivingNote": "归档会将章节移回未规划托盘；还原则会重新关联它们。",
         "secTemplate": "模板"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "已分析章节：{{done}}/{{total}}…",
       "batchStop": "停止",
       "batchDone": "已分析章节：{{total}} · 新开承诺：{{opened}} · 已回收：{{paid}}",
-      "batchStopped": "已停止——共分析 {{done}}/{{total}} 章。",
-      "batchFailed": "已分析 {{done}}/{{total}} 章；{{failed}} 章失败。结果不完整。",
+      "batchStopped": "已停止——共分析 {{done}}/$t(common:plural.of_chapters, {'count': {{total}}})。",
+      "batchFailed": "已分析 {{done}}/$t(common:plural.of_chapters, {'count': {{total}}})；{{failed}} 章失败。结果不完整。",
       "elapsedSeconds": "· {{seconds}} 秒"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "场景浏览器通过结合两个事实来列出全书的每个场景：实际编写的正文（来自 book-service）以及创作意图/大纲（来自 composition）。一个场景可以是“已编写且已规划”（正常）、“已规划但尚未编写”，或者“已编写但尚未拆解为大纲”——因此，即使在您制定大纲之前，导入书籍的场景也会显示在这里。",
       "noBook": "打开一本书以浏览其场景。",
       "search": "搜索标题与正文…",
-      "count": "{{n}} 个场景",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "尚未制定大纲 — 在您为本书创建大纲之前，无法查看场景意图（状态、视角、张力）。",
       "intentUnavailable": "场景计划暂时不可用 — 仅显示已写好的正文。",
       "dirty": "设定已变更",
@@ -547,12 +548,15 @@
       "export": "导出",
       "trash": "移至回收站",
       "trash_confirm": "确定将 {{count}} 个章节移至回收站吗？",
+      "trash_confirm_one": "确定将 {{count}} 个章节移至回收站吗？",
       "bulk_status_ok": "已更新 {{count}} 个章节",
+      "bulk_status_ok_one": "已更新 {{count}} 个章节",
       "bulk_status_partial": "{{okCount}} 个已更新，{{failCount}} 个失败",
       "bulk_not_wired": "即将推出 —— 此批量操作尚未完成开发",
       "empty": "没有符合这些筛选条件的章节",
       "client_filtered_note": "字数/日期筛选仅适用于当前加载的页面",
       "chapter_count": "{{count}} 个章节",
+      "chapter_count_one": "{{count}} 个章节",
       "guideBody": "包含书中所有章节的可排序、可筛选列表，支持搜索和批量操作（例如同时重新标记或重新排序多个章节）。当您需要快速查找特定章节或一次性对多个章节进行相同更改时，请打开此功能。"
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "内容已在别处更改 — 已重新加载",
     "notAnchored": "场景尚未在正文中锚定 — 请使用 ⚓ 将标题进行关联。",
     "anchored": "已锚定 {{count}} 个场景，{{unmatched}} 个未匹配 — ⌘S 保存。",
+    "anchored_one": "已锚定 {{count}} 个场景，{{unmatched}} 个未匹配 — ⌘S 保存。",
     "anchorNoop": "已有 {{count}} 个已锚定，{{unmatched}} 个缺少匹配标题。",
     "anchorTitle": "将场景与其在正文中的标题关联",
     "add": "添加场景",
@@ -836,7 +841,7 @@
       "restore": "还原",
       "showArchived": "显示已归档"
     },
-    "grounded": "基于 {{chapters}} 个现有章节 + {{cast}} 位角色成员；延续 {{arcs}} 个现有篇章。",
+    "grounded": "基于 $t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}})；延续 $t(common:plural.continued_arcs, {'count': {{arcs}}})。",
     "groundOnExisting": "继续创作本书 — 基于现有的角色、篇章及近期章节",
     "bootstrap": {
       "apply": "在我的书中创建",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "已添加到计划：{{slots}}。已归档为笔记：{{notes}}。",
       "askTitle": "文档中未提及 — 值得决定",
-      "dropped": "由于 {{n}} 条建议的内容实际上并不在您的文档中，已被丢弃。",
+      "dropped": "由于 $t(common:plural.n_suggested_lines, {'count': {{n}}})的内容实际上并不在您的文档中，已被丢弃。",
       "find": "检查我的计划",
       "finding": "正在查找…",
       "idleHint": "在向您索取内容之前，先检查您已写的内容中是否有任何缺失。",
@@ -1047,7 +1052,7 @@
     "pickModel": "选择用于分析的模型…",
     "pickChapter": "选择一章",
     "pickChapterHint": "请在上方选择一章以分析其质量。",
-    "chaptersTruncated": "正在显示 {{total}} 章中的前 {{shown}} 章",
+    "chaptersTruncated": "正在显示 $t(common:plural.of_chapters, {'count': {{total}}})中的前 {{shown}} 章",
     "canonIntro": "提示 — 已确认与书中先前标记为已删除/已更改的内容存在矛盾。此处内容不会自动应用。",
     "canonEmpty": "未发现设定冲突。",
     "canonCompositionError": "无法从生成结果中加载设定问题 — 请重试。",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "该规则",
     "canonRuleFocused": "优先显示您来源规则的冲突 ({{n}}): “{{rule}}”",
     "canonRuleFocusedEmpty": "您来源的规则在此没有未解决的冲突。该规则已锚定在此，但尚未发生违背。",
-    "canonFocused": "优先显示您来源章节的内容 ({{n}} 个发现)。",
+    "canonFocused": "优先显示您来源章节的内容 ($t(common:plural.n_findings, {'count': {{n}}}))。",
     "canonFocusedEmpty": "您来源的章节在此没有设定冲突。",
     "canonUnavailable": "无法连接到协同创作服务 — 以下不包含生成时的设定检查结果。",
     "canonNoWork": "本书尚未开启协同创作任务，因此尚未运行生成时的设定检查。仅显示知识提取结果。",
     "canonRuleFocusUnknown": "由于协同写作服务不可用，无法检查您来源的规则。规则可能仍存在问题——这并非最终结论。",
-    "canonRulesCapped": "显示 {{total}} 条错误规则中的最近 {{shown}} 条。",
+    "canonRulesCapped": "显示 $t(common:plural.of_broken_rules, {'count': {{total}}})中的最近 {{shown}} 条。",
     "workUnavailable": "无法连接到协同写作服务，因此无法加载本书的质量数据。可能存在此处未显示的错误。请稍后重试。",
     "hubUnavailable": "无法连接到协同写作服务，因此目前无法加载承诺、评论评分和故事覆盖范围。可能存在此处未显示的错误。",
     "conformanceTitle": "一致性",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "清除结果",
     "chaptersLoadError": "无法加载章节列表。",
     "criticBatchEstimate": "预计最多调用模型 {{calls}} 次，覆盖 {{count}} 章。",
+    "criticBatchEstimate_one": "预计最多调用模型 {{calls}} 次，覆盖 {{count}} 章。",
     "criticBatchConfirm": "确认分析整本书",
     "criticBatchEstimateFailed": "无法估算此次分析，尚未启动运行。",
     "criticBatchProgress": "已完成 {{completed}}，失败 {{failed}}，共 {{total}}。",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "面板布局",
     "hint": "排列您的 {{count}} 个已打开的面板。",
+    "hint_one": "排列您的 {{count}} 个已打开的面板。",
     "empty": "打开面板以进行排列。",
     "needPanels": "请先打开至少两个面板",
     "tooNarrow": "窗口太窄",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— 字",
     "words": "{{count}} 字",
+    "words_one": "{{count}} 字",
     "modelPlaceholder": "无模型",
     "notifications": "通知",
     "cost24h": "过去 24 小时消耗",
-    "proposalsPending": "{{count}} 项待审批"
+    "proposalsPending": "{{count}} 项待审批",
+    "proposalsPending_one": "{{count}} 项待审批"
   },
   "manuscript": {
     "title": "手稿",
@@ -1198,9 +1207,9 @@
     "noMatch": "未找到匹配项。",
     "empty": "暂无章节。",
     "loadingMore": "正在加载更多…",
-    "count": "{{n}} 章",
-    "statArcs": "{{n}} 弧线",
-    "statActs": "{{n}} 部",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}} 章",
     "statScenes": "{{n}} 场景",
     "window": "第 {{a}}–{{b}} 窗 / 共 {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "无法加载您的章节。请稍后再试。",
       "emptyLine": "一本空白的书。从一句话开始——结构可以稍后再定。",
       "untitled": "未命名章节",
-      "words": "{{n}}字",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "已完成",
         "drafting": "起草中",
@@ -1946,10 +1955,10 @@
     "help": "结构模板帮助",
     "startTour": "开始结构模板导览",
     "useInDecompose": "在拆解中使用 →",
+    "beats": "节拍",
     "beats_one": "节拍",
     "beats_other": "节拍",
     "kindPlaceholder": "通用",
-    "beats": "节拍",
     "nameRequired": "请输入名称"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "未找到来源。",
     "partial": "部分来源无法加载。",
     "capped": "正在显示 {{count}} 个来源中的 {{shown}} 个。",
+    "capped_one": "正在显示 {{count}} 个来源中的 {{shown}} 个。",
     "showMore": "显示更多",
     "limitReached": "已达到来源显示上限。",
     "question": "就这些来源提问",

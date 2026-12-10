@@ -8,6 +8,7 @@
   "no_content": "Tidak ada konten untuk diterjemahkan",
   "translation_failed": "Terjemahan gagal",
   "translated_blocks": "{{count}} blok diterjemahkan",
+  "translated_blocks_one": "{{count}} blok diterjemahkan",
   "text_translation_received": "Terjemahan teks diterima — mode blok direkomendasikan",
   "breadcrumb": {
     "workspace": "Workspace",
@@ -63,7 +64,7 @@
   "no_original": "Tidak ada sumber asli — bab ini dibuat langsung di editor (tidak ada file yang diimpor).",
   "title_placeholder": "Judul bab",
   "chars": "{{n}} karakter",
-  "words": "{{n}} kata",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} paragraf",
   "paragraphs_other": "{{count}} paragraf",
   "save_note_placeholder": "Catatan simpan (opsional) — misal. \"tambah adegan kilas balik\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "Draf berubah sejak Anda membukanya — muat ulang sebelum menerbitkan.",
     "empty_toast": "Bab ini tidak memiliki konten untuk diterbitkan — tulis sesuatu terlebih dahulu.",
     "save_first": "Simpan sebelum menerbitkan",
-    "gate_pending": "{{pending}} dari {{total}} adegan belum selesai",
+    "gate_pending": "{{pending}} dari $t(common:plural.of_scenes, {'count': {{total}}}) belum selesai",
     "gate_no_scenes": "Buat dan selesaikan setidaknya satu adegan untuk menerbitkan",
     "gate_canon_blocked": "kontradiksi kanon yang belum terselesaikan dalam {{count}} adegan",
+    "gate_canon_blocked_one": "kontradiksi kanon yang belum terselesaikan dalam {{count}} adegan",
     "gate_unchecked": "Canon tidak terverifikasi dalam {{count}} adegan",
+    "gate_unchecked_one": "Canon tidak terverifikasi dalam {{count}} adegan",
     "gate_unchecked_hint": "Adegan-adegan ini memiliki karakter untuk diperiksa tetapi tidak memiliki posisi urutan baca yang terselesaikan, sehingga canon tidak diverifikasi. Publikasi diperbolehkan — tinjau adegan tersebut jika Anda bisa."
   },
   "knowledge": {

@@ -67,6 +67,7 @@
         "secDanger": "Danger",
         "archiveArc": "Archive arc",
         "blast": "also archives {{count}} sub-arcs",
+        "blast_one": "also archives {{count}} sub-arc",
         "archivingNote": "Archiving returns its chapters to the unplanned tray; restoring re-attaches them.",
         "secTemplate": "Template"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "Analyzed chapters: {{done}}/{{total}}…",
       "batchStop": "Stop",
       "batchDone": "Analyzed chapters: {{total}} · promises opened: {{opened}} · paid off: {{paid}}",
-      "batchStopped": "Stopped — analyzed {{done}} of {{total}} chapters.",
-      "batchFailed": "Analyzed {{done}} of {{total}} chapters; {{failed}} failed. Results are incomplete.",
+      "batchStopped": "Stopped — analyzed {{done}} of $t(common:plural.of_chapters, {'count': {{total}}}).",
+      "batchFailed": "Analyzed {{done}} of $t(common:plural.of_chapters, {'count': {{total}}}); {{failed}} failed. Results are incomplete.",
       "elapsedSeconds": "· {{seconds}} s"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "The Scene Browser lists every scene across the whole book by joining two truths: the prose actually written (from book-service) and the authored intent/plan (from composition). A scene can be written-and-planned (normal), planned-but-not-yet-written, or written-but-not-yet-decompiled into a plan — so an imported book's scenes show here even before you make a plan.",
       "noBook": "Open a book to browse its scenes.",
       "search": "Search titles & prose…",
-      "count": "{{n}} scenes",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "No plan yet — scene intent (status, POV, tension) is unavailable until you create a plan for this book.",
       "intentUnavailable": "Scene plan is temporarily unavailable — showing the written prose only.",
       "dirty": "canon moved",
@@ -547,12 +548,15 @@
       "export": "Export",
       "trash": "Trash",
       "trash_confirm": "Move {{count}} chapter(s) to trash?",
+      "trash_confirm_one": "Move {{count}} chapter to trash?",
       "bulk_status_ok": "{{count}} chapter(s) updated",
+      "bulk_status_ok_one": "{{count}} chapter updated",
       "bulk_status_partial": "{{okCount}} updated, {{failCount}} failed",
       "bulk_not_wired": "Coming soon — this bulk action isn't wired up yet",
       "empty": "No chapters match these filters",
       "client_filtered_note": "Word-count/date filters apply to the currently loaded page",
       "chapter_count": "{{count}} chapters",
+      "chapter_count_one": "{{count}} chapter",
       "guideBody": "A sortable, filterable list of every chapter in the book, with search and bulk actions (like retagging or reordering several chapters at once). Open it when you need to find a specific chapter fast or make the same change across many chapters at once."
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "changed elsewhere — reloaded",
     "notAnchored": "Scene not anchored in the text yet — use ⚓ to link headings.",
     "anchored": "Anchored {{count}} scene(s), {{unmatched}} unmatched — ⌘S to save.",
+    "anchored_one": "Anchored {{count}} scene, {{unmatched}} unmatched — ⌘S to save.",
     "anchorNoop": "{{count}} already anchored, {{unmatched}} without a matching heading.",
     "anchorTitle": "Link scenes to their headings in the text",
     "add": "Add scene",
@@ -836,7 +841,7 @@
       "restore": "Restore",
       "showArchived": "Show archived"
     },
-    "grounded": "Grounded on {{chapters}} existing chapter(s) + {{cast}} cast member(s); {{arcs}} existing arc(s) continued.",
+    "grounded": "Grounded on $t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}}); $t(common:plural.continued_arcs, {'count': {{arcs}}}) continued.",
     "groundOnExisting": "Continue this book — ground on its existing cast, arcs & recent chapters",
     "bootstrap": {
       "apply": "Create in my book",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "Added to the plan: {{slots}}. Filed as notes: {{notes}}.",
       "askTitle": "Not in your document — worth deciding",
-      "dropped": "{{n}} suggested line(s) were not actually in your document and were discarded.",
+      "dropped": "Suggestions discarded because they were not actually in your document: $t(common:plural.n_suggested_lines, {'count': {{n}}})",
       "find": "Check my plan",
       "finding": "Looking…",
       "idleHint": "Looks for anything missing in what you already wrote, before asking you for it.",
@@ -1047,7 +1052,7 @@
     "pickModel": "Pick a model to analyze with…",
     "pickChapter": "Pick a chapter",
     "pickChapterHint": "Pick a chapter above to analyze its quality.",
-    "chaptersTruncated": "showing first {{shown}} of {{total}} chapters",
+    "chaptersTruncated": "showing first {{shown}} of $t(common:plural.of_chapters, {'count': {{total}}})",
     "canonIntro": "Advisory — confirmed contradictions with content marked gone/changed earlier in the book. Nothing here is applied automatically.",
     "canonEmpty": "No canon issues found.",
     "canonCompositionError": "Could not load canon issues from generation — try again.",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "that rule",
     "canonRuleFocused": "Showing violations of the rule you came from first ({{n}}): “{{rule}}”",
     "canonRuleFocusedEmpty": "The rule you came from has no open violations. It is anchored here, but nothing has broken it.",
-    "canonFocused": "Showing the chapter you came from first ({{n}} finding(s)).",
+    "canonFocused": "Showing the chapter you came from first ($t(common:plural.n_findings, {'count': {{n}}})).",
     "canonFocusedEmpty": "The chapter you came from has no canon findings here.",
     "canonUnavailable": "Could not reach the co-writer service — generation-time canon findings are NOT included below.",
     "canonNoWork": "This book has no co-writer session yet, so generation-time canon checks have not run. Only knowledge-extraction findings are shown.",
     "canonRuleFocusUnknown": "The rule you came from could not be checked, because the co-writer service is unavailable. It may still be broken somewhere — this is not a result.",
-    "canonRulesCapped": "Showing the {{shown}} most recent of {{total}} broken rules.",
+    "canonRulesCapped": "Showing the {{shown}} most recent of $t(common:plural.of_broken_rules, {'count': {{total}}}).",
     "workUnavailable": "Could not reach the co-writer service, so this book’s quality data could not be loaded. Problems may exist that are not shown here. Try again shortly.",
     "hubUnavailable": "Could not reach the co-writer service, so promises, critic scores and story coverage cannot be loaded right now. Problems may exist that are not shown here.",
     "conformanceTitle": "Conformance",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "Clear results",
     "chaptersLoadError": "Could not load the chapter list.",
     "criticBatchEstimate": "Estimated maximum model calls: {{calls}} across {{count}} chapters.",
+    "criticBatchEstimate_one": "Estimated maximum model calls: {{calls}} across {{count}} chapter.",
     "criticBatchConfirm": "Confirm whole-book analysis",
     "criticBatchEstimateFailed": "Could not estimate this analysis. No run was started.",
     "criticBatchProgress": "{{completed}} complete, {{failed}} failed, {{total}} total.",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "Panel layout",
     "hint": "Arranges your {{count}} open panels.",
+    "hint_one": "Arranges your {{count}} open panel.",
     "empty": "Open panels to arrange them.",
     "needPanels": "Open at least two panels first",
     "tooNarrow": "Needs a wider window",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— words",
     "words": "{{count}} words",
+    "words_one": "{{count}} word",
     "modelPlaceholder": "no model",
     "notifications": "Notifications",
     "cost24h": "Spend, last 24h",
-    "proposalsPending": "{{count}} pending approval(s)"
+    "proposalsPending": "{{count}} pending approval(s)",
+    "proposalsPending_one": "{{count}} pending approval"
   },
   "manuscript": {
     "title": "Manuscript",
@@ -1198,9 +1207,9 @@
     "noMatch": "No matches.",
     "empty": "No chapters yet.",
     "loadingMore": "Loading more…",
-    "count": "{{n}} chapters",
-    "statArcs": "{{n}} arc",
-    "statActs": "{{n}} part",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}} ch",
     "statScenes": "{{n}} sc",
     "window": "win {{a}}–{{b}} / {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "Couldn't load your chapters. Try again in a moment.",
       "emptyLine": "A blank book. Start with a sentence — the structure can come later.",
       "untitled": "Untitled chapter",
-      "words": "{{n}}w",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "done",
         "drafting": "drafting",
@@ -1946,10 +1955,10 @@
     "help": "Structure templates help",
     "startTour": "Start structure templates tour",
     "useInDecompose": "Use in Decompose →",
+    "beats": "beats",
     "beats_one": "beat",
     "beats_other": "beats",
     "kindPlaceholder": "generic",
-    "beats": "beats",
     "nameRequired": "Name required"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "No sources found.",
     "partial": "Some sources could not be loaded.",
     "capped": "Showing {{shown}} of {{count}} sources.",
+    "capped_one": "Showing {{shown}} of {{count}} source.",
     "showMore": "Show more",
     "limitReached": "Source display limit reached.",
     "question": "Ask about these sources",

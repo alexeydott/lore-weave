@@ -72,7 +72,9 @@
     "empty_kinds": "Bu türe bağlı henüz bir tür yok.",
     "empty_attrs": "Bu tür × tür için henüz bir nitelik yok.",
     "count_kinds": "{{count}} tür",
-    "count_attrs": "{{count}} nitelik"
+    "count_kinds_one": "{{count}} tür",
+    "count_attrs": "{{count}} nitelik",
+    "count_attrs_one": "{{count}} nitelik"
   },
   "attr": {
     "editor_title": "Nitelik",
@@ -116,6 +118,7 @@
     "col_attribute": "Nitelik",
     "empty_cell": "—",
     "conflict_note": "{{count}} türde tanımlı → her ikisi de korunuyor",
+    "conflict_note_one": "{{count}} türde tanımlı → her ikisi de korunuyor",
     "select_kind": "Nitelik matrisini görmek için bir tür seçin.",
     "no_active": "Aktif tür yok. Matrisi oluşturmak için bir tane ekleyin.",
     "cell_inspector": "Seçili hücre",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} kaynağı devre dışı bırakıldı",
     "retired_card_body": "Verilerinize bir şey olmadı — kitabınızın kopyası ve varlıkları donduruldu ve bozulmadan kaldı. Devre dışı bırakılan bir kaynak, kullanıcı verilerini asla silmez.",
     "applied_toast": "{{count}} güncelleme uygulandı",
+    "applied_toast_one": "{{count}} güncelleme uygulandı",
     "entity_genre": "tür",
     "entity_kind": "tür/çeşit",
     "entity_attribute": "nitelik"
@@ -174,11 +178,13 @@
       "failed": "Başarısız",
       "cancelled": "İptal edildi"
     },
-    "progress": "{{done}}/{{total}} arama",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} arama",
+    "searches_one": "{{count}} arama",
     "sources": "{{count}} kaynak",
+    "sources_one": "{{count}} kaynak",
     "est_cost": "~${{cost}}",
-    "complete_summary": "Bitti — {{entities}} varlık için {{sources}} kaynak",
+    "complete_summary": "Bitti — $t(common:plural.of_entities, {'count': {{entities}}}) $t(common:plural.n_sources, {'count': {{sources}}})",
     "failed_prefix": "Başarısız",
     "action": {
       "pause": "Duraklat",
@@ -195,7 +201,7 @@
       "query_required": "Bir sorgu gereklidir",
       "max_entities": "Maksimum varlık",
       "max_results": "Her biri için kaynak",
-      "entities": "{{total}} varlıktan {{planned}} tanesi",
+      "entities": "$t(common:plural.of_entities, {'count': {{total}}}) {{planned}} tanesi",
       "cost": "Tahmini maliyet ~${{cost}}",
       "indicative": "gösterge",
       "estimating": "Tahmin ediliyor…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "Çevirileri uygula",
-    "count": "{{n}} çevrilecek öğe",
+    "count": "Çevrilecek $t(common:plural.n_entities, {'count': {{n}}})",
     "loading": "Yükleniyor…",
     "none": "Bu dil için çevrilmemiş öğe bulunmuyor.",
     "pick_lang": "Başlamak için bir hedef dil seçin.",

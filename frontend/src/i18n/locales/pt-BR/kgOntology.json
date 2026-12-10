@@ -34,8 +34,10 @@
     "blockedTitle": "O glossário não possui os tipos obrigatórios",
     "blockedHelp": "Adicione estes tipos de nó no glossário primeiro e, depois, tente adotar novamente.",
     "blockedButton": "Adicione {{count}} tipo(s) no glossário primeiro",
+    "blockedButton_one": "Adicione {{count}} tipo no glossário primeiro",
     "lossTitle": "A readoção descartará suas personalizações",
     "lossHelp": "A readoção substitui o esquema atual do projeto. {{count}} personalização(s) serão descartadas ou sobrescritas e não poderão ser recuperadas.",
+    "lossHelp_one": "A readoção substitui o esquema atual do projeto. {{count}} personalização será descartada ou sobrescrita e não poderá ser recuperada.",
     "lossProceed": "Eu entendo, prosseguir",
     "lossAcknowledged": "Confirmado",
     "lossBlockedButton": "Confirme o aviso para continuar",
@@ -132,6 +134,7 @@
     "emptyHelp": "Comece adicionando um tipo de nó (um personagem, um lugar, uma organização…), depois conecte-os com um tipo de aresta.",
     "deleteConfirmTitle": "Excluir este componente?",
     "deleteConfirmBody": "\"{{code}}\" é referenciado por {{count}} elemento(s) do grafo. A exclusão o tornará descontinuado — os dados continuarão consultáveis. Excluir mesmo assim?",
+    "deleteConfirmBody_one": "«{{code}}» é referenciado por {{count}} elemento do grafo. A exclusão o tornará descontinuado — os dados continuarão consultáveis. Excluir mesmo assim?",
     "temporalField": "temporal (valid_from + provenance)"
   },
   "canvas": {
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Atualizado — sem alterações de origem.",
     "updatesAvailable": "{{count}} atualizações disponíveis da origem",
+    "updatesAvailable_one": "{{count}} atualização disponível da origem",
     "keepAllMine": "Manter tudo meu",
     "takeAllTheirs": "Aceitar tudo deles",
     "added": "ADICIONADO",
@@ -176,7 +180,8 @@
     "removed": "REMOVIDO NA ORIGEM",
     "keepMine": "Manter o meu",
     "takeTheirs": "Aceitar o deles",
-    "applyButton": "Aplicar {{count}} decisões"
+    "applyButton": "Aplicar {{count}} decisões",
+    "applyButton_one": "Aplicar {{count}} decisão"
   },
   "views": {
     "name": "Nome da visualização",

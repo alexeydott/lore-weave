@@ -69,7 +69,9 @@
     "empty_kinds": "इस शैली से अभी तक कोई प्रकार नहीं जुड़ा है।",
     "empty_attrs": "इस प्रकार × शैली के लिए अभी कोई विशेषता नहीं है।",
     "count_kinds": "{{count}} प्रकार",
-    "count_attrs": "{{count}} विशेषताएँ"
+    "count_kinds_one": "{{count}} प्रकार",
+    "count_attrs": "{{count}} विशेषताएँ",
+    "count_attrs_one": "{{count}} विशेषता"
   },
   "attr": {
     "editor_title": "विशेषता",
@@ -113,6 +115,7 @@
     "col_attribute": "विशेषता",
     "empty_cell": "—",
     "conflict_note": "{{count}} शैलियों में परिभाषित → दोनों रखे गए",
+    "conflict_note_one": "{{count}} शैली में परिभाषित → दोनों रखे गए",
     "select_kind": "अपनी विशेषता मैट्रिक्स देखने के लिए एक प्रकार चुनें।",
     "no_active": "कोई सक्रिय शैली नहीं। मैट्रिक्स बनाने के लिए एक जोड़ें।",
     "cell_inspector": "चयनित सेल",
@@ -155,6 +158,7 @@
     "apply": "चयनित लागू करें",
     "applying": "लागू किया जा रहा है…",
     "applied_toast": "{{count}} अपडेट लागू किए गए",
+    "applied_toast_one": "{{count}} अपडेट लागू किया गया",
     "entity_genre": "शैली",
     "entity_kind": "प्रकार",
     "entity_attribute": "विशेषता"
@@ -162,7 +166,7 @@
   "research": {
     "none": "इस प्रकार के लिए अभी तक कोई शोध कार्य नहीं हुआ है।",
     "est_cost": "~${{cost}}",
-    "complete_summary": "पूरा हुआ — {{entities}} संस्थाओं में {{sources}} स्रोत",
+    "complete_summary": "पूरा हुआ — $t(common:plural.of_entities, {'count': {{entities}}}) में $t(common:plural.n_sources, {'count': {{sources}}})",
     "modal": {
       "title": "सभी {{kind}} संस्थाओं का शोध करें",
       "subtitle": "प्रत्येक संस्था के लिए एक वेब खोज की जाएगी; शीर्ष स्रोतों को ड्राफ्ट साक्ष्य के रूप में जोड़ा जाएगा।",
@@ -172,7 +176,7 @@
       "query_label": "प्रश्न",
       "max_entities": "अधिकतम संस्थाएँ",
       "max_results": "प्रत्येक के लिए स्रोत",
-      "entities": "{{total}} में से {{planned}} संस्थाएँ",
+      "entities": "$t(common:plural.of_entities, {'count': {{total}}}) में से {{planned}}",
       "cost": "अनुमानित लागत ~${{cost}}",
       "indicative": "संकेतक",
       "estimating": "अनुमान लगाया जा रहा है…",
@@ -190,9 +194,11 @@
       "failed": "विफल",
       "cancelled": "रद्द किया गया"
     },
-    "progress": "{{done}}/{{total}} खोजें",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} खोजें",
+    "searches_one": "{{count}} खोज",
     "sources": "{{count}} स्रोत",
+    "sources_one": "{{count}} स्रोत",
     "failed_prefix": "विफल",
     "action": {
       "pause": "रोकें",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "अनुवाद लागू करें",
-    "count": "{{n}} संस्थाओं का अनुवाद करना है",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}}) का अनुवाद करना है",
     "loading": "लोड हो रहा है…",
     "none": "इस भाषा के लिए कोई भी अनुवादित न की गई संस्था नहीं है।",
     "pick_lang": "शुरू करने के लिए एक लक्ष्य भाषा चुनें।",

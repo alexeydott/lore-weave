@@ -173,6 +173,7 @@
     "h0_note": "Đây là dị bản bồi đắp (origin=enrichment, confidence<1.0). Chỉ thành canon khi bạn thăng.",
     "h0_banner": "Đây là dị bản bồi đắp — không phải canon gốc. Chỉ thành canon khi bạn thăng.",
     "dimensions": "{{count}} chiều",
+    "dimensions_one": "{{count}} chiều",
     "show_more": "+ xem thêm {{count}}",
     "show_less": "Thu gọn",
     "content": "Lore đã tạo",
@@ -182,9 +183,10 @@
   },
   "card": {
     "confidence": "tin {{value}}",
-    "summary": "{{dims}} chiều · căn cứ trên {{sources}} nguồn",
     "advisory": "⚠ {{count}} cờ cảnh báo",
-    "auto_rejected": "Tự loại"
+    "advisory_one": "⚠ {{count}} cờ cảnh báo",
+    "auto_rejected": "Tự loại",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · căn cứ trên $t(common:plural.on_sources, {'count': {{sources}}})"
   },
   "proposals": {
     "search": "Tìm đề xuất…",
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Chọn model sinh + embedding bên dưới để bồi đắp.",
     "enriching": "Đang xếp hàng…",
     "enqueued": "Đã xếp {{count}} mục để bồi đắp",
+    "enqueued_one": "Đã xếp {{count}} mục để bồi đắp",
     "col": {
       "entity": "Thực thể",
       "kind": "Loại",
@@ -298,8 +301,10 @@
     "ingest": "Nạp văn bản",
     "ingesting": "Đang nạp…",
     "ingested": "Đã nạp — {{count}} đoạn được embed",
+    "ingested_one": "Đã nạp — {{count}} đoạn được embed",
     "ingest_placeholder": "Dán văn bản nguồn phạm-vi-công-cộng / có-phép để chia đoạn + embed…",
     "chunks": "{{count}} đoạn",
+    "chunks_one": "{{count}} đoạn",
     "embedded": "đã nhúng ✓",
     "partial": "{{done}}/{{total}} đã nhúng",
     "none": "Chưa đăng ký nguồn nào.",
@@ -307,15 +312,17 @@
     "recook_refused": "từ chối tái chế (mặc định cấm)",
     "default_deny": "Mặc định cấm: chỉ nguồn phạm-vi-công-cộng / có-phép mới được tái chế. Bạn chịu trách nhiệm về giấy phép của nguồn mình đăng ký.",
     "registered": "Đã đăng ký nguồn",
-    "grounded": "Đã nền hoá — {{count}} chương được embed"
+    "grounded": "Đã nền hoá — {{count}} chương được embed",
+    "grounded_one": "Đã nền hoá — {{count}} chương được embed"
   },
   "ground": {
     "title": "Nền hoá từ chương",
     "subtitle": "Chọn các chương cụ thể để embed làm corpus nền — văn xuôi thô ngoài những gì knowledge RAG + glossary canon cung cấp. Văn bản là của chính bạn.",
     "no_chapters": "Sách này chưa có chương nào.",
-    "showing": "Đang hiển thị {{shown}} chương đầu trên {{total}} — đường nền chính (knowledge RAG) đã bao phủ mọi chương; phần này dành cho lựa chọn bổ sung có chủ đích.",
     "ingest": "Nền hoá {{count}} chương",
-    "ingesting": "Đang embed…"
+    "ingest_one": "Nền hoá {{count}} chương",
+    "ingesting": "Đang embed…",
+    "showing": "Đang hiển thị {{shown}} chương đầu trên $t(common:plural.of_chapters, {'count': {{total}}}) — đường nền chính (knowledge RAG) đã bao phủ mọi chương; phần này dành cho lựa chọn bổ sung có chủ đích."
   },
   "jobs": {
     "none": "Chưa có tác vụ bồi đắp.",

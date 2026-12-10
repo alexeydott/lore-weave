@@ -8,6 +8,7 @@
   "no_content": "Sem conteúdo para traduzir",
   "translation_failed": "Falha na tradução",
   "translated_blocks": "{{count}} blocos traduzidos",
+  "translated_blocks_one": "{{count}} bloco traduzido",
   "text_translation_received": "Tradução de texto recebida — modo de bloco recomendado",
   "breadcrumb": {
     "workspace": "Workspace",
@@ -63,7 +64,7 @@
   "no_original": "Sem fonte original — este capítulo foi criado diretamente no editor (nenhum arquivo foi importado).",
   "title_placeholder": "Título do capítulo",
   "chars": "{{n}} caracteres",
-  "words": "{{n}} palavras",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} parágrafo",
   "paragraphs_other": "{{count}} parágrafos",
   "save_note_placeholder": "Nota de salvamento (opcional) — ex: \"adicionada cena de flashback\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "O rascunho foi alterado desde que você o abriu — recarregue antes de publicar.",
     "empty_toast": "Este capítulo não tem conteúdo para publicar — escreva algo primeiro.",
     "save_first": "Salve antes de publicar",
-    "gate_pending": "{{pending}} de {{total}} cenas ainda não concluídas",
+    "gate_pending": "Ainda não concluídas: {{pending}} de $t(common:plural.of_scenes, {'count': {{total}}})",
     "gate_no_scenes": "Crie e complete pelo menos uma cena para publicar",
     "gate_canon_blocked": "uma contradição de cânone não resolvida em {{count}} cena(s)",
+    "gate_canon_blocked_one": "uma contradição de cânone não resolvida em {{count}} cena",
     "gate_unchecked": "Cânone não verificado em {{count}} cena(s)",
+    "gate_unchecked_one": "Cânone não verificado em {{count}} cena",
     "gate_unchecked_hint": "Estas cenas possuem personagens para verificar, mas não têm uma posição de ordem de leitura definida, portanto o cânone não foi verificado. A publicação é permitida — revise-as se puder."
   },
   "knowledge": {

@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "{{count}} bab yang telah diterbitkan dalam buku ini. Kosongkan untuk menjalankan seluruh buku.",
+    "intro_one": "{{count}} bab yang telah diterbitkan dalam buku ini. Kosongkan untuk menjalankan seluruh buku.",
     "from": "Dari (urutan sortir)",
     "to": "Ke (urutan sortir)",
     "gating": "Pengaturan tempo terjemahan",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Cold start — lebih cepat (terjemahkan setiap bab segera setelah pengetahuannya siap)",
     "invalid": "Batas awal harus ≤ Batas akhir.",
     "inRange": "{{count}} bab terpilih",
+    "inRange_one": "{{count}} bab terpilih",
     "nonekPublished": "Tidak ada bab yang diterbitkan — lakukan ingest/publikasi terlebih dahulu."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Memuat…",
     "error": "Gagal memuat tugas.",
     "empty": "Belum ada Tugas. Buat satu untuk menerjemahkan buku secara massal.",
-    "chapters": "{{count}} bab"
+    "chapters": "{{count}} bab",
+    "chapters_one": "{{count}} bab"
   },
   "monitor": {
     "loading": "Memuat...",

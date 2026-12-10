@@ -41,6 +41,7 @@
     "credits": "Kredi: {{value}}",
     "avg_per_day": "günlük ort. {{n}}",
     "errors": "{{count}} hata",
+    "errors_one": "{{count}} hata",
     "vs_prev_period": "önceki döneme göre",
     "no_prev_data": "— önceki veri yok"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "Sağlayıcıya Göre Token",
     "tokens_by_purpose": "Amaca Göre Token",
     "no_data": "Veri yok",
-    "calls": "{{count}} çağrı"
+    "calls": "{{count}} çağrı",
+    "calls_one": "{{count}} çağrı"
   },
   "chart": {
     "title": "Günlük Token Kullanımı",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "İstek Günlüğü",
     "requests_count": "{{count}} istek",
+    "requests_count_one": "{{count}} istek",
     "show": "Göster",
     "search_placeholder": "Mevcut sayfada filtrele...",
     "search_aria": "Mevcut sayfadaki kullanım günlüklarını ara",

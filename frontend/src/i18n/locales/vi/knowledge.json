@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Đồ thị tri thức",
-    "counts": "{{nodes}} nút · {{edges}} quan hệ",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "đang hiển thị {{n}} nút đầu — mở rộng một nút để tải thêm",
     "expanding": "đang mở rộng…",
     "hint": "Cuộn để thu phóng · kéo vùng trống để di chuyển · nhấp một nút để xem chi tiết · ⊞ để mở rộng",
@@ -24,7 +24,7 @@
     "loadFailed": "Không tải được đồ thị: {{error}}",
     "empty": "Chưa có đồ thị tri thức — hãy xây dựng dự án này để khám phá mạng lưới của nó.",
     "emptyLens": "Không có mối quan hệ nào khớp với chế độ xem này — hãy thử một chế độ xem khác, một chương trước đó, hoặc xóa bộ lọc.",
-    "truncatedLens": "đang hiển thị {{n}} mối quan hệ đầu tiên của chế độ xem này",
+    "truncatedLens": "đang hiển thị $t(common:plural.n_relations, {'count': {{n}}}) đầu tiên của chế độ xem này",
     "hintLens": "Cuộn để phóng to · kéo để di chuyển · nhấp vào một nút để xem chi tiết",
     "lens": {
       "view": "Chế độ xem",
@@ -83,7 +83,8 @@
       "book": "Sách",
       "world": "Thế giới",
       "none": "—",
-      "triageNudge": "{{count}} phần tử đã trích xuất cần được phân loại"
+      "triageNudge": "{{count}} phần tử đã trích xuất cần được phân loại",
+      "triageNudge_one": "{{count}} phần tử đã trích xuất cần được phân loại"
     },
     "placeholder": {
       "proposals": "Các đề xuất đang chờ sẽ hiển thị ở đây (C11).",
@@ -100,6 +101,7 @@
       "top": "Thiếu sót hàng đầu",
       "topLabel": "Thiếu sót hàng đầu",
       "topMentions": "{{count}} lần nhắc",
+      "topMentions_one": "{{count}} lần nhắc",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "Không có thiếu sót nào trên ngưỡng này. Giảm số lần nhắc tối thiểu để hiện thêm, hoặc thuật ngữ của bạn đã đầy đủ.",
     "error": "Không tải được báo cáo thiếu sót. Hãy thử lại.",
     "mentions": "{{count}} lần nhắc",
+    "mentions_one": "{{count}} lần nhắc",
     "mentionsTitle": "Số lần được nhắc trong sách",
     "itemFailed": "Thất bại",
     "bulkPromote": {
+      "cta_zero": "Thăng cấp vào thuật ngữ",
       "cta_one": "Thăng cấp {{count}} vào thuật ngữ",
       "cta_other": "Thăng cấp {{count}} vào thuật ngữ",
-      "cta_zero": "Thăng cấp vào thuật ngữ",
       "progress": "Đã thăng cấp {{done}} / {{total}}",
       "failedCount": "({{count}} thất bại)",
       "allOk": "Đã thăng cấp {{count}} mục thành bản nháp thuật ngữ.",
       "allFailed": "Tất cả {{count}} lần thăng cấp đều thất bại. Hãy thử lại.",
+      "allFailed_one": "Tất cả {{count}} lần thăng cấp đều thất bại. Hãy thử lại.",
       "partial": "Đã thăng cấp {{ok}}; {{failed}} thất bại."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "Dự án này chưa được lập chỉ mục để tìm kiếm ngữ nghĩa.",
     "notIndexedHint": "Chạy trích xuất với mô hình embedding để bật tìm kiếm ngăn kéo.",
     "refreshing": "Đang làm mới…",
-    "embedCost": "Đã embed truy vấn: {{tokens}} token · ${{cost}}",
+    "embedCost": "Đã embed truy vấn: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Thử lại",
     "fixConfig": "Kiểm tra cấu hình mô hình embedding của dự án trong Cài đặt.",
     "unknownError": "Lỗi không xác định. Vui lòng thử lại.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{count}} trên {{total}} kết quả thuộc ngôn ngữ của bạn ({{lang}}); phần còn lại hiển thị theo ngôn ngữ gốc.",
+      "partial_one": "{{count}} trên {{total}} kết quả thuộc ngôn ngữ của bạn ({{lang}}); phần còn lại hiển thị theo ngôn ngữ gốc.",
       "none": "Không có kết quả nào thuộc ngôn ngữ của bạn ({{lang}}); đang hiển thị theo ngôn ngữ gốc."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "Hoàn tất",
       "errorTitle": "Lỗi",
       "eta": "Còn lại ~{{duration}}",
-      "itemsProgress": "Đã xử lý {{processed}}/{{total}} mục",
+      "itemsProgress": "Đã xử lý {{processed}}/$t(common:plural.of_items, {'count': {{total}}})",
       "actionFailed": "Không thể {{label}}: {{error}}",
       "actions": {
         "pause": "Tạm dừng",
@@ -829,12 +834,12 @@
           "body": "Đang lấy ước tính chi phí cho phạm vi này..."
         },
         "ready_to_build": {
-          "hint": "Chi phí ước tính: ${{low}} – ${{high}} · {{chapters}} chương, {{turns}} lượt, {{tokens}} token",
+          "hint": "Chi phí ước tính: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}} giây",
           "durationMin": "~{{n}} phút"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} mục (chương + chat + bảng chú giải)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (chương + chat + bảng chú giải)",
           "elapsed": "Đã trôi: {{elapsed}}",
           "spent": "Đã dùng: ${{spent}}",
           "spentOfBudget": "Đã dùng: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "Lỗi có thể thử lại: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} thực thể · {{facts}} sự kiện · {{events}} biến cố · {{passages}} đoạn văn",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Trích xuất lần cuối: {{date}}"
         },
         "stale": {
-          "body": "{{count}} chương mới kể từ lần trích xuất trước. Trích xuất ngay hoặc bỏ qua."
+          "body": "{{count}} chương mới kể từ lần trích xuất trước. Trích xuất ngay hoặc bỏ qua.",
+          "body_one": "{{count}} chương mới kể từ lần trích xuất trước. Trích xuất ngay hoặc bỏ qua."
         },
         "failed": {
           "body": "Trích xuất thất bại: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "Đang ước tính…",
         "failed": "Ước tính thất bại: {{error}}",
         "cost": "Chi phí ước tính: ${{low}} – ${{high}}",
-        "items": "{{chapters}} chương · {{turns}} lượt chat · ~{{tokens}} token",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}} giây",
-        "pinned": "Ngữ cảnh ghim: +{{tokens}} token ({{count}} đã ghim trên mọi cửa sổ)"
+        "pinned": "Ngữ cảnh ghim: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} đã ghim trên mọi cửa sổ)"
       },
       "cancel": "Hủy",
       "confirm": "Xây dựng đồ thị",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "Ghim các thực thể từ điển để chèn chúng vào mọi cửa sổ trích xuất — giúp các thực thể hiếm nhưng quan trọng luôn được neo, kể cả ở chương không nhắc tới chúng.",
         "autopin": "{{count}} thực thể thưa nhưng trải dài đáng để ghim.",
+        "autopin_one": "{{count}} thực thể thưa nhưng trải dài đáng để ghim.",
         "autopinApply": "Ghim {{count}} gợi ý",
+        "autopinApply_one": "Ghim {{count}} gợi ý",
         "loading": "Đang tải thống kê thực thể…",
         "unavailable": "Không có thống kê thực thể — bạn vẫn có thể ghim thủ công bên dưới.",
         "searchPlaceholder": "Tìm theo tên…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "Chưa ghim gì.",
         "pin": "Ghim",
         "unpin": "Bỏ ghim",
-        "budget": "+{{tokens}} token mỗi cửa sổ ({{count}} đã ghim × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) mỗi cửa sổ ({{count}} đã ghim × ~50).",
         "noBook": "Việc ghim cần một sách liên kết. Hãy gắn sách cho dự án này trước."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "Bắt đầu lúc",
       "scopeLabel": "Phạm vi",
       "progressLabel": "Tiến độ",
-      "progressValue": "{{processed}} / {{total}} mục",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Chi phí đã dùng",
       "errorLabel": "Lỗi",
       "copy": "Sao chép",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "Xác nhận lần cuối — thực sự xây lại?",
         "description": "Nhấn Xây lại ngay bây giờ sẽ bắt đầu xóa và xây lại. Khi tác vụ mới chạy thì không thể hoàn tác.",
-        "descriptionCount": "Thao tác này sẽ XÓA VĨNH VIỄN {{entities}} thực thể, {{events}} sự kiện và {{facts}} sự kiện thực tế, sau đó xây dựng lại từ đầu. Hành động này không thể hoàn tác.",
+        "descriptionCount": "Thao tác này sẽ XÓA VĨNH VIỄN $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) và $t(common:plural.n_facts, {'count': {{facts}}}), sau đó xây dựng lại từ đầu. Hành động này không thể hoàn tác.",
         "typePrompt": "Nhập tên dự án để xác nhận"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "Lưu thất bại",
     "version": "v{{version}}",
     "conflict": "Một thiết bị khác đã cập nhật tiểu sử này. Hãy xem bản mới nhất và lưu lại.",
-    "tokenEstimate": "~{{tokens}} token",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Đặt lại",
     "resetting": "Đang đặt lại…",
     "resetConfirm": "Xoá tiểu sử",
@@ -1175,6 +1183,7 @@
       "project": "Dự án",
       "degraded": "Suy giảm",
       "multi": "{{count}} đồ thị tri thức",
+      "multi_one": "{{count}} đồ thị tri thức",
       "assistant_default": "Trợ lý công việc"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "Phiên này không liên kết với dự án nào. AI chỉ thấy tiểu sử chung của bạn. Liên kết một dự án trong cài đặt phiên để cho phép AI truy cập bộ nhớ riêng theo sách.",
       "degradedBody": "Knowledge service không truy cập được ở lượt vừa rồi. AI đã chuyển sang chỉ dùng các tin nhắn gần đây — bộ nhớ dự án tạm thời không có trong prompt. Sẽ tự khôi phục ở lượt tiếp theo khi dịch vụ hoạt động trở lại.",
       "manage": "Quản lý tri thức",
-      "multiBody": "Cuộc trò chuyện này dựa trên {{count}} đồ thị tri thức cùng lúc — các sự kiện thực tế được gắn thẻ kèm theo nguồn của chúng."
+      "multiBody": "Cuộc trò chuyện này dựa trên {{count}} đồ thị tri thức cùng lúc — các sự kiện thực tế được gắn thẻ kèm theo nguồn của chúng.",
+      "multiBody_one": "Cuộc trò chuyện này dựa trên {{count}} đồ thị tri thức cùng lúc — các sự kiện thực tế được gắn thẻ kèm theo nguồn của chúng."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "Hội tụ",
       "divergent": "Phân kỳ"
     },
-    "totalRuns": "{{count}} lượt tổng cộng"
+    "totalRuns": "{{count}} lượt tổng cộng",
+    "totalRuns_one": "{{count}} lượt tổng cộng"
   },
   "triage": {
     "loading": "Đang tải hàng đợi phân loại…",
     "loadFailed": "Không thể tải hàng đợi phân loại: {{error}}",
     "empty": "Không có gì cần phân loại — mọi phần tử được trích xuất đều khớp với lược đồ của bạn.",
     "resolved": "Đã giải quyết {{count}} mục",
+    "resolved_one": "Đã giải quyết {{count}} mục",
     "resolveFailed": "Không thể giải quyết: {{error}}",
     "handoffToGlossary": "Đang mở bảng thuật ngữ để hoàn tất việc này trong codex của bạn…",
     "itemType": {

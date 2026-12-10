@@ -120,7 +120,7 @@
   "review": {
     "back": "Назад",
     "source_fallback": "Источник",
-    "blocks_stat": "{{translated}}/{{total}} блоков",
+    "blocks_stat": "{{translated}}/{{total}} $t(common:plural.n_blocks, {'count': {{total}}})",
     "empty_stat": "({{count}} пусто)",
     "empty_stat_one": "({{count}} пусто)",
     "empty_stat_few": "({{count}} пусто)",
@@ -193,7 +193,7 @@
     "no_translations_desc": "Начните с перевода ваших глав на другой язык.",
     "start_translation": "Начать перевод",
     "col_chapter": "Глава",
-    "showing_chapters": "Показано {{shown}} из {{total}} глав",
+    "showing_chapters": "Показано {{shown}} из $t(common:plural.of_chapters, {'count': {{total}}})",
     "legend_translated": "{{count}} переведено",
     "legend_translated_one": "{{count}} переведено",
     "legend_translated_few": "{{count}} переведено",

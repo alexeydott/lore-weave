@@ -24,7 +24,7 @@
   "index_drafts": "下書きをインデックス",
   "index_drafts_busy": "インデックス中…",
   "index_drafts_hint": "「下書きも含む」で見つかるように、この本の下書きの章を埋め込みます",
-  "index_drafts_done": "{{chapters}}件中{{indexed}}件の下書きの章をインデックスしました",
+  "index_drafts_done": "$t(common:plural.of_draft_chapters, {'count': {{chapters}}})のうち{{indexed}}件をインデックスしました",
   "index_drafts_error": "下書きのインデックスに失敗しました。",
   "copy": "コピー",
   "copied": "コピーしました",

@@ -72,7 +72,9 @@
     "empty_kinds": "এই জনরার সাথে এখনও কোনো ধরন লিঙ্ক করা নেই।",
     "empty_attrs": "এই ধরন × জনরার জন্য এখনও কোনো অ্যাট্রিবিউট নেই।",
     "count_kinds": "{{count}}টি ধরন",
-    "count_attrs": "{{count}}টি অ্যাট্রিবিউট"
+    "count_kinds_one": "{{count}}টি ধরন",
+    "count_attrs": "{{count}}টি অ্যাট্রিবিউট",
+    "count_attrs_one": "{{count}}টি অ্যাট্রিবিউট"
   },
   "attr": {
     "editor_title": "অ্যাট্রিবিউট",
@@ -116,6 +118,7 @@
     "col_attribute": "অ্যাট্রিবিউট",
     "empty_cell": "—",
     "conflict_note": "{{count}}টি জনরায় সংজ্ঞায়িত → উভয়ই রাখা হয়েছে",
+    "conflict_note_one": "{{count}}টি জনরায় সংজ্ঞায়িত → উভয়ই রাখা হয়েছে",
     "select_kind": "এর অ্যাট্রিবিউট ম্যাট্রিক্স দেখতে একটি ধরন বেছে নিন।",
     "no_active": "কোনো সক্রিয় জনরা নেই। ম্যাট্রিক্স তৈরি করতে একটি যোগ করুন।",
     "cell_inspector": "নির্বাচিত সেল",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} আপস্ট্রিম থেকে অবসরে গেছে",
     "retired_card_body": "আপনার ডেটার কোনো পরিবর্তন হয়নি — আপনার বইয়ের কপি এবং এর এনটিটিগুলো স্থির ও অক্ষত রয়েছে। একটি অবসরে যাওয়া সোর্স কখনোই ব্যবহারকারীর ডেটা মুছে ফেলে না।",
     "applied_toast": "{{count}}টি আপডেট প্রয়োগ করা হয়েছে",
+    "applied_toast_one": "{{count}}টি আপডেট প্রয়োগ করা হয়েছে",
     "entity_genre": "জেনার",
     "entity_kind": "কাইন্ড",
     "entity_attribute": "অ্যাট্রিবিউট"
@@ -174,11 +178,13 @@
       "failed": "ব্যর্থ",
       "cancelled": "বাতিল"
     },
-    "progress": "{{done}}/{{total}}টি অনুসন্ধান",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}}টি অনুসন্ধান",
+    "searches_one": "{{count}}টি অনুসন্ধান",
     "sources": "{{count}}টি সোর্স",
+    "sources_one": "{{count}}টি সোর্স",
     "est_cost": "~${{cost}}",
-    "complete_summary": "সম্পন্ন — {{entities}}টি এনটিটির জন্য {{sources}}টি সোর্স",
+    "complete_summary": "সম্পন্ন — $t(common:plural.of_entities, {'count': {{entities}}}) জন্য $t(common:plural.n_sources, {'count': {{sources}}})",
     "failed_prefix": "ব্যর্থ",
     "action": {
       "pause": "স্থগিত",
@@ -195,7 +201,7 @@
       "query_required": "একটি কোয়েরি প্রয়োজন",
       "max_entities": "সর্বোচ্চ এনটিটি",
       "max_results": "প্রতিটির জন্য সোর্স",
-      "entities": "{{total}}টির মধ্যে {{planned}}টি এনটিটি",
+      "entities": "$t(common:plural.of_entities, {'count': {{total}}}) মধ্যে {{planned}}টি",
       "cost": "আনুমানিক খরচ ~${{cost}}",
       "indicative": "নির্দেশক",
       "estimating": "হিসাব করা হচ্ছে…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "অনুবাদ প্রয়োগ করুন",
-    "count": "অনুবাদ করার জন্য {{n}}টি এন্ট্রি আছে",
+    "count": "অনুবাদ করার জন্য $t(common:plural.n_entities, {'count': {{n}}}) আছে",
     "loading": "লোড হচ্ছে…",
     "none": "এই ভাষার জন্য কোনো অনুবাদের প্রয়োজন নেই।",
     "pick_lang": "শুরু করতে একটি লক্ষ্য ভাষা নির্বাচন করুন।",

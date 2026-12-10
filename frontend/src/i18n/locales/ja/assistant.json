@@ -55,6 +55,7 @@
     "distilling": "今日の会話を日記の形式にまとめています…",
     "genericError": "エラーが発生しました。",
     "words": "{{count}} 文字",
+    "words_one": "{{count}} 文字",
     "kept": "保存済み",
     "keep": "今日のメモを保存",
     "keptButton": "保存済み ✓",

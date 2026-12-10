@@ -777,9 +777,9 @@
     "back": "Назад",
     "continue": "Продолжить",
     "start": "Начать импорт",
-    "reportSummary": "Создано глав: {{chapters}} · предупреждений: {{warnings}}",
+    "reportSummary": "Создано: $t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Предупреждения",
-    "progress": "{{done}}/{{total}} глав",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Выберите файл .epub."
     },

@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "{{count}} bab yang diterbitkan dalam buku ini. Biarkan kosong untuk menjalankan keseluruhan buku.",
+    "intro_one": "{{count}} bab yang diterbitkan dalam buku ini. Biarkan kosong untuk menjalankan keseluruhan buku.",
     "from": "Dari (urutan susunan)",
     "to": "Ke (urutan susunan)",
     "gating": "Pacing terjemahan",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Permulaan sejuk — lebih pantas (terjemah setiap bab sebaik sahaja pengetahuannya sedia)",
     "invalid": "Mula mestilah ≤ Tamat.",
     "inRange": "{{count}} bab dipilih",
+    "inRange_one": "{{count}} bab dipilih",
     "nonekPublished": "Tiada bab diterbitkan — masukkan/terbitkan terlebih dahulu."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Memuatkan…",
     "error": "Gagal memuatkan tugas.",
     "empty": "Tiada Tugas lagi. Cipta satu untuk menterjemah buku secara pukal.",
-    "chapters": "{{count}} bab"
+    "chapters": "{{count}} bab",
+    "chapters_one": "{{count}} bab"
   },
   "monitor": {
     "loading": "Memuatkan...",

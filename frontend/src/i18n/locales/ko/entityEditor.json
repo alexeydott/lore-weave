@@ -13,8 +13,11 @@
     "move_to_trash": "휴지통으로 이동",
     "meta": {
       "chapters": "{{count}}개 챕터",
+      "chapters_one": "{{count}}개 챕터",
       "translations": "{{count}}개 번역",
-      "evidences": "{{count}}개 증거"
+      "translations_one": "{{count}}개 번역",
+      "evidences": "{{count}}개 증거",
+      "evidences_one": "{{count}}개 증거"
     },
     "scope_label": {
       "placeholder": "중의성 해소 (예: 세계/영역)...",

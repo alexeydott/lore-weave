@@ -46,13 +46,18 @@
   },
   "cancel": "Annuler",
   "filedAsDrafts": "{{count}} entrées consignées en brouillons pour votre relecture.",
+  "filedAsDrafts_one": "{{count}} entrée consignée en brouillon pour votre relecture.",
   "skippedCount": "{{count}} ignorées.",
   "findingRelationships": "Recherche des relations…",
   "findRelationships": "Trouver leurs relations",
   "notSearchable": "⚠ {{count}} entrées enregistrées mais NON recherchables : le rédacteur ne pourra pas consulter cette partie du monde pendant la rédaction.",
+  "notSearchable_one": "⚠ {{count}} entrée enregistrée mais NON recherchable : le rédacteur ne pourra pas consulter cette partie du monde pendant la rédaction.",
   "unresolvedCount": "{{count}} relations pointent vers quelque chose d'absent de votre monde",
+  "unresolvedCount_one": "{{count}} relation pointe vers quelque chose d'absent de votre monde",
   "saveRelationships": "Enregistrer {{count}} relations",
+  "saveRelationships_one": "Enregistrer {{count}} relation",
   "done": "Terminé — votre monde est configuré. {{count}} relations enregistrées.",
+  "done_one": "Terminé — votre monde est configuré. {{count}} relation enregistrée.",
   "conflicts": {
     "includeAria": "Inclure {{key}}"
   }

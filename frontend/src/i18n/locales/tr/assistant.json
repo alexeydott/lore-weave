@@ -55,6 +55,7 @@
     "distilling": "Bugünkü konuşmayı bir günlük girişine dönüştürülüyor…",
     "genericError": "Bir şeyler ters gitti.",
     "words": "{{count}} kelime",
+    "words_one": "{{count}} kelime",
     "kept": "korundu",
     "keep": "Bugünkü girişi tut",
     "keptButton": "Tutuldu ✓",

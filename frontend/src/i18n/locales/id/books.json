@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} bab",
+    "chapters_one": "{{count}} bab",
     "no_language": "Bahasa belum diatur"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Dihapus hari ini",
     "deleted_yesterday": "Dihapus kemarin",
     "deleted_days_ago": "Dihapus {{count}} hari yang lalu",
+    "deleted_days_ago_one": "Dihapus {{count}} hari yang lalu",
     "tabs": {
       "books": "Buku",
       "chapters": "Bab",
@@ -131,6 +133,7 @@
       "title": "Hapus secara permanen?",
       "one": "\"{{title}}\" akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
       "many": "{{count}} item akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "many_one": "{{count}} item akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
       "deleting": "Menghapus…",
       "confirm": "Hapus Permanen",
       "cancel": "Batal"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) dibuat · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Tolak",
       "clear": "Hapus pilihan",
       "done": "{{count}} entitas diubah ke {{status}}",
+      "done_one": "{{count}} entitas diubah ke {{status}}",
       "select_all_matching": "Pilih semua {{count}} yang cocok",
       "cap_note": "Pilihan dibatasi hingga {{cap}} entitas",
       "delete": "Hapus",
       "deleted": "{{count}} entitas dihapus",
+      "deleted_one": "{{count}} entitas dihapus",
       "delete_confirm": {
         "title": "Hapus {{count}} entitas?",
-        "description": "{{count}} entitas yang dipilih akan dipindahkan ke tempat sampah."
+        "title_one": "Hapus {{count}} entitas?",
+        "description": "{{count}} entitas yang dipilih akan dipindahkan ke tempat sampah.",
+        "description_one": "{{count}} entitas yang dipilih akan dipindahkan ke tempat sampah."
       }
     },
     "clear_filters": "Hapus semua filter",
@@ -373,6 +382,7 @@
       "close": "Tutup",
       "unavailable": "pemeriksaan tidak tersedia",
       "issues": "{{count}} masalah",
+      "issues_one": "{{count}} masalah",
       "status": {
         "ok": "Sehat",
         "warning": "Perlu perhatian",
@@ -381,6 +391,7 @@
       "repair": "Perbaiki secara otomatis",
       "repairing": "Memperbaiki integritas&",
       "repaired": "Perbaikan otomatis selesai: {{count}} pemeriksaan telah diperbaiki.",
+      "repaired_one": "Perbaikan otomatis selesai: {{count}} pemeriksaan telah diperbaiki.",
       "checks": {
         "active_genres": "Genre aktif harus termasuk dalam buku ini.",
         "kind_genres": "Tautan jenis-ke-genre harus mengarah ke genre dalam buku ini.",
@@ -643,6 +654,7 @@
     "description_help": "Ditampilkan sebagai teks bantuan saat mengisi atribut entitas.",
     "options": "Opsi",
     "options_count": "{{count}} opsi",
+    "options_count_one": "{{count}} opsi",
     "add_option": "Tambah Opsi",
     "genre_scoping": "Cakupan Genre",
     "genre_scoping_hint": "Kosong = terlihat untuk semua genre",

@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "{{count}} chương đã xuất bản trong cuốn sách này. Để trống để chạy toàn bộ cuốn sách.",
+    "intro_one": "{{count}} chương đã xuất bản trong cuốn sách này. Để trống để chạy toàn bộ cuốn sách.",
     "from": "Từ (thứ tự sắp xếp)",
     "to": "Đến (thứ tự sắp xếp)",
     "gating": "Nhịp độ dịch",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Khởi động nhanh — tốc độ hơn (dịch từng chương ngay khi kiến thức của chương đó đã sẵn sàng)",
     "invalid": "Giá trị Từ phải ≤ Đến.",
     "inRange": "Đã chọn {{count}} chương",
+    "inRange_one": "Đã chọn {{count}} chương",
     "nonekPublished": "Chưa có chương nào được xuất bản — vui lòng nạp/xuất bản trước."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Đang tải…",
     "error": "Không thể tải danh sách Tiến trình.",
     "empty": "Chưa có Tiến trình nào. Hãy tạo một Tiến trình để dịch hàng loạt một cuốn sách.",
-    "chapters": "{{count}} chương"
+    "chapters": "{{count}} chương",
+    "chapters_one": "{{count}} chương"
   },
   "monitor": {
     "loading": "Đang tải…",

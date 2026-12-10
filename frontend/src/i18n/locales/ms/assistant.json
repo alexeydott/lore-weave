@@ -55,6 +55,7 @@
     "distilling": "Menukarkan perbualan hari ini kepada catatan diari...",
     "genericError": "Sesuatu telah berlaku.",
     "words": "{{count}} patah perkataan",
+    "words_one": "{{count}} patah perkataan",
     "kept": "disimpan",
     "keep": "Simpan catatan hari ini",
     "keptButton": "Disimpan ✓",

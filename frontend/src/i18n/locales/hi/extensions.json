@@ -81,6 +81,7 @@
       "lastScanned": "अंतिम स्कैन",
       "credentialStored": "क्रेडेंशियल संग्रहीत है",
       "healthOk": "ठीक है · {{count}} उपकरण · {{latency}}ms",
+      "healthOk_one": "ठीक है · {{count}} उपकरण · {{latency}}ms",
       "healthError": "त्रुटि: {{error}}",
       "unreachable": "पहुंच से बाहर",
       "scanning": "स्कैन किया जा रहा है…",
@@ -92,6 +93,7 @@
       "label": "सप्लाई-चेन स्कैन:",
       "clean": "स्वच्छ",
       "findings": "{{count}} खोज(ें)",
+      "findings_one": "{{count}} खोज",
       "tools": "टूल्स ({{count}})",
       "flagged": "चिह्नित"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} वर्कफ़्लो",
+    "total_one": "{{count}} वर्कफ़्लो",
     "empty": "अभी तक कोई वर्कफ़्लो नहीं है। एक वर्कफ़्लो जोड़ने के लिए वर्कफ़्लो प्रस्ताव को मंज़ूरी दें।",
     "enabled": "चालू",
     "disabled": "बंद",

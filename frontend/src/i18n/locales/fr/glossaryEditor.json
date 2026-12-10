@@ -30,6 +30,7 @@
     "new": "Nouveau",
     "empty_list": "Aucun genre pour le moment. Créez-en un pour organiser les attributs du glossaire par genre.",
     "kinds_count": "{{count}} types",
+    "kinds_count_one": "{{count}} type",
     "create_to_start": "Créez un genre pour commencer",
     "select_genre": "Sélectionner un genre",
     "edit": "Modifier",
@@ -71,6 +72,7 @@
     "empty_title": "Aucune suggestion de l'IA",
     "empty_desc": "Lorsque l'extraction trouve des entités qui ne sont pas encore dans votre glossaire, elles apparaîtront ici pour examen.",
     "mentions": "apparaît dans {{count}} chapitres",
+    "mentions_one": "apparaît dans {{count}} chapitre",
     "promote": "Promouvoir",
     "reject": "Rejeter",
     "toast_promoted": "\"{{name}}\" promu",
@@ -85,6 +87,7 @@
     "winner_label": "Conservez-en un comme nom canonique ; les autres deviendront des alias :",
     "score": "{{score}}% de correspondance",
     "mentions": "{{count}} chapitres",
+    "mentions_one": "{{count}} chapitre",
     "confirm": "Fusionner",
     "dismiss": "Ignorer",
     "undo": "Annuler",
@@ -122,6 +125,7 @@
     "new_kind_code_ph": "ex. faction",
     "new_kind_code_hint": "Lettres minuscules, chiffres et underscores uniquement. Utilisé comme identifiant stable.",
     "merge_all": "Appliquer à toutes les {{count}} entités arrivées en tant que \"{{code}}\"",
+    "merge_all_one": "Appliquer à {{count}} entité arrivée en tant que « {{code}} »",
     "merge_all_hint": "Crée un alias réutilisable afin que les futures extractions avec ce code soient résolues automatiquement.",
     "cancel": "Annuler",
     "apply": "Appliquer",
@@ -131,8 +135,10 @@
     "err_code_format": "Le code ne doit contenir que des lettres minuscules, des chiffres et des underscores",
     "err_save": "Échec de l'application",
     "toast_merged": "{{count}} entités mappées depuis « {{code}} »",
+    "toast_merged_one": "{{count}} entité mappée depuis « {{code}} »",
     "toast_reassigned": "Réaffectation de « {{name}} »",
-    "same_code_note": "{{count}} entités supplémentaires sont arrivées sous le code « {{code}} » — résolvez-les ici."
+    "same_code_note": "{{count}} entités supplémentaires sont arrivées sous le code « {{code}} » — résolvez-les ici.",
+    "same_code_note_one": "{{count}} entité supplémentaire est arrivée sous le code « {{code}} » — résolvez-la ici."
   },
   "history": {
     "title": "Historique des versions",

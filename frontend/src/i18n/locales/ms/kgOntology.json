@@ -34,8 +34,10 @@
     "blockedTitle": "Glosari kekurangan jenis yang diperlukan",
     "blockedHelp": "Tambah jenis-nod ini dalam glosari terlebih dahulu, kemudian guna semula.",
     "blockedButton": "Tambah {{count}} jenis dalam glosari terlebih dahulu",
+    "blockedButton_one": "Tambah {{count}} jenis dalam glosari terlebih dahulu",
     "lossTitle": "Mengguna semula akan membuang pengubahsuaian anda",
     "lossHelp": "Mengguna semula akan menggantikan skema projek semasa. {{count}} pengubahsuaian akan dibuang atau ditindih dan tidak boleh dipulihkan.",
+    "lossHelp_one": "Mengguna semula akan menggantikan skema projek semasa. {{count}} pengubahsuaian akan dibuang atau ditindih dan tidak boleh dipulihkan.",
     "lossProceed": "Saya faham, teruskan",
     "lossAcknowledged": "Diakui",
     "lossBlockedButton": "Akui amaran untuk teruskan",
@@ -132,6 +134,7 @@
     "emptyHelp": "Mulakan dengan menambah jenis nod (watak, tempat, organisasi…), kemudian hubungkan mereka dengan jenis edge.",
     "deleteConfirmTitle": "Padam komponen ini?",
     "deleteConfirmBody": "\"{{code}}\" dirujuk oleh {{count}} elemen graf. Memadam akan menyahgunakannya — data tetap boleh dicari. Padam juga?",
+    "deleteConfirmBody_one": "\"{{code}}\" dirujuk oleh {{count}} elemen graf. Memadam akan menyahgunakannya — data tetap boleh dicari. Padam juga?",
     "temporalField": "temporal (valid_from + provenance)"
   },
   "canvas": {
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "Terkini — tiada perubahan dari sumber.",
     "updatesAvailable": "{{count}} kemas kini tersedia dari sumber",
+    "updatesAvailable_one": "{{count}} kemas kini tersedia dari sumber",
     "keepAllMine": "Kekalkan semua milik saya",
     "takeAllTheirs": "Ambil semua milik mereka",
     "added": "DITAMBAH",
@@ -176,7 +180,8 @@
     "removed": "DIBUANG DARI SUMBER",
     "keepMine": "Kekalkan milik saya",
     "takeTheirs": "Ambil milik mereka",
-    "applyButton": "Laksanakan {{count}} keputusan"
+    "applyButton": "Laksanakan {{count}} keputusan",
+    "applyButton_one": "Laksanakan {{count}} keputusan"
   },
   "views": {
     "name": "Nama paparan",

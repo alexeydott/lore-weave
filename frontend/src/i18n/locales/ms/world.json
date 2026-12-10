@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} buku",
+    "books_one": "{{count}} buku",
     "delete": "Padam dunia",
     "delete_blocked": "Alihkan dahulu {{count}} buku dari dunia ini",
+    "delete_blocked_one": "Alihkan dahulu {{count}} buku dari dunia ini",
     "delete_title": "Padam dunia ini?",
     "delete_description": "Memadam \"{{name}}\" tidak boleh dibatalkan. Lore, peta dan garis masanya turut hilang.",
     "delete_hint": "Dunia yang mengandungi buku tidak boleh dipadam — alihkan dahulu.",
@@ -51,8 +53,9 @@
     "title": "Graf dunia",
     "subtitle": "Paparan baca sahaja tentang bagaimana lore dunia anda bersambung.",
     "rollupSubtitle": "Ringkasan baca sahaja bagi setiap graf kanon buku ahli, dipaparkan bersama sebagai pulau mengikut buku.",
-    "counts": "{{nodes}} nod · {{edges}} hubungan",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "diringkaskan daripada {{count}} buku",
+    "sources_one": "diringkaskan daripada {{count}} buku",
     "truncated": "menunjukkan {{n}} teratas — buku yang besar boleh menyesakkan buku yang lebih kecil",
     "hint": "Skrol untuk zum · seret ruang kosong untuk gerak · klik nod untuk butiran",
     "loading": "Memuatkan graf dunia…",
@@ -63,7 +66,9 @@
     "title": "Garis masa dunia",
     "subtitle": "Ringkasan baca sahaja bagi setiap garis masa kanon buku ahli, dalam urutan naratif.",
     "counts": "{{count}} peristiwa",
+    "counts_one": "{{count}} peristiwa",
     "sources": "merentasi {{count}} buku",
+    "sources_one": "merentasi {{count}} buku",
     "truncated": "menunjukkan {{n}} yang pertama",
     "chapterLabel": "Bab",
     "loading": "Memuatkan garis masa dunia…",
@@ -123,7 +128,8 @@
     "save": "Simpan",
     "unbind": "Nyahikat",
     "uploadImage": "Muat naik imej asas",
-    "vertexCapNotice": "{{count}} bucu — pembentukan semula dinyahaktifkan melebihi {{max}} untuk prestasi."
+    "vertexCapNotice": "{{count}} bucu — pembentukan semula dinyahaktifkan melebihi {{max}} untuk prestasi.",
+    "vertexCapNotice_one": "{{count}} bucu — pembentukan semula dinyahaktifkan melebihi {{max}} untuk prestasi."
   },
   "maps": {
     "empty": "Belum ada peta. Minta pembantu untuk “buatkan peta dunia ini” untuk mencipta satu.",

@@ -32,8 +32,10 @@
     "booksPublished": "{{count}}권의 도서 출판",
     "booksPublished_other": "{{count}}권의 도서 출판",
     "kReaders": "{{count}}K+ 명의 독자",
+    "kReaders_one": "{{count}}K+ 명의 독자",
     "hundredReaders": "독자 100명 이상",
     "followers": "{{count}} 명의 팔로워",
+    "followers_one": "{{count}} 명의 팔로워",
     "multiLangTranslator": "{{count}}개 국어 번역가",
     "fiftyChapters": "50개 이상의 챕터 번역"
   },

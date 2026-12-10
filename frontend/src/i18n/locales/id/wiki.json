@@ -102,7 +102,7 @@
       "perArticle": "Estimasi biaya: ~{{perArticle}} per artikel"
     },
     "started": "Pembuatan dimulai",
-    "startedTruncated": "Membuat {{selected}} dari {{total}} entitas — sisanya dilewati karena batas limit. Naikkan limit untuk menyertakan semuanya.",
+    "startedTruncated": "Membuat {{selected}} dari $t(common:plural.of_entities, {'count': {{total}}}) — sisanya dilewati karena batas limit. Naikkan limit untuk menyertakan semuanya.",
     "noEntities": "Tidak ada entitas yang cocok untuk dibuat",
     "alreadyRunning": "Tugas pembuatan sedang berjalan untuk buku ini",
     "notIndexed": "Bangun graf pengetahuan untuk buku ini terlebih dahulu",

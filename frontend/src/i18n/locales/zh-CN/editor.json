@@ -8,6 +8,7 @@
   "no_content": "暂无可翻译内容",
   "translation_failed": "翻译失败",
   "translated_blocks": "已翻译 {{count}} 个区块",
+  "translated_blocks_one": "已翻译 {{count}} 个区块",
   "text_translation_received": "已接收文本翻译 — 建议使用区块模式",
   "breadcrumb": {
     "workspace": "工作区",
@@ -63,7 +64,7 @@
   "no_original": "无原文来源 — 此章节直接在编辑器中创建（未导入文件）。",
   "title_placeholder": "章节标题",
   "chars": "{{n}} 字符",
-  "words": "{{n}} 单词",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} 段",
   "paragraphs_other": "{{count}} 段",
   "save_note_placeholder": "保存备注 (可选) — 例如 \"添加了闪回场景\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "自您打开以来草稿已更改 — 发布前请重新加载。",
     "empty_toast": "此章节没有可发布的内容 — 请先进行创作。",
     "save_first": "发布前请先保存",
-    "gate_pending": "还有 {{total}} 个场景中的 {{pending}} 个未完成",
+    "gate_pending": "$t(common:plural.of_scenes, {'count': {{total}}})中还有 {{pending}} 个未完成",
     "gate_no_scenes": "请创建并完成至少一个场景以进行发布",
     "gate_canon_blocked": "在 {{count}} 个场景中存在未解决的正文矛盾",
+    "gate_canon_blocked_one": "在 {{count}} 个场景中存在未解决的正文矛盾",
     "gate_unchecked": "有 {{count}} 个场景尚未验证正文",
+    "gate_unchecked_one": "有 {{count}} 个场景尚未验证正文",
     "gate_unchecked_hint": "这些场景包含需要检查的角色，但尚未确定最终阅读顺序，因此无法验证正文。允许发布 —— 如果可以，请进行检查。"
   },
   "knowledge": {

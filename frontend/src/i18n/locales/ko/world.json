@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} 권의 도서",
+    "books_one": "{{count}} 권의 도서",
     "delete": "월드 삭제",
     "delete_blocked": "먼저 이 월드에서 책 {{count}}권을 옮기세요",
+    "delete_blocked_one": "먼저 이 월드에서 책 {{count}}권을 옮기세요",
     "delete_title": "이 월드를 삭제할까요?",
     "delete_description": "\"{{name}}\" 삭제는 되돌릴 수 없습니다. 설정, 지도, 연표도 함께 사라집니다.",
     "delete_hint": "책이 있는 월드는 삭제할 수 없습니다. 먼저 옮기세요.",
@@ -51,8 +53,9 @@
     "title": "월드 그래프",
     "subtitle": "월드 세계관 설정이 어떻게 연결되어 있는지 보여주는 읽기 전용 뷰입니다.",
     "rollupSubtitle": "각 도서의 정사(canon) 그래프를 도서별 섬 형태로 렌더링하여 통합한 읽기 전용 롤업 뷰입니다.",
-    "counts": "{{nodes}} 노드 · {{edges}} 관계",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "{{count}}권의 도서에서 통합됨",
+    "sources_one": "{{count}}권의 도서에서 통합됨",
     "truncated": "상위 {{n}}개 표시 — 큰 도서는 작은 도서의 시야를 가릴 수 있습니다",
     "hint": "스크롤하여 확대/축소 · 빈 공간을 드래그하여 이동 · 노드를 클릭하여 상세 정보 확인",
     "loading": "월드 그래프 로딩 중…",
@@ -63,7 +66,9 @@
     "title": "월드 타임라인",
     "subtitle": "모든 도서의 정사 타임라인을 서사 순서대로 통합하여 보여주는 읽기 전용 뷰입니다.",
     "counts": "{{count}}개의 이벤트",
+    "counts_one": "{{count}}개의 이벤트",
     "sources": "{{count}}권의 도서에 걸쳐 있음",
+    "sources_one": "{{count}}권의 도서에 걸쳐 있음",
     "truncated": "처음 {{n}}개 표시",
     "chapterLabel": "챕터",
     "loading": "월드 타임라인 로딩 중…",
@@ -123,7 +128,8 @@
     "save": "저장",
     "unbind": "연결 해제",
     "uploadImage": "베이스 이미지 업로드",
-    "vertexCapNotice": "{{count}}개의 정점 — 성능을 위해 {{max}}개 초과 시 모양 변경이 비활성화됩니다."
+    "vertexCapNotice": "{{count}}개의 정점 — 성능을 위해 {{max}}개 초과 시 모양 변경이 비활성화됩니다.",
+    "vertexCapNotice_one": "{{count}}개의 정점 — 성능을 위해 {{max}}개 초과 시 모양 변경이 비활성화됩니다."
   },
   "maps": {
     "empty": "아직 생성된 지도가 없습니다. 어시스턴트에게 “이 세계의 지도를 만들어줘”라고 요청하여 지도를 생성해 보세요.",

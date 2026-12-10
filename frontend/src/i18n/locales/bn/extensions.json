@@ -81,6 +81,7 @@
       "lastScanned": "সর্বশেষ স্ক্যান করা হয়েছে",
       "credentialStored": "শংসাপত্র সংরক্ষিত",
       "healthOk": "ঠিক আছে · {{count}} টুল · {{latency}}ms",
+      "healthOk_one": "ঠিক আছে · {{count}} টুল · {{latency}}ms",
       "healthError": "ত্রুটি: {{error}}",
       "unreachable": "অগম্য",
       "scanning": "স্ক্যান করা হচ্ছে…",
@@ -92,6 +93,7 @@
       "label": "সাপ্লাই-চেইন স্ক্যান:",
       "clean": "পরিচ্ছন্ন",
       "findings": "{{count}}টি ফলাফল পাওয়া গেছে",
+      "findings_one": "{{count}}টি ফলাফল পাওয়া গেছে",
       "tools": "টুলস ({{count}})",
       "flagged": "চিহ্নিত করা হয়েছে"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}}টি ওয়ার্কফ্লো",
+    "total_one": "{{count}}টি ওয়ার্কফ্লো",
     "empty": "এখনো কোনো ওয়ার্কফ্লো নেই। একটি ওয়ার্কফ্লো যোগ করতে একটি ওয়ার্কফ্লো প্রস্তাব অনুমোদন করুন।",
     "enabled": "চালু",
     "disabled": "বন্ধ",

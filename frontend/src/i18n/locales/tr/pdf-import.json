@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Parça başına sayfa sayısı",
     "pagesPerChunkHint": "Bu sayıdaki her sayfa grubu bir bölüm oluşturur — PDF içe aktarmalarında «Bölüm N» başlığı algılaması kullanılmaz, bu nedenle bölüm işaretçisi olmayan referans/teknik kitaplar için de uygundur.",
-    "willCreate_one": "{{pages}} sayfadan {{count}} bölüm oluşturulacak.",
-    "willCreate_other": "{{pages}} sayfadan {{count}} bölüm oluşturulacak.",
+    "willCreate_one": "$t(common:plural.n_pages, {'count': {{pages}}}) {{count}} bölüm oluşturulacak.",
+    "willCreate_other": "$t(common:plural.n_pages, {'count': {{pages}}}) {{count}} bölüm oluşturulacak.",
     "highChapterWarning": "Bu çok fazla bölüm demek — Eğer bu bilinçli bir tercih değilse, daha büyük bir «parça başına sayfa sayısı» değeri düşünün. İçe aktarma işlemi yine de gerçekleştirilecektir.",
     "captionImages": "Görselleri yapay zeka ile altyazılandır",
     "captionImagesHint": "Grafikleri/görselleri ayıklar ve bir görme modeli aracılığıyla altyazı ekler; böylece sözlük/bilgi grafiği (KG) çıkarımı grafik içeriğini görebilir. Görsel başına LLM kredisi kullanılır.",

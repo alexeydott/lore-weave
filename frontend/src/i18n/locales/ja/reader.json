@@ -22,6 +22,7 @@
     "subtitle": "最近読んだ書籍と章。",
     "empty": "読書履歴はまだありません。章を読み始めましょう！",
     "chapters_read": "{{count}} 章を読了",
+    "chapters_read_one": "{{count}} 章を読了",
     "fully_read": "{{percent}}% 読了",
     "last_read": "最終閲覧 {{date}}",
     "continue": "続きを読む"
@@ -111,7 +112,7 @@
       "ai": "AI 音声合成"
     },
     "coverage": "音声カバレッジ",
-    "summary": "{{speakable}}個の読み上げ可能ブロック · {{missing}}個がブラウザTTS使用",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}}個がブラウザTTS使用",
     "generate_missing": "不足している音声を生成",
     "block_chars": "{{count}}ブロック · 約{{chars}}文字",
     "block_chars_other": "{{count}}ブロック · 約{{chars}}文字",

@@ -41,6 +41,7 @@
     "credits": "點數：{{value}}",
     "avg_per_day": "平均 {{n}}/天",
     "errors": "{{count}} 個錯誤",
+    "errors_one": "{{count}} 個錯誤",
     "vs_prev_period": "與上一期相比",
     "no_prev_data": "— 無上一期資料"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "依供應商的 token",
     "tokens_by_purpose": "依用途的 token",
     "no_data": "無資料",
-    "calls": "{{count}} 次呼叫"
+    "calls": "{{count}} 次呼叫",
+    "calls_one": "{{count}} 次呼叫"
   },
   "chart": {
     "title": "每日 token 用量",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "請求記錄",
     "requests_count": "{{count}} 個請求",
+    "requests_count_one": "{{count}} 個請求",
     "show": "顯示",
     "search_placeholder": "篩選目前頁面...",
     "search_aria": "在目前頁面搜尋使用記錄",

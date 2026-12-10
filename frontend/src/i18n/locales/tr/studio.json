@@ -67,6 +67,7 @@
         "secDanger": "Tehlike",
         "archiveArc": "Arkı arşivle",
         "blast": "ayrıca {{count}} alt arkı da arşivler",
+        "blast_one": "ayrıca {{count}} alt arkı da arşivler",
         "archivingNote": "Arşivleme, bölümleri planlanmamışlar tepsisine geri döndürür; geri yükleme ise onları tekrar bağlar.",
         "secTemplate": "Şablon"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "Analiz edilen bölümler: {{done}}/{{total}}…",
       "batchStop": "Durdur",
       "batchDone": "Analiz edilen bölümler: {{total}} · açılan sözler: {{opened}} · kapatılan: {{paid}}",
-      "batchStopped": "Durduruldu — {{total}} bölümden {{done}} analiz edildi.",
-      "batchFailed": "{{total}} bölümün {{done}} tanesi analiz edildi; {{failed}} başarısız. Sonuçlar eksik.",
+      "batchStopped": "Durduruldu — $t(common:plural.of_chapters, {'count': {{total}}}) {{done}} tanesi analiz edildi.",
+      "batchFailed": "$t(common:plural.of_chapters, {'count': {{total}}}) {{done}} tanesi analiz edildi; {{failed}} başarısız. Sonuçlar eksik.",
       "elapsedSeconds": "· {{seconds}} sn"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "Sahne Tarayıcı, iki gerçeği birleştirerek tüm kitaptaki her sahneyi listeler: fiilen yazılmış nesir (book-service'den) ve yazılmış niyet/plan (composition'dan). Bir sahne; yazılmış-ve-planlanmış (normal), planlanmış-fakat-henüz-yazılmamış veya yazılmış-fakat-henüz-bir-plana-ayrıştırılmamış olabilir — bu nedenle, içe aktarılan bir kitabın sahneleri, siz bir plan oluşturmadan önce bile burada görünür.",
       "noBook": "Sahnelerine göz atmak için bir kitap açın.",
       "search": "Başlıkları ve nesri ara…",
-      "count": "{{n}} sahne",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "Henüz plan yok — bu kitap için bir plan oluşturana kadar sahne niyeti (durum, bakış açısı, gerilim) kullanılamaz.",
       "intentUnavailable": "Sahne planı geçici olarak kullanılamıyor — sadece yazılmış nesir gösteriliyor.",
       "dirty": "kanon taşındı",
@@ -547,12 +548,15 @@
       "export": "Dışa Aktar",
       "trash": "Çöpe At",
       "trash_confirm": "{{count}} bölüm çöp kutusuna taşınsın mı?",
+      "trash_confirm_one": "{{count}} bölüm çöp kutusuna taşınsın mı?",
       "bulk_status_ok": "{{count}} bölüm güncellendi",
+      "bulk_status_ok_one": "{{count}} bölüm güncellendi",
       "bulk_status_partial": "{{okCount}} güncellendi, {{failCount}} başarısız",
       "bulk_not_wired": "Yakında — bu toplu işlem henüz hazır değil",
       "empty": "Bu filtrelere uygun bölüm bulunamadı",
       "client_filtered_note": "Kelime sayısı/tarih filtreleri yalnızca o an yüklü olan sayfa için geçerlidir",
       "chapter_count": "{{count}} bölüm",
+      "chapter_count_one": "{{count}} bölüm",
       "guideBody": "Kitaptaki her bölümün arama ve toplu işlem (birkaç bölümü aynı anda yeniden etiketleme veya yeniden sıralama gibi) özelliklerine sahip, sıralanabilir ve filtrelenebilir bir listesi. Hızlıca belirli bir bölümü bulmanız veya birçok bölümde aynı değişikliği aynı anda yapmanız gerektiğinde paneli açın."
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "başka bir yerde değiştirildi — yeniden yüklendi",
     "notAnchored": "Sahne henüz metne sabitlenmedi — başlıkları bağlamak için ⚓ kullanın.",
     "anchored": "Sabitlenmiş {{count}} sahne, {{unmatched}} eşleşmemiş — kaydetmek için ⌘S.",
+    "anchored_one": "{{count}} sahne sabitlendi, {{unmatched}} eşleşmedi — kaydetmek için ⌘S.",
     "anchorNoop": "{{count}} zaten sabitlenmiş, {{unmatched}} eşleşen başlığı olmayan.",
     "anchorTitle": "Sahneleri metindeki başlıklarına bağlayın",
     "add": "Sahne ekle",
@@ -836,7 +841,7 @@
       "restore": "Geri Yükle",
       "showArchived": "Arşivlenmişleri göster"
     },
-    "grounded": "{{chapters}} mevcut bölüm(ler) + {{cast}} karakter(ler) üzerine temellendirildi; {{arcs}} mevcut kurgu(lar) devam ediyor.",
+    "grounded": "$t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}}) üzerine temellendirildi; $t(common:plural.continued_arcs, {'count': {{arcs}}}) devam ediyor.",
     "groundOnExisting": "Bu kitabı devam ettir — mevcut karakterler, kurgular ve son bölümler üzerine temellendir",
     "bootstrap": {
       "apply": "Kitabımda oluştur",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "Plana eklendi: {{slots}}. Not olarak kaydedildi: {{notes}}.",
       "askTitle": "Belgenizde yok — karar vermeye değer",
-      "dropped": "{{n}} önerilen satır belgenizde bulunamadığı için atıldı.",
+      "dropped": "Belgenizde gerçekten yer almadığı için atılan öneriler: $t(common:plural.n_suggested_lines, {'count': {{n}}})",
       "find": "Planımı kontrol et",
       "finding": "Aranıyor…",
       "idleHint": "Size sormadan önce, halihazırda yazdıklarınızda eksik bir şey olup olmadığını kontrol eder.",
@@ -1047,7 +1052,7 @@
     "pickModel": "Analiz için bir model seçin…",
     "pickChapter": "Bir bölüm seçin",
     "pickChapterHint": "Kalitesini analiz etmek için yukarıdan bir bölüm seçin.",
-    "chaptersTruncated": "{{total}} bölümün ilk {{shown}} tanesi gösteriliyor",
+    "chaptersTruncated": "$t(common:plural.of_chapters, {'count': {{total}}}) ilk {{shown}} tanesi gösteriliyor",
     "canonIntro": "Uyarı — Kitabın önceki kısımlarında kaldırılmış/değiştirilmiş olarak işaretlenen içeriklerle onaylanmış çelişkiler bulundu. Burada belirtilenlerin hiçbiri otomatik olarak uygulanmaz.",
     "canonEmpty": "Hiçbir kurgu hatası bulunamadı.",
     "canonCompositionError": "Oluşturma işleminden kurgu sorunları yüklenemedi — tekrar deneyin.",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "o kural",
     "canonRuleFocused": "Öncelikle geldiğiniz kuralın ihlalleri gösteriliyor ({{n}}): «{{rule}}»",
     "canonRuleFocusedEmpty": "Geldiğiniz kuralın açık bir ihlali bulunmuyor. Buraya sabitlenmiş durumda ancak kuralı bozan bir durum yok.",
-    "canonFocused": "Önce geldiğiniz bölümü gösteriliyor ({{n}} bulgu).",
+    "canonFocused": "Önce geldiğiniz bölümü gösteriliyor ($t(common:plural.n_findings, {'count': {{n}}})).",
     "canonFocusedEmpty": "Geldiğiniz bölümde buraya dair herhangi bir kanon bulgusu yok.",
     "canonUnavailable": "Ortak yazar servisine ulaşılamadı — oluşturma anındaki kanon bulguları aşağıya DAHİL EDİLMEMİŞTİR.",
     "canonNoWork": "Bu kitabın henüz bir ortak yazar oturumu bulunmadığı için oluşturma süreci kanon kontrolleri çalıştırılmadı. Sadece bilgi çıkarma bulguları gösteriliyor.",
     "canonRuleFocusUnknown": "Ortak yazar servisine ulaşılamadığı için geldiğiniz kural kontrol edilemedi. Kural bir yerde bozulmuş olabilir; bu bir sonuç değildir.",
-    "canonRulesCapped": "{{total}} ihlal edilen kuraldan en güncel {{shown}} tanesi gösteriliyor.",
+    "canonRulesCapped": "$t(common:plural.of_broken_rules, {'count': {{total}}}) en güncel {{shown}} tanesi gösteriliyor.",
     "workUnavailable": "Ortak yazar servisine ulaşılamadı, bu nedenle kitabın kalite verileri yüklenemedi. Burada gösterilmeyen sorunlar mevcut olabilir. Lütfen kısa süre sonra tekrar deneyin.",
     "hubUnavailable": "Ortak yazar servisine ulaşılamadı, bu nedenle vaatler, eleştirmen puanları ve hikaye kapsamı şu anda yüklenemiyor. Burada gösterilmeyen sorunlar mevcut olabilir.",
     "conformanceTitle": "Uyumluluk",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "Sonuçları temizle",
     "chaptersLoadError": "Bölüm listesi yüklenemedi.",
     "criticBatchEstimate": "Tahmini en fazla model çağrısı: {{count}} bölüm için {{calls}}.",
+    "criticBatchEstimate_one": "Tahmini en fazla model çağrısı: {{count}} bölüm için {{calls}}.",
     "criticBatchConfirm": "Kitabın tamamının analizini onayla",
     "criticBatchEstimateFailed": "Bu analiz için tahmin yapılamadı. Hiçbir çalıştırma başlatılmadı.",
     "criticBatchProgress": "{{completed}} tamamlandı, {{failed}} başarısız, toplam {{total}}.",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "Panel düzeni",
     "hint": "{{count}} açık paneli düzenler.",
+    "hint_one": "{{count}} açık paneli düzenler.",
     "empty": "Düzenlemek için panelleri açın.",
     "needPanels": "Önce en az iki panel açın",
     "tooNarrow": "Daha geniş bir pencere gerekiyor",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— kelime",
     "words": "{{count}} kelime",
+    "words_one": "{{count}} kelime",
     "modelPlaceholder": "model yok",
     "notifications": "Bildirimler",
     "cost24h": "Harcama, son 24 saat",
-    "proposalsPending": "{{count}} onay bekleyen teklif"
+    "proposalsPending": "{{count}} onay bekleyen teklif",
+    "proposalsPending_one": "{{count}} onay bekleyen teklif"
   },
   "manuscript": {
     "title": "Taslak",
@@ -1198,9 +1207,9 @@
     "noMatch": "Eşleşme bulunamadı.",
     "empty": "Henüz bölüm yok.",
     "loadingMore": "Daha fazlası yükleniyor...",
-    "count": "{{n}} bölüm",
-    "statArcs": "{{n}} akış",
-    "statActs": "{{n}} perdede",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}}) içinde",
     "statChapters": "{{n}} böl",
     "statScenes": "{{n}} sah",
     "window": "penc. {{a}}–{{b}} / {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "Bölümleriniz yüklenemedi. Bir an sonra tekrar deneyin.",
       "emptyLine": "Boş bir kitap. Bir cümleyle başlayın; yapı daha sonra gelebilir.",
       "untitled": "Başlıksız bölüm",
-      "words": "{{n}} kelime",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "tamamlandı",
         "drafting": "taslak aşamasında",
@@ -1946,10 +1955,10 @@
     "help": "Yapı şablonları yardımı",
     "startTour": "Yapı şablonları turuna başla",
     "useInDecompose": "Parçalara Ayır'da kullan →",
+    "beats": "vuruşlar",
     "beats_one": "vuruş",
     "beats_other": "vuruşlar",
     "kindPlaceholder": "genel",
-    "beats": "vuruşlar",
     "nameRequired": "İsim gerekli"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "Kaynak bulunamadı.",
     "partial": "Bazı kaynaklar yüklenemedi.",
     "capped": "{{count}} kaynaktan {{shown}} tanesi gösteriliyor.",
+    "capped_one": "{{count}} kaynaktan {{shown}} tanesi gösteriliyor.",
     "showMore": "Daha fazla göster",
     "limitReached": "Kaynak görüntüleme sınırına ulaşıldı.",
     "question": "Bu kaynaklar hakkında soru sorun",

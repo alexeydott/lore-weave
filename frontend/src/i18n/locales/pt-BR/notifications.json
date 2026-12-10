@@ -15,6 +15,7 @@
   "notif": {
     "translation": {
       "completed": "Tradução concluída — {{count}} capítulos de \"{{book}}\"",
+      "completed_one": "Tradução concluída — {{count}} capítulo de «{{book}}»",
       "partial": "Tradução parcial — {{done}} concluídos, {{failed}} falharam",
       "failed": "Falha na tradução — \"{{book}}\""
     },

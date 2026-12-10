@@ -34,8 +34,10 @@
     "blockedTitle": "Le glossaire ne contient pas les types requis",
     "blockedHelp": "Ajoutez d'abord ces types de nœuds dans le glossaire, puis ré-adoptez.",
     "blockedButton": "Ajouter d'abord {{count}} type(s) dans le glossaire",
+    "blockedButton_one": "Ajouter d'abord {{count}} type dans le glossaire",
     "lossTitle": "La ré-adoption supprimera vos personnalisations",
     "lossHelp": "La ré-adoption remplace le schéma actuel du projet. {{count}} personnalisation(s) seront supprimées ou écrasées et ne pourront pas être récupérées.",
+    "lossHelp_one": "La ré-adoption remplace le schéma actuel du projet. {{count}} personnalisation sera supprimée ou écrasée et ne pourra pas être récupérée.",
     "lossProceed": "Je comprends, continuer",
     "lossAcknowledged": "Compris",
     "lossBlockedButton": "Acceptez l'avertissement pour continuer",
@@ -132,7 +134,8 @@
     "emptyTitle": "Ce schéma est vide",
     "emptyHelp": "Commencez par ajouter un type de nœud (un personnage, un lieu, une organisation…), puis connectez-les avec un type de lien.",
     "deleteConfirmTitle": "Supprimer ce composant ?",
-    "deleteConfirmBody": "\"{{code}}\" est référencé par {{count}} élément(s) du graphe. La suppression le déprécie — la donnée reste interrogeable. Supprimer quand même ?"
+    "deleteConfirmBody": "\"{{code}}\" est référencé par {{count}} élément(s) du graphe. La suppression le déprécie — la donnée reste interrogeable. Supprimer quand même ?",
+    "deleteConfirmBody_one": "« {{code}} » est référencé par {{count}} élément du graphe. La suppression le déprécie — la donnée reste interrogeable. Supprimer quand même ?"
   },
   "canvas": {
     "list": "Liste",
@@ -169,6 +172,7 @@
   "sync": {
     "upToDate": "À jour — aucune modification en amont.",
     "updatesAvailable": "{{count}} mises à jour disponibles en amont",
+    "updatesAvailable_one": "{{count}} mise à jour disponible en amont",
     "keepAllMine": "Garder tout ce qui est mien",
     "takeAllTheirs": "Prendre tout ce qui est leur",
     "added": "AJOUTÉ",
@@ -176,7 +180,8 @@
     "removed": "SUPPRIMÉ EN AMONT",
     "keepMine": "Garder le mien",
     "takeTheirs": "Prendre le leur",
-    "applyButton": "Appliquer {{count}} décisions"
+    "applyButton": "Appliquer {{count}} décisions",
+    "applyButton_one": "Appliquer {{count}} décision"
   },
   "views": {
     "name": "Nom de la vue",

@@ -30,12 +30,14 @@
   },
   "achievement": {
     "booksPublished": "{{count}} sách đã xuất bản",
+    "booksPublished_other": "{{count}} sách đã xuất bản",
     "kReaders": "{{count}}K+ độc giả",
+    "kReaders_one": "{{count}}K+ độc giả",
     "hundredReaders": "100+ độc giả",
     "followers": "{{count}} người theo dõi",
+    "followers_one": "{{count}} người theo dõi",
     "multiLangTranslator": "Dịch giả {{count}} ngôn ngữ",
-    "fiftyChapters": "50+ chương đã dịch",
-    "booksPublished_other": "{{count}} sách đã xuất bản"
+    "fiftyChapters": "50+ chương đã dịch"
   },
   "loadError": "Không thể tải danh sách sách.",
   "noWiki": "Chưa có đóng góp wiki nào.",

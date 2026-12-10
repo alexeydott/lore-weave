@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} sách",
+    "books_one": "{{count}} sách",
     "delete": "Xoá thế giới",
     "delete_blocked": "Hãy chuyển {{count}} sách ra khỏi thế giới này trước",
+    "delete_blocked_one": "Hãy chuyển {{count}} sách ra khỏi thế giới này trước",
     "delete_title": "Xoá thế giới này?",
     "delete_description": "Xoá \"{{name}}\" không thể hoàn tác. Tri thức, bản đồ và dòng thời gian sẽ mất theo.",
     "delete_hint": "Không thể xoá thế giới còn sách — hãy chuyển chúng ra trước.",
@@ -51,8 +53,9 @@
     "title": "Đồ thị thế giới",
     "subtitle": "Xem chỉ-đọc cách tri thức trong thế giới của bạn kết nối.",
     "rollupSubtitle": "Bản tổng hợp chỉ-đọc đồ thị canon của mọi cuốn sách thành viên, hiển thị cùng nhau theo từng đảo sách.",
-    "counts": "{{nodes}} nút · {{edges}} quan hệ",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "tổng hợp từ {{count}} cuốn sách",
+    "sources_one": "tổng hợp từ {{count}} cuốn sách",
     "truncated": "đang hiển thị {{n}} hàng đầu — một cuốn sách lớn có thể lấn át cuốn nhỏ hơn",
     "hint": "Cuộn để thu phóng · kéo vùng trống để di chuyển · nhấp một nút để xem chi tiết",
     "loading": "Đang tải đồ thị thế giới…",
@@ -63,7 +66,9 @@
     "title": "Dòng thời gian thế giới",
     "subtitle": "Bản tổng hợp chỉ-đọc dòng thời gian canon của mọi cuốn sách thành viên, theo thứ tự tường thuật.",
     "counts": "{{count}} sự kiện",
+    "counts_one": "{{count}} sự kiện",
     "sources": "trải khắp {{count}} cuốn sách",
+    "sources_one": "trải khắp {{count}} cuốn sách",
     "truncated": "đang hiển thị {{n}} đầu tiên",
     "chapterLabel": "Chương",
     "loading": "Đang tải dòng thời gian thế giới…",
@@ -123,7 +128,8 @@
     "save": "Lưu",
     "unbind": "Hủy liên kết",
     "uploadImage": "Tải lên ảnh nền",
-    "vertexCapNotice": "{{count}} đỉnh — tính năng thay đổi hình dạng bị vô hiệu hóa khi vượt quá {{max}} để đảm bảo hiệu suất."
+    "vertexCapNotice": "{{count}} đỉnh — tính năng thay đổi hình dạng bị vô hiệu hóa khi vượt quá {{max}} để đảm bảo hiệu suất.",
+    "vertexCapNotice_one": "{{count}} đỉnh — tính năng thay đổi hình dạng bị vô hiệu hóa khi vượt quá {{max}} để đảm bảo hiệu suất."
   },
   "maps": {
     "empty": "Chưa có bản đồ nào. Hãy yêu cầu trợ lý “tạo bản đồ của thế giới này” để bắt đầu.",

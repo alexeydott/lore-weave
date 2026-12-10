@@ -11,6 +11,7 @@
     "lang_all": "Tất cả",
     "clear_genres": "Xóa thể loại",
     "books_found": "Tìm thấy {{count}} cuốn sách",
+    "books_found_one": "Tìm thấy {{count}} cuốn sách",
     "sort_aria": "Sắp xếp sách theo",
     "sort": {
       "recent": "Mới nhất",
@@ -27,6 +28,7 @@
     "public_badge": "Công khai",
     "unlisted_badge": "Không công khai",
     "chapters_count": "{{count}} chương",
+    "chapters_count_one": "{{count}} chương",
     "available_languages": "Ngôn ngữ có sẵn",
     "original": "Nguyên gốc",
     "start_reading": "Bắt đầu đọc",
@@ -38,7 +40,7 @@
     "no_chapters_available": "Không có chương nào.",
     "untitled": "Chưa đặt tên",
     "words": "{{count, number}} từ",
-    "showing_chapters": "Hiển thị {{from}}–{{to}} trên {{total}} chương",
+    "words_one": "{{count, number}} từ",
     "stat_chapters": "Số chương",
     "stat_languages": "Ngôn ngữ",
     "stat_original": "Nguyên gốc",
@@ -48,7 +50,8 @@
     "back_to_browse": "Quay lại Duyệt",
     "link_copied": "Đã sao chép liên kết",
     "copy_failed": "Không thể sao chép",
-    "load_chapters_failed": "Không thể tải các chương"
+    "load_chapters_failed": "Không thể tải các chương",
+    "showing_chapters": "Hiển thị {{from}}–{{to}} trên $t(common:plural.of_chapters, {'count': {{total}}})"
   },
   "shared": {
     "indicator": "Bạn đang xem một liên kết được chia sẻ. Sách này không được niêm yết công khai.",

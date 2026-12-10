@@ -33,6 +33,7 @@
   },
   "card": {
     "chapters": "{{count}}টি অধ্যায়",
+    "chapters_one": "{{count}}টি অধ্যায়",
     "no_language": "কোনো ভাষা সেট করা নেই"
   },
   "detail": {
@@ -77,6 +78,7 @@
     "deleted_today": "আজ মুছে ফেলা হয়েছে",
     "deleted_yesterday": "গতকাল মুছে ফেলা হয়েছে",
     "deleted_days_ago": "{{count}} দিন আগে মুছে ফেলা হয়েছে",
+    "deleted_days_ago_one": "{{count}} দিন আগে মুছে ফেলা হয়েছে",
     "tabs": {
       "books": "বই",
       "chapters": "অধ্যায়",
@@ -98,6 +100,7 @@
       "title": "স্থায়ীভাবে মুছে ফেলবেন?",
       "one": "\"{{title}}\" স্থায়ীভাবে মুছে ফেলা হবে। এটি আর ফিরিয়ে আনা সম্ভব নয়।",
       "many": "{{count}}টি আইটেম স্থায়ীভাবে মুছে ফেলা হবে। এটি আর ফিরিয়ে আনা সম্ভব নয়।",
+      "many_one": "{{count}}টি আইটেম স্থায়ীভাবে মুছে ফেলা হবে। এটি আর ফিরিয়ে আনা সম্ভব নয়।",
       "deleting": "মুছে ফেলা হচ্ছে…",
       "confirm": "স্থায়ীভাবে মুছে ফেলুন",
       "cancel": "বাতিল"
@@ -228,13 +231,17 @@
       "reject": "প্রত্যাখ্যান করুন",
       "clear": "পরিষ্কার করুন",
       "done": "{{count}}টি এনটিটি {{status}} করা হয়েছে",
+      "done_one": "{{count}}টি এনটিটি {{status}} করা হয়েছে",
       "select_all_matching": "সব {{count}}টি মিল থাকা নির্বাচন করুন",
       "cap_note": "নির্বাচন {{cap}}টি এনটিটিতে সীমাবদ্ধ",
       "delete": "মুছে ফেলুন",
       "deleted": "{{count}}টি এনটিটি মুছে ফেলা হয়েছে",
+      "deleted_one": "{{count}}টি এনটিটি মুছে ফেলা হয়েছে",
       "delete_confirm": {
         "title": "{{count}}টি এনটিটি মুছে ফেলবেন?",
-        "description": "নির্বাচিত {{count}}টি এনটিটি রিসাইকেল বিনের দিকে সরানো হবে।"
+        "title_one": "{{count}}টি এনটিটি মুছে ফেলবেন?",
+        "description": "নির্বাচিত {{count}}টি এনটিটি রিসাইকেল বিনের দিকে সরানো হবে।",
+        "description_one": "নির্বাচিত {{count}}টি এনটিটি রিসাইকেল বিনে সরানো হবে।"
       }
     },
     "clear_filters": "সব ফিল্টার পরিষ্কার করুন",
@@ -271,6 +278,7 @@
       "close": "বন্ধ করুন",
       "unavailable": "যাচাই করা সম্ভব নয়",
       "issues": "{{count}}টি সমস্যা",
+      "issues_one": "{{count}}টি সমস্যা",
       "status": {
         "ok": "সঠিক আছে",
         "warning": "মনোযোগ প্রয়োজন",
@@ -279,6 +287,7 @@
       "repair": "স্বয়ংক্রিয়ভাবে ঠিক করুন",
       "repairing": "Integrity ঠিক করা হচ্ছে&",
       "repaired": "স্বয়ংক্রিয় মেরামত সম্পন্ন হয়েছে: {{count}}টি চেক ঠিক করা হয়েছে।",
+      "repaired_one": "স্বয়ংক্রিয় মেরামত সম্পন্ন হয়েছে: {{count}}টি চেক ঠিক করা হয়েছে।",
       "checks": {
         "active_genres": "সক্রিয় জনরাগুলোকে অবশ্যই এই বইয়ের অন্তর্ভুক্ত হতে হবে।",
         "kind_genres": "Kind-to-genre লিঙ্কগুলোকে অবশ্যই এই বইয়ের জনরা নির্দেশ করতে হবে।",
@@ -540,6 +549,7 @@
     "description_help": "এন্ট্রি অ্যাট্রিবিউট পূরণ করার সময় এটি সাহায্যকারী টেক্সট হিসেবে প্রদর্শিত হবে।",
     "options": "অপশনসমূহ",
     "options_count": "{{count}}টি অপশন",
+    "options_count_one": "{{count}}টি অপশন",
     "add_option": "অপশন যোগ করুন",
     "genre_scoping": "জেনর স্কোপিং",
     "genre_scoping_hint": "খালি রাখা হলে = সব জেনরের জন্য দৃশ্যমান",
@@ -629,9 +639,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}}টি অধ্যায় নির্বাচিত",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "{{title}} থেকে নির্বাচিত {{count}}টি অধ্যায় ইম্পোর্ট করার জন্য প্রস্তুত।",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -657,9 +669,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) তৈরি করা হয়েছে · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },

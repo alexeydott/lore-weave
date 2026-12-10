@@ -173,6 +173,7 @@
     "h0_note": "Bu zenginleştirilmiş bir varyanttır (origin=enrichment, confidence<1.0). Yalnızca siz onayladığınızda kanon (resmi bilgi) haline gelir.",
     "h0_banner": "Bu zenginleştirilmiş bir varyanttır — orijinal kanon değildir. Yalnızca siz onayladığınızda kanon haline gelir.",
     "dimensions": "{{count}} boyut",
+    "dimensions_one": "{{count}} boyut",
     "show_more": "+ {{count}} tane daha göster",
     "show_less": "Daha az göster",
     "content": "Üretilen lore",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "güven {{value}}",
-    "summary": "{{dims}} boyut · {{sources}} kaynak üzerine dayalı",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · $t(common:plural.on_sources, {'count': {{sources}}}) üzerine dayalı",
     "advisory": "⚠ {{count}} uyarı işareti",
+    "advisory_one": "⚠ {{count}} uyarı işareti",
     "auto_rejected": "Otomatik reddedildi"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Zenginleştirmek için aşağıdan üretim + gömme modellerini seçin.",
     "enriching": "Sıraya alınıyor…",
     "enqueued": "{{count}} boşluk zenginleştirme için sıraya alındı",
+    "enqueued_one": "{{count}} boşluk zenginleştirme için sıraya alındı",
     "col": {
       "entity": "Varlık",
       "kind": "Tür",
@@ -298,8 +301,10 @@
     "ingest": "Metin aktar",
     "ingesting": "Aktarılıyor…",
     "ingested": "Aktarıldı — {{count}} parça gömüldü",
+    "ingested_one": "Aktarıldı — {{count}} parça gömüldü",
     "ingest_placeholder": "Parçalara ayırmak ve gömmek için kamu malı / lisanslı kaynak metni yapıştırın…",
     "chunks": "{{count}} parça",
+    "chunks_one": "{{count}} parça",
     "embedded": "gömüldü ✓",
     "partial": "{{done}}/{{total}} gömüldü",
     "none": "Henüz kayıtlı kaynak yok.",
@@ -307,14 +312,16 @@
     "recook_refused": "yeniden pişirme reddedildi (varsayılan-red)",
     "default_deny": "Varsayılan red: yalnızca kamu malı / lisanslı kaynaklar yeniden pişirilebilir. Kaydettiğiniz kaynakların lisansından siz sorumlusunuz.",
     "registered": "Kaynak kaydedildi",
-    "grounded": "Dayanak oluşturuldu — {{count}} bölüm gömüldü"
+    "grounded": "Dayanak oluşturuldu — {{count}} bölüm gömüldü",
+    "grounded_one": "Dayanak oluşturuldu — {{count}} bölüm gömüldü"
   },
   "ground": {
     "title": "Bölümlerden dayanak oluştur",
     "subtitle": "Dayanak derlemi olarak gömmek için belirli bölümler seçin — bilgi RAG + sözlük kanonunun ötesindeki ham metinler. Metin size aittir.",
     "no_chapters": "Bu kitabın henüz bölümü yok.",
-    "showing": "{{total}} bölümden ilk {{shown}} tanesi gösteriliyor — birincil dayanak yolu (bilgi RAG) tüm bölümleri zaten kapsıyor; bu, bilinçli ekstra seçim içindir.",
+    "showing": "$t(common:plural.of_chapters, {'count': {{total}}}) ilk {{shown}} tanesi gösteriliyor — birincil dayanak yolu (bilgi RAG) tüm bölümleri zaten kapsıyor; bu, bilinçli ekstra seçim içindir.",
     "ingest": "{{count}} bölümden dayanak oluştur",
+    "ingest_one": "{{count}} bölümden dayanak oluştur",
     "ingesting": "Gömülüyor…"
   },
   "jobs": {

@@ -13,8 +13,11 @@
     "move_to_trash": "ย้ายไปที่ถังขยะ",
     "meta": {
       "chapters": "{{count}} บท",
+      "chapters_one": "{{count}} บท",
       "translations": "{{count}} คำแปล",
-      "evidences": "{{count}} หลักฐาน"
+      "translations_one": "{{count}} คำแปล",
+      "evidences": "{{count}} หลักฐาน",
+      "evidences_one": "{{count}} หลักฐาน"
     },
     "scope_label": {
       "placeholder": "ระบุความแตกต่าง (เช่น โลก/อาณาจักร)...",

@@ -72,7 +72,9 @@
     "empty_kinds": "이 장르에 연결된 종류가 없습니다.",
     "empty_attrs": "아직 이 종류 × 장르에 대한 속성이 없습니다.",
     "count_kinds": "{{count}}종",
-    "count_attrs": "{{count}}개 속성"
+    "count_kinds_one": "{{count}}종",
+    "count_attrs": "{{count}}개 속성",
+    "count_attrs_one": "{{count}}개 속성"
   },
   "attr": {
     "editor_title": "속성",
@@ -116,6 +118,7 @@
     "col_attribute": "속성",
     "empty_cell": "—",
     "conflict_note": "{{count}}개의 장르에서 정의됨 → 둘 다 유지",
+    "conflict_note_one": "{{count}}개의 장르에서 정의됨 → 둘 다 유지",
     "select_kind": "속성 매트릭스를 보려면 종류를 선택하세요.",
     "no_active": "활성화된 장르가 없습니다. 매트릭스를 생성하려면 장르를 추가하세요.",
     "cell_inspector": "선택된 셀",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}}이(가) 상위 소스에서 중단되었습니다",
     "retired_card_body": "데이터에는 아무런 변화가 없습니다. 책의 복사본과 엔티티는 그대로 유지되며 동결됩니다. 중단된 소스가 사용자의 데이터를 삭제하지는 않습니다.",
     "applied_toast": "{{count}}개의 업데이트가 적용되었습니다",
+    "applied_toast_one": "{{count}}개의 업데이트가 적용되었습니다",
     "entity_genre": "장르",
     "entity_kind": "종류",
     "entity_attribute": "속성"
@@ -174,11 +178,13 @@
       "failed": "실패",
       "cancelled": "취소됨"
     },
-    "progress": "{{done}}/{{total}}개 검색 완료",
+    "progress": "$t(common:plural.n_searches, {'count': {{total}}}) 중 {{done}}/{{total}} 완료",
     "searches": "{{count}}개 검색",
+    "searches_one": "{{count}}개 검색",
     "sources": "{{count}}개 소스",
+    "sources_one": "{{count}}개 소스",
     "est_cost": "~${{cost}}",
-    "complete_summary": "완료 — {{entities}}개 엔티티에 대해 {{sources}}개 소스 확보",
+    "complete_summary": "완료 — $t(common:plural.of_entities, {'count': {{entities}}})에 대해 $t(common:plural.n_sources, {'count': {{sources}}}) 확보",
     "failed_prefix": "실패",
     "action": {
       "pause": "일시 중지",
@@ -195,7 +201,7 @@
       "query_required": "쿼리가 필요합니다",
       "max_entities": "최대 엔티티 수",
       "max_results": "엔티티당 소스 수",
-      "entities": "{{total}}개 중 {{planned}}개 엔티티",
+      "entities": "$t(common:plural.of_entities, {'count': {{total}}}) 중 {{planned}}개",
       "cost": "예상 비용 ~${{cost}}",
       "indicative": "참고용",
       "estimating": "예상 중…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "번역 적용",
-    "count": "{{n}}개의 항목을 번역할 예정입니다",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}})를 번역할 예정입니다",
     "loading": "로딩 중…",
     "none": "이 언어로 번역되지 않은 항목이 없습니다.",
     "pick_lang": "시작하려면 대상 언어를 선택하세요.",

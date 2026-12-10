@@ -15,6 +15,7 @@
   "notif": {
     "translation": {
       "completed": "\"{{book}}\" 번역 완료 — {{count}}개 챕터",
+      "completed_one": "\"{{book}}\" 번역 완료 — {{count}}개 챕터",
       "partial": "번역 일부 완료 — 성공: {{done}}, 실패: {{failed}}",
       "failed": "번역 실패 — \"{{book}}\""
     },

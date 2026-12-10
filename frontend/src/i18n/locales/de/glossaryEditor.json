@@ -30,6 +30,7 @@
     "new": "Neu",
     "empty_list": "Noch keine Genres vorhanden. Erstelle eines, um Glossar-Attribute nach Genres zu organisieren.",
     "kinds_count": "{{count}} Arten",
+    "kinds_count_one": "{{count}} Art",
     "create_to_start": "Erstelle ein Genre, um zu beginnen",
     "select_genre": "Genre auswählen",
     "edit": "Bearbeiten",
@@ -71,6 +72,7 @@
     "empty_title": "Keine KI-Vorschläge",
     "empty_desc": "Wenn die Extraktion Entitäten findet, die noch nicht in deinem Glossar sind, erscheinen sie hier zur Überprüfung.",
     "mentions": "erscheint in {{count}} Kapiteln",
+    "mentions_one": "erscheint in {{count}} Kapitel",
     "promote": "Übernehmen",
     "reject": "Ablehnen",
     "toast_promoted": "\"{{name}}\" übernommen",
@@ -85,6 +87,7 @@
     "winner_label": "Behalte einen als kanonisch; die restlichen werden als Aliase integriert:",
     "score": "{{score}}% Übereinstimmung",
     "mentions": "{{count}} Kapitel",
+    "mentions_one": "{{count}} Kapitel",
     "confirm": "Zusammenführen",
     "dismiss": "Ablehnen",
     "undo": "Rückgängig",
@@ -122,6 +125,7 @@
     "new_kind_code_ph": "z. B. fraktion",
     "new_kind_code_hint": "Nur Kleinbuchstaben, Ziffern und Unterstriche. Wird als stabiler Identifikator verwendet.",
     "merge_all": "Auf alle {{count}} Entitäten anwenden, die als \"{{code}}\" eingetroffen sind",
+    "merge_all_one": "Auf die {{count}} Entität anwenden, die als „{{code}}“ eingetroffen ist",
     "merge_all_hint": "Erstellt einen wiederverwendbaren Alias, sodass zukünftige Extraktionen mit diesem Code automatisch zugeordnet werden.",
     "cancel": "Abbrechen",
     "apply": "Anwenden",
@@ -131,8 +135,10 @@
     "err_code_format": "Der Code darf nur aus Kleinbuchstaben, Ziffern und Unterstrichen bestehen",
     "err_save": "Anwenden fehlgeschlagen",
     "toast_merged": "{{count}} Entitäten aus „{{code}}“ zugeordnet",
+    "toast_merged_one": "{{count}} Entität aus „{{code}}“ zugeordnet",
     "toast_reassigned": "„{{name}}“ neu zugewiesen",
-    "same_code_note": "{{count}} weitere Entitäten sind als „{{code}}“ eingetroffen – löse jede einzelne hier."
+    "same_code_note": "{{count}} weitere Entitäten sind als „{{code}}“ eingetroffen – löse jede einzelne hier.",
+    "same_code_note_one": "{{count}} weitere Entität ist als „{{code}}“ eingetroffen – löse sie hier."
   },
   "history": {
     "title": "Versionsverlauf",

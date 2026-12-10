@@ -12,9 +12,27 @@
     "cancel": "إلغاء",
     "move_to_trash": "نقل إلى المهملات",
     "meta": {
-      "chapters": "{{count}} فصول",
-      "translations": "{{count}} ترجمات",
-      "evidences": "{{count}} أدلة"
+      "chapters": "{{count}} فصل",
+      "chapters_zero": "{{count}} فصول",
+      "chapters_one": "{{count}} فصل",
+      "chapters_two": "{{count}} فصلان",
+      "chapters_few": "{{count}} فصول",
+      "chapters_many": "{{count}} فصلًا",
+      "chapters_other": "{{count}} فصل",
+      "translations": "{{count}} ترجمة",
+      "translations_zero": "{{count}} ترجمات",
+      "translations_one": "{{count}} ترجمة",
+      "translations_two": "{{count}} ترجمتان",
+      "translations_few": "{{count}} ترجمات",
+      "translations_many": "{{count}} ترجمةً",
+      "translations_other": "{{count}} ترجمة",
+      "evidences": "{{count}} دليل",
+      "evidences_zero": "{{count}} أدلة",
+      "evidences_one": "{{count}} دليل",
+      "evidences_two": "{{count}} دليلان",
+      "evidences_few": "{{count}} أدلة",
+      "evidences_many": "{{count}} دليلًا",
+      "evidences_other": "{{count}} دليل"
     },
     "scope_label": {
       "placeholder": "توضيح النطاق (مثال: عالم/مملكة)...",
@@ -166,6 +184,12 @@
     "pending_dirty": "سيتم إعادة التلخيص بعد عملية الاستخراج التالية",
     "pending_new": "سيتم التلخيص بعد عملية الاستخراج التالية",
     "sources": "الإشارات الخام ({{count}})",
+    "sources_zero": "الإشارات الخام ({{count}})",
+    "sources_one": "الإشارات الخام ({{count}})",
+    "sources_two": "الإشارات الخام ({{count}})",
+    "sources_few": "الإشارات الخام ({{count}})",
+    "sources_many": "الإشارات الخام ({{count}})",
+    "sources_other": "الإشارات الخام ({{count}})",
     "empty": "لا توجد إشارات بعد"
   },
   "attr": {

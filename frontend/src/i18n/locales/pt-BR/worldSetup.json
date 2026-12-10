@@ -46,13 +46,18 @@
   },
   "cancel": "Cancelar",
   "filedAsDrafts": "{{count}} entradas salvas como rascunhos para sua revisão.",
+  "filedAsDrafts_one": "{{count}} entrada salva como rascunho para sua revisão.",
   "skippedCount": "{{count}} ignoradas.",
   "findingRelationships": "Procurando relações…",
   "findRelationships": "Encontrar suas relações",
   "notSearchable": "⚠ {{count}} entradas salvas mas NÃO pesquisáveis: o escritor não poderá consultar esta parte do mundo enquanto redige.",
+  "notSearchable_one": "⚠ {{count}} entrada salva mas NÃO pesquisável: o escritor não poderá consultar esta parte do mundo enquanto redige.",
   "unresolvedCount": "{{count}} relações apontam para algo que ainda não existe no seu mundo",
+  "unresolvedCount_one": "{{count}} relação aponta para algo que ainda não existe no seu mundo",
   "saveRelationships": "Salvar {{count}} relações",
+  "saveRelationships_one": "Salvar {{count}} relação",
   "done": "Pronto — seu mundo está configurado. {{count}} relações salvas.",
+  "done_one": "Pronto — seu mundo está configurado. {{count}} relação salva.",
   "conflicts": {
     "includeAria": "Incluir {{key}}"
   }

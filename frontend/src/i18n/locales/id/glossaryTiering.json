@@ -72,7 +72,9 @@
     "empty_kinds": "Belum ada jenis yang terkait dengan genre ini.",
     "empty_attrs": "Belum ada atribut untuk jenis × genre ini.",
     "count_kinds": "{{count}} jenis",
-    "count_attrs": "{{count}} atribut"
+    "count_kinds_one": "{{count}} jenis",
+    "count_attrs": "{{count}} atribut",
+    "count_attrs_one": "{{count}} atribut"
   },
   "attr": {
     "editor_title": "Atribut",
@@ -116,6 +118,7 @@
     "col_attribute": "Atribut",
     "empty_cell": "—",
     "conflict_note": "didefinisikan dalam {{count}} genre → keduanya disimpan",
+    "conflict_note_one": "didefinisikan dalam {{count}} genre → keduanya disimpan",
     "select_kind": "Pilih jenis untuk melihat matriks atributnya.",
     "no_active": "Tidak ada genre aktif. Tambahkan satu untuk membangun matriks.",
     "cell_inspector": "Sel terpilih",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} telah dihentikan di upstream",
     "retired_card_body": "Tidak ada yang terjadi pada data Anda — salinan buku dan entitas Anda dibekukan dan tetap utuh. Sumber yang dihentikan tidak akan pernah menghapus konsumen.",
     "applied_toast": "Berhasil menerapkan {{count}} pembaruan",
+    "applied_toast_one": "Berhasil menerapkan {{count}} pembaruan",
     "entity_genre": "genre",
     "entity_kind": "kind",
     "entity_attribute": "atribut"
@@ -174,11 +178,13 @@
       "failed": "Gagal",
       "cancelled": "Dibatalkan"
     },
-    "progress": "{{done}}/{{total}} pencarian",
+    "progress": "{{done}}/{{total}} $t(common:plural.n_searches, {'count': {{total}}})",
     "searches": "{{count}} pencarian",
+    "searches_one": "{{count}} pencarian",
     "sources": "{{count}} sumber",
+    "sources_one": "{{count}} sumber",
     "est_cost": "~${{cost}}",
-    "complete_summary": "Selesai — {{sources}} sumber di {{entities}} entitas",
+    "complete_summary": "Selesai — $t(common:plural.n_sources, {'count': {{sources}}}) di $t(common:plural.of_entities, {'count': {{entities}}})",
     "failed_prefix": "Gagal",
     "action": {
       "pause": "Jeda",
@@ -195,7 +201,7 @@
       "query_required": "Query wajib diisi",
       "max_entities": "Maks. entitas",
       "max_results": "Sumber per entitas",
-      "entities": "{{planned}} dari {{total}} entitas",
+      "entities": "{{planned}} dari $t(common:plural.of_entities, {'count': {{total}}})",
       "cost": "Est. biaya ~${{cost}}",
       "indicative": "indikatif",
       "estimating": "Mengestimasi…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "Terapkan terjemahan",
-    "count": "{{n}} entitas untuk diterjemahkan",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}}) untuk diterjemahkan",
     "loading": "Memuat…",
     "none": "Tidak ada entitas yang belum diterjemahkan untuk bahasa ini.",
     "pick_lang": "Pilih bahasa target untuk memulai.",

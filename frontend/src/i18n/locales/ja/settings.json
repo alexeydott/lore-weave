@@ -277,6 +277,7 @@
       "model_delete_failed": "モデルの削除に失敗しました"
     },
     "delete_blocked": "このモデルは削除できません：{{count}} 件の実行中のジョブがあります。先にそれらを停止してください。",
+    "delete_blocked_one": "このモデルは削除できません：{{count}} 件の実行中のジョブがあります。先にそれらを停止してください。",
     "delete_refs_none": "参照なし",
     "delete_confirm": "モデル「{{name}}」を削除しますか？\n\n以下の参照が削除されます：{{refs}}。",
     "return_to_form": "元の入力画面に戻る"
@@ -471,6 +472,7 @@
       "title": "モデルを追加",
       "subtitle": "{{provider}} の利用可能なモデルから選択",
       "count_models": "{{count}} 件のモデル",
+      "count_models_one": "{{count}} 件のモデル",
       "refresh": "更新",
       "model": "モデル",
       "search_ph": "モデルを検索...",
@@ -534,7 +536,9 @@
       "delete_impact": "以下の参照が削除されます：{{refs}}。削除を確定するには、もう一度「削除」を押してください。",
       "delete_impact_none": "なし",
       "delete_blocked_count": "削除がブロックされています：{{count}}件の実行中のジョブがあります。先にこれらを停止してください。",
-      "verify_ok_rerank": "{{count}} 件のドキュメントを再ランク付けしました · 上位 {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "削除がブロックされています：{{count}}件の実行中のジョブがあります。先にこれらを停止してください。",
+      "verify_ok_rerank": "{{count}} 件のドキュメントを再ランク付けしました · 上位 {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "{{count}} 件のドキュメントを再ランク付けしました · 上位 {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "モデルの取得に失敗しました: {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "デフォルトのディスティラーモデル",
     "distillHint": "「今日を終える」チャットを日記に変換します。任意 — 未設定の場合、デフォルトのチャットモデルが使われます。推論 (reasoning) なしのモデルを選んでください: 推論モデルは推論だけを出力し、空の日記が生成されます。",
-    "propagated": "既存の {{n}} 件のチャットを新しいデフォルトに移動しました",
+    "propagated": "$t(common:plural.n_existing_chats, {'count': {{n}}})を新しいデフォルトに移動しました",
     "propagate_failed": "既存のチャットは新しいデフォルトに移動されませんでした — 手動で再ピン留めしてください。"
   },
   "external_services": {
     "delete_blocked": "このサービスは削除できません：モデルが{{count}}件の実行中のジョブで使用されています。先にこれらを停止してください。",
+    "delete_blocked_one": "このサービスは削除できません：モデルが{{count}}件の実行中のジョブで使用されています。先にこれらを停止してください。",
     "delete_refs_none": "参照なし",
     "delete_confirm": "サービス「{{name}}」を削除しますか？\n\n以下のモデル参照が削除されます：{{refs}}。"
   }

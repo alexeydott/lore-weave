@@ -173,6 +173,7 @@
     "h0_note": "This is an enriched variant (origin=enrichment, confidence<1.0). It becomes canon only when you promote it.",
     "h0_banner": "This is an enriched variant — not the original canon. It becomes canon only when you promote it.",
     "dimensions": "{{count}} dimensions",
+    "dimensions_one": "{{count}} dimension",
     "show_more": "+ show {{count}} more",
     "show_less": "Show less",
     "content": "Generated lore",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "conf {{value}}",
-    "summary": "{{dims}} dimensions · grounded on {{sources}} sources",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · grounded on $t(common:plural.on_sources, {'count': {{sources}}})",
     "advisory": "⚠ {{count}} advisory flag(s)",
+    "advisory_one": "⚠ {{count}} advisory flag",
     "auto_rejected": "Auto-rejected"
   },
   "proposals": {
@@ -249,6 +251,7 @@
     "enrich_one_hint": "Select generation + embedding models below to enrich.",
     "enriching": "Enqueuing…",
     "enqueued": "Enqueued {{count}} gap(s) for enrichment",
+    "enqueued_one": "Enqueued {{count}} gap for enrichment",
     "col": {
       "entity": "Entity",
       "kind": "Kind",
@@ -298,8 +301,10 @@
     "ingest": "Ingest text",
     "ingesting": "Ingesting…",
     "ingested": "Ingested — {{count}} chunk(s) embedded",
+    "ingested_one": "Ingested — {{count}} chunk embedded",
     "ingest_placeholder": "Paste public-domain / licensed source text to chunk + embed…",
     "chunks": "{{count}} chunks",
+    "chunks_one": "{{count}} chunk",
     "embedded": "embedded ✓",
     "partial": "{{done}}/{{total}} embedded",
     "none": "No sources registered yet.",
@@ -307,14 +312,16 @@
     "recook_refused": "recook refused (default-deny)",
     "default_deny": "Default-deny: only public-domain / licensed sources may be recooked. You are responsible for the license of sources you register.",
     "registered": "Source registered",
-    "grounded": "Grounded — {{count}} chapter(s) embedded"
+    "grounded": "Grounded — {{count}} chapter(s) embedded",
+    "grounded_one": "Grounded — {{count}} chapter embedded"
   },
   "ground": {
     "title": "Ground from chapters",
     "subtitle": "Pick specific chapters to embed as a grounding corpus — raw prose beyond what knowledge RAG + glossary canon surface. The text is your own.",
     "no_chapters": "This book has no chapters yet.",
-    "showing": "Showing the first {{shown}} of {{total}} chapters — the primary grounding path (knowledge RAG) already covers all chapters; this is for deliberate extra selection.",
+    "showing": "Showing the first {{shown}} of $t(common:plural.of_chapters, {'count': {{total}}}) — the primary grounding path (knowledge RAG) already covers all chapters; this is for deliberate extra selection.",
     "ingest": "Ground {{count}} chapter(s)",
+    "ingest_one": "Ground {{count}} chapter",
     "ingesting": "Embedding…"
   },
   "jobs": {

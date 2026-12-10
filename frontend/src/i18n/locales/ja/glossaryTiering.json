@@ -72,7 +72,9 @@
     "empty_kinds": "このジャンルに紐づく種別はまだありません。",
     "empty_attrs": "この種別 × ジャンルの属性はまだありません。",
     "count_kinds": "{{count}} 種別",
-    "count_attrs": "{{count}} 属性"
+    "count_kinds_one": "{{count}} 種別",
+    "count_attrs": "{{count}} 属性",
+    "count_attrs_one": "{{count}} 属性"
   },
   "attr": {
     "editor_title": "属性",
@@ -116,6 +118,7 @@
     "col_attribute": "属性",
     "empty_cell": "—",
     "conflict_note": "{{count}} ジャンルで定義 → 両方残す",
+    "conflict_note_one": "{{count}} ジャンルで定義 → 両方残す",
     "select_kind": "種別を選ぶと、その属性マトリクスが表示されます。",
     "no_active": "有効なジャンルがありません。マトリクスを作るには1つ追加してください。",
     "cell_inspector": "選択中のセル",
@@ -158,6 +161,7 @@
     "retired_card_title": "{{code}} は上流で廃止されました",
     "retired_card_body": "あなたのデータには何も起きていません。書籍のコピーとそのエンティティは凍結され、無傷です。廃止された元データが利用側を削除することはありません。",
     "applied_toast": "{{count}} 件の更新を適用しました",
+    "applied_toast_one": "{{count}} 件の更新を適用しました",
     "entity_genre": "ジャンル",
     "entity_kind": "種別",
     "entity_attribute": "属性"
@@ -174,11 +178,13 @@
       "failed": "失敗",
       "cancelled": "キャンセル"
     },
-    "progress": "{{done}}/{{total}} 回検索",
+    "progress": "$t(common:plural.n_searches, {'count': {{total}}}): {{done}}/{{total}}",
     "searches": "{{count}} 回検索",
+    "searches_one": "{{count}} 回検索",
     "sources": "{{count}} 件のソース",
+    "sources_one": "{{count}} 件のソース",
     "est_cost": "~${{cost}}",
-    "complete_summary": "完了 — {{entities}} 件のエンティティから {{sources}} 件のソース",
+    "complete_summary": "完了 — $t(common:plural.of_entities, {'count': {{entities}}})から$t(common:plural.n_sources, {'count': {{sources}}})",
     "failed_prefix": "失敗",
     "action": {
       "pause": "一時停止",
@@ -195,7 +201,7 @@
       "query_required": "クエリは必須です",
       "max_entities": "最大エンティティ数",
       "max_results": "各ソース数",
-      "entities": "{{total}} 件中 {{planned}} 件",
+      "entities": "$t(common:plural.of_entities, {'count': {{total}}})のうち {{planned}} 件",
       "cost": "推定コスト ~${{cost}}",
       "indicative": "目安",
       "estimating": "見積もり中…",
@@ -242,7 +248,7 @@
   },
   "batch_translate": {
     "apply": "翻訳を適用",
-    "count": "{{n}} 件のエンティティを翻訳",
+    "count": "$t(common:plural.n_entities, {'count': {{n}}})を翻訳",
     "loading": "読み込み中…",
     "none": "この言語で未翻訳のエンティティはありません。",
     "pick_lang": "開始するにはターゲット言語を選択してください。",

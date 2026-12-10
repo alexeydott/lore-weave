@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "مخطط المعرفة",
-    "counts": "{{nodes}} عقدة · {{edges}} علاقة",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "عرض أهم {{n}} — قم بتوسيع العقدة لتحميل المزيد",
     "expanding": "جاري التوسيع...",
     "hint": "التمرير للتكبير · السحب من مساحة فارغة للتحريك · انقر على العقدة للتفاصيل · ⊞ للتوسيع",
@@ -24,7 +24,7 @@
     "loadFailed": "فشل تحميل المخطط: {{error}}",
     "empty": "لا يوجد مخطط معرفة بعد — قم ببناء هذا المشروع لاستكشاف شبكته.",
     "emptyLens": "لا توجد علاقات تطابق هذا المنظور — جرب عرضاً آخر أو فصلاً سابقاً، أو قم بإزالة الفلتر.",
-    "truncatedLens": "عرض أول {{n}} علاقات من هذا المنظور",
+    "truncatedLens": "عرض أول $t(common:plural.n_relations, {'count': {{n}}}) من هذا المنظور",
     "hintLens": "مرر للتكبير · اسحب للتحريك · انقر على العقدة للتفاصيل",
     "lens": {
       "view": "عرض",
@@ -83,7 +83,13 @@
       "book": "الكتاب",
       "world": "العالم",
       "none": "—",
-      "triageNudge": "هناك {{count}} عنصر (عناصر) مستخرجة بحاجة إلى فرز"
+      "triageNudge": "هناك {{count}} عنصر مستخرج بحاجة إلى فرز",
+      "triageNudge_zero": "هناك {{count}} عناصر مستخرجة بحاجة إلى فرز",
+      "triageNudge_one": "هناك {{count}} عنصر مستخرج بحاجة إلى فرز",
+      "triageNudge_two": "هناك {{count}} عنصران مستخرجان بحاجة إلى فرز",
+      "triageNudge_few": "هناك {{count}} عناصر مستخرجة بحاجة إلى فرز",
+      "triageNudge_many": "هناك {{count}} عنصرًا مستخرجًا بحاجة إلى فرز",
+      "triageNudge_other": "هناك {{count}} عنصر مستخرج بحاجة إلى فرز"
     },
     "placeholder": {
       "proposals": "تستقر المقترحات المعلقة هنا (C11).",
@@ -100,6 +106,12 @@
       "top": "أهم فجوة",
       "topLabel": "أهم فجوة",
       "topMentions": "{{count}} مرة",
+      "topMentions_zero": "{{count}} مرات",
+      "topMentions_one": "{{count}} مرة",
+      "topMentions_two": "{{count}} مرتان",
+      "topMentions_few": "{{count}} مرات",
+      "topMentions_many": "{{count}} مرةً",
+      "topMentions_other": "{{count}} مرة",
       "none": "—"
     },
     "controls": {
@@ -112,16 +124,43 @@
     "empty": "لا توجد فجوات فوق هذا الحد. قم بخفض الحد الأدنى للذكر لإظهار المزيد، أو أن مسردك مغطى جيداً.",
     "error": "تعذر تحميل تقرير الفجوات. حاول مرة أخرى.",
     "mentions": "{{count}} مرة",
+    "mentions_zero": "{{count}} مرات",
+    "mentions_one": "{{count}} مرة",
+    "mentions_two": "{{count}} مرتان",
+    "mentions_few": "{{count}} مرات",
+    "mentions_many": "{{count}} مرةً",
+    "mentions_other": "{{count}} مرة",
     "mentionsTitle": "عدد مرات الذكر في الكتاب",
     "itemFailed": "فشل",
     "bulkPromote": {
+      "cta_zero": "ترقية إلى المسرد",
       "cta_one": "ترقية {{count}} إلى المسرد",
+      "cta_two": "ترقية {{count}} إلى المسرد",
+      "cta_few": "ترقية {{count}} إلى المسرد",
+      "cta_many": "ترقية {{count}} إلى المسرد",
       "cta_other": "ترقية {{count}} إلى المسرد",
-      "cta_zero": "الترقية إلى المسرد",
       "progress": "تمت ترقية {{done}} / {{total}}",
       "failedCount": "({{count}} فشلت)",
+      "failedCount_zero": "({{count}} فشلت)",
+      "failedCount_one": "({{count}} فشلت)",
+      "failedCount_two": "({{count}} فشلت)",
+      "failedCount_few": "({{count}} فشلت)",
+      "failedCount_many": "({{count}} فشلت)",
+      "failedCount_other": "({{count}} فشلت)",
       "allOk": "تمت ترقية {{count}} إلى مسودات المسرد.",
+      "allOk_zero": "تمت ترقية {{count}} إلى مسودات المسرد.",
+      "allOk_one": "تمت ترقية {{count}} إلى مسودات المسرد.",
+      "allOk_two": "تمت ترقية {{count}} إلى مسودات المسرد.",
+      "allOk_few": "تمت ترقية {{count}} إلى مسودات المسرد.",
+      "allOk_many": "تمت ترقية {{count}} إلى مسودات المسرد.",
+      "allOk_other": "تمت ترقية {{count}} إلى مسودات المسرد.",
       "allFailed": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
+      "allFailed_zero": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
+      "allFailed_one": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
+      "allFailed_two": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
+      "allFailed_few": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
+      "allFailed_many": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
+      "allFailed_other": "فشلت جميع عمليات الترقية الـ {{count}}. حاول مرة أخرى.",
       "partial": "تمت ترقية {{ok}}؛ وفشل {{failed}}."
     }
   },
@@ -145,7 +184,13 @@
       "wiki": "اقتراحات الويكي",
       "enrichment": "مقترحات إثراء القصة"
     },
-    "count": "{{count}}"
+    "count": "{{count}}",
+    "count_zero": "{{count}}",
+    "count_one": "{{count}}",
+    "count_two": "{{count}}",
+    "count_few": "{{count}}",
+    "count_many": "{{count}}",
+    "count_other": "{{count}}"
   },
   "mobile": {
     "sections": {
@@ -225,7 +270,7 @@
     "notIndexed": "هذا المشروع غير مفهرس للبحث الدلالي بعد.",
     "notIndexedHint": "قم بتشغيل عملية الاستخراج باستخدام نموذج تضمين لتفعيل البحث في الأدراج.",
     "refreshing": "جاري التحديث…",
-    "embedCost": "الاستعلام المضمن: {{tokens}} توكن · ${{cost}}",
+    "embedCost": "الاستعلام المضمن: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "إعادة المحاولة",
     "fixConfig": "تحقق من إعدادات نموذج التضمين لمشروعك في الإعدادات.",
     "unknownError": "خطأ غير معروف. يرجى المحاولة مرة أخرى.",
@@ -256,6 +301,12 @@
     },
     "coverage": {
       "partial": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
+      "partial_zero": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
+      "partial_one": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
+      "partial_two": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
+      "partial_few": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
+      "partial_many": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
+      "partial_other": "{{count}} من أصل {{total}} من النتائج بلغتكم ({{lang}})؛ سيتم عرض الباقي بلغة المصدر.",
       "none": "لا توجد نتائج بلغتكم ({{lang}})؛ يتم عرض نتائج بلغة المصدر."
     },
     "detail": {
@@ -313,6 +364,12 @@
       "chapterLabel": "الفصل",
       "chapterUnresolved": "الفصل رقم {{id}} — العنوان غير محدد",
       "participantsMore": "+{{count}} المزيد",
+      "participantsMore_zero": "+{{count}} المزيد",
+      "participantsMore_one": "+{{count}} المزيد",
+      "participantsMore_two": "+{{count}} المزيد",
+      "participantsMore_few": "+{{count}} المزيد",
+      "participantsMore_many": "+{{count}} المزيد",
+      "participantsMore_other": "+{{count}} المزيد",
       "confidenceLabel": "الثقة",
       "timeLabel": "الوقت في القصة"
     },
@@ -400,6 +457,12 @@
       "descriptionSource": "من إدخال المسرد المرتبط",
       "aliases": "الألقاب",
       "relations": "العلاقات ({{count}})",
+      "relations_zero": "العلاقات ({{count}})",
+      "relations_one": "العلاقات ({{count}})",
+      "relations_two": "العلاقات ({{count}})",
+      "relations_few": "العلاقات ({{count}})",
+      "relations_many": "العلاقات ({{count}})",
+      "relations_other": "العلاقات ({{count}})",
       "truncated": "عرض {{shown}} من {{total}} — استخدم الفلتر أو البحث في الجدول",
       "noRelations": "لا توجد علاقات بعد — ستظهر المزيد أثناء تشغيل عملية الاستخراج.",
       "relationArrow": "→",
@@ -428,6 +491,12 @@
       "unpinSuccess": "تم إلغاء التثبيت من السياق.",
       "unpinFailed": "تعذر إلغاء التثبيت: {{error}}",
       "facts": "حقائق معروفة ({{count}})",
+      "facts_zero": "حقائق معروفة ({{count}})",
+      "facts_one": "حقائق معروفة ({{count}})",
+      "facts_two": "حقائق معروفة ({{count}})",
+      "facts_few": "حقائق معروفة ({{count}})",
+      "facts_many": "حقائق معروفة ({{count}})",
+      "facts_other": "حقائق معروفة ({{count}})",
       "factSource": "الفصل {{chapter}}",
       "factType": {
         "decision": "قرار",
@@ -604,7 +673,7 @@
       "completedAt": "اكتملت في",
       "errorTitle": "خطأ",
       "eta": "متبقي ~{{duration}}",
-      "itemsProgress": "تمت معالجة {{processed}} من أصل {{total}} عنصر",
+      "itemsProgress": "تمت معالجة {{processed}} من أصل $t(common:plural.of_items, {'count': {{total}}})",
       "actionFailed": "تعذر {{label}}: {{error}}",
       "actions": {
         "pause": "إيقاف مؤقت",
@@ -829,12 +898,12 @@
           "body": "جارٍ جلب تقدير التكلفة لهذا النطاق..."
         },
         "ready_to_build": {
-          "hint": "التكلفة التقديرية: ${{low}} – ${{high}} · {{chapters}} فصول، {{turns}} دورات دردشة، {{tokens}} توكن",
+          "hint": "التكلفة التقديرية: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}})، $t(common:plural.n_chat_turns, {'count': {{turns}}})، $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}} ثانية (تقديري)",
           "durationMin": "~{{n}} دقيقة (تقديري)"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} عناصر (فصول + دردشة + مسرد)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (فصول + دردشة + مسرد)",
           "elapsed": "الوقت المنقضي: {{elapsed}}",
           "spent": "المبلغ المنفق: ${{spent}}",
           "spentOfBudget": "المنفق: ${{spent}} / ${{budget}}",
@@ -855,11 +924,17 @@
           "body": "خطأ قابل لإعادة المحاولة: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} كيانات · {{facts}} حقائق · {{events}} أحداث · {{passages}} مقاطع",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "آخر عملية استخراج: {{date}}"
         },
         "stale": {
-          "body": "هناك {{count}} فصول جديدة منذ آخر عملية استخراج. استخرجها الآن أو تجاهلها."
+          "body": "هناك {{count}} فصل جديد منذ آخر عملية استخراج. استخرجه الآن أو تجاهله.",
+          "body_zero": "هناك {{count}} فصول جديدة منذ آخر عملية استخراج. استخرجها الآن أو تجاهلها.",
+          "body_one": "هناك {{count}} فصل جديد منذ آخر عملية استخراج. استخرجه الآن أو تجاهله.",
+          "body_two": "هناك {{count}} فصلان جديدان منذ آخر عملية استخراج. استخرجهما الآن أو تجاهلهما.",
+          "body_few": "هناك {{count}} فصول جديدة منذ آخر عملية استخراج. استخرجها الآن أو تجاهلها.",
+          "body_many": "هناك {{count}} فصلًا جديدًا منذ آخر عملية استخراج. استخرجه الآن أو تجاهله.",
+          "body_other": "هناك {{count}} فصل جديد منذ آخر عملية استخراج. استخرجه الآن أو تجاهله."
         },
         "failed": {
           "body": "فشلت عملية الاستخراج: {{error}}"
@@ -911,9 +986,15 @@
         "loading": "جاري التقدير…",
         "failed": "فشل التقدير: {{error}}",
         "cost": "التكلفة التقديرية: ${{low}} – ${{high}}",
-        "items": "{{chapters}} فصول · {{turns}} جولات دردشة · ~{{tokens}} توكن",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}} ثانية تقريباً",
-        "pinned": "السياق المثبت: +{{tokens}} توكن ({{count}} مثبت عبر جميع النوافذ)"
+        "pinned": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)",
+        "pinned_zero": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)",
+        "pinned_one": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)",
+        "pinned_two": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)",
+        "pinned_few": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)",
+        "pinned_many": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)",
+        "pinned_other": "السياق المثبت: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} مثبت عبر جميع النوافذ)"
       },
       "cancel": "إلغاء",
       "confirm": "بناء الرسم البياني",
@@ -947,19 +1028,49 @@
       "pinning": {
         "intro": "قم بتثبيت كيانات المسرد لفرض إدراجها في كل نافذة استخراج — بحيث تظل الكيانات النادرة ولكن الهامة ثابتة حتى في الفصول التي لا تذكرها أبداً.",
         "autopin": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
+        "autopin_zero": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
+        "autopin_one": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
+        "autopin_two": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
+        "autopin_few": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
+        "autopin_many": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
+        "autopin_other": "هناك {{count}} من الكيانات النادرة ولكن واسعة النطاق التي تستحق التثبيت.",
         "autopinApply": "تثبيت {{count}} من الاقتراحات",
+        "autopinApply_zero": "تثبيت {{count}} من الاقتراحات",
+        "autopinApply_one": "تثبيت {{count}} من الاقتراحات",
+        "autopinApply_two": "تثبيت {{count}} من الاقتراحات",
+        "autopinApply_few": "تثبيت {{count}} من الاقتراحات",
+        "autopinApply_many": "تثبيت {{count}} من الاقتراحات",
+        "autopinApply_other": "تثبيت {{count}} من الاقتراحات",
         "loading": "جاري تحميل إحصائيات الكيانات…",
         "unavailable": "إحصائيات الكيانات غير متوفرة — لا يزال بإمكانك التثبيت يدوياً أدناه.",
         "searchPlaceholder": "بحث بالاسم…",
         "kindAll": "جميع الأنواع",
         "minMentions": "الحد الأدنى ×",
         "available": "متاح ({{count}})",
+        "available_zero": "متاح ({{count}})",
+        "available_one": "متاح ({{count}})",
+        "available_two": "متاح ({{count}})",
+        "available_few": "متاح ({{count}})",
+        "available_many": "متاح ({{count}})",
+        "available_other": "متاح ({{count}})",
         "availableEmpty": "لا توجد كيانات تطابق الفلاتر.",
         "pinned": "مثبت ({{count}})",
+        "pinned_zero": "مثبت ({{count}})",
+        "pinned_one": "مثبت ({{count}})",
+        "pinned_two": "مثبت ({{count}})",
+        "pinned_few": "مثبت ({{count}})",
+        "pinned_many": "مثبت ({{count}})",
+        "pinned_other": "مثبت ({{count}})",
         "pinnedEmpty": "لا يوجد شيء مثبت بعد.",
         "pin": "تثبيت",
         "unpin": "إلغاء التثبيت",
-        "budget": "+{{tokens}} توكن لكل نافذة ({{count}} مثبت × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
+        "budget_zero": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
+        "budget_one": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
+        "budget_two": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
+        "budget_few": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
+        "budget_many": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
+        "budget_other": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) لكل نافذة ({{count}} مثبت × ~50).",
         "noBook": "التثبيت يتطلب كتاباً مرتبطاً. قم بإرفاق كتاب بهذا المشروع أولاً."
       },
       "disabled": {
@@ -996,7 +1107,7 @@
       "startedLabel": "بدأ في",
       "scopeLabel": "النطاق",
       "progressLabel": "التقدم",
-      "progressValue": "{{processed}} من {{total}} عناصر",
+      "progressValue": "{{processed}} من $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "التكلفة المستهلكة",
       "errorLabel": "الخطأ",
       "copy": "نسخ",
@@ -1069,7 +1180,7 @@
       "rebuildStep2": {
         "title": "الفرصة الأخيرة — هل تريد إعادة البناء حقاً؟",
         "description": "النقر على إعادة البناء الآن سيبدأ عملية الحذف وإعادة البناء. لا يمكن التراجع بمجرد بدء المهمة الجديدة.",
-        "descriptionCount": "سيؤدي هذا إلى حذف {{entities}} من الكيانات، و {{events}} من الأحداث، و {{facts}} من الحقائق نهائيًا، ثم إعادة البناء من الصفر. لا يمكن التراجع عن هذا الإجراء.",
+        "descriptionCount": "سيؤدي هذا إلى حذف $t(common:plural.n_entities, {'count': {{entities}}})، و $t(common:plural.n_events, {'count': {{events}}})، و $t(common:plural.n_facts, {'count': {{facts}}}) نهائيًا، ثم إعادة البناء من الصفر. لا يمكن التراجع عن هذا الإجراء.",
         "typePrompt": "اكتب اسم المشروع للتأكيد"
       },
       "disable": {
@@ -1090,7 +1201,7 @@
     "saveFailed": "فشل الحفظ",
     "version": "v{{version}}",
     "conflict": "قام جهاز آخر بتحديث هذه السيرة الذاتية. راجع النسخة الأخيرة ثم احفظ مرة أخرى.",
-    "tokenEstimate": "~{{tokens}} توكن",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "إعادة ضبط",
     "resetting": "جاري إعادة الضبط…",
     "resetConfirm": "مسح السيرة الذاتية",
@@ -1174,7 +1285,13 @@
       "global": "عامة",
       "project": "مشروع",
       "degraded": "متدهورة",
-      "multi": "{{count}} مخططات معرفية",
+      "multi": "{{count}} مخطط معرفي",
+      "multi_zero": "{{count}} مخططات معرفية",
+      "multi_one": "{{count}} مخطط معرفي",
+      "multi_two": "{{count}} مخططان معرفيان",
+      "multi_few": "{{count}} مخططات معرفية",
+      "multi_many": "{{count}} مخططًا معرفيًا",
+      "multi_other": "{{count}} مخطط معرفي",
       "assistant_default": "مساعد العمل"
     },
     "popover": {
@@ -1186,7 +1303,13 @@
       "globalBody": "هذه الجلسة غير مرتبطة بأي مشروع. يرى الذكاء الاصطناعي سيرتك الذاتية العامة فقط. قم بربط مشروع من إعدادات الجلسة لمنحه إمكانية الوصول إلى ذاكرة الكتاب الخاصة.",
       "degradedBody": "تعذر الوصول إلى خدمة المعرفة في الدورة الأخيرة. اعتمد الذكاء الاصطناعي على الرسائل الأخيرة فقط — ذاكرة مشروعك غير متوفرة مؤقتًا في المطالبة. ستعود تلقائيًا في الدورة التالية بمجرد عودة الخدمة.",
       "manage": "إدارة المعرفة",
-      "multiBody": "تعتمد هذه الدردشة على {{count}} مخططات معرفية في آن واحد — يتم وسم الحقائق بمصادرها."
+      "multiBody": "تعتمد هذه الدردشة على {{count}} مخطط معرفي في آن واحد — يتم وسم الحقائق بمصادرها.",
+      "multiBody_zero": "تعتمد هذه الدردشة على {{count}} مخططات معرفية في آن واحد — يتم وسم الحقائق بمصادرها.",
+      "multiBody_one": "تعتمد هذه الدردشة على {{count}} مخطط معرفي في آن واحد — يتم وسم الحقائق بمصادرها.",
+      "multiBody_two": "تعتمد هذه الدردشة على {{count}} مخططين معرفيين في آن واحد — يتم وسم الحقائق بمصادرها.",
+      "multiBody_few": "تعتمد هذه الدردشة على {{count}} مخططات معرفية في آن واحد — يتم وسم الحقائق بمصادرها.",
+      "multiBody_many": "تعتمد هذه الدردشة على {{count}} مخططًا معرفيًا في آن واحد — يتم وسم الحقائق بمصادرها.",
+      "multiBody_other": "تعتمد هذه الدردشة على {{count}} مخطط معرفي في آن واحد — يتم وسم الحقائق بمصادرها."
     }
   },
   "picker": {
@@ -1338,13 +1461,25 @@
       "convergent": "متقارب",
       "divergent": "متباعد"
     },
-    "totalRuns": "{{count}} عملية إجمالاً"
+    "totalRuns": "{{count}} عملية إجمالاً",
+    "totalRuns_zero": "{{count}} عمليات إجمالاً",
+    "totalRuns_one": "{{count}} عملية إجمالاً",
+    "totalRuns_two": "{{count}} عمليتان إجمالاً",
+    "totalRuns_few": "{{count}} عمليات إجمالاً",
+    "totalRuns_many": "{{count}} عمليةً إجمالاً",
+    "totalRuns_other": "{{count}} عملية إجمالاً"
   },
   "triage": {
     "loading": "جاري تحميل قائمة الفرز…",
     "loadFailed": "تعذر تحميل قائمة الفرز: {{error}}",
     "empty": "لا يوجد شيء لفرزه — كل العناصر المستخرجة تطابقت مع المخطط الخاص بك.",
-    "resolved": "تمت معالجة {{count}} عنصر/عناصر",
+    "resolved": "تمت معالجة {{count}} عنصر",
+    "resolved_zero": "تمت معالجة {{count}} عناصر",
+    "resolved_one": "تمت معالجة {{count}} عنصر",
+    "resolved_two": "تمت معالجة {{count}} عنصرين",
+    "resolved_few": "تمت معالجة {{count}} عناصر",
+    "resolved_many": "تمت معالجة {{count}} عنصرًا",
+    "resolved_other": "تمت معالجة {{count}} عنصر",
     "resolveFailed": "تعذر المعالجة: {{error}}",
     "handoffToGlossary": "جاري فتح المسرد لإكمال هذا في الكودكس الخاص بك…",
     "itemType": {

@@ -66,6 +66,7 @@
   },
   "card": {
     "chapters": "{{count}} chapitres",
+    "chapters_one": "{{count}} chapitre",
     "no_language": "Aucune langue définie"
   },
   "detail": {
@@ -110,6 +111,7 @@
     "deleted_today": "Supprimé aujourd'hui",
     "deleted_yesterday": "Supprimé hier",
     "deleted_days_ago": "Supprimé il y a {{count}} jours",
+    "deleted_days_ago_one": "Supprimé il y a {{count}} jour",
     "tabs": {
       "books": "Livres",
       "chapters": "Chapitres",
@@ -131,6 +133,7 @@
       "title": "Supprimer définitivement ?",
       "one": "« {{title}} » sera définitivement supprimé. Cette action est irréversible.",
       "many": "{{count}} éléments seront définitivement supprimés. Cette action est irréversible.",
+      "many_one": "{{count}} élément sera définitivement supprimé. Cette action est irréversible.",
       "deleting": "Suppression…",
       "confirm": "Supprimer définitivement",
       "cancel": "Annuler"
@@ -217,9 +220,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapitre sélectionné",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Prêt à importer {{count}} chapitre sélectionné à partir de {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -245,9 +250,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "Créés : $t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },
@@ -330,13 +335,17 @@
       "reject": "Rejeter",
       "clear": "Effacer",
       "done": "{{count}} entités définies sur {{status}}",
+      "done_one": "{{count}} entité définie sur {{status}}",
       "select_all_matching": "Tout sélectionner ({{count}} correspondances)",
       "cap_note": "Sélection limitée à {{cap}} entités",
       "delete": "Supprimer",
       "deleted": "{{count}} entités supprimées",
+      "deleted_one": "{{count}} entité supprimée",
       "delete_confirm": {
         "title": "Supprimer {{count}} entités ?",
-        "description": "{{count}} entités sélectionnées seront déplacées vers la corbeille."
+        "title_one": "Supprimer {{count}} entité ?",
+        "description": "{{count}} entités sélectionnées seront déplacées vers la corbeille.",
+        "description_one": "{{count}} entité sélectionnée sera déplacée vers la corbeille."
       }
     },
     "clear_filters": "Effacer tous les filtres",
@@ -373,6 +382,7 @@
       "close": "Fermer",
       "unavailable": "Vérification indisponible",
       "issues": "{{count}} problème(s)",
+      "issues_one": "{{count}} problème",
       "status": {
         "ok": "Sain",
         "warning": "Nécessite une attention",
@@ -381,6 +391,7 @@
       "repair": "Réparer automatiquement",
       "repairing": "Réparation de l'intégrité en cours&",
       "repaired": "Réparation automatique terminée : {{count}} vérifications corrigées.",
+      "repaired_one": "Réparation automatique terminée : {{count}} vérification corrigée.",
       "checks": {
         "active_genres": "Les genres actifs doivent appartenir à ce livre.",
         "kind_genres": "Les liens de type vers genre doivent pointer vers des genres de ce livre.",
@@ -643,6 +654,7 @@
     "description_help": "Affiché comme texte d'aide lors de la saisie des attributs de l'entité.",
     "options": "Options",
     "options_count": "{{count}} options",
+    "options_count_one": "{{count}} option",
     "add_option": "Ajouter une option",
     "genre_scoping": "Portée par genre",
     "genre_scoping_hint": "Vide = visible pour tous les genres",

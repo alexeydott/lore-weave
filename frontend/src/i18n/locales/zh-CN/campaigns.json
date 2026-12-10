@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "本书中共有 {{count}} 个已发布章节。留空将对全书运行。",
+    "intro_one": "本书中共有 {{count}} 个已发布章节。留空将对全书运行。",
     "from": "起始（排序顺序）",
     "to": "结束（排序顺序）",
     "gating": "翻译节奏",
@@ -34,6 +35,7 @@
     "gatingColdStart": "冷启动 — 更快（一旦章节知识准备就绪，立即开始翻译）",
     "invalid": "起始值必须 ≤ 结束值。",
     "inRange": "已选择 {{count}} 章",
+    "inRange_one": "已选择 {{count}} 章",
     "nonekPublished": "未发布章节 — 请先进行摄取/发布。"
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "正在加载…",
     "error": "加载任务失败。",
     "empty": "暂无任务。创建一个任务以批量翻译整本书。",
-    "chapters": "{{count}} 章"
+    "chapters": "{{count}} 章",
+    "chapters_one": "{{count}} 章"
   },
   "monitor": {
     "loading": "正在加载…",

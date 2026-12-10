@@ -16,7 +16,7 @@
   },
   "graph": {
     "title": "Graf pengetahuan",
-    "counts": "{{nodes}} simpul · {{edges}} relasi",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "truncated": "menampilkan {{n}} teratas — perluas simpul untuk memuat lebih banyak",
     "expanding": "memperluas...",
     "hint": "Gulir untuk zoom · seret ruang kosong untuk geser · klik simpul untuk detail · ⊞ untuk memperluas",
@@ -24,7 +24,7 @@
     "loadFailed": "Gagal memuat graf: {{error}}",
     "empty": "Belum ada graf pengetahuan — bangun proyek ini untuk menjelajahi jaringannya.",
     "emptyLens": "Tidak ada relasi yang cocok dengan lensa ini — coba tampilan lain atau bab sebelumnya, atau hapus lensa.",
-    "truncatedLens": "menampilkan {{n}} relasi pertama dari lensa ini",
+    "truncatedLens": "menampilkan $t(common:plural.n_relations, {'count': {{n}}}) pertama dari lensa ini",
     "hintLens": "Gulir untuk memperbesar · seret untuk menggeser · klik simpul untuk detail",
     "lens": {
       "view": "Tampilan",
@@ -83,7 +83,8 @@
       "book": "Buku",
       "world": "Dunia",
       "none": "—",
-      "triageNudge": "{{count}} elemen yang diekstrak perlu ditinjau"
+      "triageNudge": "{{count}} elemen yang diekstrak perlu ditinjau",
+      "triageNudge_one": "{{count}} elemen yang diekstrak perlu ditinjau"
     },
     "placeholder": {
       "proposals": "Proposal tertunda muncul di sini (C11).",
@@ -100,6 +101,7 @@
       "top": "Celah utama",
       "topLabel": "Celah utama",
       "topMentions": "{{count}} penyebutan",
+      "topMentions_one": "{{count}} penyebutan",
       "none": "—"
     },
     "controls": {
@@ -112,16 +114,18 @@
     "empty": "Tidak ada celah di atas ambang batas ini. Turunkan min-penyebutan untuk memunculkan lebih banyak, atau glosarium Anda sudah cukup lengkap.",
     "error": "Tidak dapat memuat laporan celah. Coba lagi.",
     "mentions": "{{count}} penyebutan",
+    "mentions_one": "{{count}} penyebutan",
     "mentionsTitle": "Jumlah penyebutan di seluruh buku",
     "itemFailed": "Gagal",
     "bulkPromote": {
+      "cta_zero": "Promosikan ke glosarium",
       "cta_one": "Promosikan {{count}} ke glosarium",
       "cta_other": "Promosikan {{count}} ke glosarium",
-      "cta_zero": "Promosikan ke glosarium",
       "progress": "{{done}} / {{total}} dipromosikan",
       "failedCount": "({{count}} gagal)",
       "allOk": "Berhasil mempromosikan {{count}} ke draf glosarium.",
       "allFailed": "Semua {{count}} promosi gagal. Coba lagi.",
+      "allFailed_one": "Semua {{count}} promosi gagal. Coba lagi.",
       "partial": "Berhasil {{ok}}; {{failed}} gagal."
     }
   },
@@ -225,7 +229,7 @@
     "notIndexed": "Proyek ini belum diindeks untuk pencarian semantik.",
     "notIndexedHint": "Jalankan ekstraksi dengan model embedding untuk mengaktifkan pencarian laci.",
     "refreshing": "Memperbarui…",
-    "embedCost": "Kueri tersemat: {{tokens}} token · ${{cost}}",
+    "embedCost": "Kueri tersemat: $t(common:plural.n_tokens, {'count': {{tokens}}}) · ${{cost}}",
     "retry": "Coba lagi",
     "fixConfig": "Periksa konfigurasi model embedding proyek Anda di Pengaturan.",
     "unknownError": "Kesalahan tidak dikenal. Silakan coba lagi.",
@@ -256,6 +260,7 @@
     },
     "coverage": {
       "partial": "{{count}} dari {{total}} hasil dalam bahasa Anda ({{lang}}); sisanya ditampilkan dalam bahasa sumber.",
+      "partial_one": "{{count}} dari {{total}} hasil dalam bahasa Anda ({{lang}}); sisanya ditampilkan dalam bahasa sumber.",
       "none": "Tidak ada hasil dalam bahasa Anda ({{lang}}); menampilkan hasil dalam bahasa sumber."
     },
     "detail": {
@@ -604,7 +609,7 @@
       "completedAt": "Selesai",
       "errorTitle": "Error",
       "eta": "~{{duration}} tersisa",
-      "itemsProgress": "{{processed}} dari {{total}} item diproses",
+      "itemsProgress": "{{processed}} dari $t(common:plural.of_items, {'count': {{total}}}) diproses",
       "actionFailed": "Gagal {{label}}: {{error}}",
       "actions": {
         "pause": "Jeda",
@@ -829,12 +834,12 @@
           "body": "Mengambil estimasi biaya untuk cakupan ini..."
         },
         "ready_to_build": {
-          "hint": "Estimasi biaya: ${{low}} – ${{high}} · {{chapters}} bab, {{turns}} giliran chat, {{tokens}} token",
+          "hint": "Estimasi biaya: ${{low}} – ${{high}} · $t(common:plural.n_chapters, {'count': {{chapters}}}), $t(common:plural.n_chat_turns, {'count': {{turns}}}), $t(common:plural.n_tokens, {'count': {{tokens}}})",
           "durationSec": "~{{n}} detik estimasi",
           "durationMin": "~{{n}} menit estimasi"
         },
         "building_running": {
-          "progress": "{{processed}} / {{total}} item (bab + chat + glosarium)",
+          "progress": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}}) (bab + chat + glosarium)",
           "elapsed": "Waktu berjalan: {{elapsed}}",
           "spent": "Terpakai: ${{spent}}",
           "spentOfBudget": "Terpakai: ${{spent}} / ${{budget}}",
@@ -855,11 +860,12 @@
           "body": "Kesalahan yang dapat dicoba kembali: {{error}}"
         },
         "complete": {
-          "stats": "{{entities}} entitas · {{facts}} fakta · {{events}} peristiwa · {{passages}} bagian",
+          "stats": "$t(common:plural.n_entities, {'count': {{entities}}}) · $t(common:plural.n_facts, {'count': {{facts}}}) · $t(common:plural.n_events, {'count': {{events}}}) · $t(common:plural.n_passages, {'count': {{passages}}})",
           "lastExtracted": "Terakhir diekstraksi: {{date}}"
         },
         "stale": {
-          "body": "{{count}} bab baru sejak ekstraksi terakhir. Ekstrak sekarang atau abaikan."
+          "body": "{{count}} bab baru sejak ekstraksi terakhir. Ekstrak sekarang atau abaikan.",
+          "body_one": "{{count}} bab baru sejak ekstraksi terakhir. Ekstrak sekarang atau abaikan."
         },
         "failed": {
           "body": "Ekstraksi gagal: {{error}}"
@@ -911,9 +917,9 @@
         "loading": "Mengestimasi…",
         "failed": "Estimasi gagal: {{error}}",
         "cost": "Estimasi biaya: ${{low}} – ${{high}}",
-        "items": "{{chapters}} bab · {{turns}} giliran chat · ~{{tokens}} token",
+        "items": "$t(common:plural.n_chapters, {'count': {{chapters}}}) · $t(common:plural.n_chat_turns, {'count': {{turns}}}) · ~$t(common:plural.n_tokens, {'count': {{tokens}}})",
         "duration": "~{{seconds}}s estimasi",
-        "pinned": "Konteks yang disematkan: +{{tokens}} token ({{count}} disematkan di semua jendela)"
+        "pinned": "Konteks yang disematkan: +$t(common:plural.n_tokens, {'count': {{tokens}}}) ({{count}} disematkan di semua jendela)"
       },
       "cancel": "Batal",
       "confirm": "Bangun graf",
@@ -947,7 +953,9 @@
       "pinning": {
         "intro": "Sematkan entitas glosarium untuk memaksakan penyisipannya ke setiap jendela ekstraksi — sehingga entitas yang jarang muncul namun krusial tetap tertaut bahkan dalam bab yang tidak pernah menyebutkannya.",
         "autopin": "{{count}} entitas yang jarang muncul namun berdampak luas layak untuk disematkan.",
+        "autopin_one": "{{count}} entitas yang jarang muncul namun berdampak luas layak untuk disematkan.",
         "autopinApply": "Sematkan {{count}} saran",
+        "autopinApply_one": "Sematkan {{count}} saran",
         "loading": "Memuat statistik entitas…",
         "unavailable": "Statistik entitas tidak tersedia — Anda masih dapat menyematkan secara manual di bawah.",
         "searchPlaceholder": "Cari berdasarkan nama…",
@@ -959,7 +967,7 @@
         "pinnedEmpty": "Belum ada yang disematkan.",
         "pin": "Sematkan",
         "unpin": "Lepas sematan",
-        "budget": "+{{tokens}} token per jendela ({{count}} disematkan × ~50).",
+        "budget": "+$t(common:plural.n_tokens, {'count': {{tokens}}}) per jendela ({{count}} disematkan × ~50).",
         "noBook": "Penyematan memerlukan buku yang tertaut. Hubungkan buku ke proyek ini terlebih dahulu."
       },
       "disabled": {
@@ -996,7 +1004,7 @@
       "startedLabel": "Dimulai",
       "scopeLabel": "Cakupan",
       "progressLabel": "Progres",
-      "progressValue": "{{processed}} / {{total}} item",
+      "progressValue": "{{processed}} / $t(common:plural.n_items, {'count': {{total}}})",
       "costLabel": "Biaya yang dihabiskan",
       "errorLabel": "Kesalahan",
       "copy": "Salin",
@@ -1069,7 +1077,7 @@
       "rebuildStep2": {
         "title": "Kesempatan terakhir — benar-benar bangun ulang?",
         "description": "Mengeklik Bangun Ulang sekarang akan memulai proses penghapusan-dan-pembangunan-ulang. Tidak ada pembatalan setelah pekerjaan baru berjalan.",
-        "descriptionCount": "Ini akan MENGHAPUS secara permanen {{entities}} entitas, {{events}} peristiwa, dan {{facts}} fakta, lalu membangun ulang dari awal. Tindakan ini tidak dapat dibatalkan.",
+        "descriptionCount": "Ini akan MENGHAPUS secara permanen $t(common:plural.n_entities, {'count': {{entities}}}), $t(common:plural.n_events, {'count': {{events}}}) dan $t(common:plural.n_facts, {'count': {{facts}}}), lalu membangun ulang dari awal. Tindakan ini tidak dapat dibatalkan.",
         "typePrompt": "Ketik nama proyek untuk konfirmasi"
       },
       "disable": {
@@ -1090,7 +1098,7 @@
     "saveFailed": "Gagal menyimpan",
     "version": "v{{version}}",
     "conflict": "Perangkat lain telah memperbarui bio ini. Tinjau versi terbaru dan simpan kembali.",
-    "tokenEstimate": "~{{tokens}} token",
+    "tokenEstimate": "~$t(common:plural.n_tokens, {'count': {{tokens}}})",
     "reset": "Atur Ulang",
     "resetting": "Mengatur ulang…",
     "resetConfirm": "Hapus bio",
@@ -1175,6 +1183,7 @@
       "project": "Proyek",
       "degraded": "Menurun",
       "multi": "{{count}} graf pengetahuan",
+      "multi_one": "{{count}} graf pengetahuan",
       "assistant_default": "Asisten Kerja"
     },
     "popover": {
@@ -1186,7 +1195,8 @@
       "globalBody": "Sesi ini tidak memiliki proyek yang terhubung. AI hanya melihat bio global Anda. Hubungkan proyek di pengaturan sesi untuk memberikan akses ke memori khusus buku.",
       "degradedBody": "Layanan pengetahuan tidak dapat dijangkau pada giliran terakhir. AI hanya menggunakan pesan terbaru — memori proyek Anda untuk sementara tidak ada dalam prompt. Akan pulih otomatis pada giliran berikutnya setelah layanan kembali aktif.",
       "manage": "Kelola pengetahuan",
-      "multiBody": "Chat ini didasarkan pada {{count}} graf pengetahuan sekaligus — fakta ditandai dengan sumbernya."
+      "multiBody": "Chat ini didasarkan pada {{count}} graf pengetahuan sekaligus — fakta ditandai dengan sumbernya.",
+      "multiBody_one": "Chat ini didasarkan pada {{count}} graf pengetahuan sekaligus — fakta ditandai dengan sumbernya."
     }
   },
   "picker": {
@@ -1338,13 +1348,15 @@
       "convergent": "Konvergen",
       "divergent": "Divergen"
     },
-    "totalRuns": "{{count}} proses total"
+    "totalRuns": "{{count}} proses total",
+    "totalRuns_one": "{{count}} proses total"
   },
   "triage": {
     "loading": "Memuat antrean triase…",
     "loadFailed": "Tidak dapat memuat antrean triase: {{error}}",
     "empty": "Tidak ada yang perlu ditriase — setiap elemen yang diekstrak telah sesuai dengan skema Anda.",
     "resolved": "Menyelesaikan {{count}} item",
+    "resolved_one": "Menyelesaikan {{count}} item",
     "resolveFailed": "Tidak dapat menyelesaikan: {{error}}",
     "handoffToGlossary": "Membuka glosarium untuk menyelesaikan ini di dalam kodeks Anda…",
     "itemType": {

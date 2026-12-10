@@ -67,6 +67,7 @@
         "secDanger": "Bahaya",
         "archiveArc": "Arsipkan busur cerita",
         "blast": "juga mengarsipkan {{count}} sub-busur",
+        "blast_one": "juga mengarsipkan {{count}} sub-busur",
         "archivingNote": "Mengarsipkan akan mengembalikan bab-babnya ke baki tidak terencana; memulihkan akan menyambungkannya kembali.",
         "secTemplate": "Templat"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "Bab dianalisis: {{done}}/{{total}}…",
       "batchStop": "Hentikan",
       "batchDone": "Bab dianalisis: {{total}} · janji dibuka: {{opened}} · dilunasi: {{paid}}",
-      "batchStopped": "Dihentikan — {{done}} dari {{total}} bab dianalisis.",
-      "batchFailed": "{{done}} dari {{total}} bab dianalisis; {{failed}} gagal. Hasil belum lengkap.",
+      "batchStopped": "Dihentikan — {{done}} dari $t(common:plural.of_chapters, {'count': {{total}}}) dianalisis.",
+      "batchFailed": "{{done}} dari $t(common:plural.of_chapters, {'count': {{total}}}) dianalisis; {{failed}} gagal. Hasil belum lengkap.",
       "elapsedSeconds": "· {{seconds}} dtk"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "Penjelajah Adegan mencantumkan setiap adegan di seluruh buku dengan menggabungkan dua fakta: prosa yang benar-benar ditulis (dari book-service) dan niat/rencana penulisan (dari composition). Sebuah adegan dapat berstatus ditulis-dan-direncanakan (normal), direncanakan-tetapi-belum-ditulis, atau ditulis-tetapi-belum-didekompilasi menjadi rencana — sehingga adegan dari buku yang diimpor akan muncul di sini bahkan sebelum Anda membuat rencana.",
       "noBook": "Buka buku untuk menjelajahi adegannya.",
       "search": "Cari judul & prosa…",
-      "count": "{{n}} adegan",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "Belum ada rencana — niat adegan (status, POV, ketegangan) tidak tersedia sampai Anda membuat rencana untuk buku ini.",
       "intentUnavailable": "Rencana adegan untuk sementara tidak tersedia — hanya menampilkan prosa yang telah ditulis.",
       "dirty": "kanon berpindah",
@@ -547,12 +548,15 @@
       "export": "Ekspor",
       "trash": "Hapus",
       "trash_confirm": "Pindahkan {{count}} bab ke sampah?",
+      "trash_confirm_one": "Pindahkan {{count}} bab ke sampah?",
       "bulk_status_ok": "{{count}} bab diperbarui",
+      "bulk_status_ok_one": "{{count}} bab diperbarui",
       "bulk_status_partial": "{{okCount}} diperbarui, {{failCount}} gagal",
       "bulk_not_wired": "Segera hadir — tindakan massal ini belum dihubungkan",
       "empty": "Tidak ada bab yang cocok dengan filter ini",
       "client_filtered_note": "Filter jumlah kata/tanggal berlaku untuk halaman yang sedang dimuat",
       "chapter_count": "{{count}} bab",
+      "chapter_count_one": "{{count}} bab",
       "guideBody": "Daftar setiap bab dalam buku yang dapat diurutkan, difilter, dan dicari, dengan tindakan massal (seperti memberi tag ulang atau mengatur ulang beberapa bab sekaligus). Buka saat Anda perlu menemukan bab tertentu dengan cepat atau melakukan perubahan yang sama pada banyak bab sekaligus."
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "berubah di tempat lain — dimuat ulang",
     "notAnchored": "Adegan belum tertaut di teks — gunakan ⚓ untuk menautkan heading.",
     "anchored": "{{count}} adegan tertaut, {{unmatched}} tidak cocok — ⌘S untuk menyimpan.",
+    "anchored_one": "{{count}} adegan tertaut, {{unmatched}} tidak cocok — ⌘S untuk menyimpan.",
     "anchorNoop": "{{count}} sudah tertaut, {{unmatched}} tanpa heading yang cocok.",
     "anchorTitle": "Tautkan adegan ke heading-nya di dalam teks",
     "add": "Tambah adegan",
@@ -836,7 +841,7 @@
       "restore": "Pulihkan",
       "showArchived": "Tampilkan yang diarsipkan"
     },
-    "grounded": "Berdasarkan {{chapters}} bab yang sudah ada + {{cast}} anggota cast; {{arcs}} arc yang sudah ada dilanjutkan.",
+    "grounded": "Berdasarkan $t(common:plural.grounded_on_chapters, {'count': {{chapters}}}) + $t(common:plural.grounded_on_cast, {'count': {{cast}}}); $t(common:plural.continued_arcs, {'count': {{arcs}}}) dilanjutkan.",
     "groundOnExisting": "Lanjutkan buku ini — sesuaikan dengan cast, arc & bab terbaru yang sudah ada",
     "bootstrap": {
       "apply": "Buat di buku saya",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "Ditambahkan ke rencana: {{slots}}. Disimpan sebagai catatan: {{notes}}.",
       "askTitle": "Tidak ada dalam dokumen Anda — perlu diputuskan",
-      "dropped": "{{n}} baris saran tidak benar-benar ada dalam dokumen Anda dan telah dibuang.",
+      "dropped": "Saran dibuang karena tidak benar-benar ada dalam dokumen Anda: $t(common:plural.n_suggested_lines, {'count': {{n}}})",
       "find": "Periksa rencana saya",
       "finding": "Mencari...",
       "idleHint": "Mencari hal apa pun yang kurang dari apa yang telah Anda tulis, sebelum menanyakannya kepada Anda.",
@@ -1047,7 +1052,7 @@
     "pickModel": "Pilih model untuk menganalisis dengan…",
     "pickChapter": "Pilih bab",
     "pickChapterHint": "Pilih bab di atas untuk menganalisis kualitasnya.",
-    "chaptersTruncated": "menampilkan {{shown}} dari {{total}} bab pertama",
+    "chaptersTruncated": "menampilkan {{shown}} dari $t(common:plural.of_chapters, {'count': {{total}}}) pertama",
     "canonIntro": "Peringatan — ditemukan kontradiksi yang terkonfirmasi dengan konten yang ditandai hilang/berubah sebelumnya di dalam buku. Tidak ada yang diterapkan secara otomatis di sini.",
     "canonEmpty": "Tidak ada masalah kanon yang ditemukan.",
     "canonCompositionError": "Tidak dapat memuat masalah kanon dari pembuatan — coba lagi.",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "aturan itu",
     "canonRuleFocused": "Menampilkan pelanggaran dari aturan asal Anda terlebih dahulu ({{n}}): «{{rule}}»",
     "canonRuleFocusedEmpty": "Aturan asal Anda tidak memiliki pelanggaran terbuka. Aturan tersebut tertanam di sini, tetapi tidak ada yang melanggarnya.",
-    "canonFocused": "Menampilkan bab asal Anda terlebih dahulu ({{n}} temuan).",
+    "canonFocused": "Menampilkan bab asal Anda terlebih dahulu ($t(common:plural.n_findings, {'count': {{n}}})).",
     "canonFocusedEmpty": "Bab asal Anda tidak memiliki temuan kanon di sini.",
     "canonUnavailable": "Tidak dapat terhubung ke layanan co-writer — temuan kanon saat waktu pembuatan TIDAK disertakan di bawah ini.",
     "canonNoWork": "Buku ini belum memiliki sesi penulis pendamping, sehingga pemeriksaan kanon saat pembuatan belum dijalankan. Hanya temuan ekstraksi pengetahuan yang ditampilkan.",
     "canonRuleFocusUnknown": "Aturan asal Anda tidak dapat diperiksa karena layanan co-writer tidak tersedia. Aturan tersebut mungkin saja masih melanggar di suatu tempat — ini bukan hasil akhir.",
-    "canonRulesCapped": "Menampilkan {{shown}} aturan terlanggar terbaru dari {{total}} aturan.",
+    "canonRulesCapped": "Menampilkan {{shown}} aturan terlanggar terbaru dari $t(common:plural.of_broken_rules, {'count': {{total}}}).",
     "workUnavailable": "Tidak dapat terhubung ke layanan co-writer, sehingga data kualitas buku ini tidak dapat dimuat. Masalah mungkin ada namun tidak ditampilkan di sini. Coba lagi beberapa saat lagi.",
     "hubUnavailable": "Tidak dapat terhubung ke layanan co-writer, sehingga janji, skor kritikus, dan cakupan cerita tidak dapat dimuat saat ini. Masalah mungkin ada namun tidak ditampilkan di sini.",
     "conformanceTitle": "Kesesuaian",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "Hapus hasil",
     "chaptersLoadError": "Daftar bab tidak dapat dimuat.",
     "criticBatchEstimate": "Perkiraan maksimum panggilan model: {{calls}} untuk {{count}} bab.",
+    "criticBatchEstimate_one": "Perkiraan maksimum panggilan model: {{calls}} untuk {{count}} bab.",
     "criticBatchConfirm": "Konfirmasi analisis seluruh buku",
     "criticBatchEstimateFailed": "Analisis ini tidak dapat diperkirakan. Tidak ada proses yang dimulai.",
     "criticBatchProgress": "{{completed}} selesai, {{failed}} gagal, {{total}} total.",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "Tata letak panel",
     "hint": "Mengatur {{count}} panel yang terbuka.",
+    "hint_one": "Mengatur {{count}} panel yang terbuka.",
     "empty": "Buka panel untuk mengaturnya.",
     "needPanels": "Buka setidaknya dua panel terlebih dahulu",
     "tooNarrow": "Membutuhkan jendela yang lebih lebar",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— kata",
     "words": "{{count}} kata",
+    "words_one": "{{count}} kata",
     "modelPlaceholder": "tidak ada model",
     "notifications": "Notifikasi",
     "cost24h": "Pengeluaran, 24 jam terakhir",
-    "proposalsPending": "{{count}} menunggu persetujuan"
+    "proposalsPending": "{{count}} menunggu persetujuan",
+    "proposalsPending_one": "{{count}} menunggu persetujuan"
   },
   "manuscript": {
     "title": "Manuskrip",
@@ -1198,9 +1207,9 @@
     "noMatch": "Tidak ada kecocokan.",
     "empty": "Belum ada bab.",
     "loadingMore": "Memuat lebih banyak...",
-    "count": "{{n}} bab",
-    "statArcs": "{{n}} alur",
-    "statActs": "{{n}} babak",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}} bab",
     "statScenes": "{{n}} adegan",
     "window": "win {{a}}–{{b}} / {{n}}",
@@ -1826,7 +1835,7 @@
       "error": "Tidak dapat memuat bab Anda. Coba lagi sebentar lagi.",
       "emptyLine": "Buku kosong. Mulailah dengan satu kalimat — struktur bisa disusun kemudian.",
       "untitled": "Bab tanpa judul",
-      "words": "{{n}} kata",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "selesai",
         "drafting": "sedang menulis",
@@ -1946,10 +1955,10 @@
     "help": "Bantuan templat struktur",
     "startTour": "Mulai tur templat struktur",
     "useInDecompose": "Gunakan di Decompose →",
+    "beats": "beats",
     "beats_one": "beat",
     "beats_other": "beat",
     "kindPlaceholder": "umum",
-    "beats": "beats",
     "nameRequired": "Nama wajib diisi"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "Tidak ada sumber ditemukan.",
     "partial": "Beberapa sumber tidak dapat dimuat.",
     "capped": "Menampilkan {{shown}} dari {{count}} sumber.",
+    "capped_one": "Menampilkan {{shown}} dari {{count}} sumber.",
     "showMore": "Tampilkan lebih banyak",
     "limitReached": "Batas tampilan sumber tercapai.",
     "question": "Tanyakan tentang sumber ini",

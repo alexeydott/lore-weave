@@ -13,8 +13,11 @@
     "move_to_trash": "ট্র্যাশে পাঠান",
     "meta": {
       "chapters": "{{count}}টি অধ্যায়",
+      "chapters_one": "{{count}}টি অধ্যায়",
       "translations": "{{count}}টি অনুবাদ",
-      "evidences": "{{count}}টি প্রমাণ"
+      "translations_one": "{{count}}টি অনুবাদ",
+      "evidences": "{{count}}টি প্রমাণ",
+      "evidences_one": "{{count}}টি প্রমাণ"
     },
     "scope_label": {
       "placeholder": "অস্পষ্টতা দূর করুন (যেমন: বিশ্ব/ realm)...",

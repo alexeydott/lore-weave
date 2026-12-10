@@ -81,6 +81,7 @@
       "lastScanned": "Última varredura",
       "credentialStored": "credencial armazenada",
       "healthOk": "ok · {{count}} ferramentas · {{latency}}ms",
+      "healthOk_one": "ok · {{count}} ferramenta · {{latency}}ms",
       "healthError": "erro: {{error}}",
       "unreachable": "inalcançável",
       "scanning": "Escaneando…",
@@ -92,6 +93,7 @@
       "label": "Escaneamento de cadeia de suprimentos:",
       "clean": "limpo",
       "findings": "{{count}} achado(s)",
+      "findings_one": "{{count}} achado",
       "tools": "Ferramentas ({{count}})",
       "flagged": "sinalizado"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} fluxos de trabalho",
+    "total_one": "{{count}} fluxo de trabalho",
     "empty": "Nenhum fluxo de trabalho ainda. Aprove uma proposta de fluxo de trabalho para adicionar um.",
     "enabled": "Ativado",
     "disabled": "Desativado",

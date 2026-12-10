@@ -81,6 +81,7 @@
       "lastScanned": "Lần quét cuối",
       "credentialStored": "đã lưu thông tin xác thực",
       "healthOk": "ổn · {{count}} công cụ · {{latency}}ms",
+      "healthOk_one": "ổn · {{count}} công cụ · {{latency}}ms",
       "healthError": "lỗi: {{error}}",
       "unreachable": "không thể kết nối",
       "scanning": "Đang quét…",
@@ -92,6 +93,7 @@
       "label": "Quét chuỗi cung ứng:",
       "clean": "sạch",
       "findings": "{{count}} kết quả tìm thấy",
+      "findings_one": "{{count}} kết quả tìm thấy",
       "tools": "Công cụ ({{count}})",
       "flagged": "đã gắn cờ"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} quy trình",
+    "total_one": "{{count}} quy trình",
     "empty": "Chưa có quy trình nào. Hãy phê duyệt một đề xuất quy trình để thêm mới.",
     "enabled": "Bật",
     "disabled": "Tắt",

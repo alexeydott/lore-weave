@@ -277,6 +277,7 @@
       "model_delete_failed": "Échec de la suppression du modèle"
     },
     "delete_blocked": "Ce modèle ne peut pas être supprimé : {{count}} tâche(s) active(s). Arrêtez-les d'abord.",
+    "delete_blocked_one": "Ce modèle ne peut pas être supprimé : {{count}} tâche active. Arrêtez-la d'abord.",
     "delete_refs_none": "aucune référence",
     "delete_confirm": "Supprimer le modèle « {{name}} » ?\n\nCes références seront supprimées : {{refs}}.",
     "return_to_form": "Retour à votre formulaire"
@@ -471,6 +472,7 @@
       "title": "Ajouter un modèle",
       "subtitle": "Sélectionnez parmi les modèles disponibles de {{provider}}",
       "count_models": "{{count}} modèles",
+      "count_models_one": "{{count}} modèle",
       "refresh": "Actualiser",
       "model": "Modèle",
       "search_ph": "Rechercher des modèles...",
@@ -534,7 +536,9 @@
       "delete_impact": "Ces références seront supprimées : {{refs}}. Appuyez à nouveau sur Supprimer pour confirmer.",
       "delete_impact_none": "aucune",
       "delete_blocked_count": "La suppression est bloquée : {{count}} tâche(s) active(s). Arrêtez-les d'abord.",
-      "verify_ok_rerank": "{{count}} docs classés · top {{score}} · {{ms}}ms"
+      "delete_blocked_count_one": "La suppression est bloquée : {{count}} tâche active. Arrêtez-la d'abord.",
+      "verify_ok_rerank": "{{count}} docs classés · top {{score}} · {{ms}}ms",
+      "verify_ok_rerank_one": "{{count}} doc classé · top {{score}} · {{ms}}ms"
     },
     "toast": {
       "fetch_failed": "Échec de la récupération des modèles : {{error}}",
@@ -569,11 +573,12 @@
     "criticHint": "Scores practice sessions. Optional — unset, scoring falls back to your chat default as judge. Scoring is refused when that model is the session's own model, or when no default is set — pick a critic that differs from your usual chat model. Generated-scene audits use the critic set per book in Composition → Settings.",
     "distill": "Modèle distillateur par défaut",
     "distillHint": "Transforme les chats « termine ma journée » en journal quotidien. Optionnel — sans lui, il utilise votre modèle de chat par défaut. Choisissez un modèle SANS raisonnement : un modèle de raisonnement n'émet que du raisonnement et distille un journal vide.",
-    "propagated": "{{n}} chats existants déplacés vers le nouveau défaut",
+    "propagated": "Le nouveau défaut a été appliqué à $t(common:plural.n_existing_chats, {'count': {{n}}})",
     "propagate_failed": "Les chats existants n'ONT PAS été déplacés vers le nouveau défaut — refixez-les manuellement."
   },
   "external_services": {
     "delete_blocked": "Ce service ne peut pas être supprimé : son modèle est utilisé par {{count}} tâche(s) active(s). Arrêtez-les d'abord.",
+    "delete_blocked_one": "Ce service ne peut pas être supprimé : son modèle est utilisé par {{count}} tâche active. Arrêtez-la d'abord.",
     "delete_refs_none": "aucune référence",
     "delete_confirm": "Supprimer le service « {{name}} » ?\n\nCes références de modèle seront supprimées : {{refs}}."
   }

@@ -8,6 +8,7 @@
   "no_content": "翻訳するコンテンツがありません",
   "translation_failed": "翻訳に失敗しました",
   "translated_blocks": "{{count}}ブロックを翻訳しました",
+  "translated_blocks_one": "{{count}}ブロックを翻訳しました",
   "text_translation_received": "テキスト翻訳を受信しました — ブロックモードを推奨します",
   "breadcrumb": {
     "workspace": "ワークスペース",
@@ -63,7 +64,7 @@
   "no_original": "原文ソースなし — この章はエディタで直接作成されました（ファイルはインポートされていません）。",
   "title_placeholder": "章のタイトル",
   "chars": "{{n}}文字",
-  "words": "{{n}}語",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}}段落",
   "paragraphs_other": "{{count}}段落",
   "save_note_placeholder": "保存メモ（任意） — 例：「回想シーンを追加」",
@@ -338,10 +339,12 @@
     "conflict_toast": "開いてから下書きが変更されました。公開する前に再読み込みしてください。",
     "empty_toast": "この章には公開する内容がありません。先に何か書いてください。",
     "save_first": "公開する前に保存してください",
-    "gate_pending": "{{total}}個中{{pending}}個のシーンが未完了です",
+    "gate_pending": "$t(common:plural.of_scenes, {'count': {{total}}})のうち{{pending}}個が未完了です",
     "gate_no_scenes": "公開するには、少なくとも1つのシーンを作成して完了してください",
     "gate_canon_blocked": "{{count}}個のシーンに未解決の正典矛盾",
+    "gate_canon_blocked_one": "{{count}}個のシーンに未解決の正典矛盾",
     "gate_unchecked": "{{count}}個のシーンで正典が未検証",
+    "gate_unchecked_one": "{{count}}個のシーンで正典が未検証",
     "gate_unchecked_hint": "これらのシーンには確認すべき登場人物がいますが、読み順の位置を解決できないため正典を検証していません。公開は可能です — 可能なら確認してください。"
   },
   "knowledge": {

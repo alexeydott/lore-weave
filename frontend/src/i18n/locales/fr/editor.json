@@ -8,6 +8,7 @@
   "no_content": "Aucun contenu à traduire",
   "translation_failed": "Échec de la traduction",
   "translated_blocks": "{{count}} blocs traduits",
+  "translated_blocks_one": "{{count}} bloc traduit",
   "text_translation_received": "Traduction reçue — le mode bloc est recommandé",
   "breadcrumb": {
     "workspace": "Espace de travail",
@@ -63,7 +64,7 @@
   "no_original": "Aucune source originale — ce chapitre a été créé directement dans l'éditeur (aucun fichier n'a été importé).",
   "title_placeholder": "Titre du chapitre",
   "chars": "{{n}} caract.",
-  "words": "{{n}} mots",
+  "words": "$t(common:plural.n_words, {'count': {{n}}})",
   "paragraphs": "{{count}} paragraphe",
   "paragraphs_other": "{{count}} paragraphes",
   "save_note_placeholder": "Note d'enregistrement (optionnel) — ex: \"ajout de la scène de flashback\"",
@@ -338,10 +339,12 @@
     "conflict_toast": "Le brouillon a été modifié depuis l'ouverture — rechargez avant de publier.",
     "empty_toast": "Ce chapitre n'a pas de contenu à publier — écrivez d'abord quelque chose.",
     "save_first": "Enregistrez avant de publier",
-    "gate_pending": "{{pending}} sur {{total}} scènes non encore terminées",
+    "gate_pending": "En attente : {{pending}} sur $t(common:plural.of_scenes, {'count': {{total}}})",
     "gate_no_scenes": "Créez et terminez au moins une scène pour publier",
     "gate_canon_blocked": "une contradiction canonique non résolue dans {{count}} scène(s)",
+    "gate_canon_blocked_one": "une contradiction canonique non résolue dans {{count}} scène",
     "gate_unchecked": "Canon non vérifié dans {{count}} scène(s)",
+    "gate_unchecked_one": "Canon non vérifié dans {{count}} scène",
     "gate_unchecked_hint": "Ces scènes contiennent des personnages à vérifier mais n'ont pas de position d'ordre de lecture définie, le canon n'a donc pas pu être vérifié. La publication est autorisée — passez-les en revue si vous le pouvez."
   },
   "knowledge": {

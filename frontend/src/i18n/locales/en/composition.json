@@ -162,8 +162,8 @@
     "promote": "Promote",
     "promoting": "Promoting…",
     "promoted": "Promoted to a what-if derivative.",
-    "promotedPartial": "Promoted, but {{n}} take(s) couldn’t be added.",
-    "promotedProsePartial": "Promoted, but {{n}} take(s)’ prose couldn’t be saved — re-promote to retry.",
+    "promotedPartial": "Promoted, but $t(common:plural.n_takes, {'count': {{n}}}) couldn’t be added.",
+    "promotedProsePartial": "Promoted, but the prose of $t(common:plural.n_takes, {'count': {{n}}}) couldn’t be saved — re-promote to retry.",
     "promoteHint": "Generate at least one take to promote",
     "vsCanon": {
       "absoluteHint": "Take scores (no canon baseline to compare)",
@@ -215,7 +215,7 @@
     "focus": "Focus",
     "expand": "Expand",
     "collapse": "Collapse",
-    "truncated": "showing the first {{n}} nodes",
+    "truncated": "showing the first $t(common:plural.n_nodes, {'count': {{n}}})",
     "loading": "Loading relationship map…",
     "noProject": "No knowledge graph yet — extract this book to map relationships.",
     "noRelations": "This entity has no relations yet."
@@ -397,6 +397,7 @@
     "noGoal": "no goal set",
     "streak": "Streak",
     "streakDays": "{{count}} days in a row",
+    "streakDays_one": "{{count}} day in a row",
     "bookTotal": "Book total",
     "dailyGoal": "Daily goal",
     "sparkTitle": "Words per day",
@@ -553,8 +554,10 @@
     "commit": "Commit plan",
     "committing": "Committing…",
     "scene_count": "{{count}} scenes",
+    "scene_count_one": "{{count}} scene",
     "replace_title": "Replace existing scenes?",
     "replace_prompt": "{{count}} chapter(s) already have scenes. Replace them with this plan?",
+    "replace_prompt_one": "{{count}} chapter already has scenes. Replace it with this plan?",
     "replace_confirm": "Replace",
     "cancel": "Cancel",
     "err_no_chapters": "This book has no chapters yet. This planner DECOMPOSES prose you have already written — it does not invent a structure from nothing. To have the AI plan a book from just a premise, open the Co-writer Chat and attach the PlanForge skill, then ask it to plan your arcs.",
@@ -682,7 +685,7 @@
       "au": "Alternate universe"
     },
     "chipPov": "POV · {{id}}",
-    "chipOverrides": "{{n}} override(s)",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "Divergence spec",
     "specBranch": "Branch",
     "specBranchStart": "from start",
@@ -916,6 +919,7 @@
         "loadError": "Could not load templates.",
         "retry": "Retry",
         "chapters": "{{count}} chapters",
+        "chapters_one": "{{count}} chapter",
         "chipSystem": "System",
         "chipMine": "Mine",
         "chipPublic": "Public",
@@ -935,7 +939,7 @@
         "driftGone": "The source template is no longer available.",
         "driftLoading": "Loading drift…",
         "driftClean": "No drift — the realized arc matches its template.",
-        "driftSummary": "{{gaps}} coverage gap(s) · {{violations}} ordering issue(s) · {{folded}} folded placement(s)",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "Structure matches, but the pacing drifted (max {{drift}}).",
         "driftThreads": "Thread coverage",
         "driftNoThreads": "The template has no threads to compare.",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "Group chapters into arcs",
-        "confirm": "Automatically group this book’s chapters into arcs (~{{n}} chapters each). Safe to re-run — existing arcs are reused.",
+        "confirm": "Automatically group this book’s chapters into arcs (~$t(common:plural.n_chapters, {'count': {{n}}}) each). Safe to re-run — existing arcs are reused.",
         "running": "Grouping…",
         "run": "Group into arcs",
         "cancel": "Cancel",
         "error": "Could not group the chapters into arcs.",
-        "done": "Grouped {{chapters}} chapters into {{arcs}} arcs.",
+        "done": "Grouped $t(common:plural.n_chapters, {'count': {{chapters}}}) into $t(common:plural.n_arcs, {'count': {{arcs}}}).",
         "none": "No chapters to group into arcs yet."
       },
       "apply": {
         "dropMerge": "Scale reconciliation",
         "error": "Could not build the apply preview.",
         "previewOnly": "Preview only — open this arc inside a book to commit it.",
-        "rescaled": "Rescaled {{from}} → {{to}} chapters",
+        "rescaled": "Rescaled {{from}} → $t(common:plural.n_chapters, {'count': {{to}}})",
         "roster": "Bind the cast (once for the whole arc)",
         "run": "Preview plan",
         "running": "Previewing…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "All arc templates",
       "chapterCount": "{{count}} chapters",
+      "chapterCount_one": "{{count}} chapter",
       "empty": "This arc has no threads or placements yet.",
       "grabbed": "Grabbed {{name}}. Arrow keys move, Shift+Arrow resize, Enter to drop, Esc to release.",
       "loadError": "Could not load this arc timeline.",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "Commit this arc onto the current book — creates the chapters’ scene outline + motif bindings.",
         "conflict": "Some chapters already have a plan. Replace their scenes with this arc?",
-        "done": "Committed {{scenes}} scenes across {{chapters}} chapters.",
+        "done": "Committed $t(common:plural.n_scenes, {'count': {{scenes}}}) across $t(common:plural.in_chapters, {'count': {{chapters}}}).",
         "error": "Could not materialize this arc.",
         "folded": "{{count}} motif(s) were folded by the chapter-count rescale.",
+        "folded_one": "{{count}} motif was folded by the chapter-count rescale.",
         "replace": "Replace existing scenes",
         "run": "Materialize to this book",
         "running": "Materializing…",
-        "unresolved": "{{count}} motif(s) could not be resolved and were skipped."
+        "unresolved": "{{count}} motif(s) could not be resolved and were skipped.",
+        "unresolved_one": "{{count}} motif could not be resolved and was skipped."
       },
       "placementDesc": "{{thread}} thread, chapters {{from}}-{{to}}",
       "readonly": "This arc is read-only. Adopt it to your library to edit the timeline.",
@@ -1152,6 +1159,7 @@
       "youPay": "Your own motifs are never translated automatically — this runs on your model, at your cost.",
       "confirmWhat": "Translate this motif to {{lang}} using your model.",
       "echoed": "{{count}} field(s) came back untranslated — your model may not handle this language well.",
+      "echoed_one": "{{count}} field came back untranslated — your model may not handle this language well.",
       "again": "Translate another language",
       "quota": "Spending limit reached.",
       "failed": "Translation failed.",
@@ -1166,7 +1174,8 @@
         "failed": "Translation failed.",
         "cancelled": "Cancelled before this motif was translated — you were not charged for it."
       },
-      "skipped": "{{count}} of the motifs you picked are not yours to translate and are not included."
+      "skipped": "{{count}} of the motifs you picked are not yours to translate and are not included.",
+      "skipped_one": "{{count}} of the motifs you picked is not yours to translate and is not included."
     },
     "batch": {
       "open": "Translate…",
@@ -1175,6 +1184,7 @@
       "run": "Translate {{count}}…",
       "overCap": "At most {{cap}} motifs per translation job — deselect {{over}}.",
       "confirmWhat": "Translate {{count}} motif(s) to {{lang}} using your model.",
+      "confirmWhat_one": "Translate {{count}} motif to {{lang}} using your model.",
       "doneTitle": "{{written}} of {{total}} translated to {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "Motifs"
     },
     "mine": {
-      "belowGate": "{{n}} candidate(s) held below the quality gate.",
+      "belowGate": "$t(common:plural.n_candidates, {'count': {{n}}}) held below the quality gate.",
       "bookHint": "A single book rarely repeats a pattern — corpus scope finds more.",
       "corpus": "My whole corpus",
       "estimating": "Estimating…",
       "failed": "Mining failed.",
       "minSupport": "Min support",
-      "minedN": "{{n}} draft(s) mined — review them",
+      "minedN": "$t(common:plural.n_drafts, {'count': {{n}}}) mined — review them",
       "model": "Mining model",
       "noCorpus": "No analyzed corpus yet — extract a book first, then mine.",
       "noPatterns": "No recurring patterns found. Try corpus scope or a lower min-support.",
@@ -1318,6 +1328,7 @@
       "colSpent": "Spent",
       "colCreated": "Created",
       "scopeCount": "{{count}} chapters",
+      "scopeCount_one": "{{count}} chapter",
       "empty": "No autonomous authoring runs yet for this book.",
       "loading": "Loading runs…",
       "error": "Could not load runs."
@@ -1328,7 +1339,7 @@
       "planEmpty": "No approved plan runs yet for this book.",
       "planEmptyCta": "Open Planner to create one →",
       "chaptersLabel": "Chapters to include (book TOC)",
-      "chaptersHint": "{{total}} chapters in book · {{selected}} selected",
+      "chaptersHint": "$t(common:plural.n_chapters, {'count': {{total}}}) in book · {{selected}} selected",
       "orderLabel": "Run order",
       "budgetLabel": "Budget (USD)",
       "levelLabel": "Level",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "Open Planner to compile a plan first →",
       "materialize": "Create chapters from this plan →",
       "materializedOk": "Created {{count}} chapters from your plan.",
+      "materializedOk_one": "Created {{count}} chapter from your plan.",
       "materializing": "Creating chapters…",
       "modelEmpty": "Add a chat model in Settings → Models to draft with.",
       "modelLabel": "Drafting model"
@@ -1406,6 +1418,7 @@
         "severe": "severe"
       },
       "cascadeWarning": "{{count}} downstream unit(s) already drafted/accepted ({{chapters}}) — this is advisory only; rejecting this unit does NOT auto-revert them.",
+      "cascadeWarning_one": "{{count}} downstream unit already drafted/accepted ({{chapters}}) — this is advisory only; rejecting this unit does NOT auto-revert it.",
       "accept": "Accept",
       "reject": "Reject",
       "alreadyReviewed": "Already reviewed — currently {{status}}.",
@@ -1421,7 +1434,9 @@
       "reverting": "Reverting…",
       "partialTitle": "Revert stopped partway",
       "partialBody": "Unit {{index}} failed to restore ({{error}}). {{count}} unit(s) reverted successfully before the stop; the run is left open (same state as before) so you can retry.",
-      "successBody": "All {{count}} unit(s) reverted; the run is now closed."
+      "partialBody_one": "Unit {{index}} failed to restore ({{error}}). {{count}} unit reverted successfully before the stop; the run is left open (same state as before) so you can retry.",
+      "successBody": "All {{count}} unit(s) reverted; the run is now closed.",
+      "successBody_one": "All {{count}} unit reverted; the run is now closed."
     },
     "mission": {
       "empty": "Open a run from the Runs list to see its mission control.",
@@ -1687,10 +1702,10 @@
     "branchToggle": "Canon at branch",
     "canonState": "Canon state",
     "chapterN": "chapter {{n}}",
-    "countGlossary": "· {{n}} entities",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "appears in {{pct}}% of chapters",
     "established": "Established by now",
-    "events": "{{n}} timeline events",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} gone",
     "knowledgeUnavailable": "Canon state unavailable — the knowledge service did not respond.",
     "loading": "Reading canon…",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "semantic",
   "polishStats": "{{edits}} edits · {{refuted}} dropped by verify",
   "polishUnplaced": "{{count}} finding(s) could not be located in this text — shown below, unfixed.",
+  "polishUnplaced_one": "{{count}} finding could not be located in this text — shown below, unfixed.",
   "polishUnplacedNoQuote": "(no quoted text)",
   "qualityCriticNa": "Critic unavailable.",
   "qualityHasFix": "fix proposed ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "Re-analyze",
   "qualityRun": "Analyze quality",
   "qualityThreadsNa": "Thread audit unavailable.",
-  "qualityThreadsRaised": "{{n}} thread(s) raised in this chapter:",
+  "qualityThreadsRaised": "$t(common:plural.n_threads, {'count': {{n}}}) raised in this chapter:",
   "qualityThreadsResolved": "{{r}} paid off here",
   "qualityTitle": "Quality report",
   "resolveWorkFailed": "Knowledge service unavailable — couldn’t finish setting up grounding.",
@@ -1852,7 +1868,7 @@
     "preview_hits": "Replacements to make: {{n}}",
     "preview_clean": "Nothing to fix.",
     "apply_presets": "Apply cleanup",
-    "applied": "Applied: {{n}} replacement(s)",
+    "applied": "Applied: $t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "Nothing to fix — the text is already clean.",
     "backup_note": "A restore point is captured before applying — Undo in the revisions panel reverts the text.",
     "task_ph": "Describe the task for the AI: e.g. remove duplicated words, replace term X with term Y…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "Partial report — not a whole-chapter assessment.",
     "chapter": "Chapter windows processed: {{analyzed}} of {{total}}.",
-    "canon": "Canon lines selected: {{selected}} of {{total}}.",
+    "canon": "Canon $t(common:plural.n_lines, {'count': {{selected}}}) selected: {{selected}} of {{total}}.",
     "complete": "Complete: {{windows}} chapter windows; all {{canon}} canon entries processed; synthesis succeeded.",
     "synthesisPending": "Final synthesis did not complete."
   },

@@ -81,6 +81,7 @@
       "lastScanned": "Son tarama",
       "credentialStored": "kimlik bilgisi saklandı",
       "healthOk": "tamam · {{count}} araç · {{latency}}ms",
+      "healthOk_one": "tamam · {{count}} araç · {{latency}}ms",
       "healthError": "hata: {{error}}",
       "unreachable": "erişilemiyor",
       "scanning": "Taranıyor…",
@@ -92,6 +93,7 @@
       "label": "Tedarik zinciri taraması:",
       "clean": "temiz",
       "findings": "{{count}} bulgu",
+      "findings_one": "{{count}} bulgu",
       "tools": "Araçlar ({{count}})",
       "flagged": "işaretlendi"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} iş akışı",
+    "total_one": "{{count}} iş akışı",
     "empty": "Henüz iş akışı yok. Bir iş akışı eklemek için bir iş akışı önerisini onaylayın.",
     "enabled": "Açık",
     "disabled": "Kapalı",

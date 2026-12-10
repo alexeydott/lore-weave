@@ -55,6 +55,7 @@
     "distilling": "正在將今天的對話轉化為日記條目…",
     "genericError": "發生錯誤。",
     "words": "{{count}} 字",
+    "words_one": "{{count}} 字",
     "kept": "已保留",
     "keep": "保留今日筆記",
     "keptButton": "已保留 ✓",

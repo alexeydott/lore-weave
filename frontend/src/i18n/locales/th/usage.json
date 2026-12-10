@@ -41,6 +41,7 @@
     "credits": "เครดิต: {{value}}",
     "avg_per_day": "เฉลี่ย {{n}}/วัน",
     "errors": "{{count}} ข้อผิดพลาด",
+    "errors_one": "{{count}} ข้อผิดพลาด",
     "vs_prev_period": "เทียบกับงวดก่อนหน้า",
     "no_prev_data": "— ไม่มีข้อมูลก่อนหน้า"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "โทเคนตามผู้ให้บริการ",
     "tokens_by_purpose": "โทเคนตามวัตถุประสงค์",
     "no_data": "ไม่มีข้อมูล",
-    "calls": "{{count}} ครั้ง"
+    "calls": "{{count}} ครั้ง",
+    "calls_one": "{{count}} ครั้ง"
   },
   "chart": {
     "title": "การใช้งาน Token รายวัน",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "บันทึกการเรียกใช้งาน",
     "requests_count": "{{count}} รายการ",
+    "requests_count_one": "{{count}} รายการ",
     "show": "แสดง",
     "search_placeholder": "กรองข้อมูลในหน้านี้...",
     "search_aria": "ค้นหาบันทึกการใช้งานในหน้านี้",

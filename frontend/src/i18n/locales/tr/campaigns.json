@@ -27,6 +27,7 @@
   },
   "range": {
     "intro": "Bu kitaptaki {{count}} yayınlanmış bölüm. Tüm kitabı çalıştırmak için boş bırakın.",
+    "intro_one": "Bu kitaptaki {{count}} yayınlanmış bölüm. Tüm kitabı çalıştırmak için boş bırakın.",
     "from": "Başlangıç (sıralama düzeni)",
     "to": "Bitiş (sıralama düzeni)",
     "gating": "Çeviri hızı",
@@ -34,6 +35,7 @@
     "gatingColdStart": "Soğuk başlangıç — daha hızlı (bilgi hazır olur olmaz her bölümü çevir)",
     "invalid": "Başlangıç değeri ≤ Bitiş değeri olmalıdır.",
     "inRange": "{{count}} bölüm seçildi",
+    "inRange_one": "{{count}} bölüm seçildi",
     "nonekPublished": "Yayınlanmış bölüm yok — önce içeriği aktarın/yayınlayın."
   },
   "matrix": {
@@ -87,7 +89,8 @@
     "loading": "Yükleniyor…",
     "error": "Görevler yüklenemedi.",
     "empty": "Henüz bir Görev yok. Bir kitabı toplu olarak çevirmek için bir tane oluşturun.",
-    "chapters": "{{count}} bölüm"
+    "chapters": "{{count}} bölüm",
+    "chapters_one": "{{count}} bölüm"
   },
   "monitor": {
     "loading": "Yükleniyor…",

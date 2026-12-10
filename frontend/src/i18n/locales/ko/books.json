@@ -33,6 +33,7 @@
   },
   "card": {
     "chapters": "{{count}}개 챕터",
+    "chapters_one": "{{count}}개 챕터",
     "no_language": "설정된 언어 없음"
   },
   "detail": {
@@ -77,6 +78,7 @@
     "deleted_today": "오늘 삭제됨",
     "deleted_yesterday": "어제 삭제됨",
     "deleted_days_ago": "{{count}}일 전 삭제됨",
+    "deleted_days_ago_one": "{{count}}일 전 삭제됨",
     "tabs": {
       "books": "도서",
       "chapters": "챕터",
@@ -98,6 +100,7 @@
       "title": "영구 삭제할까요?",
       "one": "\"{{title}}\"이(가) 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
       "many": "{{count}}개의 항목이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+      "many_one": "{{count}}개의 항목이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
       "deleting": "삭제 중…",
       "confirm": "영구 삭제",
       "cancel": "취소"
@@ -228,13 +231,17 @@
       "reject": "거절",
       "clear": "해제",
       "done": "{{count}}개의 엔티티가 {{status}} 상태로 변경되었습니다.",
+      "done_one": "{{count}}개의 엔티티가 {{status}} 상태로 변경되었습니다.",
       "select_all_matching": "일치하는 항목 {{count}}개 모두 선택",
       "cap_note": "선택 항목은 최대 {{cap}}개까지 제한됩니다.",
       "delete": "삭제",
       "deleted": "{{count}}개의 엔티티가 삭제되었습니다.",
+      "deleted_one": "{{count}}개의 엔티티가 삭제되었습니다.",
       "delete_confirm": {
         "title": "{{count}}개의 엔티티를 삭제할까요?",
-        "description": "선택한 {{count}}개의 엔티티가 휴지통으로 이동됩니다."
+        "title_one": "{{count}}개의 엔티티를 삭제할까요?",
+        "description": "선택한 {{count}}개의 엔티티가 휴지통으로 이동됩니다.",
+        "description_one": "선택한 {{count}}개의 엔티티가 휴지통으로 이동됩니다."
       }
     },
     "clear_filters": "모든 필터 해제",
@@ -271,6 +278,7 @@
       "close": "닫기",
       "unavailable": "검사 불가",
       "issues": "{{count}}개의 문제 발견",
+      "issues_one": "{{count}}개의 문제 발견",
       "status": {
         "ok": "정상",
         "warning": "주의 필요",
@@ -279,6 +287,7 @@
       "repair": "자동 수정",
       "repairing": "무결성 수정 중&",
       "repaired": "자동 수정 완료: {{count}}개의 항목이 수정되었습니다.",
+      "repaired_one": "자동 수정 완료: {{count}}개의 항목이 수정되었습니다.",
       "checks": {
         "active_genres": "활성 장르는 이 책에 포함되어 있어야 합니다.",
         "kind_genres": "종류-장르 연결은 이 책의 장르를 가리켜야 합니다.",
@@ -540,6 +549,7 @@
     "description_help": "엔티티 속성을 입력할 때 도움말 텍스트로 표시됩니다.",
     "options": "옵션",
     "options_count": "{{count}}개 옵션",
+    "options_count_one": "{{count}}개 옵션",
     "add_option": "옵션 추가",
     "genre_scoping": "장르 범위 지정",
     "genre_scoping_hint": "비워두면 모든 장르에 표시됨",
@@ -629,9 +639,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -657,9 +669,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}}) 생성됨 · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },

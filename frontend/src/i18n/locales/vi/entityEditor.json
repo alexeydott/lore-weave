@@ -13,8 +13,11 @@
     "move_to_trash": "Chuyển vào thùng rác",
     "meta": {
       "chapters": "{{count}} chương",
+      "chapters_one": "{{count}} chương",
       "translations": "{{count}} bản dịch",
-      "evidences": "{{count}} dẫn chứng"
+      "translations_one": "{{count}} bản dịch",
+      "evidences": "{{count}} dẫn chứng",
+      "evidences_one": "{{count}} dẫn chứng"
     },
     "scope_label": {
       "placeholder": "Phân biệt (ví dụ: thế giới/cõi)...",

@@ -55,6 +55,7 @@
     "distilling": "Transformation de la conversation du jour en une entrée de journal...",
     "genericError": "Une erreur est survenue.",
     "words": "{{count}} mots",
+    "words_one": "{{count}} mot",
     "kept": "conservés",
     "keep": "Conserver l'entrée du jour",
     "keptButton": "Conservé ✓",

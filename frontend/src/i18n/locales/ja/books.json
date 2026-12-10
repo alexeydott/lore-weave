@@ -33,6 +33,7 @@
   },
   "card": {
     "chapters": "{{count}}章",
+    "chapters_one": "{{count}}章",
     "no_language": "言語未設定"
   },
   "detail": {
@@ -77,6 +78,7 @@
     "deleted_today": "今日削除",
     "deleted_yesterday": "昨日削除",
     "deleted_days_ago": "{{count}}日前に削除",
+    "deleted_days_ago_one": "{{count}}日前に削除",
     "tabs": {
       "books": "書籍",
       "chapters": "章",
@@ -98,6 +100,7 @@
       "title": "完全に削除しますか？",
       "one": "「{{title}}」は完全に削除されます。元に戻せません。",
       "many": "{{count}}件のアイテムが完全に削除されます。元に戻せません。",
+      "many_one": "{{count}}件のアイテムが完全に削除されます。元に戻せません。",
       "deleting": "削除中…",
       "confirm": "完全に削除",
       "cancel": "キャンセル"
@@ -228,13 +231,17 @@
       "reject": "却下",
       "clear": "選択解除",
       "done": "{{count}} 件のエンティティを {{status}} にしました",
+      "done_one": "{{count}} 件のエンティティを {{status}} にしました",
       "select_all_matching": "一致する {{count}} 件すべてを選択",
       "cap_note": "選択は最大 {{cap}} 件までです",
       "delete": "削除",
       "deleted": "{{count}} 件のエンティティを削除しました",
+      "deleted_one": "{{count}} 件のエンティティを削除しました",
       "delete_confirm": {
         "title": "{{count}} 件のエンティティを削除しますか？",
-        "description": "選択した {{count}} 件のエンティティはゴミ箱に移動されます。"
+        "title_one": "{{count}} 件のエンティティを削除しますか？",
+        "description": "選択した {{count}} 件のエンティティはゴミ箱に移動されます。",
+        "description_one": "選択した {{count}} 件のエンティティはゴミ箱に移動されます。"
       }
     },
     "clear_filters": "すべてのフィルターをクリア",
@@ -271,6 +278,7 @@
       "close": "閉じる",
       "unavailable": "チェックを利用できません",
       "issues": "{{count}} 件の問題",
+      "issues_one": "{{count}} 件の問題",
       "status": {
         "ok": "正常",
         "warning": "要確認",
@@ -279,6 +287,7 @@
       "repair": "自動修復",
       "repairing": "整合性を修復中&",
       "repaired": "自動修復が完了しました：{{count}}件のチェックを修正しました。",
+      "repaired_one": "自動修復が完了しました：{{count}}件のチェックを修正しました。",
       "checks": {
         "active_genres": "有効なジャンルは、この本に属している必要があります。",
         "kind_genres": "種別からジャンルへのリンクは、この本内のジャンルを指している必要があります。",
@@ -540,6 +549,7 @@
     "description_help": "エンティティ属性入力時にヘルプテキストとして表示されます。",
     "options": "選択肢",
     "options_count": "{{count}}個の選択肢",
+    "options_count_one": "{{count}}個の選択肢",
     "add_option": "選択肢を追加",
     "genre_scoping": "ジャンル範囲",
     "genre_scoping_hint": "空 = すべてのジャンルで表示",
@@ -629,9 +639,11 @@
     "coverPreview": "Cover candidate: {{path}} ({{type}}, {{width}}×{{height}})",
     "noCover": "No usable source cover was found.",
     "selectedChapters": "{{count}} chapters selected",
+    "selectedChapters_one": "{{count}} chapters selected",
     "selectAll": "Select all",
     "selectChapter": "Select {{title}}",
     "ready": "Ready to import {{count}} selected chapters from {{title}}.",
+    "ready_one": "Ready to import {{count}} selected chapters from {{title}}.",
     "strategyLabel": "Existing-book strategy",
     "importOptions": "Import options",
     "options": {
@@ -657,9 +669,9 @@
     "back": "Back",
     "continue": "Continue",
     "start": "Start import",
-    "reportSummary": "{{chapters}} chapters created · {{warnings}} warnings",
+    "reportSummary": "$t(common:plural.n_chapters, {'count': {{chapters}}})を作成しました · $t(common:plural.n_warnings, {'count': {{warnings}}})",
     "warningDetails": "Warnings",
-    "progress": "{{done}}/{{total}} chapters",
+    "progress": "{{done}}/$t(common:plural.n_chapters, {'count': {{total}}})",
     "errors": {
       "extension": "Choose an .epub file."
     },

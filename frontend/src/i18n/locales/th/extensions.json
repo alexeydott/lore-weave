@@ -81,6 +81,7 @@
       "lastScanned": "สแกนล่าสุดเมื่อ",
       "credentialStored": "จัดเก็บข้อมูลประจำตัวแล้ว",
       "healthOk": "ปกติ · {{count}} เครื่องมือ · {{latency}}ms",
+      "healthOk_one": "ปกติ · {{count}} เครื่องมือ · {{latency}}ms",
       "healthError": "ข้อผิดพลาด: {{error}}",
       "unreachable": "ไม่สามารถติดต่อได้",
       "scanning": "กำลังสแกน…",
@@ -92,6 +93,7 @@
       "label": "การสแกนห่วงโซ่อุปทาน:",
       "clean": "สะอาด",
       "findings": "พบ {{count}} รายการ",
+      "findings_one": "พบ {{count}} รายการ",
       "tools": "เครื่องมือ ({{count}})",
       "flagged": "ถูกทำเครื่องหมาย"
     },
@@ -231,6 +233,7 @@
   },
   "workflows": {
     "total": "{{count}} เวิร์กโฟลว์",
+    "total_one": "{{count}} เวิร์กโฟลว์",
     "empty": "ยังไม่มีเวิร์กโฟลว์ โปรดอนุมัติข้อเสนอเวิร์กโฟลว์เพื่อเพิ่มเวิร์กโฟลว์ใหม่",
     "enabled": "เปิด",
     "disabled": "ปิด",

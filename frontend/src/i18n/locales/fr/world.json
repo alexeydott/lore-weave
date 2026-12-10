@@ -10,8 +10,10 @@
   },
   "card": {
     "books": "{{count}} livres",
+    "books_one": "{{count}} livre",
     "delete": "Supprimer le monde",
     "delete_blocked": "Déplacez d'abord ses {{count}} livre(s) hors de ce monde",
+    "delete_blocked_one": "Déplacez d'abord son livre ({{count}}) hors de ce monde",
     "delete_title": "Supprimer ce monde ?",
     "delete_description": "Supprimer \"{{name}}\" est irréversible. Son lore, ses cartes et sa chronologie disparaissent avec lui.",
     "delete_hint": "Un monde contenant des livres ne peut pas être supprimé — déplacez-les d'abord.",
@@ -51,8 +53,9 @@
     "title": "Graphe du monde",
     "subtitle": "Une vue en lecture seule de la manière dont le lore de votre monde est interconnecté.",
     "rollupSubtitle": "Une vue consolidée en lecture seule du graphe canonique de chaque livre membre, affichée sous forme d'îlots par livre.",
-    "counts": "{{nodes}} nœuds · {{edges}} relations",
+    "counts": "$t(common:plural.n_nodes, {'count': {{nodes}}}) · $t(common:plural.n_relations, {'count': {{edges}}})",
     "sources": "consolidé à partir de {{count}} livre(s)",
+    "sources_one": "consolidé à partir de {{count}} livre",
     "truncated": "affichant les {{n}} principaux — un livre volumineux peut en masquer un plus petit",
     "hint": "Défilez pour zoomer · glissez dans le vide pour déplacer · cliquez sur un nœud pour les détails",
     "loading": "Chargement du graphe du monde…",
@@ -63,7 +66,9 @@
     "title": "Chronologie du monde",
     "subtitle": "Une vue consolidée en lecture seule de la chronologie canonique de chaque livre membre, dans l'ordre narratif.",
     "counts": "{{count}} événements",
+    "counts_one": "{{count}} événement",
     "sources": "répartis sur {{count}} livre(s)",
+    "sources_one": "répartis sur {{count}} livre",
     "truncated": "affichant les {{n}} premiers",
     "chapterLabel": "Chapitre",
     "loading": "Chargement de la chronologie du monde…",
@@ -123,7 +128,8 @@
     "save": "Enregistrer",
     "unbind": "Désassocier",
     "uploadImage": "Télécharger l'image de base",
-    "vertexCapNotice": "{{count}} sommets — la modification de la forme est désactivée au-delà de {{max}} pour des raisons de performance."
+    "vertexCapNotice": "{{count}} sommets — la modification de la forme est désactivée au-delà de {{max}} pour des raisons de performance.",
+    "vertexCapNotice_one": "{{count}} sommet — la modification de la forme est désactivée au-delà de {{max}} pour des raisons de performance."
   },
   "maps": {
     "empty": "Aucune carte pour le moment. Demandez à l'assistant de « créer une carte de ce monde » pour en générer une.",

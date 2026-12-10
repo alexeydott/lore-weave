@@ -41,6 +41,7 @@
     "credits": "Kredit: {{value}}",
     "avg_per_day": "rata-rata {{n}}/hari",
     "errors": "{{count}} kesalahan",
+    "errors_one": "{{count}} kesalahan",
     "vs_prev_period": "vs periode sebelumnya",
     "no_prev_data": "— tidak ada data sebelumnya"
   },
@@ -67,7 +68,8 @@
     "tokens_by_provider": "Token per Penyedia",
     "tokens_by_purpose": "Token per Tujuan",
     "no_data": "Tidak ada data",
-    "calls": "{{count}} panggilan"
+    "calls": "{{count}} panggilan",
+    "calls_one": "{{count}} panggilan"
   },
   "chart": {
     "title": "Penggunaan Token Harian",
@@ -78,6 +80,7 @@
   "log": {
     "request_log": "Log Permintaan",
     "requests_count": "{{count}} permintaan",
+    "requests_count_one": "{{count}} permintaan",
     "show": "Tampilkan",
     "search_placeholder": "Filter halaman saat ini...",
     "search_aria": "Cari log penggunaan pada halaman saat ini",

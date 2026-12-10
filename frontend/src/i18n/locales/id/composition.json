@@ -162,8 +162,8 @@
     "promote": "Promosikan",
     "promoting": "Mempromosikan…",
     "promoted": "Telah dipromosikan menjadi turunan what-if.",
-    "promotedPartial": "Berhasil dipromosikan, tetapi {{n}} versi tidak dapat ditambahkan.",
-    "promotedProsePartial": "Berhasil dipromosikan, tetapi prosa {{n}} versi tidak dapat disimpan — promosikan ulang untuk mencoba lagi.",
+    "promotedPartial": "Berhasil dipromosikan, tetapi $t(common:plural.n_takes, {'count': {{n}}}) tidak dapat ditambahkan.",
+    "promotedProsePartial": "Berhasil dipromosikan, tetapi prosa $t(common:plural.n_takes, {'count': {{n}}}) tidak dapat disimpan — promosikan ulang untuk mencoba lagi.",
     "promoteHint": "Buat setidaknya satu versi untuk dipromosikan",
     "vsCanon": {
       "absoluteHint": "Ambil skor (tidak ada tolok ukur kanon untuk dibandingkan)",
@@ -215,7 +215,7 @@
     "focus": "Fokus",
     "expand": "Perluas",
     "collapse": "Sempitkan",
-    "truncated": "menampilkan {{n}} node pertama",
+    "truncated": "menampilkan $t(common:plural.n_nodes, {'count': {{n}}}) pertama",
     "loading": "Memuat peta relasi...",
     "noProject": "Belum ada graf pengetahuan — ekstrak buku ini untuk memetakan relasi.",
     "noRelations": "Entitas ini belum memiliki relasi."
@@ -397,6 +397,7 @@
     "noGoal": "tidak ada target",
     "streak": "Rentetan",
     "streakDays": "{{count}} hari berturut-turut",
+    "streakDays_one": "{{count}} hari berturut-turut",
     "bookTotal": "Total buku",
     "dailyGoal": "Target harian",
     "sparkTitle": "Kata per hari",
@@ -553,8 +554,10 @@
     "commit": "Simpan rencana",
     "committing": "Menyimpan…",
     "scene_count": "{{count}} adegan",
+    "scene_count_one": "{{count}} adegan",
     "replace_title": "Ganti adegan yang ada?",
     "replace_prompt": "{{count}} bab sudah memiliki adegan. Ganti dengan rencana ini?",
+    "replace_prompt_one": "{{count}} bab sudah memiliki adegan. Ganti dengan rencana ini?",
     "replace_confirm": "Ganti",
     "cancel": "Batal",
     "err_no_chapters": "Buku ini belum memiliki bab — buat bab terlebih dahulu sebelum membuat rencana.",
@@ -682,7 +685,7 @@
       "au": "Alam semesta alternatif"
     },
     "chipPov": "POV · {{id}}",
-    "chipOverrides": "{{n}} override",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})",
     "specPopover": "Spesifikasi divergensi",
     "specBranch": "Cabang",
     "specBranchStart": "dari awal",
@@ -916,6 +919,7 @@
         "loadError": "Tidak dapat memuat templat.",
         "retry": "Coba Lagi",
         "chapters": "{{count}} bab",
+        "chapters_one": "{{count}} bab",
         "chipSystem": "Sistem",
         "chipMine": "Milik Saya",
         "chipPublic": "Publik",
@@ -935,7 +939,7 @@
         "driftGone": "Templat sumber tidak lagi tersedia.",
         "driftLoading": "Memuat drift...",
         "driftClean": "Tidak ada penyimpangan — busur yang terealisasi sesuai dengan templatnya.",
-        "driftSummary": "celah cakupan {{gaps}} · {{violations}} masalah urutan · {{folded}} penempatan terlipat",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})",
         "driftPacingOnly": "Struktur sesuai, tetapi temponya melenceng (maks. {{drift}}).",
         "driftThreads": "Cakupan alur",
         "driftNoThreads": "Templat tidak memiliki alur untuk dibandingkan.",
@@ -999,19 +1003,19 @@
       },
       "decompile": {
         "open": "Kelompokkan bab ke dalam alur",
-        "confirm": "Kelompokkan bab buku ini ke dalam alur secara otomatis (~{{n}} bab per alur). Aman untuk dijalankan ulang — alur yang sudah ada akan digunakan kembali.",
+        "confirm": "Kelompokkan bab buku ini ke dalam alur secara otomatis (~$t(common:plural.n_chapters, {'count': {{n}}}) per alur). Aman untuk dijalankan ulang — alur yang sudah ada akan digunakan kembali.",
         "running": "Mengelompokkan…",
         "run": "Kelompokkan ke dalam alur",
         "cancel": "Batal",
         "error": "Tidak dapat mengelompokkan bab ke dalam busur cerita.",
-        "done": "Berhasil mengelompokkan {{chapters}} bab ke dalam {{arcs}} busur cerita.",
+        "done": "Berhasil mengelompokkan $t(common:plural.n_chapters, {'count': {{chapters}}}) ke dalam $t(common:plural.n_arcs, {'count': {{arcs}}}).",
         "none": "Belum ada bab yang dapat dikelompokkan ke dalam busur cerita."
       },
       "apply": {
         "dropMerge": "Rekonsiliasi skala",
         "error": "Tidak dapat membangun pratinjau penerapan.",
         "previewOnly": "Hanya pratinjau — buka busur ini di dalam buku untuk menerapkannya.",
-        "rescaled": "Skala ulang {{from}} → {{to}} bab",
+        "rescaled": "Skala ulang {{from}} → $t(common:plural.n_chapters, {'count': {{to}}})",
         "roster": "Ikat pemeran (sekali untuk seluruh busur)",
         "run": "Pratinjau rencana",
         "running": "Pratinjau sedang berjalan…",
@@ -1021,6 +1025,7 @@
       },
       "backToList": "Semua templat alur",
       "chapterCount": "{{count}} bab",
+      "chapterCount_one": "{{count}} bab",
       "empty": "Alur ini belum memiliki utas atau penempatan.",
       "grabbed": "Mengambil {{name}}. Tombol panah untuk memindahkan, Shift+Panah untuk mengubah ukuran, Enter untuk meletakkan, Esc untuk melepas.",
       "loadError": "Tidak dapat memuat lini masa alur ini.",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "Terapkan alur ini ke buku saat ini — membuat kerangka adegan bab + ikatan motif.",
         "conflict": "Beberapa bab sudah memiliki rencana. Ganti adegan mereka dengan alur ini?",
-        "done": "Berhasil menerapkan {{scenes}} adegan ke dalam {{chapters}} bab.",
+        "done": "Berhasil menerapkan $t(common:plural.n_scenes, {'count': {{scenes}}}) ke dalam $t(common:plural.in_chapters, {'count': {{chapters}}}).",
         "error": "Tidak dapat mewujudkan busur ini.",
         "folded": "{{count}} motif dilipat melalui penskalaan jumlah bab.",
+        "folded_one": "{{count}} motif dilipat melalui penskalaan jumlah bab.",
         "replace": "Ganti adegan yang ada",
         "run": "Wujudkan ke buku ini",
         "running": "Sedang mewujudkan...",
-        "unresolved": "{{count}} motif tidak dapat diselesaikan dan dilewati."
+        "unresolved": "{{count}} motif tidak dapat diselesaikan dan dilewati.",
+        "unresolved_one": "{{count}} motif tidak dapat diselesaikan dan dilewati."
       },
       "placementDesc": "Alur {{thread}}, bab {{from}}-{{to}}",
       "readonly": "Busur ini hanya dapat dibaca. Tambahkan ke perpustakaan Anda untuk mengedit lini masa.",
@@ -1152,6 +1159,7 @@
       "youPay": "Motif Anda sendiri tidak pernah diterjemahkan secara otomatis — ini dijalankan menggunakan model Anda, dengan biaya Anda sendiri.",
       "confirmWhat": "Terjemahkan motif ini ke {{lang}} menggunakan model Anda.",
       "echoed": "{{count}} bidang tidak diterjemahkan — model Anda mungkin tidak menangani bahasa ini dengan baik.",
+      "echoed_one": "{{count}} bidang tidak diterjemahkan — model Anda mungkin tidak menangani bahasa ini dengan baik.",
       "again": "Terjemahkan bahasa lain",
       "quota": "Batas pengeluaran telah tercapai.",
       "failed": "Terjemahan gagal.",
@@ -1166,7 +1174,8 @@
         "failed": "Terjemahan gagal.",
         "cancelled": "Dibatalkan sebelum motif ini diterjemahkan — Anda tidak dikenakan biaya untuk ini."
       },
-      "skipped": "{{count}} motif yang Anda pilih bukan milik Anda untuk diterjemahkan dan tidak disertakan."
+      "skipped": "{{count}} motif yang Anda pilih bukan milik Anda untuk diterjemahkan dan tidak disertakan.",
+      "skipped_one": "{{count}} motif yang Anda pilih bukan milik Anda untuk diterjemahkan dan tidak disertakan."
     },
     "batch": {
       "open": "Terjemahkan…",
@@ -1175,6 +1184,7 @@
       "run": "Terjemahkan {{count}}…",
       "overCap": "Maksimal {{cap}} motif per tugas terjemahan — batalkan pilihan {{over}} item.",
       "confirmWhat": "Terjemahkan {{count}} motif ke {{lang}} menggunakan model Anda.",
+      "confirmWhat_one": "Terjemahkan {{count}} motif ke {{lang}} menggunakan model Anda.",
       "doneTitle": "{{written}} dari {{total}} diterjemahkan ke {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,13 @@
       "title": "Motif"
     },
     "mine": {
-      "belowGate": "{{n}} kandidat ditahan di bawah ambang batas kualitas.",
+      "belowGate": "$t(common:plural.n_candidates, {'count': {{n}}}) ditahan di bawah ambang batas kualitas.",
       "bookHint": "Satu buku jarang mengulang pola — cakupan korpus akan menemukan lebih banyak.",
       "corpus": "Seluruh korpus saya",
       "estimating": "Mengestimasi...",
       "failed": "Penambangan gagal.",
       "minSupport": "Min support",
-      "minedN": "{{n}} draf berhasil ditambang — tinjau sekarang",
+      "minedN": "$t(common:plural.n_drafts, {'count': {{n}}}) berhasil ditambang — tinjau sekarang",
       "model": "Model penambangan",
       "noCorpus": "Belum ada korpus yang dianalisis — ekstrak buku terlebih dahulu, lalu lakukan penambangan.",
       "noPatterns": "Tidak ada pola berulang yang ditemukan. Coba cakupan korpus atau turunkan nilai min-support.",
@@ -1318,6 +1328,7 @@
       "colSpent": "Terpakai",
       "colCreated": "Dibuat",
       "scopeCount": "{{count}} bab",
+      "scopeCount_one": "{{count}} bab",
       "empty": "Belum ada run penulisan otonom untuk buku ini.",
       "loading": "Memuat run…",
       "error": "Gagal memuat run."
@@ -1328,7 +1339,7 @@
       "planEmpty": "Belum ada run rencana yang disetujui untuk buku ini.",
       "planEmptyCta": "Buka Planner untuk membuatnya →",
       "chaptersLabel": "Bab yang disertakan (Daftar Isi buku)",
-      "chaptersHint": "{{total}} bab dalam buku · {{selected}} dipilih",
+      "chaptersHint": "$t(common:plural.n_chapters, {'count': {{total}}}) dalam buku · {{selected}} dipilih",
       "orderLabel": "Urutan run",
       "budgetLabel": "Anggaran (USD)",
       "levelLabel": "Level",
@@ -1343,6 +1354,7 @@
       "chaptersEmptyCta": "Buka Planner untuk menyusun rencana terlebih dahulu →",
       "materialize": "Buat bab dari rencana ini →",
       "materializedOk": "Berhasil membuat {{count}} bab dari rencana Anda.",
+      "materializedOk_one": "Berhasil membuat {{count}} bab dari rencana Anda.",
       "materializing": "Membuat bab…",
       "modelEmpty": "Tambahkan model chat di Pengaturan → Model untuk mulai menulis draf.",
       "modelLabel": "Model draf"
@@ -1406,6 +1418,7 @@
         "severe": "serius"
       },
       "cascadeWarning": "{{count}} unit hilir sudah didrafkan/diterima ({{chapters}}) — ini hanya bersifat saran; menolak unit ini TIDAK akan membatalkan mereka secara otomatis.",
+      "cascadeWarning_one": "{{count}} unit hilir sudah didrafkan/diterima ({{chapters}}) — ini hanya bersifat saran; menolak unit ini TIDAK akan membatalkan mereka secara otomatis.",
       "accept": "Terima",
       "reject": "Tolak",
       "alreadyReviewed": "Sudah ditinjau — saat ini {{status}}.",
@@ -1421,7 +1434,9 @@
       "reverting": "Membatalkan perubahan...",
       "partialTitle": "Pembatalan terhenti di tengah jalan",
       "partialBody": "Unit {{index}} gagal dipulihkan ({{error}}). {{count}} unit berhasil dibatalkan sebelum terhenti; proses tetap terbuka (status sama seperti sebelumnya) sehingga Anda dapat mencoba lagi.",
-      "successBody": "Semua {{count}} unit telah dibatalkan; proses kini telah ditutup."
+      "partialBody_one": "Unit {{index}} gagal dipulihkan ({{error}}). {{count}} unit berhasil dibatalkan sebelum terhenti; proses tetap terbuka (status sama seperti sebelumnya) sehingga Anda dapat mencoba lagi.",
+      "successBody": "Semua {{count}} unit telah dibatalkan; proses kini telah ditutup.",
+      "successBody_one": "Semua {{count}} unit telah dibatalkan; proses kini telah ditutup."
     },
     "mission": {
       "empty": "Buka proses dari daftar Runs untuk melihat kontrol misinya.",
@@ -1687,10 +1702,10 @@
     "branchToggle": "Kanon pada cabang",
     "canonState": "Status kanon",
     "chapterN": "bab {{n}}",
-    "countGlossary": "· {{n}} entitas",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
     "coverage": "muncul di {{pct}}% bab",
     "established": "Telah ditetapkan hingga saat ini",
-    "events": "{{n}} peristiwa lini masa",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})",
     "gone": "{{n}} telah hilang",
     "knowledgeUnavailable": "Status kanon tidak tersedia — layanan pengetahuan tidak merespons.",
     "loading": "Membaca kanon...",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "semantik",
   "polishStats": "{{edits}} pengeditan · {{refuted}} dihapus oleh verifikasi",
   "polishUnplaced": "{{count}} temuan tidak dapat ditemukan dalam teks ini — ditampilkan di bawah, belum diperbaiki.",
+  "polishUnplaced_one": "{{count}} temuan tidak dapat ditemukan dalam teks ini — ditampilkan di bawah, belum diperbaiki.",
   "polishUnplacedNoQuote": "(tidak ada teks kutipan)",
   "qualityCriticNa": "Kritikus tidak tersedia.",
   "qualityHasFix": "usulan perbaikan ↓",
@@ -1815,7 +1831,7 @@
   "qualityRerun": "Analisis ulang",
   "qualityRun": "Analisis kualitas",
   "qualityThreadsNa": "Audit alur tidak tersedia.",
-  "qualityThreadsRaised": "{{n}} alur diangkat dalam bab ini:",
+  "qualityThreadsRaised": "$t(common:plural.n_threads, {'count': {{n}}}) diangkat dalam bab ini:",
   "qualityThreadsResolved": "{{r}} terselesaikan di sini",
   "qualityTitle": "Laporan kualitas",
   "resolveWorkFailed": "Layanan pengetahuan tidak tersedia — tidak dapat menyelesaikan pengaturan dasar.",
@@ -1852,7 +1868,7 @@
     "preview_hits": "Penggantian yang akan dilakukan: {{n}}",
     "preview_clean": "Tidak ada yang perlu diperbaiki.",
     "apply_presets": "Terapkan pembersihan",
-    "applied": "Diterapkan: {{n}} penggantian",
+    "applied": "Diterapkan: $t(common:plural.n_replacements, {'count': {{n}}})",
     "nothing": "Tidak ada yang perlu diperbaiki — teks sudah bersih.",
     "backup_note": "Titik pemulihan diambil sebelum penerapan — Urungkan di panel revisi mengembalikan teks.",
     "task_ph": "Jelaskan tugas untuk AI: mis. hapus kata duplikat, ganti istilah X dengan Y…",
@@ -1893,7 +1909,7 @@
   "qualityScope": {
     "partial": "Laporan parsial — bukan penilaian seluruh bab.",
     "chapter": "Jendela diproses: {{analyzed}} dari {{total}}.",
-    "canon": "Baris kanon dipilih: {{selected}} dari {{total}}.",
+    "canon": "$t(common:plural.n_lines, {'count': {{selected}}}) kanon dipilih: {{selected}} dari {{total}}.",
     "complete": "Lengkap: {{windows}} jendela bab; semua {{canon}} entri kanon diproses; sintesis berhasil.",
     "synthesisPending": "Sintesis akhir belum selesai."
   },

@@ -22,6 +22,7 @@
     "subtitle": "Buku dan bab yang baru saja Anda baca.",
     "empty": "Belum ada riwayat membaca. Mulai baca sebuah bab!",
     "chapters_read": "{{count}} bab dibaca",
+    "chapters_read_one": "{{count}} bab dibaca",
     "fully_read": "{{percent}}% selesai dibaca",
     "last_read": "Terakhir dibaca {{date}}",
     "continue": "Lanjutkan"
@@ -111,7 +112,7 @@
       "none": "Tidak ada"
     },
     "coverage": "Cakupan Audio",
-    "summary": "{{speakable}} blok dapat dibaca · {{missing}} menggunakan TTS browser",
+    "summary": "$t(common:plural.n_speakable_blocks, {'count': {{speakable}}}) · {{missing}} menggunakan TTS browser",
     "generate_missing": "Buat Audio yang Hilang",
     "block_chars": "{{count}} blok · ~{{chars}} karakter",
     "block_chars_other": "{{count}} blok · ~{{chars}} karakter",

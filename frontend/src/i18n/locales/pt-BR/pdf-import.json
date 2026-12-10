@@ -20,8 +20,8 @@
   "configure": {
     "pagesPerChunk": "Páginas por bloco",
     "pagesPerChunkHint": "Cada grupo de tantas páginas se tornará um capítulo — a detecção de títulos como «Capítulo N» não é usada para importações de PDF, portanto, isso funciona mesmo para livros de referência/técnicos sem marcadores de capítulo.",
-    "willCreate_one": "Isso criará {{count}} capítulo de {{pages}} página.",
-    "willCreate_other": "Isso criará {{count}} capítulos de {{pages}} páginas.",
+    "willCreate_one": "Isso criará {{count}} capítulo de $t(common:plural.n_pages, {'count': {{pages}}}).",
+    "willCreate_other": "Isso criará {{count}} capítulos de $t(common:plural.n_pages, {'count': {{pages}}}).",
     "highChapterWarning": "Isso resultará em muitos capítulos — considere um valor maior para «páginas por bloco» se isso não foi intencional. A importação será executada mesmo assim.",
     "captionImages": "Legendar imagens com IA",
     "captionImagesHint": "Extrai gráficos/imagens e cria legendas via um modelo de visão para que a extração de glossário/KG possa visualizar o conteúdo do gráfico. Utiliza créditos de LLM por imagem.",

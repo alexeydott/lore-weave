@@ -46,13 +46,18 @@
   },
   "cancel": "取消",
   "filedAsDrafts": "已将 {{count}} 个条目保存为草稿供你审阅。",
+  "filedAsDrafts_one": "已将 {{count}} 个条目保存为草稿供你审阅。",
   "skippedCount": "跳过 {{count}} 个。",
   "findingRelationships": "正在寻找关系…",
   "findRelationships": "寻找它们的关系",
   "notSearchable": "⚠ {{count}} 个条目已保存但无法检索——写作时无法查询世界的这一部分。",
+  "notSearchable_one": "⚠ {{count}} 个条目已保存但无法检索——写作时无法查询世界的这一部分。",
   "unresolvedCount": "{{count}} 个关系指向你世界中尚不存在的事物",
+  "unresolvedCount_one": "{{count}} 个关系指向你世界中尚不存在的事物",
   "saveRelationships": "保存 {{count}} 个关系",
+  "saveRelationships_one": "保存 {{count}} 个关系",
   "done": "完成——世界已设置。已保存 {{count}} 个关系。",
+  "done_one": "完成——世界已设置。已保存 {{count}} 个关系。",
   "conflicts": {
     "includeAria": "包含 {{key}}"
   }

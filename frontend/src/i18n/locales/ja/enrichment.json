@@ -173,6 +173,7 @@
     "h0_note": "これは拡充されたバリアントです（origin=enrichment, confidence<1.0）。昇格して初めて正典になります。",
     "h0_banner": "これは拡充されたバリアントです — 元の正典ではありません。昇格して初めて正典になります。",
     "dimensions": "{{count}} 次元",
+    "dimensions_one": "{{count}} 次元",
     "show_more": "+ さらに {{count}} 件表示",
     "show_less": "折りたたむ",
     "content": "生成された設定",
@@ -182,8 +183,9 @@
   },
   "card": {
     "confidence": "信頼 {{value}}",
-    "summary": "{{dims}} 次元 · {{sources}} 出典に基づく",
+    "summary": "$t(common:plural.n_dimensions, {'count': {{dims}}}) · $t(common:plural.on_sources, {'count': {{sources}}})に基づく",
     "advisory": "⚠ {{count}} 件の注意フラグ",
+    "advisory_one": "⚠ {{count}} 件の注意フラグ",
     "auto_rejected": "自動却下"
   },
   "proposals": {
@@ -247,6 +249,7 @@
     "enrich_one_hint": "下で生成＋埋め込みモデルを選択して拡充します。",
     "enriching": "キュー登録中…",
     "enqueued": "{{count}} 件の不足を拡充のためにキュー登録しました",
+    "enqueued_one": "{{count}} 件の不足を拡充のためにキュー登録しました",
     "col": {
       "entity": "エンティティ",
       "kind": "種別",
@@ -298,8 +301,10 @@
     "ingest": "テキストを取り込み",
     "ingesting": "取り込み中…",
     "ingested": "取り込み完了 — {{count}} チャンクを埋め込みました",
+    "ingested_one": "取り込み完了 — {{count}} チャンクを埋め込みました",
     "ingest_placeholder": "パブリックドメイン／許諾ありの出典テキストを貼り付けてチャンク化＋埋め込み…",
     "chunks": "{{count}} チャンク",
+    "chunks_one": "{{count}} チャンク",
     "embedded": "埋め込み済み ✓",
     "partial": "{{done}}/{{total}} 埋め込み済み",
     "none": "登録された出典はまだありません。",
@@ -307,14 +312,16 @@
     "recook_refused": "再構成を拒否（既定で拒否）",
     "default_deny": "既定で拒否：パブリックドメイン／許諾ありの出典のみ再構成できます。登録する出典のライセンスはあなたの責任です。",
     "registered": "出典を登録しました",
-    "grounded": "グラウンディング完了 — {{count}} 章を埋め込みました"
+    "grounded": "グラウンディング完了 — {{count}} 章を埋め込みました",
+    "grounded_one": "グラウンディング完了 — {{count}} 章を埋め込みました"
   },
   "ground": {
     "title": "章からグラウンディング",
     "subtitle": "特定の章を選んでグラウンディング用コーパスとして埋め込みます — ナレッジRAG＋用語集正典が示す以上の生の文章。テキストはあなた自身のものです。",
     "no_chapters": "この本にはまだ章がありません。",
-    "showing": "{{total}} 章のうち最初の {{shown}} 章を表示中 — 主要なグラウンディング経路（ナレッジRAG）は全章を既にカバーしています。これは意図的な追加選択用です。",
+    "showing": "$t(common:plural.of_chapters, {'count': {{total}}})のうち最初の {{shown}} 章を表示中 — 主要なグラウンディング経路（ナレッジRAG）は全章を既にカバーしています。これは意図的な追加選択用です。",
     "ingest": "{{count}} 章をグラウンディング",
+    "ingest_one": "{{count}} 章をグラウンディング",
     "ingesting": "埋め込み中…"
   },
   "jobs": {

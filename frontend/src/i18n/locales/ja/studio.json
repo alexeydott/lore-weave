@@ -67,6 +67,7 @@
         "secDanger": "警告",
         "archiveArc": "アークをアーカイブ",
         "blast": "{{count}} 個のサブアークもアーカイブされます",
+        "blast_one": "{{count}} 個のサブアークもアーカイブされます",
         "archivingNote": "アーカイブすると、その章は未計画のトレイに戻されます。復元すると、再びアークに再接続されます。",
         "secTemplate": "テンプレート"
       }
@@ -206,8 +207,8 @@
       "batchRunning": "分析済み章: {{done}}/{{total}}…",
       "batchStop": "停止",
       "batchDone": "分析した章: {{total}} · 開かれたプロミス: {{opened}} · 回収: {{paid}}",
-      "batchStopped": "停止 — {{total}} 章中 {{done}} 章を分析。",
-      "batchFailed": "{{total}} 章中 {{done}} 章を分析、{{failed}} 章が失敗しました。結果は不完全です。",
+      "batchStopped": "停止 — $t(common:plural.of_chapters, {'count': {{total}}})中 {{done}} 章を分析。",
+      "batchFailed": "$t(common:plural.of_chapters, {'count': {{total}}})中 {{done}} 章を分析、{{failed}} 章が失敗しました。結果は不完全です。",
       "elapsedSeconds": "· {{seconds}} 秒"
     },
     "quality-critic": {
@@ -374,7 +375,7 @@
       "guideBody": "シーンブラウザは、実際に書かれた本文（book-serviceより）と作成された意図/プロット（compositionより）という2つの事実を結合し、本全体のすべてのシーンをリストアップします。シーンには、「執筆済みかつプロット済み（通常）」、「プロット済みだが未執筆」、「執筆済みだが未プロット（デコンパイル前）」の状態があります。そのため、インポートした本のシーンは、プロットを作成する前でもここに表示されます。",
       "noBook": "本を開いてシーンを閲覧してください。",
       "search": "タイトルと本文を検索…",
-      "count": "{{n}} シーン",
+      "count": "$t(common:plural.n_scenes, {'count': {{n}}})",
       "workless": "プロットが未作成です — この本のプロットを作成するまで、シーンの意図（ステータス、視点、緊張感）は利用できません。",
       "intentUnavailable": "シーン構成が一時的に利用できません。執筆された本文のみを表示しています。",
       "dirty": "設定の変更あり",
@@ -547,12 +548,15 @@
       "export": "エクスポート",
       "trash": "ゴミ箱",
       "trash_confirm": "{{count}} 個の章をゴミ箱に移動しますか？",
+      "trash_confirm_one": "{{count}} 個の章をゴミ箱に移動しますか？",
       "bulk_status_ok": "{{count}} 個の章を更新しました",
+      "bulk_status_ok_one": "{{count}} 個の章を更新しました",
       "bulk_status_partial": "{{okCount}} 個成功、{{failCount}} 個失敗",
       "bulk_not_wired": "近日公開 — この一括操作はまだ実装されていません",
       "empty": "これらのフィルターに一致する章はありません",
       "client_filtered_note": "文字数/日付フィルターは、現在読み込まれているページに適用されます",
       "chapter_count": "{{count}} 章",
+      "chapter_count_one": "{{count}} 章",
       "guideBody": "本のすべての章を、並べ替えやフィルターで表示できるリストです。検索や一括操作（複数の章のタグ付け変更や順序変更など）が可能です。特定の章を素早く見つけたいときや、複数の章に対して同じ変更を一度に行いたいときに開いてください。"
     },
     "sharing": {
@@ -729,6 +733,7 @@
     "stale": "別の場所で変更されました — 再読み込みしました",
     "notAnchored": "シーンが本文にアンカーされていません — ⚓ を使用して見出しとリンクさせてください。",
     "anchored": "{{count}} 件のシーンがアンカー済み、{{unmatched}} 件が未一致 — ⌘S で保存",
+    "anchored_one": "{{count}} 件のシーンがアンカー済み、{{unmatched}} 件が未一致 — ⌘S で保存",
     "anchorNoop": "{{count}} 件は既にアンカー済み、{{unmatched}} 件は一致する見出しがありません。",
     "anchorTitle": "シーンを本文の見出しにリンクする",
     "add": "シーンを追加",
@@ -836,7 +841,7 @@
       "restore": "復元",
       "showArchived": "アーカイブを表示"
     },
-    "grounded": "{{chapters}} 個の既存の章と {{cast}} 人の登場人物に基づいています。{{arcs}} 個の既存のパートが継続されています。",
+    "grounded": "$t(common:plural.grounded_on_chapters, {'count': {{chapters}}})と$t(common:plural.grounded_on_cast, {'count': {{cast}}})に基づいています。$t(common:plural.continued_arcs, {'count': {{arcs}}})が継続されています。",
     "groundOnExisting": "この本を継続する — 既存の登場人物、パート、および最近の章に基づき構成",
     "bootstrap": {
       "apply": "自分の本に作成",
@@ -857,7 +862,7 @@
     "material": {
       "applied": "プランに追加されました: {{slots}}。ノートとして保存: {{notes}}。",
       "askTitle": "ドキュメント内にありません — 設定を検討する価値があります",
-      "dropped": "{{n}} 個の提案された行は、実際にはドキュメント内に存在しなかったため、破棄されました。",
+      "dropped": "実際にはドキュメント内に存在しなかったため、$t(common:plural.n_suggested_lines, {'count': {{n}}})を破棄しました。",
       "find": "プランを確認する",
       "finding": "検索中…",
       "idleHint": "不足している要素を、あなたに尋ねる前に、すでに書かれた内容の中から探します。",
@@ -1047,7 +1052,7 @@
     "pickModel": "分析するモデルを選択してください…",
     "pickChapter": "章を選択",
     "pickChapterHint": "上のリストから章を選択して、品質を分析します。",
-    "chaptersTruncated": "全 {{total}} 章のうち最初の {{shown}} 章を表示中",
+    "chaptersTruncated": "全$t(common:plural.of_chapters, {'count': {{total}}})のうち最初の {{shown}} 章を表示中",
     "canonIntro": "アドバイザリ — 本書の以前の部分で削除または変更された内容との矛盾が確認されました。これらが自動的に適用されることはありません。",
     "canonEmpty": "設定上の矛盾は見つかりませんでした。",
     "canonCompositionError": "生成から設定上の問題を読み込めませんでした。もう一度お試しください。",
@@ -1076,12 +1081,12 @@
     "canonRuleUnnamed": "そのルール",
     "canonRuleFocused": "参照元のルールの違反を優先して表示しています ({{n}}件): 「{{rule}}」",
     "canonRuleFocusedEmpty": "参照元のルールに未解決の違反はありません。この場所に固定されていますが、違反は検出されていません。",
-    "canonFocused": "参照元の章を優先して表示しています ({{n}}件の検出)",
+    "canonFocused": "参照元の章を優先して表示しています ($t(common:plural.n_findings, {'count': {{n}}}))",
     "canonFocusedEmpty": "参照元の章には、ここでの設定違反は見つかりませんでした。",
     "canonUnavailable": "共同執筆サービスに接続できませんでした。生成時の設定違反は以下には含まれません。",
     "canonNoWork": "この本にはまだ共同執筆セッションがないため、生成時の設定チェックは実行されていません。知識抽出による検出結果のみが表示されます。",
     "canonRuleFocusUnknown": "共同執筆サービスが利用できないため、参照元のルールを確認できませんでした。ルールに不備がある可能性がありますが、これはエラーの結果ではありません。",
-    "canonRulesCapped": "{{total}}件のうち、直近の{{shown}}件の違反ルールを表示しています。",
+    "canonRulesCapped": "$t(common:plural.of_broken_rules, {'count': {{total}}})のうち、直近の{{shown}}件を表示しています。",
     "workUnavailable": "共同執筆サービスに接続できなかったため、この本の品質データを読み込めませんでした。ここに表示されていない問題が存在する可能性があります。しばらくしてからもう一度お試しください。",
     "hubUnavailable": "共同執筆サービスに接続できなかったため、プロットの整合性、批評スコア、ストーリーの網羅性を現在読み込めません。ここに表示されていない問題が存在する可能性があります。",
     "conformanceTitle": "整合性",
@@ -1106,6 +1111,7 @@
     "criticBatchClear": "結果を消去",
     "chaptersLoadError": "章の一覧を読み込めませんでした。",
     "criticBatchEstimate": "モデル呼び出し回数の推定上限：{{count}}章で{{calls}}回。",
+    "criticBatchEstimate_one": "モデル呼び出し回数の推定上限：{{count}}章で{{calls}}回。",
     "criticBatchConfirm": "本全体の分析を確認",
     "criticBatchEstimateFailed": "この分析を見積もれませんでした。実行は開始されていません。",
     "criticBatchProgress": "完了{{completed}}件、失敗{{failed}}件、合計{{total}}件。",
@@ -1131,6 +1137,7 @@
   "layout": {
     "title": "パネルレイアウト",
     "hint": "開いている {{count}} 個のパネルを配置します。",
+    "hint_one": "開いている {{count}} 個のパネルを配置します。",
     "empty": "パネルを開いて配置してください。",
     "needPanels": "まず2つ以上のパネルを開いてください",
     "tooNarrow": "ウィンドウの幅を広げる必要があります",
@@ -1181,10 +1188,12 @@
   "status": {
     "wordsPlaceholder": "— 文字",
     "words": "{{count}} 文字",
+    "words_one": "{{count}} 文字",
     "modelPlaceholder": "モデルなし",
     "notifications": "通知",
     "cost24h": "過去24時間の使用額",
-    "proposalsPending": "{{count}} 件の承認待ち"
+    "proposalsPending": "{{count}} 件の承認待ち",
+    "proposalsPending_one": "{{count}} 件の承認待ち"
   },
   "manuscript": {
     "title": "原稿",
@@ -1198,9 +1207,9 @@
     "noMatch": "一致する結果はありません。",
     "empty": "章がまだありません。",
     "loadingMore": "さらに読み込み中…",
-    "count": "{{n}} 章",
-    "statArcs": "{{n}} アーク",
-    "statActs": "{{n}} パート",
+    "count": "$t(common:plural.n_chapters, {'count': {{n}}})",
+    "statArcs": "$t(common:plural.n_arcs, {'count': {{n}}})",
+    "statActs": "$t(common:plural.n_parts, {'count': {{n}}})",
     "statChapters": "{{n}} 章",
     "statScenes": "{{n}} シーン",
     "window": "{{a}}–{{b}} / {{n}}ページ",
@@ -1826,7 +1835,7 @@
       "error": "章を読み込めませんでした。しばらくしてからもう一度お試しください。",
       "emptyLine": "白紙の物語。まずは一文から始めましょう。構成は後からでも可能です。",
       "untitled": "無題の章",
-      "words": "{{n}}語",
+      "words": "$t(common:plural.n_words, {'count': {{n}}})",
       "status": {
         "done": "完了",
         "drafting": "執筆中",
@@ -1946,10 +1955,10 @@
     "help": "構成テンプレートのヘルプ",
     "startTour": "構成テンプレートのツアーを開始",
     "useInDecompose": "分解で使用する →",
+    "beats": "ビート",
     "beats_one": "ビート",
     "beats_other": "ビート",
     "kindPlaceholder": "汎用",
-    "beats": "ビート",
     "nameRequired": "名前を入力してください"
   },
   "search": {
@@ -2033,6 +2042,7 @@
     "empty": "資料が見つかりません。",
     "partial": "一部の資料を読み込めませんでした。",
     "capped": "{{count}}件中{{shown}}件の資料を表示しています。",
+    "capped_one": "{{count}}件中{{shown}}件の資料を表示しています。",
     "showMore": "さらに表示",
     "limitReached": "資料の表示上限に達しました。",
     "question": "これらの資料について質問する",

@@ -162,8 +162,6 @@
     "promote": "Thăng cấp",
     "promoting": "Đang thăng cấp…",
     "promoted": "Đã thăng cấp thành dị bản giả định.",
-    "promotedPartial": "Đã thăng cấp, nhưng {{n}} bản không thể thêm được.",
-    "promotedProsePartial": "Đã thăng cấp, nhưng không lưu được nội dung của {{n}} bản — thăng cấp lại để thử lại.",
     "promoteHint": "Tạo ít nhất một bản để thăng cấp",
     "vsCanon": {
       "absoluteHint": "Lấy điểm số (không có mốc chuẩn canon để so sánh)",
@@ -171,7 +169,9 @@
       "noBaseline": "· không có mốc chuẩn canon",
       "take": "lấy",
       "vs": "so với canon"
-    }
+    },
+    "promotedPartial": "Đã thăng cấp, nhưng $t(common:plural.n_takes, {'count': {{n}}}) không thể thêm được.",
+    "promotedProsePartial": "Đã thăng cấp, nhưng không lưu được nội dung của $t(common:plural.n_takes, {'count': {{n}}}) — thăng cấp lại để thử lại."
   },
   "cast": "Nhân vật",
   "codex": {
@@ -215,10 +215,10 @@
     "focus": "Tiêu điểm",
     "expand": "Mở rộng",
     "collapse": "Thu gọn",
-    "truncated": "hiển thị {{n}} nút đầu tiên",
     "loading": "Đang tải sơ đồ quan hệ…",
     "noProject": "Chưa có đồ thị tri thức — trích xuất sách này để lập sơ đồ quan hệ.",
-    "noRelations": "Thực thể này chưa có quan hệ nào."
+    "noRelations": "Thực thể này chưa có quan hệ nào.",
+    "truncated": "hiển thị $t(common:plural.n_nodes, {'count': {{n}}}) đầu tiên"
   },
   "timeline": "Dòng thời gian",
   "chrono": {
@@ -397,6 +397,7 @@
     "noGoal": "chưa đặt mục tiêu",
     "streak": "Chuỗi ngày",
     "streakDays": "{{count}} ngày liên tiếp",
+    "streakDays_one": "{{count}} ngày liên tiếp",
     "bookTotal": "Tổng sách",
     "dailyGoal": "Mục tiêu mỗi ngày",
     "sparkTitle": "Số từ mỗi ngày",
@@ -553,8 +554,10 @@
     "commit": "Lưu dàn ý",
     "committing": "Đang lưu…",
     "scene_count": "{{count}} cảnh",
+    "scene_count_one": "{{count}} cảnh",
     "replace_title": "Thay thế các cảnh hiện có?",
     "replace_prompt": "{{count}} chương đã có cảnh. Thay bằng dàn ý này?",
+    "replace_prompt_one": "{{count}} chương đã có cảnh. Thay bằng dàn ý này?",
     "replace_confirm": "Thay thế",
     "cancel": "Hủy",
     "err_no_chapters": "Sách chưa có chương nào — tạo chương trước khi lập dàn ý.",
@@ -682,14 +685,14 @@
       "au": "Vũ trụ thay thế (AU)"
     },
     "chipPov": "Ngôi kể · {{id}}",
-    "chipOverrides": "{{n}} ghi đè",
     "specPopover": "Đặc tả rẽ nhánh",
     "specBranch": "Rẽ nhánh",
     "specBranchStart": "từ đầu",
     "specTaxonomy": "Loại",
     "specPov": "Mỏ neo ngôi kể",
     "specOverrides": "Ghi đè",
-    "specCanonRules": "Luật chính sử"
+    "specCanonRules": "Luật chính sử",
+    "chipOverrides": "$t(common:plural.n_overrides, {'count': {{n}}})"
   },
   "promote": {
     "ephemeral": "Giả định (đang thử)",
@@ -916,6 +919,7 @@
         "loadError": "Không thể tải các mẫu.",
         "retry": "Thử lại",
         "chapters": "{{count}} chương",
+        "chapters_one": "{{count}} chương",
         "chipSystem": "Hệ thống",
         "chipMine": "Của tôi",
         "chipPublic": "Công khai",
@@ -935,7 +939,6 @@
         "driftGone": "Mẫu nguồn không còn khả dụng.",
         "driftLoading": "Đang tải độ lệch...",
         "driftClean": "Không có sai lệch — cấu trúc thực tế khớp với khuôn mẫu.",
-        "driftSummary": "Lỗ hổng bao phủ {{gaps}} · {{violations}} lỗi thứ tự · {{folded}} vị trí bị gấp",
         "driftPacingOnly": "Cấu trúc khớp, nhưng nhịp độ bị lệch (tối đa {{drift}}).",
         "driftThreads": "Độ bao phủ của các mạch truyện",
         "driftNoThreads": "Khuôn mẫu không có mạch truyện để so sánh.",
@@ -949,7 +952,8 @@
         "untitledArc": "(cốt truyện chưa đặt tên)",
         "truncated": "Đang hiển thị {{shown}} trên {{count}} — hãy sử dụng Danh mục hoặc gói thu hẹp hơn để tìm thêm.",
         "tabSuggest": "Gợi ý",
-        "restore": "khôi phục"
+        "restore": "khôi phục",
+        "driftSummary": "$t(common:plural.n_coverage_gaps, {'count': {{gaps}}}) · $t(common:plural.n_ordering_issues, {'count': {{violations}}}) · $t(common:plural.n_folded_placements, {'count': {{folded}}})"
       },
       "import": {
         "privacy": "Văn bản gốc sẽ được giữ riêng tư và không bao giờ được chia sẻ. Chỉ có cấu trúc trừu tượng được trích xuất mới có thể được xuất bản — và việc xuất bản sẽ loại bỏ các tham chiếu nguồn.",
@@ -999,28 +1003,29 @@
       },
       "decompile": {
         "open": "Nhóm các chương thành các hồi",
-        "confirm": "Tự động nhóm các chương của cuốn sách này thành các hồi (mỗi hồi khoảng {{n}} chương). Có thể chạy lại — các hồi hiện có sẽ được tái sử dụng.",
         "running": "Đang nhóm…",
         "run": "Nhóm thành các hồi",
         "cancel": "Hủy",
         "error": "Không thể nhóm các chương thành các hồi.",
-        "done": "Đã nhóm {{chapters}} chương thành {{arcs}} hồi.",
-        "none": "Chưa có chương nào để nhóm thành hồi."
+        "none": "Chưa có chương nào để nhóm thành hồi.",
+        "confirm": "Tự động nhóm các chương của cuốn sách này thành các arc (mỗi arc khoảng $t(common:plural.n_chapters, {'count': {{n}}})). Có thể chạy lại — các arc hiện có sẽ được tái sử dụng.",
+        "done": "Đã nhóm $t(common:plural.n_chapters, {'count': {{chapters}}}) thành $t(common:plural.n_arcs, {'count': {{arcs}}})."
       },
       "apply": {
         "dropMerge": "Điều chỉnh quy mô",
         "error": "Không thể tạo bản xem trước áp dụng.",
         "previewOnly": "Chỉ xem trước — hãy mở arc này trong một cuốn sách để xác nhận.",
-        "rescaled": "Đã thay đổi quy mô từ {{from}} → {{to}} chương",
         "roster": "Liên kết dàn nhân vật (áp dụng một lần cho toàn bộ arc)",
         "run": "Xem trước kế hoạch",
         "running": "Đang xem trước…",
         "targetChapters": "Các chương mục tiêu",
         "title": "Áp dụng cho sách mới (xem trước)",
-        "unbound": "Các vai trò chưa được gán: {{keys}}"
+        "unbound": "Các vai trò chưa được gán: {{keys}}",
+        "rescaled": "Đã thay đổi quy mô từ {{from}} → $t(common:plural.n_chapters, {'count': {{to}}})"
       },
       "backToList": "Tất cả các mẫu arc",
       "chapterCount": "{{count}} chương",
+      "chapterCount_one": "{{count}} chương",
       "empty": "Arc này hiện chưa có các luồng cốt truyện hoặc vị trí đặt.",
       "grabbed": "Đã chọn {{name}}. Sử dụng phím mũi tên để di chuyển, Shift+Mũi tên để thay đổi kích thước, Enter để đặt, Esc để thả.",
       "loadError": "Không thể tải dòng thời gian của arc này.",
@@ -1028,13 +1033,15 @@
       "materialize": {
         "blurb": "Áp dụng arc này vào cuốn sách hiện tại — sẽ tạo đề cương cảnh cho các chương + các liên kết motif.",
         "conflict": "Một số chương đã có kế hoạch sẵn. Bạn có muốn thay thế các cảnh của chúng bằng arc này không?",
-        "done": "Đã áp dụng {{scenes}} cảnh vào {{chapters}} chương.",
         "error": "Không thể hiện thực hóa arc này.",
         "folded": "{{count}} motif đã được thu gọn do thay đổi tỷ lệ số chương.",
+        "folded_one": "{{count}} motif đã được thu gọn do thay đổi tỷ lệ số chương.",
         "replace": "Thay thế các cảnh hiện có",
         "run": "Hiện thực hóa vào cuốn sách này",
         "running": "Đang hiện thực hóa…",
-        "unresolved": "{{count}} motif không thể giải quyết và đã bị bỏ qua."
+        "unresolved": "{{count}} motif không thể giải quyết và đã bị bỏ qua.",
+        "unresolved_one": "{{count}} motif không thể giải quyết và đã bị bỏ qua.",
+        "done": "Đã áp dụng $t(common:plural.n_scenes, {'count': {{scenes}}}) vào $t(common:plural.in_chapters, {'count': {{chapters}}})."
       },
       "placementDesc": "Luồng {{thread}}, chương {{from}}-{{to}}",
       "readonly": "Arc này chỉ có thể đọc. Hãy thêm vào thư viện của bạn để chỉnh sửa dòng thời gian.",
@@ -1152,6 +1159,7 @@
       "youPay": "Các motif của riêng bạn sẽ không bao giờ được tự động dịch — quá trình này chạy trên mô hình của bạn và bạn sẽ chịu chi phí.",
       "confirmWhat": "Dịch motif này sang {{lang}} bằng mô hình của bạn.",
       "echoed": "{{count}} trường không được dịch — mô hình của bạn có thể không xử lý tốt ngôn ngữ này.",
+      "echoed_one": "{{count}} trường không được dịch — mô hình của bạn có thể không xử lý tốt ngôn ngữ này.",
       "again": "Dịch sang ngôn ngữ khác",
       "quota": "Đã đạt đến hạn mức chi tiêu.",
       "failed": "Dịch thất bại.",
@@ -1166,7 +1174,8 @@
         "failed": "Dịch thất bại.",
         "cancelled": "Đã hủy trước khi motif này được dịch — bạn không bị tính phí cho mục này."
       },
-      "skipped": "{{count}} motif bạn đã chọn không thuộc phạm vi dịch thuật của bạn và không được bao gồm."
+      "skipped": "{{count}} motif bạn đã chọn không thuộc phạm vi dịch thuật của bạn và không được bao gồm.",
+      "skipped_one": "{{count}} motif bạn đã chọn không thuộc phạm vi dịch thuật của bạn và không được bao gồm."
     },
     "batch": {
       "open": "Dịch…",
@@ -1175,6 +1184,7 @@
       "run": "Dịch {{count}}…",
       "overCap": "Tối đa {{cap}} motif cho mỗi lượt dịch — vui lòng bỏ chọn {{over}} mục.",
       "confirmWhat": "Dịch {{count}} motif sang {{lang}} bằng mô hình của bạn.",
+      "confirmWhat_one": "Dịch {{count}} motif sang {{lang}} bằng mô hình của bạn.",
       "doneTitle": "Đã dịch {{written}}/{{total}} sang {{lang}}"
     },
     "arcConf": {
@@ -1268,13 +1278,11 @@
       "title": "Motif"
     },
     "mine": {
-      "belowGate": "{{n}} ứng cử viên nằm dưới ngưỡng chất lượng.",
       "bookHint": "Một cuốn sách hiếm khi lặp lại một khuôn mẫu — phạm vi kho dữ liệu sẽ tìm thấy nhiều hơn.",
       "corpus": "Toàn bộ kho dữ liệu của tôi",
       "estimating": "Đang ước tính…",
       "failed": "Khai thác thất bại.",
       "minSupport": "Hỗ trợ tối thiểu",
-      "minedN": "Đã khai thác được {{n}} bản thảo — hãy xem lại chúng",
       "model": "Mô hình khai thác",
       "noCorpus": "Chưa có kho dữ liệu nào được phân tích — hãy trích xuất một cuốn sách trước, sau đó mới khai thác.",
       "noPatterns": "Không tìm thấy khuôn mẫu lặp lại nào. Hãy thử mở rộng phạm vi kho dữ liệu hoặc giảm mức hỗ trợ tối thiểu.",
@@ -1284,7 +1292,9 @@
       "scope": "Phạm vi",
       "thisBook": "Cuốn sách này",
       "title": "Khai thác mô-típ từ bản thảo của bạn",
-      "what": "Trích xuất các mô hình cốt truyện lặp lại trong kho dữ liệu của bạn thành các mô-típ bản thảo (đo bằng LLM)."
+      "what": "Trích xuất các mô hình cốt truyện lặp lại trong kho dữ liệu của bạn thành các mô-típ bản thảo (đo bằng LLM).",
+      "belowGate": "$t(common:plural.n_candidates, {'count': {{n}}}) nằm dưới ngưỡng chất lượng.",
+      "minedN": "Đã khai thác được $t(common:plural.n_drafts, {'count': {{n}}}) — hãy xem lại chúng"
     },
     "sync": {
       "apply": "Lấy {{n}} từ nguồn cấp trên",
@@ -1318,6 +1328,7 @@
       "colSpent": "Đã chi",
       "colCreated": "Tạo lúc",
       "scopeCount": "{{count}} chương",
+      "scopeCount_one": "{{count}} chương",
       "empty": "Chưa có lượt chạy tự động nào cho sách này.",
       "loading": "Đang tải các lượt chạy…",
       "error": "Không tải được các lượt chạy."
@@ -1328,7 +1339,6 @@
       "planEmpty": "Chưa có lượt lập kế hoạch nào được duyệt cho sách này.",
       "planEmptyCta": "Mở Planner để tạo →",
       "chaptersLabel": "Các chương cần đưa vào (mục lục sách)",
-      "chaptersHint": "{{total}} chương trong sách · đã chọn {{selected}}",
       "orderLabel": "Thứ tự chạy",
       "budgetLabel": "Ngân sách (USD)",
       "levelLabel": "Cấp độ",
@@ -1343,9 +1353,11 @@
       "chaptersEmptyCta": "Mở Trình lập kế hoạch để lập kế hoạch trước →",
       "materialize": "Tạo các chương từ kế hoạch này →",
       "materializedOk": "Đã tạo {{count}} chương từ kế hoạch của bạn.",
+      "materializedOk_one": "Đã tạo {{count}} chương từ kế hoạch của bạn.",
       "materializing": "Đang tạo các chương…",
       "modelEmpty": "Hãy thêm một mô hình chat trong Cài đặt → Mô hình để bắt đầu soạn thảo.",
-      "modelLabel": "Mô hình soạn thảo"
+      "modelLabel": "Mô hình soạn thảo",
+      "chaptersHint": "$t(common:plural.n_chapters, {'count': {{total}}}) trong sách · đã chọn {{selected}}"
     },
     "gate": {
       "title": "Kiểm tra điều kiện",
@@ -1406,6 +1418,7 @@
         "severe": "nghiêm trọng"
       },
       "cascadeWarning": "{{count}} đơn vị phía sau đã được soạn/chấp nhận ({{chapters}}) — điều này chỉ mang tính tham khảo; từ chối đơn vị này KHÔNG tự động hoàn tác chúng.",
+      "cascadeWarning_one": "{{count}} đơn vị phía sau đã được soạn/chấp nhận ({{chapters}}) — điều này chỉ mang tính tham khảo; từ chối đơn vị này KHÔNG tự động hoàn tác chúng.",
       "accept": "Chấp nhận",
       "reject": "Từ chối",
       "alreadyReviewed": "Đã xem xét — hiện đang {{status}}.",
@@ -1421,7 +1434,9 @@
       "reverting": "Đang hoàn tác…",
       "partialTitle": "Hoàn tác dừng giữa chừng",
       "partialBody": "Đơn vị {{index}} khôi phục thất bại ({{error}}). {{count}} đơn vị đã được hoàn tác thành công trước khi dừng; lượt chạy được để mở (giữ nguyên trạng thái như trước) để bạn có thể thử lại.",
-      "successBody": "Tất cả {{count}} đơn vị đã được hoàn tác; lượt chạy hiện đã đóng."
+      "partialBody_one": "Đơn vị {{index}} khôi phục thất bại ({{error}}). {{count}} đơn vị đã được hoàn tác thành công trước khi dừng; lượt chạy được để mở (giữ nguyên trạng thái như trước) để bạn có thể thử lại.",
+      "successBody": "Tất cả {{count}} đơn vị đã được hoàn tác; lượt chạy hiện đã đóng.",
+      "successBody_one": "Tất cả {{count}} đơn vị đã được hoàn tác; lượt chạy hiện đã đóng."
     },
     "mission": {
       "empty": "Mở một lượt chạy từ danh sách Lượt chạy để xem trung tâm điều khiển của nó.",
@@ -1687,10 +1702,8 @@
     "branchToggle": "Chính văn tại nhánh",
     "canonState": "Trạng thái chính văn",
     "chapterN": "chương {{n}}",
-    "countGlossary": "· {{n}} thực thể",
     "coverage": "xuất hiện trong {{pct}}% số chương",
     "established": "Đã được xác lập cho đến nay",
-    "events": "{{n}} sự kiện dòng thời gian",
     "gone": "{{n}} đã mất",
     "knowledgeUnavailable": "Không thể truy cập trạng thái chính văn — dịch vụ kiến thức không phản hồi.",
     "loading": "Đang đọc chính văn…",
@@ -1701,7 +1714,9 @@
     "srcGlossary": "· thuật ngữ",
     "srcKnowledge": "· kiến thức",
     "title": "Canon tính đến",
-    "windowUnavailable": "Vị trí đọc không xác định — không thể hiển thị cửa sổ cho chương này."
+    "windowUnavailable": "Vị trí đọc không xác định — không thể hiển thị cửa sổ cho chương này.",
+    "countGlossary": "· $t(common:plural.n_entities, {'count': {{n}}})",
+    "events": "$t(common:plural.n_timeline_events, {'count': {{n}}})"
   },
   "coverageAbandoned": "đã bỏ lỡ {{n}}",
   "coverageAbsent": "thiếu {{n}}",
@@ -1806,6 +1821,7 @@
   "polishSemantic": "ngữ nghĩa",
   "polishStats": "{{edits}} lần chỉnh sửa · {{refuted}} bị loại bởi xác minh",
   "polishUnplaced": "Không tìm thấy {{count}} lỗi trong văn bản này — hiển thị bên dưới, chưa được khắc phục.",
+  "polishUnplaced_one": "Không tìm thấy {{count}} lỗi trong văn bản này — hiển thị bên dưới, chưa được khắc phục.",
   "polishUnplacedNoQuote": "(không có văn bản trong ngoặc kép)",
   "qualityCriticNa": "Trình phê bình không khả dụng.",
   "qualityHasFix": "đề xuất chỉnh sửa ↓",
@@ -1815,7 +1831,6 @@
   "qualityRerun": "Phân tích lại",
   "qualityRun": "Phân tích chất lượng",
   "qualityThreadsNa": "Không thể kiểm tra tình tiết.",
-  "qualityThreadsRaised": "Có {{n}} tình tiết được khơi gợi trong chương này:",
   "qualityThreadsResolved": "{{r}} đã được giải quyết tại đây",
   "qualityTitle": "Báo cáo chất lượng",
   "resolveWorkFailed": "Dịch vụ tri thức không khả dụng — không thể hoàn tất thiết lập dữ liệu nền.",
@@ -1852,7 +1867,6 @@
     "preview_hits": "Số lần thay thế: {{n}}",
     "preview_clean": "Không có gì cần sửa.",
     "apply_presets": "Áp dụng dọn dẹp",
-    "applied": "Đã áp dụng: {{n}} thay thế",
     "nothing": "Không có gì cần sửa — văn bản đã sạch.",
     "backup_note": "Điểm khôi phục được ghi lại trước khi áp dụng — Hoàn tác trong bảng bản sửa đổi sẽ đưa văn bản về trạng thái trước đó.",
     "task_ph": "Mô tả tác vụ cho AI: ví dụ xóa từ lặp, thay thuật ngữ X bằng Y…",
@@ -1874,7 +1888,8 @@
     "preview_apply": "Áp dụng ({{n}})",
     "preview_back": "Quay lại",
     "preview_more": "…và {{n}} nữa",
-    "preview_blank": "dòng trống sẽ bị xóa"
+    "preview_blank": "dòng trống sẽ bị xóa",
+    "applied": "Đã áp dụng: $t(common:plural.n_replacements, {'count': {{n}}})"
   },
   "qualityReasons": {
     "context_limit": "Vượt giới hạn ngữ cảnh mô hình.",
@@ -1893,9 +1908,9 @@
   "qualityScope": {
     "partial": "Báo cáo một phần — không đánh giá toàn chương.",
     "chapter": "Cửa sổ đã xử lý: {{analyzed}} / {{total}}.",
-    "canon": "Số dòng thiết lập được chọn: {{selected}} trên {{total}}.",
     "complete": "Đầy đủ: {{windows}} cửa sổ chương; toàn bộ {{canon}} mục chính sử đã xử lý; tổng hợp thành công.",
-    "synthesisPending": "Chưa hoàn tất tổng hợp cuối."
+    "synthesisPending": "Chưa hoàn tất tổng hợp cuối.",
+    "canon": "Canon đã chọn $t(common:plural.n_lines, {'count': {{selected}}}): {{selected}} trên {{total}}."
   },
   "qualityThreadsSelection": "Trích xuất chọn lọc theo cửa sổ, không toàn diện. Không có giới hạn gộp chung: {{maxPromises}} lời hứa mỗi cửa sổ, {{maxPhraseChars}} ký tự mỗi câu.",
   "qualityProgress": "{{completed}} / {{total}}",
@@ -1903,5 +1918,6 @@
   "agentMode": {
     "moveUp": "Chuyển lên",
     "moveDown": "Chuyển xuống"
-  }
+  },
+  "qualityThreadsRaised": "Có $t(common:plural.n_threads, {'count': {{n}}}) được khơi gợi trong chương này:"
 }
