@@ -41,8 +41,17 @@ is how a gate earns being ignored. Each of these was a wrong answer on an early 
 Keys built at runtime cannot be resolved statically, so they are counted and reported
 rather than guessed at — the blind spot stays visible instead of implied.
 
+A STRING CAN ASK FOR A KEY TOO (2026-12-07). A line with several numbers inflects each of
+them through i18next nesting — `"Showing {{from}}–{{to}} of $t(common:plural.of_chapters,
+{'count': {{total}}})"`. That reference is reachable exactly like a literal `t()` call, and
+its two failure shapes are silent: a key that does not exist renders its own name inside the
+sentence, and a reference that passes `count` to a key with no `{{count}}` renders that key
+unchanged — the plural is dropped and nothing reports it. So the en bundle is read as a
+caller too.
+
     python scripts/i18n-key-resolution-gate.py            # all components
     python scripts/i18n-key-resolution-gate.py --staged   # staged files only
+    python scripts/i18n-key-resolution-gate.py --self-test
 """
 
 from __future__ import annotations
@@ -121,6 +130,96 @@ def resolves(bundle: dict, key: str) -> bool:
     return any(_usable(_leaf(bundle, key + suffix)) for suffix in PLURAL_SUFFIXES)
 
 
+#: i18next nesting inside a string value: `$t(key)`, `$t(ns:key)`, `$t(key, {…options…})`.
+NESTED_CALL = re.compile(r"\$t\(\s*([^),\s]+)\s*(?:,\s*(\{.*?\}))?\s*\)", re.DOTALL)
+#: the option that makes the nested lookup plural: `'count': …` or `"count": …`
+NESTED_COUNT = re.compile(r"['\"]count['\"]\s*:")
+COUNT = re.compile(r"\{\{\s*-?\s*count\b")
+
+
+def strings(node: dict, prefix: str = "") -> list[tuple[str, str]]:
+    """`(dotted key, text)` for every string leaf of one namespace bundle."""
+    out: list[tuple[str, str]] = []
+    for k, v in node.items():
+        path = f"{prefix}.{k}" if prefix else k
+        if isinstance(v, dict):
+            out.extend(strings(v, path))
+        elif isinstance(v, list):
+            out.extend((f"{path}[{i}]", item) for i, item in enumerate(v) if isinstance(item, str))
+        elif isinstance(v, str):
+            out.append((path, v))
+    return out
+
+
+def nested_findings(bundles: dict[str, dict]) -> tuple[list[str], int]:
+    """`(problems, references checked)` for every `$t(...)` in every string of every bundle.
+
+    `bundles` maps namespace -> parsed en JSON. Pure, so `--self-test` drives fixtures.
+    """
+    problems: list[str] = []
+    checked = 0
+    for ns, bundle in sorted(bundles.items()):
+        for key, text in strings(bundle):
+            for m in NESTED_CALL.finditer(text):
+                checked += 1
+                ref, options = m.group(1), m.group(2) or ""
+                if ":" in ref:
+                    ref_ns, ref_key = ref.split(":", 1)
+                else:
+                    ref_ns, ref_key = ns, ref
+                target = bundles.get(ref_ns)
+                if target is None or not resolves(target, ref_key):
+                    problems.append(
+                        f"{ns}.json {key}: $t({ref}) has no entry in en/{ref_ns}.json — it renders "
+                        f"its own name inside the sentence")
+                    continue
+                if NESTED_COUNT.search(options):
+                    leaf = _leaf(target, ref_key)
+                    forms = [leaf] + [_leaf(target, ref_key + s) for s in PLURAL_SUFFIXES]
+                    if not any(isinstance(f, str) and COUNT.search(f) for f in forms):
+                        problems.append(
+                            f"{ns}.json {key}: $t({ref}) is passed a count but holds no {{{{count}}}} "
+                            f"— the plural is silently ignored")
+    return problems, checked
+
+
+def self_test() -> int:
+    """Each case is a bundle that renders a broken sentence while every check above is green."""
+    count_key = {"n": "{{count}} chapters", "n_one": "{{count}} chapter"}
+    cases = [
+        ("a same-namespace reference passes",
+         {"a": {"line": "first $t(n)", **count_key}}, False),
+        ("a cross-namespace reference passes",
+         {"a": {"line": "of $t(common:plural.n)"}, "common": {"plural": count_key}}, False),
+        ("a count passed to a count-key passes",
+         {"a": {"line": "of $t(common:plural.n, {'count': {{total}}})"},
+          "common": {"plural": count_key}}, False),
+        ("a missing key FAILS",
+         {"a": {"line": "of $t(n)"}, "common": {}}, True),
+        ("a missing namespace FAILS",
+         {"a": {"line": "of $t(nope:n)"}}, True),
+        ("a count passed to a key without {{count}} FAILS",
+         {"a": {"line": "of $t(plain, {'count': {{total}}})", "plain": "chapters"}}, True),
+        ("a count passed to a form-bearing count-key passes",
+         {"a": {"line": "$t(plain, {'count': {{total}}})", "plain": "{{count}} ch"}}, False),
+        ("a reference with no options to an ordinary key passes",
+         {"a": {"line": "$t(plain) end", "plain": "x"}}, False),
+        ("a list leaf is read",
+         {"a": {"arr": ["$t(n)"], **count_key}}, False),
+        ("a broken reference inside a list FAILS",
+         {"a": {"arr": ["$t(zzz)"], **count_key}}, True),
+    ]
+    failures = 0
+    for desc, bundles, expect in cases:
+        problems, checked = nested_findings(bundles)
+        ok = bool(problems) == expect and checked > 0
+        failures += not ok
+        print(f"  {'ok  ' if ok else 'FAIL'} {desc}")
+    print(f"i18n-key-resolution-gate --self-test: {'FAIL' if failures else 'OK'} "
+          f"({len(cases) - failures}/{len(cases)})")
+    return 1 if failures else 0
+
+
 def bindings(text: str) -> dict[str, str]:
     """identifier -> namespace, for every useTranslation binding in the file."""
     out: dict[str, str] = {}
@@ -145,6 +244,8 @@ def components(staged_only: bool) -> list[Path]:
 
 def main() -> int:
     staged_only = "--staged" in sys.argv
+    if "--self-test" in sys.argv:
+        return self_test()
     result = GateResult(gate="rules")
 
     if not EN.is_dir() or not any(EN.glob("*.json")):
@@ -157,6 +258,26 @@ def main() -> int:
     files = components(staged_only)
     checked = dynamic = 0
     scanned = 0
+
+    # The en bundle as a caller: every `$t(...)` inside a string value. The nested
+    # references of a namespace change with that namespace, so a staged run reads them all —
+    # the cost is parsing 37 files.
+    bundles: dict[str, dict] = {}
+    for path in sorted(EN.glob("*.json")):
+        if path.stem.startswith("_"):
+            continue  # _FAILED.json is a translation report, not a bundle
+        try:
+            bundles[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass  # completeness reports the broken file; a second gate naming it teaches nobody
+    nested_problems, nested_checked = nested_findings(bundles)
+    for i, problem in enumerate(nested_problems):
+        ns_file = problem.split(" ", 1)[0]
+        result.blocker(
+            id=f"i18n-nested-{i}-{ns_file}",
+            summary=problem,
+            file=f"frontend/src/i18n/locales/en/{ns_file}",
+        )
 
     for path in files:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -193,7 +314,7 @@ def main() -> int:
     scope = "staged" if staged_only else "full-repo"
     if result.findings:
         print(f"i18n-key-resolution-gate ({scope}): FAIL — {len(result.findings)} "
-              f"key(s) reachable from code but absent from the en bundle.\n")
+              f"key(s) reachable from code or from other strings but absent from the en bundle.\n")
         for finding in result.findings[:40]:
             print(f"  ✗ {finding.summary}")
         if len(result.findings) > 40:
@@ -220,9 +341,12 @@ def main() -> int:
         return 0
 
     result.note(f"{checked} literal key(s) across {scanned} component(s) resolve in en")
+    if nested_checked:
+        result.note(f"{nested_checked} nested $t() reference(s) inside en strings resolve in en")
     if dynamic:
         result.note(f"{dynamic} runtime-built t() call(s) are not statically checkable")
     print(f"i18n-key-resolution-gate ({scope}): OK — {checked} literal key(s) resolve in en"
+          + (f"; {nested_checked} nested $t() reference(s) resolve" if nested_checked else "")
           + (f"; {dynamic} runtime-built call(s) skipped" if dynamic else ""))
     print(result.render())
     return result.exit_code()

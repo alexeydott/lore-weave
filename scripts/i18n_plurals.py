@@ -15,10 +15,20 @@ This module is the single table both ends read:
   * `scripts/i18n-ui-locale-gate.py` REQUIRES one, at rest, with the English placeholders.
 
 To add a language, add a row: its categories are what `Intl.PluralRules(<code>).select(n)`
-returns over 0..30, and the text is the numbers each covers, for the translation prompt.
-`ar` (zero / one / two / few / many / other) is the next language the corpus needs; it has no
-row because no pass has generated its forms yet — a row here turns the gate red until the
-translator has run for that language.
+returns over 0..30 and beyond, and the text is the numbers each covers, for the translation
+prompt.
+
+WHICH LANGUAGES BELONG HERE. The ones whose whole numbers fall into more categories than `en`
+authors forms for. A `one`/`other` language (de, fr, es, pt-BR, tr, hi, bn) needs no row:
+wherever `en` holds a `_one`, `i18n-completeness-gate.py` already demands it from every
+locale, and the regular key translation produces it. Arabic selects `zero`, `two`, `few` and
+`many` as well, and its `other` is a whole-number form (100, 101, 102, 1000 …), so `en` cannot
+stand in for any of them: measured 2026-12-07, all six were missing on 280 count-keys and a
+count of 2 read the plural, 11–99 the plural, 100 the plural.
+
+A row is a promise made together with its forms. The gate requires a form per category for
+EVERY count-key the day the row lands, so a row is added in the same change as its forms
+(`scripts/i18n_translate.py --import`), never before them.
 """
 from __future__ import annotations
 
@@ -30,6 +40,14 @@ PLURAL_FORMS: dict[str, dict[str, str]] = {
         "one": "1, 21, 31, 41 … (ending in 1, except 11)",
         "few": "2, 3, 4, 22, 23, 24 … (ending in 2–4, except 12–14)",
         "many": "0, 5–20, 25–30, 100 … (everything else)",
+    },
+    "ar": {
+        "zero": "0",
+        "one": "1",
+        "two": "2",
+        "few": "3–10, 103–110, 203–210 … (last two digits 03–10)",
+        "many": "11–99, 111–199, 211–299 … (last two digits 11–99)",
+        "other": "100–102, 200–202, 1000–1002, 1000000 … (everything else)",
     },
 }
 

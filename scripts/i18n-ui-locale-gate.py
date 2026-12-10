@@ -97,15 +97,22 @@ def check_plural(bundles: dict[str, dict], ns: str = "<ns>") -> list[str]:
     if SOURCE not in bundles:
         return []
     problems: list[str] = []
-    bases = count_bases(_flat(bundles[SOURCE]))
+    src = _flat(bundles[SOURCE])
+    bases = count_bases(src)
     for loc, forms in PLURAL_FORMS.items():
         if loc not in bundles:
             continue  # a locale that does not ship this namespace is the completeness gate's.
         tgt = _flat(bundles[loc])
         for base, en_text in bases.items():
-            want_ph = set(PLACEHOLDER.findall(en_text))
             for cat, numbers in forms.items():
                 key = f"{base}_{cat}"
+                # Where en itself holds this category form, IT is the authority for the
+                # placeholders — en's `cta_zero` deliberately drops the count its base and
+                # `_other` carry, and a locale mirroring en's zero must not be flagged for it.
+                # Locale-only categories (ru `_few`, ar `_two`) verify against the base
+                # template as before.
+                src_form = src.get(key)
+                want_ph = set(PLACEHOLDER.findall(src_form if isinstance(src_form, str) else en_text))
                 val = tgt.get(key)
                 if not isinstance(val, str) or not val.strip():
                     problems.append(
@@ -200,6 +207,30 @@ def _self_test() -> int:
         ("no en bundle means nothing to compare against", {"ru": three}, False),
     ]
 
+    # en's OWN zero form is the authority for the zero placeholders (cta_zero drops the
+    # count the base carries); a locale mirroring it must not be flagged.
+    cases.append((
+        "a category form mirrors en's own form of that category",
+        {
+            "en": {"a": {"cta_zero": "Promote to glossary", "cta_one": "Promote {{count}}",
+                         "cta_other": "Promote {{count}}"}},
+            "ar": {"a": {"cta_zero": "promote", "cta_one": "promote {{count}}",
+                         "cta_two": "promote {{count}}", "cta_few": "promote {{count}}",
+                         "cta_many": "promote {{count}}", "cta_other": "promote {{count}}"}},
+        },
+        False,
+    ))
+    # ...but a category-only form dropping the count its base carries is still caught
+    cases.append((
+        "a locale-only form that drops the count FAILS",
+        {
+            "en": {"a": {"cta_one": "Promote {{count}}", "cta_other": "Promote {{count}}"}},
+            "ar": {"a": {"cta_zero": "promote", "cta_one": "promote",
+                         "cta_two": "promote {{count}}", "cta_few": "promote {{count}}",
+                         "cta_many": "promote {{count}}", "cta_other": "promote {{count}}"}},
+        },
+        True,
+    ))
     failures = 0
     for desc, bundles, expect in cases:
         ok = bool(check_plural(bundles)) == expect

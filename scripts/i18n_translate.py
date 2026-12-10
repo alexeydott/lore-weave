@@ -245,7 +245,7 @@ def placeholders(s: str) -> set[str]:
 # ── plural forms ────────────────────────────────────────────────────────────
 # A form is a key `en` does not have — `<key>_few` exists in Russian only — so nothing that
 # compares a locale to `en` can say whether one is right. The verifier below is the whole
-# check, and it is the same one the model pass and `--plural-import` go through:
+# check, and it is the same one the model pass and `--import` go through:
 # a form is KEPT when it is a non-empty string with the English key's placeholders.
 def valid_form(val, en_text: str) -> bool:
     return (isinstance(val, str) and bool(val.strip())
@@ -277,7 +277,7 @@ def plan_plural(code: str, str_leaves: dict[str, str], existing: dict, force: bo
     """`{base key: {category: English text}}` for every form `<code>` needs and does not hold.
 
     Gap-fill, like the base keys: a valid form already in the file is kept — a reviewed
-    batch (`--plural-import`) is never clobbered by a later run — and `--force` regenerates
+    batch (`--import`) is never clobbered by a later run — and `--force` regenerates
     all of them. A key named in `_FAILED.json` is planned again even if it now holds a value,
     because that value is the English source the last run fell back to.
     """
@@ -351,50 +351,99 @@ def write_namespace(out_path: Path, flat: dict[str, object]) -> None:
         encoding="utf-8")
 
 
-def import_plural_forms(batch_file: Path, langs: list[str]) -> int:
-    """Write a reviewed batch of plural forms for ONE language and exit.
+def import_batch(batch_file: Path, langs: list[str], by_lang: bool) -> int:
+    """Write a reviewed batch for one or more languages and exit.
 
     The first Russian batch (2026-12-06, 840 forms) was authored by review, not by the local
-    model — there was none on the machine that found the defect. A reviewer's forms still
+    model — there was none on the machine that found the defect. A reviewer's strings still
     enter the file the way generated ones do: through this verifier, in this layout. So a
     hand edit in an editor stays the one thing ML-7 forbids, and what it forbids it forbids
     for a reason the file format cannot see.
 
-    FILE is `{"<namespace>": {"<dotted base key>": {"<category>": "<text>", …}}}`. Every
-    form is checked against the `en` key first; ONE bad form refuses the whole batch and
-    writes nothing.
+    FILE is `{"<lang>": {"<namespace>": {<key>: <value>}}}`; under `--plural-import` the
+    `<lang>` level is absent and `--langs` names the one language. A `<key>` is either
+
+      * a string key `en` holds — a translation of an existing key (a `_one` form among them:
+        `en` holds those keys like any other). `<value>` is the text.
+      * the base of an `en` count-key — `<value>` is then `{"<category>": "<text>"}`, and the
+        category must be in the language's row of `i18n_plurals.PLURAL_FORMS`, because such a
+        form is a key `en` does not have.
+
+    Every string is checked against its `en` key first; ONE bad one refuses the whole batch and
+    writes nothing — in any language.
     """
-    if len(langs) != 1 or langs[0] not in PLURAL_FORMS:
-        print("i18n_translate: --plural-import takes exactly one --langs value, and it must "
-              f"be a language with plural forms ({', '.join(PLURAL_FORMS)})", file=sys.stderr)
-        return 2
-    code = langs[0]
     batch = json.loads(batch_file.read_text(encoding="utf-8"))
+    if not isinstance(batch, dict):
+        print("i18n_translate: --import FILE must be a JSON object", file=sys.stderr)
+        return 2
+    if not by_lang:
+        if len(langs) != 1:
+            print("i18n_translate: --plural-import takes exactly one --langs value", file=sys.stderr)
+            return 2
+        batch = {langs[0]: batch}
+    named = langs if by_lang and langs else list(batch)
+    missing = [code for code in named if code not in batch or not isinstance(batch[code], dict)]
+    if missing or (by_lang and langs and set(langs) != set(batch)):
+        print(f"i18n_translate: --import REFUSED, nothing written — the batch does not hold exactly "
+              f"the languages asked for ({', '.join(named)}); it holds {', '.join(batch)}", file=sys.stderr)
+        return 2
     bad: list[str] = []
     writes: dict[Path, list[tuple[str, str]]] = collections.OrderedDict()
-    for ns, bases in batch.items():
-        src_path, out_path = LOCALES_DIR / SRC_LANG / f"{ns}.json", LOCALES_DIR / code / f"{ns}.json"
-        if not (src_path.is_file() and out_path.is_file()):
-            bad.append(f"{ns}: no en/{ns}.json or no {code}/{ns}.json under {LOCALES_DIR}")
+    for code in named:
+        if not (LOCALES_DIR / code).is_dir():
+            bad.append(f"{code}: no such locale under {LOCALES_DIR}")
             continue
-        en_flat = flatten(json.loads(src_path.read_text(encoding="utf-8")))
-        en_bases = count_bases({k: v for k, v in en_flat.items() if isinstance(v, str)})
-        for base, forms in bases.items():
-            if base not in en_bases:
-                bad.append(f"{ns}.{base}: not a count-key in en")
+        forms = PLURAL_FORMS.get(code, ())
+        for ns, entries in batch[code].items():
+            src_path, out_path = LOCALES_DIR / SRC_LANG / f"{ns}.json", LOCALES_DIR / code / f"{ns}.json"
+            if not (src_path.is_file() and out_path.is_file()):
+                bad.append(f"{code}/{ns}: no en/{ns}.json or no {code}/{ns}.json under {LOCALES_DIR}")
                 continue
-            for cat, val in forms.items():
-                if cat not in PLURAL_FORMS[code]:
-                    bad.append(f"{ns}.{base}_{cat}: {code} has no category {cat!r}")
-                elif not valid_form(val, en_bases[base]):
-                    bad.append(f"{ns}.{base}_{cat}: empty, or placeholders other than "
-                               f"{sorted(placeholders(en_bases[base]))} — {val!r}")
-            writes.setdefault(out_path, []).extend(
-                (f"{base}_{cat}", val) for cat, val in forms.items() if cat in PLURAL_FORMS[code])
+            en_flat = flatten(json.loads(src_path.read_text(encoding="utf-8")))
+            en_strs = {k: v for k, v in en_flat.items() if isinstance(v, str)}
+            en_bases = count_bases(en_strs)
+            if not isinstance(entries, dict):
+                bad.append(f"{code}/{ns}: the namespace must be an object of key -> value")
+                continue
+            pairs = writes.setdefault(out_path, [])
+            for key, val in entries.items():
+                where = f"{code}/{ns}.{key}"
+                base, cat = split_plural_suffix(key)
+                en_text = en_strs.get(key)
+                if isinstance(val, dict):
+                    # the compact style: "<base>": {"<category>": "<text>"}
+                    if cat is not None or base not in en_bases:
+                        bad.append(f"{where}: a form object is written under the base of a count-key")
+                        continue
+                    wanted = {f"{key}_{c}": text for c, text in val.items()}
+                elif en_text is not None:
+                    if not valid_form(val, en_text):
+                        bad.append(f"{where}: empty, or placeholders other than "
+                                   f"{sorted(placeholders(en_text))} — {val!r}")
+                        continue
+                    pairs.append((key, val))
+                    continue
+                elif base in en_bases:
+                    wanted = {key: val}
+                else:
+                    bad.append(f"{where}: not a key in en, and not a form of a count-key")
+                    continue
+                for form_key, text in wanted.items():
+                    _, form_cat = split_plural_suffix(form_key)
+                    if code not in PLURAL_FORMS or form_cat not in forms:
+                        bad.append(f"{code}/{ns}.{form_key}: {code} has no category {form_cat!r} — a form "
+                                   f"beyond `en`'s own keys exists only for a language in the table")
+                    elif not valid_form(text, en_bases[base]):
+                        bad.append(f"{code}/{ns}.{form_key}: empty, or placeholders other than "
+                                   f"{sorted(placeholders(en_bases[base]))} — {text!r}")
+                    else:
+                        pairs.append((form_key, text))
     if bad:
-        print(f"i18n_translate: --plural-import REFUSED, nothing written — {len(bad)} bad form(s)")
+        print(f"i18n_translate: --import REFUSED, nothing written — {len(bad)} bad string(s)")
         for b in bad[:80]:
             print(f"  - {b}")
+        if len(bad) > 80:
+            print(f"  ... and {len(bad) - 80} more")
         return 2
     written = 0
     for out_path, pairs in writes.items():
@@ -403,8 +452,8 @@ def import_plural_forms(batch_file: Path, langs: list[str]) -> int:
             flat[key] = val
         write_namespace(out_path, flat)
         written += len(pairs)
-    print(f"i18n_translate: --plural-import wrote {written} form(s) for {code} across "
-          f"{len(writes)} namespace(s)")
+    print(f"i18n_translate: --import wrote {written} string(s) for {len(named)} language(s) "
+          f"across {len(writes)} namespace file(s)")
     return 0
 
 
@@ -540,6 +589,12 @@ SYSTEM = (
     "Rules: keep every JSON key byte-identical; preserve every {{placeholder}}, $t(...) "
     "reference, and <html/tag> EXACTLY as-is; keep brand/proper names and short technical "
     "tokens (API, URL, ID, PDF) untranslated; produce idiomatic, natural phrasing. "
+    # A line with several numbers inflects each of them through a nested lookup
+    # (`$t(common:plural.n_chapters, {'count': {{total}}})`, 2026-12-07). The reference is
+    # machinery, not prose: the words around it are what a reader sees.
+    "A $t(...) reference that carries {'count': {{variable}} is a nested lookup for the "
+    "plural of another number: copy it character for character, translate only the words "
+    "around it, and keep it even when your language moves it elsewhere in the sentence. "
     "NEVER put a raw double-quote (\") inside a value — if the text needs quotation marks, "
     "use the target language's native marks (« », „ “, 「 」, ‘ ’); the output MUST be "
     "strictly valid JSON. Output ONLY a single JSON object, no commentary, no code fences."
@@ -920,6 +975,42 @@ def self_test() -> int:
             case("one bad form refuses the whole batch and writes nothing",
                  rc == 2 and out_path.read_text(encoding="utf-8") == before)
 
+            # --import: reviewed strings for keys `en` holds, in any language; forms for the
+            # languages of the table. Several languages travel in one batch.
+            (root / "de").mkdir()
+            (root / "de" / "x.json").write_text(
+                json.dumps({"plain": "Text", "items": "{{count}} Element"}, ensure_ascii=False),
+                encoding="utf-8")
+            de_path = root / "de" / "x.json"
+            batch.write_text(json.dumps({
+                "de": {"x": {"items_other": "{{count}} Elemente", "share": "{{count}} von {{total}}"}},
+                "ru": {"x": {"items_many": "{{count}} элементов", "plain": "Простой текст"}},
+            }, ensure_ascii=False), encoding="utf-8")
+            rc = run("--import", str(batch))
+            de = flatten(json.loads(de_path.read_text(encoding="utf-8")))
+            case("--import writes en-held keys and locale-only forms, several languages at once",
+                 rc == 0 and de.get("items_other") == "{{count}} Elemente"
+                 and de.get("share") == "{{count}} von {{total}}"
+                 and flat().get("items_many") == "{{count}} элементов"
+                 and flat().get("plain") == "Простой текст")
+            before_de = de_path.read_text(encoding="utf-8")
+            before_ru = out_path.read_text(encoding="utf-8")
+            batch.write_text(json.dumps({"de": {"x": {"plain": "Text"}},
+                                         "ru": {"x": {"nope": "нет"}}}, ensure_ascii=False),
+                             encoding="utf-8")
+            rc = run("--import", str(batch))
+            case("one bad key in one language refuses every language in the batch",
+                 rc == 2 and de_path.read_text(encoding="utf-8") == before_de
+                 and out_path.read_text(encoding="utf-8") == before_ru)
+            batch.write_text(json.dumps({"de": {"x": {"items_few": "{{count}} Elemente"}}},
+                                        ensure_ascii=False), encoding="utf-8")
+            rc = run("--import", str(batch))
+            case("a form of a category the language does not have is refused", rc == 2)
+            batch.write_text(json.dumps({"ru": {"x": {"plain": "Уже есть"}}}, ensure_ascii=False),
+                             encoding="utf-8")
+            rc = run("--import", str(batch), "--langs", "ru,de")
+            case("a language asked for and absent from the batch is refused", rc == 2)
+
             # A language outside the table is planned exactly as before.
             rc = run("--langs", "de", "--ns", "x")
             de = flatten(json.loads((root / "de" / "x.json").read_text(encoding="utf-8")))
@@ -957,12 +1048,15 @@ def main() -> int:
     ap.add_argument("--locales-dir",
                     help="locale tree to operate on (default: frontend/src/i18n/locales; "
                          "use packages/i18n/locales for the game client)")
-    ap.add_argument("--plural-import", metavar="FILE",
-                    help="write a reviewed batch of plural forms for the one language named by "
-                         "--langs and exit. No model calls. See import_plural_forms for FILE.")
+    ap.add_argument("--import", dest="import_file", metavar="FILE",
+                    help="write a reviewed batch for the languages it names and exit. No model "
+                         "calls. See import_batch for FILE.")
+    ap.add_argument("--plural-import", dest="plural_import", metavar="FILE",
+                    help="the same batch without the <lang> level, for the one language named "
+                         "by --langs. Kept for the 2026-12-06 command line; prefer --import.")
     ap.add_argument("--self-test", action="store_true",
-                    help="exercise the plural pass against a fake model on a scratch locale "
-                         "tree and exit. No model, no network.")
+                    help="exercise the plural pass and --import against a fake model on a "
+                         "scratch locale tree and exit. No model, no network.")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
@@ -973,6 +1067,7 @@ def main() -> int:
         if not (LOCALES_DIR / SRC_LANG).is_dir():
             print(f"i18n_translate: no {SRC_LANG}/ under {LOCALES_DIR}", file=sys.stderr)
             return 2
+    asked = args.langs.split(",") if args.langs else []
 
     src_dir = LOCALES_DIR / SRC_LANG
     if args.check:
@@ -986,9 +1081,10 @@ def main() -> int:
             print(f"  {k}: {r}")
         return 1 if hard else 0
 
-    langs = args.langs.split(",") if args.langs else list(TARGETS)
-    if args.plural_import:
-        return import_plural_forms(Path(args.plural_import), langs)
+    langs = asked or list(TARGETS)
+    if args.import_file or args.plural_import:
+        return import_batch(Path(args.import_file or args.plural_import), asked,
+                            by_lang=bool(args.import_file))
     ns_files = sorted(src_dir.glob("*.json"))
     if args.ns:
         wanted = set(args.ns.split(","))
